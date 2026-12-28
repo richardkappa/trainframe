@@ -1,5 +1,10 @@
 # Changes
 
+## 0.22.0
+
+- 115 more special trains, from the pages of the operators.
+- New drawings for eight engines, so that more special trains show the correct engine.
+
 ## 0.21.0
 
 - New "My Stations" card: your stations with a remove button, suggestions near your postcode, and a search by name.
