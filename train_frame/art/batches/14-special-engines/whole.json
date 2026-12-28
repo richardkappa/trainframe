@@ -1,0 +1,98 @@
+{
+ "watercress-41312": {
+  "front": [
+   -8,
+   1202
+  ],
+  "car": [
+   1202,
+   2230
+  ],
+  "half": true,
+  "top": -34
+ },
+ "didcot-4144": {
+  "front": [
+   -8,
+   1272
+  ],
+  "car": [
+   1272,
+   2300
+  ],
+  "half": true,
+  "top": -32
+ },
+ "great-central-92134": {
+  "front": [
+   -8,
+   2012
+  ],
+  "car": [
+   2012,
+   3040
+  ],
+  "half": true,
+  "top": -30
+ },
+ "clun-castle": {
+  "front": [
+   -8,
+   2002
+  ],
+  "car": [
+   2002,
+   3030
+  ],
+  "half": true,
+  "top": -34
+ },
+ "bluebell-sinclair": {
+  "front": [
+   -8,
+   2192
+  ],
+  "car": [
+   2192,
+   3220
+  ],
+  "half": true,
+  "top": -32
+ },
+ "swanage-eddystone": {
+  "front": [
+   -8,
+   2192
+  ],
+  "car": [
+   2192,
+   3220
+  ],
+  "half": true,
+  "top": -32
+ },
+ "class86-electric": {
+  "front": [
+   -8,
+   1825
+  ],
+  "car": [
+   1825,
+   2853
+  ],
+  "half": true,
+  "top": -56
+ },
+ "deltic-tulyar": {
+  "front": [
+   -8,
+   2160
+  ],
+  "car": [
+   2160,
+   3188
+  ],
+  "half": true,
+  "top": -8
+ }
+}

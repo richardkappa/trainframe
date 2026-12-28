@@ -111,7 +111,7 @@ def test_other_words_in_a_title():
 
 
 def test_an_engine_of_the_same_railway():
-    assert picture(at("Gala", "Bluebell Railway", "other")) == picture(at("Gala", "Sheffield Park")) == "bluebell-323"  # Stepney does not run
+    assert picture(at("Gala", "Bluebell Railway", "other")) == picture(at("Gala", "Sheffield Park")) == "bluebell-sinclair"
     assert picture(at("Gala", "Pickering, Yorkshire")) == "moors-sir-nigel-gresley"
     assert picture(at("Gala", "Keighley", "other")) == GENERIC              # possibly a main line train
     assert picture(at("Trip", "London Victoria")) == picture(at("Trip", "York")) == GENERIC     # not a heritage railway
@@ -128,10 +128,11 @@ def test_bundled_trains_have_a_correct_picture():
     homes = {t["station"]: t["label"] for t in artdata.trains().values() if t.get("group") == "Special Trains" and t.get("label")}
     for s in items:
         town = s.place.split(",")[0]
-        if town in homes and not named(s):
+        if s.kind == "steam" and town in homes and not named(s):       # a diesel can start a trip there
             assert artdata.trains()[picture(s)]["label"] == homes[town], s
     no_drawing = {s.place.split(",")[0] for s in items if picture(s) == GENERIC and named(s) == "" and "," in s.place}
-    assert no_drawing == {"Toddington", "Tenterden", "Buckfastleigh", "Rowsley", "Llangollen", "Chinnor"}
+    assert no_drawing == {"Toddington", "Tenterden", "Buckfastleigh", "Rowsley", "Llangollen", "Chinnor", "Cranmore", "Shackerstone",
+                          "Blunsdon", "Ludborough", "Moor Road", "Aylsham", "Wansford", "Ongar"}
 
 
 def box(special, minutes=0):
@@ -151,6 +152,15 @@ def test_the_box_does_not_say_that_the_engine_runs():
     assert known.about == "" and known.line == known.fact != ""
 
 
+def test_engines_that_a_page_names_have_their_own_drawing():
+    found = {(s.title, picture(s)) for s in heritage.specials([])}
+    assert {("Watercress Line: Ivatt Farewell", "watercress-41312"), ("Farewell to engine 4144", "didcot-4144"),
+            ("Bluebell New Year Steam Up", "bluebell-sinclair"), ("Swanage Winter Warm Up", "swanage-eddystone"),
+            ("Deltic Scotsman Farewell", "deltic-tulyar"), ("The Valentine Belle", "clun-castle"),
+            ("The Whitby Flyer", "class86-electric"), ("The Night Rider", "great-central-92134")} <= found
+    assert named(at("41313 in steam", "Sheffield Park")) == "watercress-41312"        # the same type
+
+
 def near(*codes):
     index = geo.station_index()
     return [s for s in heritage.specials([Station(c, *index[c], 5.0) for c in codes]) if s.near]
@@ -165,13 +175,15 @@ def test_bundled_list():
 
 
 def test_near_comes_from_the_stations_of_the_user():
-    assert near("MAN", "EDB") == near("GRA") == []                        # the trains to York go by Lincoln
+    assert near("MAN") == near("GRA") == []                        # the trains to York go by Lincoln
     assert {s.may_pass for s in near("CLJ")} == {"Clapham Junction"}
     on_line = near("CTM")
     assert len(on_line) == 9 and {(s.may_pass, s.time_known) for s in on_line} == {("Chatham", False)}
     assert {s.may_pass for s in near("SOO")} == {"Rochester"}             # Strood is near that line, not on it
-    assert {(s.title, s.may_pass) for s in near("YRK")} == {("The Valentines White Rose", "York"), ("The White Rose", "York")}
-    assert {s.title for s in near("HGS")} == {"The Sussex Belle"} and len(near("WOK")) == 5
+    assert {(s.title, s.may_pass) for s in near("YRK") if s.may_pass} == {(t, "York") for t in (
+        "The Valentines White Rose", "The White Rose", "The Whitby Flyer", "The Yorkshire Coast Explorer")}
+    assert "The Waverley" in {s.title for s in near("YRK") if not s.may_pass}                   # it starts there
+    assert {s.title for s in near("HGS")} == {"The Sussex Belle"} and len(near("WOK")) == 7
     start = near("KGX")
     assert ("The Valentines White Rose", True) in {(s.title, s.time_known) for s in start}
     assert {s.may_pass for s in start} == {""} and all(s.place == "London King's Cross" for s in start)

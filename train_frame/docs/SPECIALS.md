@@ -7,7 +7,7 @@ Dates, routes and locomotives can change. Look at the source page before you go.
 ## 1. Steam trains from London Victoria
 
 The British Pullman leaves at about 10:55 and comes back at about 16:10 [38]. The page with the exact times does not have these dates yet, so the app says "check time".
-We could not open the page of Clan Line [1] again on 28 December. All the dates agree with the calendar of an agent [2][3]. That calendar does not name the engine.
+The diary of Clan Line [1], read again on 28 December, has all nine dates. It says that Clan Line is the planned engine, but it can change. All the dates agree with the calendar of an agent [2][3].
 
 | Date | Train | Locomotive | Route |
 |---|---|---|---|
@@ -48,12 +48,35 @@ We could not open the page of Clan Line [1] again on 28 December. All the dates 
 | Wed 21 July, Wed 22 September | The Dorset Coast Express | Victoria 08:45, Staines, Woking | Weymouth, back to Waterloo 22:40 | [10] |
 | Wed 15 September | The Swanage Belle | Victoria 08:45, Staines, Woking | Swanage | [45] |
 
-The locomotives are not named.
+| Fri 9 July | The End of Southern Steam | Victoria 08:45, Woking, Basingstoke | Yeovil and Weymouth, back to Waterloo 22:10. Engine: **Clan Line** | [58] |
+| Tue 21 September | Northumberland Coast and Castles (4 days) | King's Cross 08:30 | Morpeth | [9] |
+
+The other locomotives are not named.
 
 These trains start in London with a blue Class 86 electric engine. Steam starts far from London, so their `kind` is `other`:
 
 - Weardale Explorer, 10 April: King's Cross 06:08, steam from York [46].
 - The Cumbrian Coast Express, 3 April and 3 July: Euston 06:45, steam from Carnforth [47].
+- The Cumbrian Mountain Express, 6 and 27 February, 20 March, 15 May, 12 June, 7 August, 11 September and 9 October: Euston 06:35, Watford Junction 07:05, steam from Carnforth to Carlisle [58].
+- The Whitby Flyer, 13 March: King's Cross 06:00, steam from York [58].
+
+The Yorkshire Coast Explorer, 31 July, starts at King's Cross at 06:00 with an electric engine. The page does not give its class [58].
+
+### Trains near London
+
+| Date | Train | Start | Goes to | Source |
+|---|---|---|---|---|
+| Wed 21 April | East Anglia to Bath | Bury St Edmunds 07:00, Stratford 08:40 | Bath. Steam from West London | [9] |
+| Sat 1 May | English Riviera Express | High Wycombe 05:40, Oxford | Kingswear | [59] |
+| Wed 12 May | Shoeburyness to Portsmouth | Shoeburyness 07:30, Stratford 09:15 | Portsmouth. Steam from West London | [9] |
+| Sat 15 May | English Riviera Express | Northampton 05:20, Watford Junction 06:30, Slough 07:30 | Kingswear | [59] |
+| Wed 26 May | Surrey and West Sussex to Bath | Epsom 07:30, Dorking, Horsham | Bath. Steam all the way | [9] |
+| Wed 30 June | The Great Western | Milton Keynes 05:35, Watford Junction 06:25, Slough 07:30 | Plymouth, with two Great Western engines | [59] |
+| Sat 24 July | English Riviera Express | Woking 06:55, Guildford | Kingswear | [59] |
+| Sat 7 August | English Riviera Express | Bedford 05:30, St Albans 06:15, Slough 07:30 | Kingswear | [59] |
+| Sat 28 August | English Riviera Express | Three Bridges 06:15, Haywards Heath, Hove | Kingswear | [59] |
+
+The pages of Saphos Trains [59] say "steam hauled", but not where the steam engine starts. It is possibly not at the first station.
 
 Not in `specials.json`: the Steam Dreams trains to Paignton and Kingswear (Victoria, 19 June, and Paddington, 10 July) have steam only from Taunton [9].
 
@@ -77,6 +100,20 @@ Not in `specials.json`: the Steam Dreams trains to Paignton and Kingswear (Victo
 
 - The Bluebell Railway gives only the dates of the visit. A news site says that Flying Scotsman pulls public trains from 29 May to 2 June [14]. The railway does not confirm this yet, so this is not in `specials.json`.
 
+### Added on 28 December, after a second search
+
+| Date | Railway | What | Source |
+|---|---|---|---|
+| Wed 30 December 2026 | Romney, Hythe and Dymchurch Railway | Winter Warmer trains start. The page does not give the last day, or say "steam" | [60] |
+| Thu 31 December 2026 | Bluebell Railway | Golden Arrow New Year's Eve dinner train | [61] |
+| Fri 1 January | Didcot Railway Centre | Steam into the New Year. Steam days: 13, 14, 17, 20 and 21 February, 26 to 29 March, 3 April, 1 to 3, 30 and 31 May | [62] |
+| 23, 30 and 31 January, 6, 13 and 14 February, 7 March, 26 to 29 March | Spa Valley Railway | Steam and old diesel trains | [13] |
+| 13, 14, 17, 20 and 21 February, 12 and 13 June | Epping Ongar Railway, Essex | Steam and diesel trains | [63] |
+| Sun 14 February | Bluebell Railway | Golden Arrow Valentine's lunch, 12:25 | [61] |
+| 12 to 14 March | Bluebell Railway | Spring Steam Gala. Visitors: 13268 and 1054 | [61] |
+
+- Didcot has more steam days from June to October: see its calendar [62].
+
 ## 4. One-off trains
 
 | Date | Train | Where | Source |
@@ -87,13 +124,39 @@ Not in `specials.json`: the Steam Dreams trains to Paignton and Kingswear (Victo
 | 16 to 18 April | Tornado | Three day trips: York to Scarborough, Skipton to Carlisle, York to Newcastle | [18] |
 | Sat 29 May | Tornado, The Whistling Ghost | Birmingham Snow Hill to Bishops Lydeard, for Minehead. It is in the list "2027 tours" | [18] |
 | 10 to 18 July | Tornado | West Somerset Railway | [19] |
-| June (no dates yet) | Flying Scotsman | Nene Valley Railway, Peterborough | [14] |
-| September (no dates yet) | Flying Scotsman | East Somerset Railway | [14] |
-| October (no dates yet) | Flying Scotsman | Peak Rail, Derbyshire | [14] |
+| 12 to 27 June | Flying Scotsman | Nene Valley Railway, Peterborough. It pulls trains on 12, 13, 19 and 20 June | [64][65] |
+| 10 to 19 September | Flying Scotsman | East Somerset Railway. It pulls trains on 11, 12, 17, 18 and 19 September | [64][66] |
+| 23 October to 11 November | Flying Scotsman | Peak Rail, Derbyshire | [64] |
+
+### More main line trains from other cities
+
+| Date | Train | Start | Goes to | Source |
+|---|---|---|---|---|
+| Sat 30 January | The Winter Cumbrian Mountain Express | Manchester Victoria 07:22 | Carlisle. Steam from the start | [58] |
+| Sat 13 February | The Buxton Spa Express | Carnforth 08:50 | Buxton | [58] |
+| Sat 13 February | The Valentine Belle, with **Clun Castle** | Birmingham New Street. The page gives different times | Leicester | [67] |
+| Sat 6 March | The 1X83, with **Clun Castle** | Banbury | Chester | [67] |
+| Sat 20 March | The Mayflower, with **Clun Castle** and Earl of Mount Edgcumbe | Birmingham Snow Hill, diesel to Bristol | Plymouth | [67] |
+| Sat 3 April | The Stratford Flyer | Cleethorpes 07:15 | Stratford-upon-Avon | [58] |
+| 10 April, 5 June | The Edinburgh Flyer | York 07:25 | Edinburgh | [58] |
+| 24 April, 29 May, 5 and 12 June, 17 July | Northern Belle, Settle and Carlisle Steam Special | Liverpool (two times), Hull, Manchester, York | Carlisle. The page does not say where steam starts | [68] |
+| Sat 1 May | The North Wales Coast Express | Birmingham New Street 08:39 | Llandudno | [67] |
+| Sat 15 May | The Shap Mountaineer | Birmingham New Street 06:56 | Carlisle | [67] |
+| 22 May, 3 July, 14 August, 11 September | English Riviera Express | Poole, Shrewsbury, Crewe, Wolverhampton | Kingswear | [59] |
+| 30 May, 27 June, 25 July, 29 August, 26 September | The Royal Duchy | Bristol Temple Meads 08:50 | Par, Cornwall | [58] |
+| 3 June, 15 September | The William Shakespeare Express | Paignton, Poole. Diesel first | Stratford-upon-Avon | [59] |
+| 9 June, 7 July, 25 August | Settle and Carlisle Fellsman | Crewe | Carlisle. One of Royal Scot, Blue Peter and Britannia | [59] |
+| 23 June, 11 August | Edinburgh Summer Explorer | York 06:30, Stafford 06:10 | Edinburgh. Steam from Carlisle | [59] |
+| Sat 26 June | The Coast to Coast Express | Liverpool Lime Street 06:20 | Scarborough | [58] |
+| Sat 10 July | The Cumbrian Mountain Express | Crewe 07:45. Steam from Carnforth | Carlisle | [58] |
+| Sun 11 July | The North Wales Coast Express | Liverpool Lime Street 10:00 | Holyhead | [58] |
+| 18 July, 8 and 22 August, 12 September | The Waverley | York 09:50 | Carlisle | [58] |
+| Wed 8 September | The Great Western | Severn Tunnel Junction 05:50 | Plymouth | [59] |
+| Sun 28 November | Forth Bridge Lunchtime Tour | Edinburgh 11:15 | Fife | [9] |
 
 ## 5. More steam railways, from the site of each operator
 
-Each page was read again on 28 December 2026. No engine is in `specials.json` for these trains. The app shows an engine of that railway. If there is no such drawing, it shows a Black Five.
+Each page was read again on 28 December 2026. An engine is in `specials.json` only if the page names it and we have its drawing. For the other trains, the app shows an engine of that railway. If there is no such drawing, it shows a Black Five.
 The box then says which engine is in the picture. It does not say that this engine pulls the train.
 All the railways, also those with no dated event, are in [heritage-lines.md](heritage-lines.md).
 
@@ -122,6 +185,32 @@ All the railways, also those with no dated event, are in [heritage-lines.md](her
 | 29 to 31 May | Gloucestershire Warwickshire Steam Railway | Steam Gala | [36] |
 | 23 to 26 September | North Yorkshire Moors Railway | Steam Gala | [37] |
 
+More trains, added on 28 December after a second search:
+
+| Date | Railway | What | Source |
+|---|---|---|---|
+| 27 December 2026 to 2 January | Llangollen Railway | Mince Pie Specials, steam | [69] |
+| 27 December 2026 to 3 January | Bure Valley Railway, Aylsham | Mince Pie Special, steam | [70] |
+| 27 December 2026 to 5 January | Strathspey Railway, Aviemore | Mince Pie Specials. Usually steam | [71] |
+| 28 December 2026, 1 January | West Somerset Railway | Twixmas steam trains | [72] |
+| 30 and 31 December 2026, 2 and 3 January | Bo'ness and Kinneil Railway | Black Bun Specials, steam | [73] |
+| 31 December 2026, 1 January | Battlefield Line, Shackerstone | Mince Pie trains with the steam engine Fred | [74] |
+| Thu 31 December 2026 | Great Central Railway | The Night Rider, 18:30, with 92134 and a diesel engine | [75] |
+| Fri 1 January | Swindon and Cricklade Railway | New Year's Day steam train | [76] |
+| Fri 1 January | Lincolnshire Wolds Railway, Ludborough | Steam Up with three engines | [77] |
+| Fri 1 January | Middleton Railway, Leeds | Mince Pie Specials with Sir Berkeley, from 11:15 | [78] |
+| Sat 2 January | Great Central Railway | Deltic Scotsman Farewell, with the diesel engine Tulyar | [79] |
+| Sat 2 January | West Somerset Railway | One train with two engines and 14 coaches, Bishops Lydeard 11:30. The page does not name the engines. Few tickets | [80] |
+| 2 and 3 January | East Somerset Railway, Cranmore | New Year Steaming Weekend | [81] |
+| 9 and 10 January | Battlefield Line, Shackerstone | Steam engines Florence and Fred | [74] |
+| Sun 10 January | Nene Valley Railway, Wansford | Winter Warmers with Pendennis Castle | [82] |
+| 13 and 14 March | Severn Valley Railway | Branchline Weekend. Engines 45110, Bradley Manor, 1450 and 7714 | [83] |
+| 11, 18 and 25 April, 2, 9 and 23 May, 19 and 26 September | Talyllyn Railway | Victorian Train, 11:00, with Talyllyn or Dolgoch | [84] |
+| 9 to 11 July | Swanage Railway | End of Southern Steam Weekend | [85] |
+| 9 and 10 October | Nene Valley Railway | Steam Gala | [86] |
+
+Engines that the pages name for galas: Swanage 2 and 3 January: Eddystone, 31806 and T3 563 [25]. South Devon 1 to 3 January: 1369 and 2807 [55]. Great Central 28 to 31 January: visitors T3 563 and Canadian Pacific [27]. Llangollen April: 7754 and 3802, visitor 813 [33].
+
 These pages have a date, but do not say clearly that the trains are steam. They are not in `specials.json`:
 New Year's Day at the Romney, Hythe and Dymchurch Railway and at the Isle of Wight Steam Railway, and St David's Day (28 February) at the Talyllyn Railway.
 The Severn Valley Railway also runs from 27 December to 1 January, but not on 29 December (read on 27 December).
@@ -129,8 +218,10 @@ The Severn Valley Railway also runs from 27 December to 1 January, but not on 29
 ## Not found
 
 - No heritage Tube train dates for 2027.
-- The Romney, Hythe and Dymchurch Railway has a "Winter Warmer" service from 30 December. The page does not give the last day or the engines.
-- The Great Central Railway has a Deltic diesel train on 2 January. There is no drawing of a Deltic, so it is not in `specials.json`.
+- No 2027 dates yet: Dalesman, Scarborough Spa Express and Muncaster Express of West Coast Railways; UK Railtours; Railway Preservation Society of Ireland (about March); North Norfolk, Foxfield, Nottingham and Caledonian (Brechin) railways.
+- Not in `specials.json`, because the page does not say clearly that the train is steam: New Year's Day at the Avon Valley and Chasewater railways, Shakespeare Express of Vintage Trains (25 April to 31 October, "heritage locomotive"), The Snowdonian of the Ffestiniog Railway (24 and 25 April), Hunslet Gala at Embsay (22 to 24 October).
+- Not in `specials.json`, because they are diesel trains and we have no drawing: Western Tribute (27 February, Birmingham) and the diesel galas.
+- The Lincolnshire Wolds Railway has many more steam days from 7 March: see its site.
 - British Pullman trips without the word "steam" are not in this list. Trips on other dates can use a diesel or electric locomotive.
 
 ## Sources
@@ -192,3 +283,32 @@ The Severn Valley Railway also runs from 27 December to 1 January, but not on 29
 55. https://www.southdevonrailway.co.uk/whats-on/
 56. https://www.peakrail.co.uk/events/new-years-day-services/
 57. https://svr.co.uk/specialevents/winter-steam-gala/
+58. https://www.railwaytouring.net/uk-day-trips-2027 (each train has its own page: see `specials.json`)
+59. https://saphostrains.com/trips-tours/ (each train has its own page)
+60. https://www.rhdr.org.uk/
+61. https://www.bluebell-railway.com/whats-on/ (each event has its own page)
+62. https://didcotrailwaycentre.org.uk/calendar.php
+63. https://www.eorailway.co.uk/events/
+64. https://www.railwaymuseum.org.uk/flying-scotsman/events
+65. https://nvr.org.uk/product.php/825/flying-scotsman-celebrating-50-years-of-the-nene-valley-railway
+66. https://eastsomersetrailway.com/events/view/flying-scotsman-10th-19th-september
+67. https://vintagetrains.co.uk/journeys/
+68. https://northernbelle.co.uk/journeys/steam-journeys
+69. https://llangollen-railway.co.uk/mince-pie-specials/
+70. https://www.burevalleyrailway.co.uk/whats-on/
+71. https://www.strathspeyrailway.co.uk/
+72. https://www.west-somerset-railway.co.uk/twixmas-services/
+73. https://www.bkrailway.co.uk/events
+74. https://www.battlefieldline.co.uk/timetable
+75. https://www.gcrailway.co.uk/visit/events/the-nightrider/
+76. https://swindon-cricklade-railway.org/event/new-years-day-train-service/
+77. https://lincolnshirewoldsrailway.co.uk/whats-on/2027-01-01-new-years-day-steam-running-day/
+78. https://middletonrailway.org.uk/etn/mince-pie-specials/
+79. https://www.gcrailway.co.uk/visit/events/deltic-scotsman-farewell/
+80. https://www.west-somerset-railway.co.uk/double-headed-memorial-service/
+81. https://eastsomersetrailway.com/events/view/new-year-steaming-weekend
+82. https://nvr.org.uk/product.php/361/winter-warmers
+83. https://svr.co.uk/events/branchline-weekend-d2ddmeh/
+84. https://www.talyllyn.co.uk/events/victorian-train-day-1kexd05
+85. https://www.swanagerailway.co.uk/events/view/the-end-of-steam-weekend-60-years-on
+86. https://nvr.org.uk/product.php/708/steam-gala

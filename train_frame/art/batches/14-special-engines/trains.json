@@ -1,0 +1,66 @@
+{
+ "watercress-41312": {
+  "station": "Alton",
+  "group": "Special Trains",
+  "names": [
+   "41313",
+   "ivatt"
+  ],
+  "front": "BAND"
+ },
+ "didcot-4144": {
+  "station": "Didcot",
+  "group": "Special Trains",
+  "label": "Didcot Railway Centre",
+  "front": "GREEN"
+ },
+ "great-central-92134": {
+  "station": "Loughborough",
+  "group": "Special Trains",
+  "label": "Great Central Railway",
+  "front": "BAND"
+ },
+ "clun-castle": {
+  "station": "Birmingham New Street",
+  "group": "Special Trains",
+  "names": [
+   "7029"
+  ],
+  "front": "GREEN"
+ },
+ "bluebell-sinclair": {
+  "station": "Sheffield Park",
+  "group": "Special Trains",
+  "label": "Bluebell Railway",
+  "names": [
+   "34059"
+  ],
+  "front": "GREEN"
+ },
+ "swanage-eddystone": {
+  "station": "Swanage",
+  "group": "Special Trains",
+  "label": "Swanage Railway",
+  "names": [
+   "34028"
+  ],
+  "front": "GREEN"
+ },
+ "class86-electric": {
+  "station": "London Euston",
+  "group": "Special Trains",
+  "names": [
+   "class 86"
+  ],
+  "front": "BLUE"
+ },
+ "deltic-tulyar": {
+  "station": "London King's Cross",
+  "group": "Special Trains",
+  "names": [
+   "d9015",
+   "deltic"
+  ],
+  "front": "FOREST"
+ }
+}

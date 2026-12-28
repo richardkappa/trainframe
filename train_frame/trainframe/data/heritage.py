@@ -35,7 +35,19 @@ LINES = {
     "london-weymouth": f"{_OUT_WEST} WEY WAL SUR WIM".split(),                      # back to Waterloo
     "london-exeter": "CLJ WIM SUR WEY WOK BSK SAL TMC AXM HON EXD TAU BRI BTH WSB".split(),
     "london-minehead": "EAL SLO MAI RDG NBY PEW WSB TAU".split(),
-    "tonbridge-kensington": "TON SEV ORP BMS KPA".split(),                          # only the stops
+    # only the stops
+    "tonbridge-kensington": "TON SEV ORP BMS KPA".split(),
+    "london-crewe": "WFJ MKC RUG NUN CRE".split(),                                  # blue electric engine
+    "london-york-fast": "SVG HUN PBO YRK".split(),                                  # electric engine
+    "suffolk-stratford": "BSE IPS COL WTM SRA".split(),
+    "shoeburyness-stratford": "SRY SOC LES BKG SRA".split(),
+    "epsom-chichester": "EPS DKG HRH PUL ARU BAA CCH".split(),
+    "wycombe-oxford": "HWY PRR HDM BIT OXP OXF".split(),
+    "northampton-reading": "NMP MKC LBZ HML WFJ SLO MAI RDG HGD".split(),
+    "milton-keynes-newbury": "MKC LBZ HML WFJ SLO MAI RDG NBY".split(),
+    "bedford-reading": "BDM LUT SAC SLO MAI RDG NBY HGD PEW".split(),
+    "woking-salisbury": "WOK GLD HSL PTR HAV CSA FRM ESL SAL".split(),
+    "three-bridges-chichester": "TBD HHE BUG HOV WRH BAA CCH".split(),
 }
 NEAR_METRES = 1500
 

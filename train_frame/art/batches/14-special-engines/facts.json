@@ -1,0 +1,530 @@
+{
+ "watercress-41312": {
+  "name": "Engine 41312",
+  "facts": [
+   {
+    "text": "130 engines of this type were built, from 1946 to 1952.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "Engine 41312 was built in Crewe, England.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "It weighs about 66 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "It is 11.8 metres long.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "The big wheels are 1.5 metres high.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "Most of these engines worked on small branch lines.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "Four engines of this type still exist.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "It is a tank engine: the type is 2-6-2T.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People call these engines Mickey Mouse Tanks.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
+   },
+   {
+    "text": "The engine weighs as much as about 11 elephants.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
+    "sum": "66.2 tonnes / 6 = 11.0. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is about as long as a London bus.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
+    "sum": "The engine is 11.82 m long. The bus is 11.23 m long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "The engine has a wheel for each of your fingers.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
+    "sum": "Type 2-6-2: 10 wheels, without the tender. We say that two hands have 10 fingers."
+   },
+   {
+    "text": "It is black, like a blackbird.",
+    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
+    "sum": "In the picture: a black engine. A male blackbird is black.",
+    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
+   }
+  ]
+ },
+ "didcot-4144": {
+  "name": "Engine 4144",
+  "facts": [
+   {
+    "text": "140 engines of this type were built, from 1929 to 1949.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "All of them were built in Swindon, England.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "Engine 4144 was built in 1946.",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Western_Railway_GWR_5101_Class_No._4144_at_the_Didcot_Railway_Centre_-_August_2018_-_01.jpg"
+   },
+   {
+    "text": "It weighs about 80 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "It is 12.5 metres long.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "The big wheels are 1.7 metres high.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "It helped heavy trains through the Severn Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   },
+   {
+    "text": "Ten engines of this type were kept after the 1960s.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It helped heavy trains up the hill in a very long tunnel.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
+    "sum": "The Severn Tunnel: 3.5 miles down and 3.5 miles up. We say that this is very long."
+   },
+   {
+    "text": "The engine weighs as much as about 13 elephants.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
+    "sum": "79.71 tonnes / 6 = 13.3. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Its big wheels are about as high as a llama.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
+    "sum": "The wheels are 1.73 metres high. A llama is 1.7 to 1.8 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Llama"
+   },
+   {
+    "text": "The engine has a wheel for each of your fingers.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
+    "sum": "Type 2-6-2: 10 wheels, without the tender. We say that two hands have 10 fingers."
+   },
+   {
+    "text": "It is green, like grass.",
+    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
+    "sum": "In the picture: a green engine. We say that grass is green."
+   }
+  ]
+ },
+ "great-central-92134": {
+  "name": "Engine 92134",
+  "facts": [
+   {
+    "text": "Built in Crewe, England, in June 1957.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "251 engines of this type were built, from 1954 to 1960.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "With its tender, it is 20.2 metres long.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "It was made to pull heavy freight trains.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "An engine of this type went faster than 90 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "The big wheels are 1.5 metres high.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "Nine engines of this type still exist. Only 92134 has a single chimney.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "The last steam engine of British Railways was of this type.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   }
+  ],
+  "fun": [
+   {
+    "text": "These engines have the nickname Spaceship.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
+   },
+   {
+    "text": "It has more big wheels than a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
+    "sum": "Type 2-10-0: 10 big wheels. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "The engine weighs as much as about 15 elephants.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
+    "sum": "88.1 to 91.6 tonnes / 6 = 14.7 to 15.3. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "An engine of this type went faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
+    "sum": "More than 90 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is black, like a blackbird.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
+    "sum": "In the picture: a black engine. A male blackbird is black.",
+    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
+   }
+  ]
+ },
+ "clun-castle": {
+  "name": "Clun Castle",
+  "facts": [
+   {
+    "text": "Built in Swindon, England, in May 1950.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class_7029_Clun_Castle"
+   },
+   {
+    "text": "171 engines of this type were built, from 1923 to 1950.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class"
+   },
+   {
+    "text": "With its tender, it is 19.9 metres long.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class_7029_Clun_Castle"
+   },
+   {
+    "text": "It weighs 81 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class_7029_Clun_Castle"
+   },
+   {
+    "text": "The big wheels are 2 metres high.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class_7029_Clun_Castle"
+   },
+   {
+    "text": "In 1965, it pulled the last steam train out of Paddington station.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class"
+   },
+   {
+    "text": "An engine of this type went at 102 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class"
+   },
+   {
+    "text": "These engines pulled the fast trains of the Great Western Railway.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Each engine of this type has a name. Most are names of castles.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
+    "sum": "We say that names such as Caerphilly Castle and Clun Castle are names of castles."
+   },
+   {
+    "text": "An engine of this type went faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
+    "sum": "102 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "Its big wheels are higher than a llama.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
+    "sum": "The wheels are 2.04 metres high. A llama is 1.7 to 1.8 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Llama"
+   },
+   {
+    "text": "The engine weighs more than 13 elephants.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
+    "sum": "81.1 tonnes / 6 = 13.5. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "The engine has a wheel for each of your fingers.",
+    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
+    "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."
+   }
+  ]
+ },
+ "bluebell-sinclair": {
+  "name": "Sir Archibald Sinclair",
+  "facts": [
+   {
+    "text": "60 engines of this type were built again in a new shape, from 1955 to 1961.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "It weighs about 93 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "With its tender, it is 20.5 metres long.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The big wheels are 1.9 metres high.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The first engines of this family were built in 1945.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The last ones stopped work for British Railways in July 1967.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The engines were light, so they could go on more lines.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "It is an engine of the Bluebell Railway in Sussex.",
+    "source": "https://www.bluebell-railway.com/locomotive-roster/"
+   }
+  ],
+  "fun": [
+   {
+    "text": "In their first shape, these engines had the nickname Spam Cans.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The engine weighs as much as about 15 elephants.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "92.6 tonnes / 6 = 15.4. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Its big wheels are higher than a llama.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "The wheels are 1.88 metres high. A llama is 1.7 to 1.8 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Llama"
+   },
+   {
+    "text": "It has as many wheels as two ladybirds have legs.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "Type 4-6-2: 12 wheels, without the tender. An insect has 6 legs, 2 x 6 = 12.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   }
+  ]
+ },
+ "swanage-eddystone": {
+  "name": "Eddystone",
+  "facts": [
+   {
+    "text": "60 engines of this type were built again in a new shape, from 1955 to 1961.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "It weighs about 93 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "With its tender, it is 20.5 metres long.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The big wheels are 1.9 metres high.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The first engines of this family were built in 1945.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The last ones stopped work for British Railways in July 1967.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The engines were light, so they could go on more lines.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "Its home is the Swanage Railway in Dorset.",
+    "source": "https://www.swanagerailway.co.uk/events/view/winter-warm-up"
+   }
+  ],
+  "fun": [
+   {
+    "text": "In their first shape, these engines had the nickname Spam Cans.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "The engine weighs as much as about 15 elephants.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "92.6 tonnes / 6 = 15.4. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Its big wheels are higher than a llama.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "The wheels are 1.88 metres high. A llama is 1.7 to 1.8 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Llama"
+   },
+   {
+    "text": "It has as many wheels as two ladybirds have legs.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
+    "sum": "Type 4-6-2: 12 wheels, without the tender. An insect has 6 legs, 2 x 6 = 12.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "Many of its sisters have the name of a place in the west of England.",
+    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   }
+  ]
+ },
+ "class86-electric": {
+  "name": "Class 86 electric engine",
+  "facts": [
+   {
+    "text": "100 engines of this type were built, in 1965 and 1966.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "It can go at 100 miles per hour. Some can go at 110.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "It weighs about 82 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "It takes electricity from a wire above the track.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "Its first job was to pull trains from London Euston.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "40 were built in Doncaster and 60 in Newton-le-Willows.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "The wheels are 1.1 metres high.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "In a test, one with a new nose went at 129 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has more power than 7 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
+    "sum": "The least power is 3,600 horsepower. 3,600 / 460 = 7.8.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "It can go faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
+    "sum": "100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It has as many wheels as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
+    "sum": "Type Bo-Bo: 4 axles, 8 wheels. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "The engine weighs as much as about 14 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
+    "sum": "82 tonnes / 6 = 13.7. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Some of its sisters went to work in Hungary and Bulgaria.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   }
+  ]
+ },
+ "deltic-tulyar": {
+  "name": "Tulyar, D9015",
+  "facts": [
+   {
+    "text": "22 engines of this type were built, in 1961 and 1962.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "Tulyar started work in October 1961.",
+    "source": "https://www.thedps.co.uk/projects/55015%2Fd9015-tulyar-"
+   },
+   {
+    "text": "It can go at 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "It has two diesel engines, with 3,300 horsepower together.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "It weighs about 101 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "It is 21.2 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "It pulled fast trains between London and Edinburgh.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   },
+   {
+    "text": "Six engines of this type still exist.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has the name of a racehorse.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
+    "sum": "Tulyar won the Derby, a famous race, in 1952. These engines have names of racehorses.",
+    "compare": "https://en.wikipedia.org/wiki/Tulyar"
+   },
+   {
+    "text": "It has about the same power as 7 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
+    "sum": "3,300 horsepower / 460 = 7.2.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "It is almost as long as two London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
+    "sum": "21.18 m / 11.23 m = 1.9.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It weighs about as much as a blue whale.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
+    "sum": "The engine: 101 tonnes. A blue whale: 100 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It can go faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
+    "sum": "100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   }
+  ]
+ }
+}

@@ -78,7 +78,7 @@ How to read the tables:
 | Railway | Place | Season | Website | Source | Picture |
 |---|---|---|---|---|---|
 | Severn Valley Railway | Bridgnorth to Kidderminster | \*Trains on some days in January and February 2027 | [svr.co.uk](https://svr.co.uk/) | [article](https://en.wikipedia.org/wiki/Severn_Valley_Railway) | `severn-hagley-hall` |
-| Great Central Railway | Loughborough, Leicestershire | \*Trains in January 2027; timetable for each month on the site | [gcrailway.co.uk](https://www.gcrailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Great_Central_Railway_%28heritage_railway%29) | `great-central-48305` |
+| Great Central Railway | Loughborough, Leicestershire | \*Trains in January 2027; timetable for each month on the site | [gcrailway.co.uk](https://www.gcrailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Great_Central_Railway_%28heritage_railway%29) | `great-central-92134`, `great-central-48305` |
 | Gloucestershire Warwickshire Steam Railway | Toddington to Broadway | \*Closed in the winter after 3 January; trains again in spring | [gwsr.com](https://gwsr.com/) | [article](https://en.wikipedia.org/wiki/Gloucestershire_Warwickshire_Railway) |  |
 | Peak Rail | Rowsley, Derbyshire | Also on New Year's Day (see SPECIALS.md) | [peakrail.co.uk](https://www.peakrail.co.uk/) | [article](https://en.wikipedia.org/wiki/Peak_Rail) |  |
 | Battlefield Line | Shackerstone, Leicestershire | Weekends and bank holidays, March to December | [battlefieldline.co.uk](https://www.battlefieldline.co.uk/) | [article](https://en.wikipedia.org/wiki/Battlefield_Line_Railway) |  |
@@ -122,13 +122,13 @@ How to read the tables:
 
 | Railway | Place | Season | Website | Source | Picture |
 |---|---|---|---|---|---|
-| Bluebell Railway | Sheffield Park, Sussex | \*Trains from 1 January; calendar for each month of 2027 on the site | [bluebell-railway.com](https://www.bluebell-railway.com/) | [article](https://en.wikipedia.org/wiki/Bluebell_Railway) | `bluebell-323`, `bluebell-stepney` |
-| Watercress Line | Alresford to Alton, Hampshire | \*Events in January, February and March 2027 | [watercressline.co.uk](https://watercressline.co.uk/) | [article](https://en.wikipedia.org/wiki/Watercress_Line) | `watercress-506` |
+| Bluebell Railway | Sheffield Park, Sussex | \*Trains from 1 January; calendar for each month of 2027 on the site | [bluebell-railway.com](https://www.bluebell-railway.com/) | [article](https://en.wikipedia.org/wiki/Bluebell_Railway) | `bluebell-sinclair`, `bluebell-323`, `bluebell-stepney` |
+| Watercress Line | Alresford to Alton, Hampshire | \*Events in January, February and March 2027 | [watercressline.co.uk](https://watercressline.co.uk/) | [article](https://en.wikipedia.org/wiki/Watercress_Line) | `watercress-506`, `watercress-41312` |
 | Isle of Wight Steam Railway | Havenstreet | Most days June to September; some days April, May and October. \*Also 1 January | [iwsteamrailway.co.uk](https://iwsteamrailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Isle_of_Wight_Steam_Railway) | `wight-calbourne` |
 | Romney, Hythe and Dymchurch Railway | New Romney, Kent | \*30 December to 1 January; 100 years old in 2027 | [rhdr.org.uk](https://www.rhdr.org.uk/) | [article](https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway) | `romney-green-goddess` |
 | Kent and East Sussex Railway | Tenterden, Kent | Also 31 December to 2 January (see SPECIALS.md) | [kesr.org.uk](https://kesr.org.uk/) | [article](https://en.wikipedia.org/wiki/Kent_and_East_Sussex_Railway) |  |
 | Spa Valley Railway | Tunbridge Wells, Kent | From 16 January 2027 (see SPECIALS.md) | [spavalleyrailway.co.uk](https://spavalleyrailway.co.uk) | [article](https://en.wikipedia.org/wiki/Spa_Valley_Railway) |  |
-| Didcot Railway Centre | Didcot, Oxfordshire | Not confirmed | [didcotrailwaycentre.org.uk](https://didcotrailwaycentre.org.uk/) | [article](https://en.wikipedia.org/wiki/Didcot_Railway_Centre) | `didcot-fire-fly` |
+| Didcot Railway Centre | Didcot, Oxfordshire | Not confirmed | [didcotrailwaycentre.org.uk](https://didcotrailwaycentre.org.uk/) | [article](https://en.wikipedia.org/wiki/Didcot_Railway_Centre) | `didcot-4144`, `didcot-fire-fly` |
 | Chinnor and Princes Risborough Railway | Chinnor, Oxfordshire | Also 1 and 3 January (see SPECIALS.md) | [chinnorrailway.co.uk](https://www.chinnorrailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Chinnor_and_Princes_Risborough_Railway) |  |
 | Cholsey and Wallingford Railway | Wallingford, Oxfordshire | Weekends and bank holidays, April to September, Halloween and Christmas | [cholsey-wallingford-railway.com](http://www.cholsey-wallingford-railway.com/) | [article](https://en.wikipedia.org/wiki/Cholsey_and_Wallingford_Railway) |  |
 | Sittingbourne and Kemsley Light Railway | Sittingbourne, Kent | Not confirmed | [sklr.net](http://www.sklr.net/) | [article](https://en.wikipedia.org/wiki/Sittingbourne_and_Kemsley_Light_Railway) |  |
@@ -147,7 +147,7 @@ How to read the tables:
 | Railway | Place | Season | Website | Source | Picture |
 |---|---|---|---|---|---|
 | West Somerset Railway | Minehead to Bishops Lydeard | \*Events from 1 January 2027 | [west-somerset-railway.co.uk](https://www.west-somerset-railway.co.uk/) | [article](https://en.wikipedia.org/wiki/West_Somerset_Railway) | `somerset-odney-manor` |
-| Swanage Railway | Swanage to Norden, Dorset | Weekends all year; each day from Easter to the end of October. \*Also 2 and 3 January | [swanagerailway.co.uk](https://www.swanagerailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Swanage_Railway) | `swanage-m7` |
+| Swanage Railway | Swanage to Norden, Dorset | Weekends all year; each day from Easter to the end of October. \*Also 2 and 3 January | [swanagerailway.co.uk](https://www.swanagerailway.co.uk/) | [article](https://en.wikipedia.org/wiki/Swanage_Railway) | `swanage-eddystone`, `swanage-m7` |
 | Dartmouth Steam Railway | Paignton to Kingswear, Devon | \*To 3 January; 2027 season not read | [dartmouthrailriver.co.uk](https://www.dartmouthrailriver.co.uk/) | [article](https://en.wikipedia.org/wiki/Dartmouth_Steam_Railway) | `dartmouth-goliath` |
 | South Devon Railway | Buckfastleigh, Devon | Also 1 to 3 January (see SPECIALS.md) | [southdevonrailway.co.uk](https://www.southdevonrailway.co.uk/) | [article](https://en.wikipedia.org/wiki/South_Devon_Railway) |  |
 | Lynton and Barnstaple Railway | Woody Bay, Devon | Not confirmed | Not confirmed | [article](https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway) | `lynton-lyn` |
