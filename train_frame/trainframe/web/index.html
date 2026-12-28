@@ -9,6 +9,7 @@ main{max-width:1180px;margin:auto;padding:20px;display:grid;gap:20px;grid-templa
 #parts{display:grid;column-gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start}#parts>section{grid-column:1}#parts>aside{grid-column:2;grid-row:1/span 6}
 @media(max-width:900px){main{padding:12px}#parts{grid-template-columns:minmax(0,1fr)}#parts>aside{grid-column:1;grid-row:auto}}
 h1{font-size:28px;margin:0;grid-column:1/-1}
+#version{margin:0;grid-column:1/-1;font-size:14px;opacity:.7}
 nav{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line)}
 nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 24px;font-weight:700}
 nav button[aria-selected=true]{color:var(--go);border-bottom-color:var(--go)}
@@ -36,6 +37,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 .link{background:none;border:0;padding:0;text-decoration:underline;color:inherit;font:inherit}
 </style></head><body><main>
 <h1>Train Frame</h1>
+<p id="version">Version __VERSION__</p>
 <nav role="tablist"><button type="button" role="tab" id="tab-frames" aria-selected="true">Frames</button><button type="button" role="tab" id="tab-settings" aria-selected="false">Settings</button></nav>
 <p id="problems" class="bad" style="grid-column:1/-1;margin:0" role="alert" hidden></p>
 <div id="frames"></div>

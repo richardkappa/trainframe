@@ -28,7 +28,20 @@ from .schedule import cron_rules
 from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, SettingsError, Store, merge, public, redact
 
 INGRESS_PROXY = "172.30.32.2"      # the only address that Home Assistant ingress uses
-PAGE = (Path(__file__).parent / "web" / "index.html").read_bytes()
+
+
+def app_version() -> str:
+    """The version of the app: from the image (Dockerfile), or from config.yaml when it runs from the source."""
+    if version := os.environ.get("TRAIN_FRAME_VERSION", "").strip():
+        return version
+    try:
+        found = re.search(r'^version:\s*"?([\w.]+)', (Path(__file__).parents[1] / "config.yaml").read_text(), re.M)
+    except OSError:
+        return "unknown"
+    return found[1] if found else "unknown"
+
+
+PAGE = (Path(__file__).parent / "web" / "index.html").read_bytes().replace(b"__VERSION__", app_version().encode())
 FRAME_FORMATS = {"/frame.png": ("png", "image/png"), "/frame.epdgz": ("epdgz", "application/x-epdgz")}
 PRESSED = ("rotate_button", "api")      # X-Rotation-Trigger: a person asks for a new picture now
 MAX_BODY = 200_000

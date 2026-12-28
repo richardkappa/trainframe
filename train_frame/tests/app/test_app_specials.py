@@ -355,3 +355,10 @@ def test_line_fact_agrees_with_the_destination():
     assert all(lines.facts(place, "Nowhere") for place in lines.FACTS)
     assert any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "London Victoria"))
     assert not any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "Manchester Victoria"))
+
+
+def test_page_shows_the_version():
+    from trainframe import server
+
+    assert server.app_version() != "unknown"
+    assert f"Version {server.app_version()}".encode() in server.PAGE

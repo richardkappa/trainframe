@@ -15,6 +15,7 @@ COPY run.sh /run.sh
 RUN chmod a+x /run.sh && python3 -m compileall -q /app/trainframe
 
 ARG BUILD_VERSION=dev
+ENV TRAIN_FRAME_VERSION="${BUILD_VERSION}"
 LABEL \
   io.hass.version="${BUILD_VERSION}" \
   io.hass.type="app" \

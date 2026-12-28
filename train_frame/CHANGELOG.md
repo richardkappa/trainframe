@@ -1,5 +1,9 @@
 # Changes
 
+## 0.27.5
+
+- The settings page shows the version of the app.
+
 ## 0.27.4
 
 - 66 special trains now show a picture of the correct engine or engine type, with a label that says what is sure.
