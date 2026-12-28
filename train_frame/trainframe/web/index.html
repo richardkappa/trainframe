@@ -21,8 +21,8 @@ nav button[aria-selected=true]{color:var(--go);border-bottom-color:var(--go)}
 section,aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
 aside{position:sticky;top:12px}label{display:block;margin:12px 0 4px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1 1 150px;min-width:0}.row.wide>div{flex-basis:220px}
-input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
-input:not([type=checkbox]),select{width:100%}button{cursor:pointer}button.go{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}
+input,select,button,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
+input:not([type=checkbox]),select,textarea{width:100%}#rules{font-family:ui-monospace,monospace;resize:none}button{cursor:pointer}button.go{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}
 button:disabled{opacity:.55}:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}.check input{width:20px;height:20px;margin:2px 0;flex:none}
 small,.soft{color:var(--soft)}#shot{width:100%;display:block;border-radius:8px;border:1px solid var(--line);min-height:120px}
@@ -34,9 +34,10 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <nav role="tablist"><button type="button" role="tab" id="tab-frames" aria-selected="true">Frames</button><button type="button" role="tab" id="tab-settings" aria-selected="false">Settings</button></nav>
 <p id="problems" class="bad" style="grid-column:1/-1;margin:0" role="alert" hidden></p>
 <div id="frames"></div>
-<div id="addhelp" style="grid-column:1/-1"><details><summary><strong>+ Add a frame</strong></summary><p>On the web page of the frame, open the schedule and set its source to <strong>URL</strong>. Copy these two values into it.</p>
+<div id="addhelp" style="grid-column:1/-1"><details><summary><strong>+ Add a frame</strong></summary><p>On the web page of the frame, open the schedule and set its source to <strong>URL</strong>. Copy these values into it.</p>
 <label for="address">Image URL</label><div class="copy"><input id="address" readonly><button type="button" id="copy_address">Copy</button></div><small id="addressnote"></small>
 <label for="token">Access token</label><div class="copy"><input id="token" readonly autocomplete="off" spellcheck="false"><button type="button" id="copy_token">Copy</button></div><small>The token is a password for the pictures. Do not show it to other persons.</small>
+<label for="rules">Rules (cron expressions)</label><textarea id="rules" readonly rows="2"></textarea><small>These rules agree with your times in Settings > When. Also set the time zone of the frame.</small>
 <label class="check"><input type="checkbox" id="require_token"><span>Require the token<small>First put the token in each frame. When this is on, a frame or a computer that does not send the token gets no picture.</small></span></label>
 <p><span id="copied" role="status"></span></p><p class="soft">The frame shows here after it gets its first picture.</p></details>
 <p id="open" class="bad" hidden>The token is not required. All devices on your home network can get the pictures, and the pictures show your stations. To change this, open "Add a frame".</p></div>
@@ -73,7 +74,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <label for="interval_minutes">New picture every</label><select id="interval_minutes"></select>
 <div class="row"><div><label for="start_hour">First picture</label><select id="start_hour"></select></div>
 <div><label for="end_hour">Last picture</label><select id="end_hour"></select></div></div>
-<small>If you change these times, change the schedule of the frame too.</small>
+<small>If you change these times, change the rules of the frame too. The new rules are in Frames > Add a frame.</small>
 <label class="check"><input type="checkbox" id="night_picture"><span>Show a night picture after the last picture<small>It has three trains and no times.</small></span></label>
 <details id="photos"><summary>Show your photos at some times</summary><p class="soft">At these times the frame shows a picture from your photo server. At all other times it shows the trains.</p>
 <label for="photo_url">Picture address of your photo server</label><input id="photo_url" type="url" autocomplete="off" maxlength="500" placeholder="http://…/image">
@@ -150,7 +151,7 @@ function special(s={}){const f=(l,k,t,v)=>{const i=el("input",{type:t,value:v||"
  const head=()=>{const q=k=>d.querySelector(`[data-k=${k}]`).value,w=q("when");sm.textContent=(q("title")||"New special train")+(w?" – "+new Date(w).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"")};
  d.oninput=head;d.append(sm,el("div",{className:"row"},f("Name","title","text",s.title),f("Date and time","when","datetime-local",(s.when||"").slice(0,16)),f("Place","place","text",s.place),el("div",{},el("label",{},"Type",sel)),el("div",{},el("label",{},"Near home",near))),
  el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()}));head();$("specials").append(d)}
-function fill(j){S=j.settings;C=j.choices;
+function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$("rules").rows=j.rules.length;
  for(const id of ["interval_minutes","start_hour","end_hour","special_until_hour","background","art"])$(id).replaceChildren();
  C.intervals.forEach(m=>opt($("interval_minutes"),m,m<60?m+" minutes":m/60+(m==60?" hour":" hours")));
  for(let h=0;h<24;h++)for(const i of ["start_hour","end_hour","special_until_hour"])opt($(i),h,String(h).padStart(2,"0")+":00");
@@ -200,6 +201,7 @@ async function drawFrames(list){list=list||(await(await api("frames")).json()).f
    el("p",{className:"soft",textContent:`Battery: ${f.battery==null?"not known":f.battery+"%"} · ${f.firmware||"firmware not known"}`}),
    el("p",{className:"soft",textContent:`Last picture: ${f.seen||"not known"}`}),
    el("p",{className:"soft",textContent:"Access token: "+(f.token?"correct":"not sent, or not correct")}),
+   ...(f.advice||[]).map(t=>el("p",{className:"bad",textContent:t})),
    el("details",{},el("summary",{textContent:"Change"}),el("p",{},name),el("p",{},el("button",{type:"button",textContent:"Save the name",onclick:()=>change({name:name.value})})," ",
     el("button",{type:"button",textContent:"Remove",onclick:()=>change({remove:true})})),el("p",{className:"soft",textContent:`Address: ${f.address}. Panel: ${f.size||"not known"}.`})))});
  box.replaceChildren(...(cards.length?cards:[el("p",{className:"soft",textContent:"No frame got a picture yet. A frame shows here at its next update."})]))}

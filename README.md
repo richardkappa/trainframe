@@ -55,21 +55,26 @@ All the other settings are optional. For example:
 
 ## 3. Link your frame
 
-1. In Train Frame, select **Frames**, and open **Add a frame**. It shows an **Image URL** and an **Access token**.
-2. Open the web page of the frame, and go to its schedule settings. Add a schedule with the source **URL**.
+1. In Train Frame, select **Frames**, and open **Add a frame**. It shows an **Image URL**, an **Access token** and the **Rules** for your times.
+2. Push the wake button of the frame, and open its web page. In **Settings > Auto Rotate**, change the schedule to the source **URL**. Remove the schedules that you do not use.
 3. Copy the **Image URL** and the **Access token** into the fields with the same names. If the frame does not find `homeassistant.local`, use the IP address: `http://IP-OF-HOME-ASSISTANT:8765/frame.png`.
-4. Give the schedule these two rules. The frame then gets a picture each 15 minutes from 06:00 to 21:00:
+4. In the schedule, select **Advanced (cron)**, and copy the **Rules** into it. For a picture each 15 minutes from 06:00 to 21:00, they are:
 
    ```
    */15 6-20 *
    0 21 *
    ```
 
-5. Make sure that the time zone of the frame is correct. Put the frame in the portrait position with no rotation.
-6. Start a rotation on the frame. The frame then shows on the **Frames** page, with "Access token: correct".
+5. Set these on the frame, and save:
+   - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the portrait orientation, and no rotation.
+   - **Settings > Power**: deep sleep on.
+   - In the schedule: **Save downloaded images** off, and **Let this server manage the frame's settings** off.
+6. Start a rotation on the frame. The frame then shows on the **Frames** page, with "Access token: correct". Red text there tells you what to correct.
 7. When all your frames show this text, set **Require the token** to on in **Add a frame**.
 
-If you change the times in Train Frame, change the rules on the frame too.
+If you change the times in Train Frame, copy the new rules to the frame too.
+
+To see a different train immediately, push the rotate button of the frame, if it has one.
 
 ## Safety
 

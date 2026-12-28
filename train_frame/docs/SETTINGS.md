@@ -27,9 +27,15 @@ At these times, the picture address of Train Frame gives a picture from your pho
 
 - **Same times.** "New picture every", "First picture" and "Last picture" must agree with the schedule rules of the frame.
 - **Ready before the frame asks.** The app makes each picture 3 minutes before the refresh. A frame that wakes a maximum of 3 minutes early gets the same picture. You can change this in **Advanced**.
-- **No change, no refresh.** If the frame asks two times for the same picture, the server answers "304" and the frame does not refresh.
-- **Send the picture times to the frame.** This setting is off. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("manage config" in the schedule).
-- **Colours.** The PNG contains only the six exact values that the firmware uses. They are in `trainframe/render/palette.py`.
+- **No change, no refresh.** If the frame asks two times for the same picture, the server answers "304" and the frame does not refresh. This is also true for a photo.
+- **The rotate button.** This button, or "Rotate" on the web page of the frame, gets a new picture with the train times of now. At night, the picture does not change.
+- **The frame continues to show an old picture.** If the frame cannot get a picture some times, it waits longer before each new try, to a maximum of 6 hours. Push its rotate button to try immediately.
+- **Battery.** The refresh of the panel and the Wi-Fi use the most energy. A longer time between pictures has the largest effect. The "Home Assistant URL" of the frame is not necessary for Train Frame. If it is set, the frame stays awake approximately 10 seconds longer for each picture, and it gets no picture when Home Assistant does not answer.
+- **The Home Assistant integration of the frame** ([ha-esp32-photoframe](https://github.com/aitjcize/ha-esp32-photoframe)) can operate together with Train Frame. Do not set its "Use HA images" to on, because this replaces the Image URL.
+- **Address.** An IP address that does not change is more reliable than `homeassistant.local`.
+- **Saved downloads.** If the frame saves its downloads, it keeps one train picture only, so the trains do not fill its storage.
+- **Send the picture times to the frame.** This setting is off. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("Let this server manage the frame's settings" in the schedule). The server can then change most settings of the frame, and the connection has no encryption. It is safer to copy the rules.
+- **Colours.** The PNG contains only the six exact values that the firmware uses, so the frame does not change the picture. The values are in `trainframe/render/palette.py`. The "Processing" and "Calibration" settings of the frame have an effect only on photos.
 
 ## Files with keys
 

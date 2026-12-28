@@ -74,7 +74,7 @@ class Frames:
     def list(self) -> list[dict]:
         with self._lock:
             return [{"id": k, "name": v.get("name") or f"Frame {v.get('number', '')}".strip(),
-                     **{f: v.get(f) for f in ("address", "seen", "battery", "firmware", "size", "shown", "token")}}
+                     **{f: v.get(f) for f in ("address", "seen", "battery", "firmware", "size", "shown", "token", "advice")}}
                     for k, v in sorted(self._items.items(), key=lambda kv: kv[1].get("number", 0))]
 
     def picture(self, key: str) -> bytes | None:

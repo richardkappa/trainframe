@@ -4,7 +4,7 @@ import socket
 import stat
 import threading
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 from stub import NOW, make_snapshot
@@ -12,7 +12,7 @@ from stub import NOW, make_snapshot
 from trainframe import files, server
 from trainframe.access import Access
 from trainframe.model import Station
-from trainframe.schedule import config_payload, cron_rules
+from trainframe.schedule import config_payload, cron_rules, off_schedule
 from trainframe.service import Service
 from trainframe.settings import AppSettings, SettingsError, Store, merge, public
 
@@ -378,3 +378,73 @@ def test_a_stop_during_a_write_keeps_the_old_file(tmp_path, monkeypatch):
         files.write_safe(file, "new")
     assert file.read_text() == "old" and [p.name for p in tmp_path.iterdir()] == ["frames.json"]
     assert stat.S_IMODE(file.stat().st_mode) == 0o600
+
+
+FRAME = {"X-Firmware-Version": "v2.27.0", "X-Display-Width": "1200", "X-Display-Height": "1600", "X-Display-Type": "spectra6"}
+
+
+def at(app, *hour_minute):
+    app.service.clock = lambda: NOW.replace(hour=hour_minute[0], minute=hour_minute[1])
+
+
+@pytest.mark.parametrize("trigger", ["rotate_button", "api"])
+def test_a_person_who_presses_the_button_gets_a_different_train(app, trigger):
+    def ask(trigger, tag=""):
+        return app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, "X-Rotation-Trigger": trigger, "If-None-Match": tag})
+    big = lambda: app.service._facts["big"][-1]
+    at(app, 15, 0)
+    _, h, _ = ask("schedule")
+    first = big()
+    at(app, 15, 7)
+    assert ask("schedule", h["ETag"])[0] == 304             # no button: the panel does not refresh
+    status, h2, body = ask(trigger, h["ETag"])
+    assert status == 200 and body[:4] == b"\x89PNG" and h2["ETag"] != h["ETag"]
+    assert big()[0].endswith("15:07") and big()[1] != first[1]
+    calls = app.calls
+    assert ask(trigger, h2["ETag"])[0] == 304               # one picture for each minute, also after a retry
+    assert app.calls == calls
+    at(app, 15, 8)
+    assert ask(trigger, h2["ETag"])[0] == 200
+    at(app, 15, 15)
+    assert ask("schedule", h2["ETag"])[0] == 200            # the schedule continues
+
+
+def test_the_button_does_not_change_the_night_picture(app):
+    at(app, 22, 0)
+    _, h, _ = app.ask(app.pictures, "GET", "/frame.png", headers=FRAME)
+    at(app, 22, 7)
+    again = {**FRAME, "X-Rotation-Trigger": "rotate_button", "If-None-Match": h["ETag"]}
+    assert app.ask(app.pictures, "GET", "/frame.png", headers=again)[0] == 304
+
+
+def test_the_trains_have_one_name_in_the_storage_of_the_frame(app):
+    # The firmware takes 1 to 64 of these characters (main/download_name.c).
+    ids = {app.ask(app.pictures, "GET", p, headers=FRAME)[1]["X-Image-Id"] for p in ("/frame.png", "/frame.epdgz")}
+    assert ids == {"train-frame"}
+    assert app.ask(app.pictures, "GET", "/screen/1920x1080.png")[1]["X-Image-Id"] is None
+
+
+@pytest.mark.parametrize("interval,hour,minute,off", [
+    (15, 5, 58, False), (15, 6, 0, False), (15, 15, 1, False), (15, 15, 10, True), (15, 21, 1, False), (15, 21, 15, True),
+    (15, 5, 30, True), (15, 23, 0, True), (60, 15, 15, False), (60, 15, 25, True), (60, 14, 58, False)])
+def test_off_schedule(interval, hour, minute, off):
+    s = AppSettings(interval_minutes=interval, start_hour=6, end_hour=21)
+    assert off_schedule(s, datetime(2027, 1, 4, hour, minute)) is off
+
+
+def test_the_page_says_what_is_not_correct_on_the_frame(app):
+    def advice(**headers):
+        app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, **{k.replace("_", "-"): v for k, v in headers.items()}})
+        return json.loads(app.ask(app.settings, "GET", "/api/frames")[2])["frames"][0]["advice"]
+    at(app, 15, 10)
+    assert advice(X_Rotation_Trigger="rotate_button") == []
+    assert "at 15:10" in advice(X_Rotation_Trigger="schedule")[0]
+    at(app, 15, 0)
+    assert advice(X_Rotation_Trigger="schedule") == []
+    assert "panel" in advice(X_Display_Width="800", X_Display_Height="480")[0]
+    assert "panel" in advice(X_Display_Type="gc16")[0]
+
+
+def test_the_page_has_the_rules_for_the_frame(app):
+    _, _, body = app.post("/api/settings", {"start_hour": 7, "end_hour": 20, "interval_minutes": 30})
+    assert json.loads(body)["rules"] == ["*/30 7-19 *", "0 20 *"]

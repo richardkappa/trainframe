@@ -89,7 +89,7 @@ def to_png(idx: np.ndarray, colours=palette.PANEL) -> bytes:
     im = Image.frombytes("P", (idx.shape[1], idx.shape[0]), idx.tobytes())
     im.putpalette([c for rgb in colours for c in rgb])
     buf = io.BytesIO()
-    im.save(buf, "PNG")
+    im.save(buf, "PNG", compress_level=9)     # a quarter smaller, so the frame uses its Wi-Fi for less time
     return buf.getvalue()
 
 

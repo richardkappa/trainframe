@@ -12,6 +12,7 @@ from .model import Settings
 
 
 EARLY = timedelta(minutes=3)        # a frame that wakes this early gets the picture of the coming refresh
+LATE = timedelta(minutes=5)         # a frame can ask this long after its refresh time: slow Wi-Fi, a clock that is not exact
 CHUNK = 15                          # with a long interval, a later request gets new train times each 15 minutes
 
 
@@ -47,6 +48,16 @@ def picture_time(s: Settings, now: datetime) -> datetime:
         return evening              # one picture for all the night
     late = (now - slot) // timedelta(minutes=CHUNK)
     return slot + timedelta(minutes=CHUNK * late) if late > 0 and s.interval_minutes > 20 else slot
+
+
+def off_schedule(s: Settings, now: datetime) -> bool:
+    """True if there is no new picture near this time: the rules of the frame do not agree with the settings."""
+    slot = slot_start(s, now + EARLY)
+    minute = slot.hour * 60 + slot.minute
+    late = now - slot
+    if late > LATE and s.interval_minutes > 20:
+        late %= timedelta(minutes=CHUNK)        # picture_time() has new train times then
+    return not s.start_hour * 60 <= minute <= s.end_hour * 60 or late > LATE
 
 
 def to_prepare(s: Settings, now: datetime) -> datetime | None:

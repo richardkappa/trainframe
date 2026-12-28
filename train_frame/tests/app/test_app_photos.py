@@ -1,3 +1,4 @@
+import http.client
 import threading
 import time
 from datetime import datetime
@@ -7,7 +8,7 @@ import pytest
 
 from stub import NOW, make_snapshot
 
-from trainframe import photos
+from trainframe import photos, server
 from trainframe.service import Service
 from trainframe.settings import AppSettings, SettingsError, Store, merge
 
@@ -160,3 +161,25 @@ def test_the_token_of_this_app_does_not_go_to_the_photo_server(tmp_path, photo_s
     assert service.photo(own) and s.seen[2]["Authorization"] == "Bearer SAVED"
     service.store.update({"clear_keys": ["photo_token"]})
     assert service.photo({"Authorization": "Bearer OTHER"}) and "Authorization" not in s.seen[3]
+
+
+def test_the_same_photo_does_not_refresh_the_panel(tmp_path, photo_server):
+    body = [PNG]
+    service = photo_service(tmp_path, photo_server(lambda h: send(body[0])(h)).url)
+    web = server.Server(("127.0.0.1", 0), server.PictureHandler, service, "pictures")
+    threading.Thread(target=web.serve_forever, daemon=True).start()
+
+    def ask(tag=""):
+        c = http.client.HTTPConnection("127.0.0.1", web.server_port, timeout=30)
+        c.request("GET", "/frame.png", headers={"If-None-Match": tag})
+        r = c.getresponse()
+        return r.status, r.headers["ETag"], r.read()
+    try:
+        status, tag, got = ask()
+        assert (status, got) == (200, PNG)
+        assert ask(tag) == (304, tag, b"")
+        body[0] = PNG + b"2"
+        assert ask(tag)[0] == 200
+    finally:
+        web.shutdown()
+        web.server_close()

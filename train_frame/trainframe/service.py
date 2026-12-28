@@ -24,7 +24,7 @@ from .render.scene import LONDON
 from . import photos
 from .data import geo
 from .data.http import DataError
-from .schedule import night_of, picture_time, to_prepare
+from .schedule import night_of, off_schedule, picture_time, to_prepare
 from .settings import LAYOUTS, AppSettings, Store
 
 RETRY_SECONDS = 60      # after an error, look again
@@ -169,12 +169,23 @@ class Service:
                 self._pictures.popitem(last=False)
         return body
 
-    def frame(self, fmt="png", battery=None, at=None):
+    def _moment(self, press: bool) -> tuple[AppSettings, datetime]:
+        """The settings and the time for a picture that somebody asks for now.
+
+        `press`: a person asked for a new picture, so it gets a refresh time of its own, the current minute.
+        At night there is only one picture.
+        """
+        s, now = self.store.get(), self.clock()
+        if press and night_of(s, now) is None:
+            return replace(s, interval_minutes=1), now.replace(second=0, microsecond=0)
+        return s, picture_time(s, now)
+
+    def frame(self, fmt="png", battery=None, at=None, press=False):
         """Return (etag, function that makes the picture)."""
-        s = self.store.get()
+        s, moment = self._moment(press)
         if at is None:
             self._asked = {k: v for k, v in self._asked.items() if k[0] != "frame"} | {("frame", fmt): self.clock()}
-        at = at or picture_time(s, self.clock())
+        at = at or moment
         scene = self.scene(s, battery, at=at)
         tag = render.etag(scene, s.style, f"frame-{fmt}")
         # The battery number is not in the key: the picture that is ready shows the last report.
@@ -244,20 +255,34 @@ class Service:
                 "seen": self.clock().strftime("%Y-%m-%d %H:%M"), "battery": battery,
                 "firmware": (headers.get("X-Firmware-Version") or "")[:40],
                 "token": self.access.matches(headers.get("Authorization")),
+                "advice": self._advice(headers),
                 "size": f"{headers.get('X-Display-Width', '?')[:5]}x{headers.get('X-Display-Height', '?')[:5]}",
             }
         return battery
 
-    def keep_picture(self, address: str, headers, tag: str, body: bytes | None) -> None:
-        """Keep what this frame shows now. `body` is the PNG that it got, or None."""
+    def _advice(self, headers) -> list[str]:
+        """What a person must correct on the frame, from the headers of its request."""
+        s, now, out = self.store.get(), self.clock(), []
+        size = (headers.get("X-Display-Width"), headers.get("X-Display-Height"))
+        if (size[0] and size != ("1200", "1600")) or headers.get("X-Display-Type", "spectra6") != "spectra6":
+            out.append("The pictures are not for this panel. They are for a 13.3-inch Spectra 6 panel (1200 x 1600).")
+        photo = s.photo_url and photos.photo_time(s.photo_times, now)
+        if headers.get("X-Rotation-Trigger") == "schedule" and not photo and off_schedule(s, now):
+            out.append(f"The frame asked for a picture at {now:%H:%M}, but there is no new picture at that time. "
+                       "Compare the schedule rules of the frame with those in “Add a frame”, and make sure that its "
+                       "time zone is correct.")
+        return out
+
+    def keep_picture(self, address: str, headers, tag: str, body: bytes | None, press: bool = False) -> None:
+        """Keep what this frame shows now. `body` is the PNG that it got, or None. `press`: as in frame()."""
         if not (headers.get("X-Firmware-Version") or headers.get("X-Battery-Percentage")):
             return      # not a frame: for example a person who opens the picture in a browser
 
         def picture():
             if body:
                 return body
-            at = picture_time(self.store.get(), self.clock())
-            return self.frame("png", self.frame_status.get("battery"), at=at)[1]()
+            at = self._moment(press)[1]
+            return self.frame("png", self.frame_status.get("battery"), at=at, press=press)[1]()
 
         try:
             self.frames.saw(address, dict(self.frame_status), tag, picture)

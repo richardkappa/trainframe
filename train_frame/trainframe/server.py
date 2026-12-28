@@ -8,6 +8,7 @@ listens only on this computer.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -23,11 +24,13 @@ from . import render
 from .categories import CATEGORIES
 from .render.styles.orange_side.inks import BACKGROUNDS
 from .service import Service
+from .schedule import cron_rules
 from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, SettingsError, Store, merge, public, redact
 
 INGRESS_PROXY = "172.30.32.2"      # the only address that Home Assistant ingress uses
 PAGE = (Path(__file__).parent / "web" / "index.html").read_bytes()
 FRAME_FORMATS = {"/frame.png": ("png", "image/png"), "/frame.epdgz": ("epdgz", "application/x-epdgz")}
+PRESSED = ("rotate_button", "api")      # X-Rotation-Trigger: a person asks for a new picture now
 MAX_BODY = 200_000
 MAX_CONNECTIONS, MAX_FROM_ONE = 32, 8       # of the picture port: in total, and from one address
 
@@ -107,18 +110,24 @@ class PictureHandler(Handler):
             if photo := self.service.photo(self.headers):
                 body, ctype, extra = photo
                 extra["Cache-Control"] = "no-cache"
-                self.reply(200, body, ctype, extra)
+                extra["ETag"] = tag = f'"photo-{hashlib.sha256(body).hexdigest()[:24]}"'
+                same = etag_matches(self.headers.get("If-None-Match"), tag)     # then the panel does not refresh
+                self.reply(304 if same else 200, body, ctype, extra)
                 if self.command == "GET" and ctype.startswith("image/"):
-                    self.service.keep_picture(self.client_address[0], self.headers, f"photo-{hash(body)}", body)
+                    self.service.keep_picture(self.client_address[0], self.headers, tag, body)
                 return
-            tag, make = self.service.frame(fmt, battery)
+            press = self.headers.get("X-Rotation-Trigger") in PRESSED
+            tag, make = self.service.frame(fmt, battery, press=press)
             is_frame = True
+            # If the frame saves its downloads, it saves only one picture with this name. Without it, the trains
+            # fill the storage of the frame, and then it cannot get a picture.
+            extra["X-Image-Id"] = "train-frame"
         elif m := re.fullmatch(r"/screen/(\d{3,4})x(\d{3,4})\.png", path):
             size = (int(m[1]), int(m[2]))
             if size not in render.SCREENS:
                 return self.reply(404, b"This picture size is not available\n")
             tag, make = self.service.screen(*size)
-            ctype, is_frame = "image/png", False
+            ctype, is_frame, press = "image/png", False, False
         else:
             return self.reply(404, b"Pictures: /frame.png, /frame.epdgz, /screen/1920x1080.png, /screen/1080x1920.png, "
                                    b"/screen/2560x1440.png, /screen/1440x2560.png\n")
@@ -127,14 +136,15 @@ class PictureHandler(Handler):
         if etag_matches(self.headers.get("If-None-Match"), tag):
             self.reply(304, headers=extra)
             if is_frame and self.command == "GET":
-                self.service.keep_picture(self.client_address[0], self.headers, tag, None)
+                self.service.keep_picture(self.client_address[0], self.headers, tag, None, press)
             return
         body = make()
         if is_frame and self.command == "GET" and (payload := self.service.schedule_push(self.headers)):
             extra["X-Config-Payload"] = payload
         self.reply(200, body, ctype, extra)
         if is_frame and self.command == "GET":
-            self.service.keep_picture(self.client_address[0], self.headers, tag, body if ctype == "image/png" else None)
+            self.service.keep_picture(self.client_address[0], self.headers, tag, body if ctype == "image/png" else None,
+                                      press)
 
 
 class SettingsHandler(Handler):
@@ -185,6 +195,7 @@ class SettingsHandler(Handler):
             },
             "frame": self.service.frame_status,
             "station_names": self.service.station_names(),
+            "rules": cron_rules(self.service.store.get()),
             "problems": self.service.store.problems,
         }
 
