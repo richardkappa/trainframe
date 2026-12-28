@@ -1,5 +1,12 @@
 # Changes
 
+## 0.19.0
+
+- Special trains checked against the pages of the operators: dates, times, places and engines corrected.
+- Special trains added for the next two weeks and later.
+- "May pass" lines replaced with routes from real tour records.
+- Better drawing of the Snowdon steam train.
+
 ## 0.18.0
 
 - The rotate button of the frame now gets a new picture.
