@@ -144,12 +144,12 @@ def test_three_stations_with_four_destinations_fit(size):
     assert {f"{d} {c}" for c, _ in THREE for d in sides} <= words
 
 
-def test_never_more_than_three_stations():
-    st = [(c * 3, f"Station {c}") for c in "ABCDE"]
-    snap = make_snapshot([(c, "X", "LO", "378", [30 - 5 * i]) for i, (c, _) in enumerate(st)], st)
-    s = scene(snap, AppSettings(max_stations=9))
-    assert [g.station for g in s.groups] == ["Station A", "Station B", "Station C"]
-    assert s.title == "Station C"               # D and E have earlier trains, but they are not shown
+def test_never_more_than_six_stations():
+    st = [(c * 3, f"Station {c}") for c in "ABCDEFGH"]
+    snap = make_snapshot([(c, "X", "LO", "378", [36 - 4 * i]) for i, (c, _) in enumerate(st)], st)
+    s = scene(snap, AppSettings())
+    assert [g.station for g in s.groups] == [f"Station {c}" for c in "ABCDEF"]
+    assert s.title == "Station F"               # G and H have earlier trains, but they are not shown
 
 
 def test_window_and_count_modes():

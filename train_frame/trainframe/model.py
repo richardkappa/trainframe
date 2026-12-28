@@ -51,7 +51,6 @@ class Snapshot:
 @dataclass
 class Settings:
     stations: list[str] = field(default_factory=lambda: ["KGX", "STP"])
-    max_stations: int = 3  # the picture never shows more stations than this
     interval_minutes: int = 15
     start_hour: int = 6
     end_hour: int = 21

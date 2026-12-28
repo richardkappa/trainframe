@@ -17,7 +17,7 @@ SECRETS = ("ldbws_key", "rtt_token", "photo_token")
 INTERVALS = (15, 20, 30, 60, 120, 180)
 
 
-MAX_STATIONS = 3
+MAX_STATIONS = 6
 
 LAYOUTS = {"classic": 0, "boxes3": 3, "boxes4": 4}      # name -> number of boxes below (or beside) the large train
 MAX_BOXES = max(LAYOUTS.values())
@@ -163,8 +163,6 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             d[k] = list(dict.fromkeys(v))
         elif k == "timetable_places":
             d[k] = _text(v, "The list of places", 300).strip()
-        elif k == "max_stations":
-            d[k] = _int(v, 1, MAX_STATIONS, "The maximum number of stations")
         elif k == "interval_minutes":
             d[k] = _choice(_int(v, 1, 1440, "The time between pictures"), INTERVALS, "The time between pictures")
         elif k in ("start_hour", "end_hour"):

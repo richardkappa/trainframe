@@ -159,14 +159,14 @@ def test_a_station_can_be_found_by_its_name(app):
     assert find("k") == [] and find("zzzzzz") == [] and len(find("london")) == 6
 
 
-def test_more_than_three_stations_are_refused_by_the_server(app):
-    status, _, body = app.post("/api/settings", {"stations": ["KGX", "STP", "EUS", "VIC"]})
-    assert status == 400 and b"maximum of 3" in body and app.store.get().stations == ["KGX", "STP"]
+def test_more_than_six_stations_are_refused_by_the_server(app):
+    status, _, body = app.post("/api/settings", {"stations": ["KGX", "STP", "EUS", "VIC", "WAT", "LST", "PAD"]})
+    assert status == 400 and b"maximum of 6" in body and app.store.get().stations == ["KGX", "STP"]
 
 
 @pytest.mark.parametrize("bad", [
     {"postcode": "N1 9AL"}, {"walk_minutes": 15}, {"window_minutes": True}, {"interval_minutes": 7},
-    {"start_hour": 23, "end_hour": 6}, {"stations": ["../x"]}, {"stations": "KGX"}, {"max_stations": 4},
+    {"start_hour": 23, "end_hour": 6}, {"stations": ["../x"]}, {"stations": "KGX"},
     {"list_mode": "x"}, {"style": "../../x"}, {"background": "pink"}, {"demo": 1}, {"nope": 1},
     {"manual_specials": [{"title": "", "when": "2027-01-01T10:00"}]}, {"manual_specials": [{"title": "x", "when": "soon"}]},
     {"manual_specials": [{"title": "x", "when": "2027-01-01T10:00", "near": "yes"}]},
@@ -178,7 +178,7 @@ def test_bad_settings_are_refused(bad):
 
 def test_settings_defaults_and_specials(tmp_path):
     d = AppSettings()
-    assert d.stations == ["KGX", "STP"] and d.max_stations == 3 and d.rtt_token == ""
+    assert d.stations == ["KGX", "STP"] and d.rtt_token == ""
     assert d.manual_specials == [] and d.builtin_specials and d.interval_minutes == 15
     s = merge(d, {"manual_specials": [
         {"title": "B", "when": "2027-03-01T10:15", "place": "Victoria", "kind": "steam", "near": None},

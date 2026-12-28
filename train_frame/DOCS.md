@@ -3,7 +3,7 @@
 ## 1. Select your trains
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
-2. Under **My Stations**, type the name of a station and select it. Add a maximum of 3 stations.
+2. Under **My Stations**, type the name of a station and select it. Add your stations: 4 is a good number, and 6 is the maximum.
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 

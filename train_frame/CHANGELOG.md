@@ -1,5 +1,9 @@
 # Changes
 
+## 0.24.0
+
+- My Stations: up to 6 stations (4 is a good number). The page says what the stations control.
+
 ## 0.23.0
 
 - No postcode is necessary. Under My Stations, type the name of a station. Walking times and station suggestions are removed.

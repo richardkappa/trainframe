@@ -129,7 +129,7 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
     if len(stations) < len(snap.stations) or not has_key and not stations:
         errors.append("No Live Departure Board key is set")
     rows: list[ldbws.BoardRow] = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         for station, answer in zip(stations, pool.map(board, stations)):
             if isinstance(answer, DataError):
                 errors.append(str(answer))

@@ -21,7 +21,7 @@ from .art import PLAIN, drawings, fact_kind, key_for, known_classes, name_and_fa
 
 LONDON = ZoneInfo("Europe/London")
 
-MAX_STATIONS = 3        # the picture never lists more stations than this
+MAX_STATIONS = 6        # trains from these stations can be in the picture
 
 TUBE = {"BAKERLOO", "CENTRAL", "CIRCLE", "DISTRICT", "JUBILEE", "METROPOLITAN", "NORTHERN", "PICCADILLY",
         "VICTORIA", "WATERLOO-CITY"}
@@ -352,7 +352,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     now = local(now)
     names = {s.crs: s.name for s in snap.stations}
     order = list(dict.fromkeys([s.crs for s in snap.stations] + [d.station_crs for d in snap.departures]))
-    order = order[:max(1, min(MAX_STATIONS, settings.max_stations))]
+    order = order[:MAX_STATIONS]
     departures = [d for d in snap.departures if d.station_crs in order]
     # The picture says "as at" the time of the data: a train that left before that minute is not shown.
     # Data from before the refresh (a picture made early) does not change the start.
