@@ -8,7 +8,7 @@ The settings page explains each setting. This page has only the details that are
 - **Large train.** "The next train that leaves" shows a different type than the last picture. If all the trains are the same type, it shows the next train. "Each type of train in turn" can show a later train.
 - **Facts.** A nerdy fact is, for example, the top speed of the train. A fun fact compares the train with a thing that you know. The fact changes at each refresh.
 - **Train Fact** is the box "Any train, with a fact". It shows a train of the types that you select in **Advanced**. It does not show a train that the picture already shows in another place.
-- **Red times** are late. A line through a time means that the train is cancelled. A red bus replaces a train.
+- **Red times** are late. A panel with no colours has a line below a late time. A line through a time means that the train is cancelled. A red bus replaces a train.
 - **The train class** ("Class 378") is an estimate from the operator and the line. It can be incorrect.
 - The page shows only the settings that have an effect in the selected layout. A hidden setting keeps its value.
 
@@ -35,7 +35,17 @@ At these times, the picture address of Train Frame gives a picture from your pho
 - **Address.** An IP address that does not change is more reliable than `homeassistant.local`.
 - **Saved downloads.** If the frame saves its downloads, it keeps one train picture only, so the trains do not fill its storage.
 - **Send the picture times to the frame.** This setting is off. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("Let this server manage the frame's settings" in the schedule). The server can then change most settings of the frame, and the connection has no encryption. It is safer to copy the rules.
-- **Colours.** The PNG contains only the six exact values that the firmware uses, so the frame does not change the picture. The values are in `trainframe/render/palette.py`. The "Processing" and "Calibration" settings of the frame have an effect only on photos.
+- **Colours.** The PNG contains only the exact values that the firmware uses for that panel (six colours, 16 or 4 grays, or black and white), so the frame does not change the picture. The values are in `trainframe/render/palette.py`. The "Processing" and "Calibration" settings of the frame have an effect only on photos.
+
+## Panels
+
+- **Which panel.** The frame sends the size, the colours and the orientation of its panel with each request. The app accepts only the panels in `trainframe/panels.py`. The **Frames** page shows the panel. If the app does not know a panel, the page shows a warning.
+- **Different frames.** Each frame gets the picture for its own panel, with the same trains.
+- **Orientation.** The picture agrees with the orientation in **Settings > General** of the frame. If the picture is on its side, change that setting.
+- **Small panels** (800 x 480 and 960 x 540). In landscape, the first vehicle of the train is complete, and one box is at the right: the next trains at your stations. If a special train can pass near your home, the box shows that train. In portrait, there is room for the next trains and one other box. If the layout has no station, the box shows a special train or a Train Fact. The night picture in landscape has two trains.
+- **Grays.** The background is light gray, and the train has a white edge, so dark and light trains are clear. The **Background** setting has no effect. On a black and white panel, dots replace the grays.
+- **Empty edge.** On a small panel, the edge is in proportion to the setting, but smaller.
+- **No report.** Firmware before version 2.23 does not send the type of colours. The app then uses the size, and for a gray panel of 800 x 480 it uses black and white. If a frame or a program sends no size, add the panel to the Image URL, for example `/frame.png?panel=800x480-bw-portrait`. The names have the size of the panel (`1200x1600`, `800x480`, `1872x1404`, `960x540`), its colours (`spectra6`, `gc16`, `gc4`, `bw`) and `portrait` or `landscape`.
 
 ## Files with keys
 

@@ -450,8 +450,9 @@ def test_the_page_says_what_is_not_correct_on_the_frame(app):
     assert "at 15:10" in advice(X_Rotation_Trigger="schedule")[0]
     at(app, 15, 0)
     assert advice(X_Rotation_Trigger="schedule") == []
-    assert "panel" in advice(X_Display_Width="800", X_Display_Height="480")[0]
-    assert "panel" in advice(X_Display_Type="gc16")[0]
+    assert advice(X_Display_Width="800", X_Display_Height="480", X_Display_Type="bw") == []
+    assert "does not know this panel" in advice(X_Display_Width="640", X_Display_Height="480")[0]
+    assert "does not know this panel" in advice(X_Display_Type="gc16")[0]
 
 
 def test_the_page_has_the_rules_for_the_frame(app):

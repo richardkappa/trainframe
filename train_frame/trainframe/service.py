@@ -15,7 +15,7 @@ from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta
 
-from . import render
+from . import panels, render
 from .access import Access
 from .files import write_safe
 from .frames import Frames
@@ -29,6 +29,8 @@ from .settings import LAYOUTS, AppSettings, Store
 
 RETRY_SECONDS = 60      # after an error, look again
 KEEP_FACTS = 4
+REMEMBER = timedelta(days=1)     # prepare the pictures that somebody asked for in this time
+MAX_ASKED = 6            # different panels to prepare for: a limit, because all devices at home can ask
 DATA_TIMEOUT = 15       # the frame stops after 30 seconds without data
 
 
@@ -45,14 +47,16 @@ class Service:
         self._pool = ThreadPoolExecutor(4, thread_name_prefix="data")
         self._lock = threading.Lock()
         self._fact_lock = threading.Lock()
+        self.frames = Frames(store.path.parent)
+        self.panel = self.frames.last_panel()        # of the last frame that sent a report
         self._draw = threading.Semaphore(2)          # limits the memory in use
         self._fetch = threading.Lock()               # two requests at the same time must get the same data
         self._snaps: OrderedDict[tuple, tuple[float, Snapshot]] = OrderedDict()
-        self._asked: dict[tuple, datetime] = {("frame", "png"): self.clock()}    # pictures to make before a refresh
+        self._asked: dict[tuple, datetime] = {     # pictures to make before a refresh
+            ("frame", "png", self.panel): self.clock() - 2 * REMEMBER}         # until a frame asks
         self._ready = None
         self._pictures: OrderedDict[str, bytes] = OrderedDict()
         self.frame_status: dict = {}
-        self.frames = Frames(store.path.parent)
         self.access = Access(store.path.parent)
         self._facts_file = store.path.with_name("facts-shown.json")
         try:                    # {"377|fun": [[slot, fact], ...], "special": [[slot, name], ...], "big": [[slot, drawing], ...],
@@ -180,16 +184,21 @@ class Service:
             return replace(s, interval_minutes=1), now.replace(second=0, microsecond=0)
         return s, picture_time(s, now)
 
-    def frame(self, fmt="png", battery=None, at=None, press=False):
+    def frame(self, fmt="png", battery=None, at=None, press=False, panel=panels.DEFAULT):
         """Return (etag, function that makes the picture)."""
         s, moment = self._moment(press)
         if at is None:
-            self._asked = {k: v for k, v in self._asked.items() if k[0] != "frame"} | {("frame", fmt): self.clock()}
+            with self._lock:
+                self._asked[("frame", fmt, panel)] = now = self.clock()
+                old = sorted((t, k[1], k[2].name, k) for k, t in self._asked.items() if k[0] == "frame")
+                for i, (t, _, _, k) in enumerate(old):
+                    if now - t > REMEMBER or i < len(old) - MAX_ASKED:
+                        del self._asked[k]
         at = at or moment
         scene = self.scene(s, battery, at=at)
-        tag = render.etag(scene, s.style, f"frame-{fmt}")
+        tag = render.etag(scene, s.style, f"frame-{fmt}" + ("" if panel == panels.DEFAULT else f"-{panel.name}"))
         # The battery number is not in the key: the picture that is ready shows the last report.
-        return tag, lambda: self._cached(f"{tag}|{at}", lambda: render.render_frame(scene, s.style, fmt))
+        return tag, lambda: self._cached(f"{tag}|{at}", lambda: render.render_frame(scene, s.style, fmt, panel))
 
     def photo(self, headers):
         """The photo for the frame if it is a photo time: (body, type, headers), or None for the trains."""
@@ -216,9 +225,9 @@ class Service:
         at = to_prepare(s, now)
         if at is None or self._ready == (at, s):
             return False
-        for kind, *what in [k for k, t in list(self._asked.items()) if k[0] == "frame" or now - t < timedelta(days=1)]:
+        for kind, *what in [k for k, t in list(self._asked.items()) if k[0] == "frame" or now - t < REMEMBER]:
             if kind == "frame":
-                self.frame(*what, battery=self.frame_status.get("battery"), at=at)[1]()
+                self.frame(what[0], panel=what[1], battery=self.frame_status.get("battery"), at=at)[1]()
             else:
                 self.screen(*what, at=at)[1]()
         self._ready = (at, s)
@@ -235,37 +244,41 @@ class Service:
                 stop.wait(30)
 
     def preview(self, settings, kind: str, art: str | None) -> bytes:
-        scene = self.scene(settings, 80 if kind == "frame" else None, art, keep=False)
+        """kind: "frame" (as the last frame that asked), the name of a panel, or the size of a screen."""
+        panel = panels.PANELS.get(kind) or (self.panel if kind == "frame" else None)
+        scene = self.scene(settings, 80 if panel else None, art, keep=False)
         with self._draw:
-            if kind == "frame":
-                return render.render_frame(scene, settings.style, "looks")
+            if panel:
+                return render.render_frame(scene, settings.style, "looks", panel)
             w, h = (int(n) for n in kind.split("x"))
             return render.render_screen(scene, settings.style, w, h)
 
     # ---- frame --------------------------------------------------------------
-    def saw_frame(self, headers) -> int | None:
-        """Keep the last report of the frame. Returns the battery level, or None."""
+    def saw_frame(self, headers, panel: panels.Panel | None = None) -> int | None:
+        """Keep the last report of the frame. `panel`: None if it is not known. Returns the battery level, or None."""
         try:
             battery = int(headers.get("X-Battery-Percentage", ""))
             battery = battery if 0 <= battery <= 100 else None
         except ValueError:
             battery = None
         if headers.get("X-Firmware-Version") or battery is not None:
+            self.panel = panel or panels.DEFAULT
             self.frame_status = {
                 "seen": self.clock().strftime("%Y-%m-%d %H:%M"), "battery": battery,
                 "firmware": (headers.get("X-Firmware-Version") or "")[:40],
                 "token": self.access.matches(headers.get("Authorization")),
-                "advice": self._advice(headers),
+                "advice": self._advice(headers, panel),
+                "panel": panel.name if panel else None,
                 "size": f"{headers.get('X-Display-Width', '?')[:5]}x{headers.get('X-Display-Height', '?')[:5]}",
             }
         return battery
 
-    def _advice(self, headers) -> list[str]:
+    def _advice(self, headers, panel) -> list[str]:
         """What a person must correct on the frame, from the headers of its request."""
         s, now, out = self.store.get(), self.clock(), []
-        size = (headers.get("X-Display-Width"), headers.get("X-Display-Height"))
-        if (size[0] and size != ("1200", "1600")) or headers.get("X-Display-Type", "spectra6") != "spectra6":
-            out.append("The pictures are not for this panel. They are for a 13.3-inch Spectra 6 panel (1200 x 1600).")
+        if headers.get("X-Display-Width") and not panel:
+            out.append("The app does not know this panel, so the frame gets a picture for a different panel "
+                       "(1200 x 1600, six colours). Look for a newer version of Train Frame.")
         photo = s.photo_url and photos.photo_time(s.photo_times, now)
         if headers.get("X-Rotation-Trigger") == "schedule" and not photo and off_schedule(s, now):
             out.append(f"The frame asked for a picture at {now:%H:%M}, but there is no new picture at that time. "
@@ -273,7 +286,8 @@ class Service:
                        "time zone is correct.")
         return out
 
-    def keep_picture(self, address: str, headers, tag: str, body: bytes | None, press: bool = False) -> None:
+    def keep_picture(self, address: str, headers, tag: str, body: bytes | None, press: bool = False,
+                     panel: panels.Panel = panels.DEFAULT) -> None:
         """Keep what this frame shows now. `body` is the PNG that it got, or None. `press`: as in frame()."""
         if not (headers.get("X-Firmware-Version") or headers.get("X-Battery-Percentage")):
             return      # not a frame: for example a person who opens the picture in a browser
@@ -282,10 +296,10 @@ class Service:
             if body:
                 return body
             at = self._moment(press)[1]
-            return self.frame("png", self.frame_status.get("battery"), at=at, press=press)[1]()
+            return self.frame("png", self.frame_status.get("battery"), at=at, press=press, panel=panel)[1]()
 
         try:
-            self.frames.saw(address, dict(self.frame_status), tag, picture)
+            self.frames.saw(address, dict(self.frame_status), tag, picture, panel)
         except Exception as e:      # the frame already has its picture
             print(f"frames: {type(e).__name__}", flush=True)
 

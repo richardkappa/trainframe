@@ -25,15 +25,21 @@ All the other settings are optional. For example:
    ```
 
 5. Set these on the frame, and save:
-   - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the portrait orientation, and no rotation.
+   - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the orientation in which the frame hangs, and no rotation.
    - **Settings > Power**: deep sleep on.
    - In the schedule: **Save downloaded images** off, and **Let this server manage the frame's settings** off.
-6. Start a rotation on the frame. The frame then shows on the **Frames** page, with "Access token: correct". Red text there tells you what to correct.
+6. Start a rotation on the frame. The frame then shows on the **Frames** page, with its panel and "Access token: correct". Red text there tells you what to correct.
 7. When all your frames show this text, set **Require the token** to on in **Add a frame**.
 
 If you change the times in Train Frame, copy the new rules to the frame too.
 
 To see a different train immediately, push the rotate button of the frame, if it has one.
+
+## Panels
+
+The app operates with all the panels of the esp32-photoframe firmware: six colours, 16 or 4 grays, and black and white, in portrait or landscape. The frame tells the app which panel it has, so there is no setting for this. A small panel (800 x 480 or 960 x 540) shows the large train, its words, and one or two boxes.
+
+If the picture is on its side, change the orientation in **Settings > General** of the frame.
 
 ## Safety
 

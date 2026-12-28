@@ -3,7 +3,9 @@
 A style is a module or package with:
     INKS                          name -> (hex colour, six-colour tile)
     BACKGROUNDS                   names of the background choices
-    svg(scene, width, height)     -> SVG text (viewBox is width x height)
+    svg(scene, width, height, levels=0) -> SVG text (viewBox is width x height)
+                                     levels: the number of grays of the panel, or 0 if it has colours
+    GRAY_INKS, GRAYS              the inks with PAPER, and levels -> {ink: gray, 0 to 15}
 Every colour in the SVG must be the hex colour of an ink.
 """
 from __future__ import annotations
@@ -13,7 +15,7 @@ from ...night import Night
 from ...scene import Scene
 from ...text import escape, fit, width, wrap
 from . import night
-from .inks import BACKGROUNDS, C, INKS
+from .inks import BACKGROUNDS, C, GRAY_INKS, GRAYS, INKS
 
 LABEL = "Poster, side view"
 FONT = "TeX Gyre Heros"
@@ -38,21 +40,26 @@ RAIL = f'<path d="M30,389 Q100,382 180,382 L5200,382 L5200,396 L180,396 Q100,396
 
 
 def train(key):
-    """The large drawing with its rail."""
-    return RAIL + (art.shapes(key) or f'<g transform="translate(20,-20) scale(10)">{toy()}</g>')
+    """The large drawing without its rail."""
+    return art.shapes(key) or f'<g transform="translate(20,-20) scale(10)">{toy()}</g>'
 
 
 class Canvas:
-    def __init__(self, w, h, scene):
-        self.w, self.h = w, h
+    def __init__(self, w, h, scene, levels=0):
+        self.w, self.h, self.gray, self.levels = w, h, bool(levels), levels
+        self.lines = False              # draw a line around the white boxes
         bg, self.fg = BACKGROUNDS.get(scene.background, BACKGROUNDS["orange"])
         own = art.drawings().get(scene.art)
         if scene.background == "train" and own and own.background in _INK_OF and own.ink in _INK_OF:
             bg, self.fg = _INK_OF[own.background], _INK_OF[own.ink]
+        if levels:
+            bg, self.fg = "PAPER", "INK"
         self.o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
                   f'<rect width="{w}" height="{h}" fill="{C[bg]}"/>']
 
     def text(self, x, y, s, size, ink, bold=True, anchor="start", max_w=None, min_size=None, spacing=0.0):
+        if self.gray:                   # dots make small letters unclear
+            ink = {"RED": "INK", "YELLOW": "WHITE"}.get(ink, ink)
         if max_w:
             s, size = fit(s, size, max_w, min_size or size * .7, bold, spacing)
         sp = f' letter-spacing="{spacing*size:.2f}"' if spacing else ""
@@ -60,12 +67,28 @@ class Canvas:
                       f'font-size="{size:.1f}"{sp} fill="{C[ink]}" text-anchor="{anchor}">{escape(s)}</text>')
         return size
 
+    def box(self, x, y, w, h):
+        """A white box for texts."""
+        edge = f' stroke="{C["INK"]}" stroke-width="3"' if self.lines else ""
+        self.o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="18" fill="{C["WHITE"]}"{edge}/>')
+
     def rect(self, x, y, w, h, ink, r=0):
         self.o.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{C[ink]}"/>')
 
+    def halo(self, body, s):
+        """On a panel with grays, a thin white edge around the train: it is then clear on each background."""
+        if not self.gray:
+            return body
+        n = len(self.o)
+        r = max(7, min(14, 1.6 / s))
+        return (f'<filter id="halo{n}" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">'
+                f'<feMorphology in="SourceAlpha" operator="dilate" radius="{r:.1f}" result="wide"/>'
+                f'<feFlood flood-color="{C["WHITE"]}"/><feComposite in2="wide" operator="in"/>'
+                f'<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><g filter="url(#halo{n})">{body}</g>')
+
     def train(self, key, x, y, s, clip=None, body=None):
         """Put a drawing with its left end at x and its rail at y."""
-        g = f'<g transform="translate({x:.1f},{y-396*s:.1f}) scale({s:.4f})">{body or train(key)}</g>'
+        g = f'<g transform="translate({x:.1f},{y-396*s:.1f}) scale({s:.4f})">{body or RAIL + train(key)}</g>'
         if clip:
             cx, cy, cw, ch, r = clip
             cid = f"box{len(self.o)}"
@@ -77,10 +100,10 @@ class Canvas:
         """The large train, with as many vehicles as go into the picture."""
         own = art.drawings().get(key)
         t = own and art.whole(own.folder)
-        body = None
+        body = RAIL + self.halo(train(key), s) if self.gray else None
         if t and (t.back or t.car):
             n = next((n for n in range(t.most) if x + (t.front[0] + t.length(n)) * s >= self.w), t.most)
-            body = f'{RAIL}<g transform="translate({t.front[0]},0)">{art.side_view(own.folder, n, False)}</g>'
+            body = f'{RAIL}<g transform="translate({t.front[0]},0)">{self.halo(art.side_view(own.folder, n, False), s)}</g>'
         self.train(key, x, y, s, body=body)
 
     def icon(self, key, x, y, s=1.0):
@@ -145,7 +168,7 @@ def _fit_train(key, w, h):
 
 def _picture(c: Canvas, key, x, y, w, h, back):
     """A complete train in the middle of a coloured box. The rail goes from edge to edge."""
-    c.rect(x, y, w, h, back, 12)
+    c.rect(x, y, w, h, "PAPER" if c.gray else back, 12)
     _, s, n, need = _fit_train(key, w, h)
     t = art.whole(key)
     body = art.side_view(key, n, s < .4) if t else f'<g transform="translate(0,-20) scale(10)">{toy()}</g>'
@@ -153,6 +176,7 @@ def _picture(c: Canvas, key, x, y, w, h, back):
     left = x + (w - long * s) / 2
     if (c.w, c.h) == (1200, 1600):      # the frame: no smooth edges, so that thin lines stay one ink
         body = f'<g shape-rendering="crispEdges">{body}</g>'
+    body = c.halo(body, s)
     rail = f'<rect x="{(x - left) / s:.0f}" y="382" width="{w / s:.0f}" height="14" fill="{C["INK"]}"/>'
     c.train(key, left, y + h - 6 - (h - need) * .4, s, (x, y, w, h, 12), rail + body)
 
@@ -221,12 +245,13 @@ def _trim(groups, max_units):
     return keep, dropped
 
 
-def _list(c: Canvas, scene: Scene, x, y, w, h):
-    c.rect(x, y, w, h, "WHITE", 18)
+def _list(c: Canvas, scene: Scene, x, y, w, h, least=.64):
+    """least: the smallest size of the text. With less room, there are fewer rows."""
+    c.box(x, y, w, h)
     if not scene.groups:
         c.text(x + w / 2, y + h / 2 + 12, scene.empty_text, 34, "INK", anchor="middle", max_w=w - 60)
         return
-    k = max(.64, min(1.15, h / _list_height(scene)))
+    k = max(least, min(1.15, h / _list_height(scene)))
     keep, dropped = _trim(scene.groups, h / k + .5)
     if dropped:
         keep, dropped = _trim(scene.groups, h / k - 30)
@@ -261,6 +286,8 @@ def _row(c: Canvas, r, left, right, base, k):
     for i, t in enumerate(shown):
         tx = first + (i + 1) * col
         c.text(tx, base, t.text, 31 * k, "RED" if t.late or t.cancelled else "INK", anchor="end")
+        if t.late and c.gray:           # there is no red
+            c.rect(tx - width(t.text, 31 * k), base + 5 * k, width(t.text, 31 * k), 3, "INK")
         if t.cancelled:
             tw = width(t.text, 31 * k)
             c.rect(tx - tw - 4, base - 13 * k, tw + 8, 4, "INK")
@@ -320,7 +347,7 @@ def _box_sizes(boxes, room: float, picture: int = 222) -> list[tuple[float, int]
 
 def _station(c: Canvas, group, empty_text, x, y, w, h, n):
     """White box with one station and its first n destinations."""
-    c.rect(x, y, w, h, "WHITE", 18)
+    c.box(x, y, w, h)
     k = min(1.25, h / _station_height(n))
     left, right = x + 30, x + w - 30
     yy = y + PAD / 2 * k + (h - _station_height(n) * k) / 2
@@ -382,7 +409,7 @@ def _facts(c: Canvas, train, x, y, w, h):
 
     A long train gets the full width of the box. For one short vehicle, the picture is larger beside the texts."""
     x, y, w, h = round(x), round(y), round(w), round(h)
-    c.rect(x, y, w, h, "WHITE", 18)
+    c.box(x, y, w, h)
     back = _INK_OF.get(art.background(train.art), "YELLOW")
     above = max(((a, k) for k in (1.3, 1.2, 1.1, 1, .9) if (a := _fact_above(train, w, h, k))), key=lambda q: q[0][0], default=None)
     pics = [round(w * p / 100) for p in range(36, 71, 2)]
@@ -456,10 +483,10 @@ def _words(c: Canvas, scene: Scene, x, top, bottom, max_w):
         y += 50 * k
 
 
-def _portrait(scene: Scene, w, h) -> str:
+def _portrait(scene: Scene, w, h, levels=0) -> str:
     """The frame and tall screens. The mount of a picture frame hides the edges: only the background
     and the end of the large train go into the margin."""
-    c = Canvas(w, h, scene)
+    c = Canvas(w, h, scene, levels)
     top = scene.frame_margin
     m = round(top * .7)
     x1, inner = w - m, w - 2 * m
@@ -557,7 +584,13 @@ def _landscape(scene: Scene, w, h) -> str:
     return c.done()
 
 
-def svg(scene: Scene | Night, w: int, h: int) -> str:
+def svg(scene: Scene | Night, w: int, h: int, levels: int = 0) -> str:
+    small = compact.fits(w, h)
     if isinstance(scene, Night):
-        return night.svg(scene, w, h, FONT)
-    return _portrait(scene, w, h) if h > w else _landscape(scene, w, h)
+        return night.svg(compact.night(scene, w, h) if small else scene, w, h, FONT)
+    if small:
+        return compact.svg(scene, w, h, levels)
+    return _portrait(scene, w, h, levels) if h > w else _landscape(scene, w, h)
+
+
+from . import compact  # noqa: E402  (it uses the parts above)

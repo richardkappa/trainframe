@@ -1,6 +1,6 @@
 # Train Frame
 
-Train Frame is an app for Home Assistant. It makes pictures of the next trains at your local stations for a colour e-ink photo frame. The train is large, and the times are small.
+Train Frame is an app for Home Assistant. It makes pictures of the next trains at your local stations for an e-ink photo frame, in colour, in grays, or in black and white. The train is large, and the times are small.
 
 | Day | Night |
 |---|---|
@@ -20,7 +20,7 @@ Train Frame is an app for Home Assistant. It makes pictures of the next trains a
 ## What you must have
 
 - **Home Assistant** with apps (Home Assistant OS), on a 64-bit computer (`amd64` or `aarch64`).
-- **A 13.3-inch Spectra 6 frame** (1200 x 1600) with the [esp32-photoframe](https://github.com/aitjcize/esp32-photoframe) firmware, on the same home network.
+- **An e-ink frame** with the [esp32-photoframe](https://github.com/aitjcize/esp32-photoframe) firmware, on the same home network. The app operates with all its panels, and the frame can hang in portrait or landscape. See [Panels](#panels).
 - **A free key for live train times** from the [Rail Data Marketplace](https://raildata.org.uk) (product "Live Departure Board"). You can install the app without a key: it then shows example trains. London Trams need no key.
 
 ## 1. Install the app
@@ -66,15 +66,30 @@ All the other settings are optional. For example:
    ```
 
 5. Set these on the frame, and save:
-   - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the portrait orientation, and no rotation.
+   - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the orientation in which the frame hangs, and no rotation.
    - **Settings > Power**: deep sleep on.
    - In the schedule: **Save downloaded images** off, and **Let this server manage the frame's settings** off.
-6. Start a rotation on the frame. The frame then shows on the **Frames** page, with "Access token: correct". Red text there tells you what to correct.
+6. Start a rotation on the frame. The frame then shows on the **Frames** page, with its panel and "Access token: correct". Red text there tells you what to correct.
 7. When all your frames show this text, set **Require the token** to on in **Add a frame**.
 
 If you change the times in Train Frame, copy the new rules to the frame too.
 
 To see a different train immediately, push the rotate button of the frame, if it has one.
+
+## Panels
+
+The frame tells the app which panel it has and how it hangs. There is no setting for this.
+
+| Panel | Pixels | Colours | Picture |
+|---|---|---|---|
+| 13.3 inch | 1200 x 1600 | six colours | large train, words, and the boxes of your layout |
+| 10.3 inch | 1872 x 1404 | 16 grays | the same |
+| 7.3 inch | 800 x 480 | six colours | large train, words, and one or two boxes |
+| 7.5 inch | 800 x 480 | 4 grays, or black and white | the same |
+| 4.7 inch | 960 x 540 | 16 grays | the same |
+| 4.26 inch | 800 x 480 | black and white | the same |
+
+The app was made for the 13.3-inch panel in portrait. The pictures for the other panels are new, and were not yet tested on a real frame.
 
 ## Safety
 

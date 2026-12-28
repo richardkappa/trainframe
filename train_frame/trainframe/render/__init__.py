@@ -3,6 +3,9 @@ from __future__ import annotations
 
 import hashlib
 
+import numpy as np
+
+from ..panels import DEFAULT, Panel
 from . import art, palette, raster
 from .art import drawings, key_for
 from .night import Night, build_night
@@ -13,14 +16,18 @@ STYLES = {"orange_side": orange_side}
 DEFAULT_STYLE = "orange_side"
 VERSION = 27           # add 1 when a drawing or a layout changes, so frames get the new picture
 
-FRAME_SIZE = (1200, 1600)
+# width and height of a panel as a person sees them -> size of the drawing area
+AREAS = {
+    (1200, 1600): (1200, 1600), (1600, 1200): (1600, 1200), (1404, 1872): (1200, 1600), (1872, 1404): (1600, 1200),
+    (800, 480): (1200, 720), (480, 800): (750, 1250), (960, 540): (1280, 720), (540, 960): (720, 1280),
+}
 # picture size -> size of the drawing area (the larger pictures use the same layout)
 SCREENS = {
     (1920, 1080): (1920, 1080), (1080, 1920): (1080, 1920),
     (2560, 1440): (1920, 1080), (1440, 2560): (1080, 1920),
 }
 
-__all__ = ["art", "STYLES", "SCREENS", "FRAME_SIZE", "Scene", "build_scene", "render_screen", "render_frame", "etag"]
+__all__ = ["art", "STYLES", "SCREENS", "AREAS", "Scene", "build_scene", "render_screen", "render_frame", "etag"]
 
 
 def get_style(name: str):
@@ -33,13 +40,25 @@ def render_screen(scene: Scene, style: str, width: int, height: int) -> bytes:
     return raster.svg_to_png(get_style(style).svg(scene, lw, lh), width, height)
 
 
-def render_frame(scene: Scene, style: str, fmt: str = "png") -> bytes:
-    """Picture for the panel. fmt: "png", "epdgz", or "looks" (a preview with real-looking inks)."""
-    st = get_style(style)
-    idx = raster.six_colour(st.svg(scene, *FRAME_SIZE), *FRAME_SIZE, st.INKS)
-    if fmt == "epdgz":
-        return raster.to_epdgz(idx)
-    return raster.to_png(idx, palette.LOOKS if fmt == "looks" else palette.PANEL)
+def render_frame(scene: Scene, style: str, fmt: str = "png", panel: Panel = DEFAULT) -> bytes:
+    """Picture for the panel. fmt: "png", "epdgz", or "looks" (a preview with real-looking inks, always upright).
+
+    The size is that of the panel as it is made. If the frame hangs in the other direction, the picture is on its
+    side: the firmware shows it as it is, without a dither of its own, only in that size.
+    """
+    st, view, n = get_style(style), panel.view, panel.levels
+    svg = st.svg(scene, *AREAS[view], n)
+    if n:
+        idx = raster.grays(svg, *view, st.GRAY_INKS, st.GRAYS[n], n)
+        codes, colours, looks = palette.gray_codes(n), palette.gray_panel(n), palette.gray_looks(n)
+    else:
+        idx = raster.six_colour(svg, *view, st.INKS)
+        codes, colours, looks = palette.EPD_CODES, palette.PANEL, palette.LOOKS
+    if fmt == "looks":
+        return raster.to_png(idx, looks)
+    if panel.turned:                    # as geometry_fill_row() in main/image_processor.c of the firmware
+        idx = np.ascontiguousarray(np.rot90(idx, -1))
+    return raster.to_epdgz(idx, codes) if fmt == "epdgz" else raster.to_png(idx, colours)
 
 
 def etag(scene: Scene, style: str, kind: str) -> str:

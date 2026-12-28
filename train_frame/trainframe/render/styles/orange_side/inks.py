@@ -37,7 +37,21 @@ INKS = {
     "LEAF": ("#6cab74", mix(W, G, G, G, G)),
     "FOREST": ("#173d2c", mix(G, K, G, K, K)),
 }
-C = {k: v[0] for k, v in INKS.items()}
+# PAPER is the background on a panel with grays. No drawing uses it, so a train is always clear.
+GRAY_INKS = INKS | {"PAPER": ("#c4c8d0", None)}
+C = {k: v[0] for k, v in GRAY_INKS.items()}
+
+# The gray of each ink, 0 (black) to 15 (white). It follows how light the ink looks.
+TONES = {"INK": 0, "BAND": 2, "GLASS": 3, "STEEL": 4, "SHINE": 8, "ROOF": 11, "WHITE": 15, "PALE": 13, "YELLOW": 13, "CREAM": 14,
+         "IVORY": 14, "ORANGE": 9, "RED": 6, "ROSE": 8, "UMBER": 3, "BLUE": 4, "NAVY": 3, "MIDNIGHT": 2, "PLUM": 3, "TEAL": 3,
+         "SKY": 8, "PASTEL": 11, "GREEN": 5, "LEAF": 9, "FOREST": 2, "PAPER": 12}
+# With few grays, small parts must be one level: dots would hide their shape.
+TONES4 = TONES | {"BAND": 0, "RED": 5, "GLASS": 0, "STEEL": 5, "SHINE": 10, "ROOF": 10, "PALE": 15, "YELLOW": 15, "CREAM": 15, "IVORY": 15,
+                  "NAVY": 0, "PAPER": 10}
+TONES2 = TONES | {"BAND": 0, "GLASS": 0, "STEEL": 0, "SHINE": 15, "ROOF": 12, "PALE": 15, "YELLOW": 15, "CREAM": 15, "IVORY": 15,
+                  "RED": 6, "UMBER": 3, "NAVY": 0, "MIDNIGHT": 0, "FOREST": 0, "PLUM": 3, "TEAL": 3, "BLUE": 3, "GREEN": 3,
+                  "SKY": 9, "ROSE": 9, "LEAF": 9, "PASTEL": 9, "PAPER": 12}
+GRAYS = {16: TONES, 4: TONES4, 2: TONES2}
 
 # Background choices: name -> (ink of the background, ink of the text on it).
 # "train" takes the colours of the poster of the train that is shown.

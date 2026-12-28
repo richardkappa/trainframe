@@ -15,9 +15,10 @@ from pathlib import Path
 from PIL import Image
 
 from .files import write_safe
+from .panels import DEFAULT, PANELS, Panel
 
 MAX_FRAMES = 12
-THUMB = (480, 640)
+THUMB = (640, 640)
 
 
 def frame_id(address: str) -> str:
@@ -37,13 +38,22 @@ class Frames:
     def _picture(self, key: str) -> Path:
         return self.folder / f"frame-{key}.png"
 
+    @staticmethod
+    def _panel(item: dict) -> Panel:
+        return PANELS.get(item.get("panel"), DEFAULT)
+
+    def last_panel(self) -> Panel:
+        """The panel of the frame that sent the last report."""
+        with self._lock:
+            return self._panel(max(self._items.values(), key=lambda v: v.get("seen", ""), default={}))
+
     def _save(self):
         try:
             write_safe(self._file, json.dumps(self._items))
         except OSError as e:
             print(f"cannot save frames.json: {type(e).__name__}", flush=True)
 
-    def saw(self, address: str, report: dict, tag: str, picture) -> None:
+    def saw(self, address: str, report: dict, tag: str, picture, panel=DEFAULT) -> None:
         """Keep the report of a frame. `picture` makes the PNG; it runs only if the picture changed."""
         key = frame_id(address)
         with self._lock:
@@ -58,6 +68,8 @@ class Frames:
         if not changed:
             return
         image = Image.open(io.BytesIO(picture())).convert("RGB")
+        if panel.turned and image.size == (panel.width, panel.height):
+            image = image.transpose(Image.Transpose.ROTATE_90)      # the frame got it on its side
         image.thumbnail(THUMB, Image.LANCZOS)
         small = io.BytesIO()
         image.save(small, "PNG")
@@ -74,7 +86,8 @@ class Frames:
     def list(self) -> list[dict]:
         with self._lock:
             return [{"id": k, "name": v.get("name") or f"Frame {v.get('number', '')}".strip(),
-                     **{f: v.get(f) for f in ("address", "seen", "battery", "firmware", "size", "shown", "token", "advice")}}
+                     **{f: v.get(f) for f in ("address", "seen", "battery", "firmware", "size", "shown", "token", "advice")},
+                     "panel": self._panel(v).label if v.get("panel") else None, "shape": self._panel(v).view}
                     for k, v in sorted(self._items.items(), key=lambda kv: kv[1].get("number", 0))]
 
     def picture(self, key: str) -> bytes | None:

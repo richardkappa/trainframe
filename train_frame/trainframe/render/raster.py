@@ -4,6 +4,7 @@ from __future__ import annotations
 import gzip
 import io
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -43,12 +44,8 @@ def svg_to_png(svg: str, width: int, height: int) -> bytes:
     return p.stdout
 
 
-def six_colour(svg: str, width: int, height: int, inks: dict, k: int = 3) -> np.ndarray:
-    """Return a height x width array of panel colour indexes (0 to 5).
-
-    Draw k times too large without smoothing, let each panel pixel take the ink
-    that covers most of it, then print each ink as its fixed tile.
-    """
+def _ink_parts(svg: str, width: int, height: int, inks: dict, k: int) -> np.ndarray:
+    """The ink (its number in `inks`) of each of the k x k parts of each panel pixel."""
     img = Image.open(io.BytesIO(svg_to_png(svg, width * k, height * k))).convert("RGB")
     big = np.asarray(img)
     code = (big[..., 0].astype(np.uint32) << 16) | (big[..., 1].astype(np.uint32) << 8) | big[..., 2]
@@ -65,10 +62,23 @@ def six_colour(svg: str, width: int, height: int, inks: dict, k: int = 3) -> np.
         vals, back = np.unique(code[stray], return_inverse=True)
         v = np.stack([(vals >> 16) & 255, (vals >> 8) & 255, vals & 255], 1).astype(np.int32)
         ink[stray] = ((v[:, None] - rgb[None]) ** 2).sum(2).argmin(1).astype(np.uint8)[back]
+    return ink
 
+
+def six_colour(svg: str, width: int, height: int, inks: dict, k: int = 3) -> np.ndarray:
+    """Return a height x width array of panel colour indexes (0 to 5).
+
+    Draw k times too large without smoothing, let each panel pixel take the ink
+    that covers most of it, then print each ink as its fixed tile.
+    """
+    return _tiled(_ink_parts(svg, width, height, inks, k), [t for _, t in inks.values()], k)
+
+
+def _tiled(ink: np.ndarray, tiles: list, k: int) -> np.ndarray:
+    height, width = ink.shape[0] // k, ink.shape[1] // k
     best = np.zeros((height, width), np.uint8)
     idx = np.zeros((height, width), np.uint8)
-    for i in range(len(names)):
+    for i in range(len(tiles)):
         hit = ink == i
         n = sum(hit[a::k, b::k].astype(np.uint8) for a in range(k) for b in range(k))
         m = n > best
@@ -76,12 +86,35 @@ def six_colour(svg: str, width: int, height: int, inks: dict, k: int = 3) -> np.
         idx[m] = i
 
     out = np.zeros((height, width), np.uint8)
-    for i, name in enumerate(names):
-        t = np.array(inks[name][1], np.uint8)
+    for i, tile in enumerate(tiles):
+        t = np.array(tile, np.uint8)
         th, tw = t.shape
         tiled = np.tile(t, (height // th + 1, width // tw + 1))[:height, :width]
         m = idx == i
         out[m] = tiled[m]
+    return out
+
+
+def grays(svg: str, width: int, height: int, inks: dict, tones: dict, levels: int, k: int = 3) -> np.ndarray:
+    """Return a height x width array of gray levels, 0 (black) to levels - 1 (white).
+
+    tones: name of an ink -> its gray, 0 to 15. With 16 levels, each gray is a level of the panel and edges are smooth.
+    With fewer levels, a gray between two of them is a fixed tile, and an edge takes the nearest level.
+    """
+    if levels == 16:
+        grey = {inks[n][0]: f"#{tones[n] * 17:02x}{tones[n] * 17:02x}{tones[n] * 17:02x}" for n in inks}
+        svg = re.sub(r"#[0-9a-f]{6}", lambda m: grey.get(m[0], m[0]), svg)
+        im = Image.open(io.BytesIO(svg_to_png(svg, width, height))).convert("L")
+        return ((np.asarray(im).astype(np.uint16) + 8) // 17).astype(np.uint8)
+    step = 15 // (levels - 1)
+    ink = _ink_parts(svg, width, height, inks, k)
+    out = _tiled(ink, [palette.fifths(tones[n] * 5 // step, levels) for n in inks], k)
+    tone = np.array([tones[n] for n in inks], np.uint16)[ink]
+    first = ink[::k, ::k]
+    parts = [(ink[a::k, b::k], tone[a::k, b::k]) for a in range(k) for b in range(k)]
+    edge = np.logical_or.reduce([i != first for i, _ in parts])
+    mean = sum(t for _, t in parts) / (k * k * step)
+    out[edge] = np.floor(mean[edge] + .5).astype(np.uint8)
     return out
 
 
@@ -93,7 +126,7 @@ def to_png(idx: np.ndarray, colours=palette.PANEL) -> bytes:
     return buf.getvalue()
 
 
-def to_epdgz(idx: np.ndarray) -> bytes:
+def to_epdgz(idx: np.ndarray, codes=palette.EPD_CODES) -> bytes:
     """Gzipped raw 4-bit pixels, high nibble first: the firmware's own format."""
-    c = np.array(palette.EPD_CODES, np.uint8)[idx]
+    c = np.array(codes, np.uint8)[idx]
     return gzip.compress(((c[:, 0::2] << 4) | c[:, 1::2]).tobytes(), 6, mtime=0)

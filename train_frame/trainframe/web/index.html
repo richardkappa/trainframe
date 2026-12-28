@@ -63,11 +63,11 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <label class="check" id="listrow"><input type="checkbox" id="show_list"><span>Show the train list</span></label>
 <div class="row wide"><div><label for="fact_set">Facts</label><select id="fact_set"><option value="turns">Fun and nerdy, in turn</option><option value="fun">Fun only</option><option value="nerdy">Nerdy only</option></select></div>
 <div><label for="background">Background</label><select id="background"></select></div></div>
-<label for="frame_margin">Empty edge (pixels)</label><input id="frame_margin" type="number" min="20" max="180"><small>If the mount of the picture frame hides a part of the picture, use a larger number. The usual value is 100.</small></section>
+<label for="frame_margin">Empty edge (pixels)</label><input id="frame_margin" type="number" min="20" max="180"><small>If the mount of the picture frame hides a part of the picture, use a larger number. The usual value is 100. A small panel has a smaller edge.</small></section>
 
 <aside id="pre"><h2>Preview</h2>
 <img id="shot" alt="Preview of the train picture"><p><span id="pmsg" class="soft" role="status"></span></p>
-<details><summary>Show a different picture</summary><div class="row"><div><label for="kind">Screen</label><select id="kind"><option value="frame">E-ink frame</option></select></div>
+<details><summary>Show a different picture</summary><div class="row"><div><label for="kind">Screen</label><select id="kind"><option value="frame">My frame</option></select></div>
 <div><label for="art">Train</label><select id="art"></select></div></div><p><button type="button" id="show">Make the preview again</button></p></details></aside>
 
 <section><h2>When</h2>
@@ -158,7 +158,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  C.backgrounds.forEach(b=>opt($("background"),b,b=="train"?"Colour of the train":b[0].toUpperCase()+b.slice(1)));
  $("kinds").replaceChildren(...Object.entries(C.categories).map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
  opt($("art"),"","As now");C.art.forEach(a=>opt($("art"),a,/^\d/.test(a)?"Class "+a:{CR4000:"Tram CR4000",VARIO:"Tram Variobahn",BUS:"Bus"}[a]||a[0].toUpperCase()+a.slice(1)));
- while($("kind").length>1)$("kind").remove(1);C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
+ while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);$("boxes").replaceChildren();BOOL.forEach(k=>$(k).checked=S[k]);
  if(!stations.length)stations=S.stations.map(c=>({crs:c,name:c}));stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
@@ -193,17 +193,18 @@ $("form").addEventListener("click",()=>setTimeout(sync));
 $("form").addEventListener("invalid",e=>{for(let d=e.target.closest("details");d;d=d.parentElement.closest("details"))d.open=true},true);
 let shots=[];
 async function drawFrames(list){list=list||(await(await api("frames")).json()).frames;const box=$("frames");shots.forEach(URL.revokeObjectURL);shots=[];
- const cards=list.map(f=>{const img=el("img",{alt:"Picture on "+f.name});
+ const cards=list.map(f=>{const img=el("img",{alt:"Picture on "+f.name});img.style.aspectRatio=f.shape.join("/");
   api("frame-picture?id="+f.id).then(r=>r.blob()).then(b=>shots.push(img.src=URL.createObjectURL(b))).catch(()=>img.alt="No picture yet");
   const change=async body=>{try{await drawFrames((await(await api("frames",{id:f.id,...body})).json()).frames)}catch(e){alert(e.message)}};
   const name=el("input",{value:f.name,maxLength:40,ariaLabel:"Name of the frame"});
   return el("article",{className:"framecard"},el("div",{className:"mount"},img),el("h2",{textContent:f.name}),
    el("p",{className:"soft",textContent:`Battery: ${f.battery==null?"not known":f.battery+"%"} · ${f.firmware||"firmware not known"}`}),
    el("p",{className:"soft",textContent:`Last picture: ${f.seen||"not known"}`}),
+   el("p",{className:"soft",textContent:"Panel: "+(f.panel||"not known")}),
    el("p",{className:"soft",textContent:"Access token: "+(f.token?"correct":"not sent, or not correct")}),
    ...(f.advice||[]).map(t=>el("p",{className:"bad",textContent:t})),
    el("details",{},el("summary",{textContent:"Change"}),el("p",{},name),el("p",{},el("button",{type:"button",textContent:"Save the name",onclick:()=>change({name:name.value})})," ",
-    el("button",{type:"button",textContent:"Remove",onclick:()=>change({remove:true})})),el("p",{className:"soft",textContent:`Address: ${f.address}. Panel: ${f.size||"not known"}.`})))});
+    el("button",{type:"button",textContent:"Remove",onclick:()=>change({remove:true})})),el("p",{className:"soft",textContent:`Address: ${f.address}. Panel size: ${f.size||"not known"}.`})))});
  box.replaceChildren(...(cards.length?cards:[el("p",{className:"soft",textContent:"No frame got a picture yet. A frame shows here at its next update."})]))}
 function tab(t){const fr=t=="frames";$("frames").hidden=$("addhelp").hidden=!fr;$("form").hidden=fr;
  $("tab-frames").ariaSelected=fr;$("tab-settings").ariaSelected=!fr;if(fr)drawFrames().catch(e=>say("msg",e.message,1))}

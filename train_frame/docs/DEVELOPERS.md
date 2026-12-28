@@ -21,7 +21,8 @@ The pictures are at `http://localhost:8765/screen/1920x1080.png`. The settings a
 |---|---|
 | `art/` | The train drawings, their facts and the class rules. To add a train, read `art/README.md`. The program finds new batches automatically. |
 | `trainframe/data/` | Stations, times, special trains |
-| `trainframe/render/` | `scene.py` (what to show), `styles/` (how to draw it), `raster.py` (six colours) |
+| `trainframe/render/` | `scene.py` (what to show), `styles/` (how to draw it), `raster.py` (six colours, grays) |
+| `trainframe/panels.py` | The panels of the frames, and what a frame reports |
 | `trainframe/server.py` | The two web servers |
 | `tests/` | `python3 -m pytest tests` |
 | `samples/` | `python3 -m tools.make_samples` |

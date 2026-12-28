@@ -20,7 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import render
+from . import panels, render
 from .categories import CATEGORIES
 from .render.styles.orange_side.inks import BACKGROUNDS
 from .service import Service
@@ -103,10 +103,12 @@ class PictureHandler(Handler):
             return self.reply(401, b"The access token is missing or not correct\n", headers={"WWW-Authenticate": "Bearer"})
         if path in FRAME_FORMATS:
             fmt, ctype = FRAME_FORMATS[path]
-            battery = self.service.saw_frame(self.headers)
-            size = (self.headers.get("X-Display-Width"), self.headers.get("X-Display-Height"))
-            if size[0] and size != ("1200", "1600"):
-                print(for_log(f"pictures: the frame has a {size[0]}x{size[1]} panel, but the picture is 1200x1600"), flush=True)
+            known = panels.asked(self.headers, urlsplit(self.path).query)       # only the sizes of the list
+            panel = known or panels.DEFAULT
+            battery = self.service.saw_frame(self.headers, known)
+            if self.headers.get("X-Display-Width") and not known:
+                size = " ".join(str(self.headers.get(f"X-Display-{k}"))[:20] for k in ("Width", "Height", "Type"))
+                print(for_log(f"pictures: the panel of the frame is not known: {size}"), flush=True)
             if photo := self.service.photo(self.headers):
                 body, ctype, extra = photo
                 extra["Cache-Control"] = "no-cache"
@@ -114,10 +116,10 @@ class PictureHandler(Handler):
                 same = etag_matches(self.headers.get("If-None-Match"), tag)     # then the panel does not refresh
                 self.reply(304 if same else 200, body, ctype, extra)
                 if self.command == "GET" and ctype.startswith("image/"):
-                    self.service.keep_picture(self.client_address[0], self.headers, tag, body)
+                    self.service.keep_picture(self.client_address[0], self.headers, tag, body, panel=panel)
                 return
             press = self.headers.get("X-Rotation-Trigger") in PRESSED
-            tag, make = self.service.frame(fmt, battery, press=press)
+            tag, make = self.service.frame(fmt, battery, press=press, panel=panel)
             is_frame = True
             # If the frame saves its downloads, it saves only one picture with this name. Without it, the trains
             # fill the storage of the frame, and then it cannot get a picture.
@@ -127,7 +129,7 @@ class PictureHandler(Handler):
             if size not in render.SCREENS:
                 return self.reply(404, b"This picture size is not available\n")
             tag, make = self.service.screen(*size)
-            ctype, is_frame, press = "image/png", False, False
+            ctype, is_frame, press, panel = "image/png", False, False, panels.DEFAULT
         else:
             return self.reply(404, b"Pictures: /frame.png, /frame.epdgz, /screen/1920x1080.png, /screen/1080x1920.png, "
                                    b"/screen/2560x1440.png, /screen/1440x2560.png\n")
@@ -136,7 +138,7 @@ class PictureHandler(Handler):
         if etag_matches(self.headers.get("If-None-Match"), tag):
             self.reply(304, headers=extra)
             if is_frame and self.command == "GET":
-                self.service.keep_picture(self.client_address[0], self.headers, tag, None, press)
+                self.service.keep_picture(self.client_address[0], self.headers, tag, None, press, panel)
             return
         body = make()
         if is_frame and self.command == "GET" and (payload := self.service.schedule_push(self.headers)):
@@ -144,7 +146,7 @@ class PictureHandler(Handler):
         self.reply(200, body, ctype, extra)
         if is_frame and self.command == "GET":
             self.service.keep_picture(self.client_address[0], self.headers, tag, body if ctype == "image/png" else None,
-                                      press)
+                                      press, panel)
 
 
 class SettingsHandler(Handler):
@@ -191,6 +193,7 @@ class SettingsHandler(Handler):
                 "styles": {k: getattr(v, "LABEL", k) for k, v in render.STYLES.items()},
                 "backgrounds": list(BACKGROUNDS), "intervals": INTERVALS,
                 "screens": [f"{w}x{h}" for w, h in render.SCREENS],
+                "panels": {k: p.label for k, p in panels.PANELS.items()},
                 "art": list(render.art.drawings()), "max_stations": MAX_STATIONS, "layouts": LAYOUTS, "categories": CATEGORIES,
             },
             "frame": self.service.frame_status,
@@ -235,7 +238,7 @@ class SettingsHandler(Handler):
             if path == "/api/preview":
                 s = merge(store.get(), data.get("settings") or {})
                 kind, art = data.get("kind", "frame"), data.get("art") or None
-                sizes = {f"{w}x{h}" for w, h in render.SCREENS}
+                sizes = {f"{w}x{h}" for w, h in render.SCREENS} | set(panels.PANELS)
                 if (kind != "frame" and kind not in sizes) or (art and art not in render.art.drawings()):
                     raise SettingsError("This preview is not available")
                 return self.reply(200, self.service.preview(s, kind, art), "image/png", {"Cache-Control": "no-store"})

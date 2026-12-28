@@ -102,7 +102,10 @@ def boxes(svg):
     return out
 
 
-@pytest.mark.parametrize("size", [(1200, 1600), (1920, 1080), (1080, 1920)])
+SIZES = [(1200, 1600), (1920, 1080), (1080, 1920), (1600, 1200), (1200, 720), (1280, 720), (750, 1250), (720, 1280)]
+
+
+@pytest.mark.parametrize("size", SIZES)
 @pytest.mark.parametrize("case", ["normal", "long", "many", "nolist", "nospecial", "error"])
 def test_text_stays_in_the_picture_and_does_not_overlap(size, case):
     settings, snap = AppSettings(), make_snapshot()
