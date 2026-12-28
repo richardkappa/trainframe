@@ -179,7 +179,7 @@ def test_preview_and_choices(tmp_path):
     a = App(tmp_path)
     try:
         import json
-        assert json.loads(a.ask(a.settings, "GET", "/api/settings")[2])["choices"]["layouts"] == {"classic": 0, "boxes3": 3, "boxes4": 4}
+        assert json.loads(a.ask(a.settings, "GET", "/api/settings")[2])["choices"]["layouts"] == {"classic": 0, "boxes1": 1, "boxes2": 2, "boxes3": 3, "boxes4": 4}
         shots = {a.post("/api/preview", {"settings": {"layout": k}, "kind": "frame"})[2] for k in ("classic", "boxes3", "boxes4")}
         assert len(shots) == 3 and all(x[:4] == b"\x89PNG" for x in shots)
         assert a.post("/api/preview", {"settings": {"layout": "x"}})[0] == 400

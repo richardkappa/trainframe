@@ -315,9 +315,14 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
             box.group = groups[code]
         boxes.append(box)
     for box, kind in zip(boxes, kinds):
-        if kind == "stations":
-            alone = [b.group.station for b in boxes if b.group]
-            box.groups = [g for g in groups.values() if g.station not in alone]
+        name, _, codes = kind.partition(":")
+        if name == "stations":
+            if codes:
+                box.groups = [g for c, g in groups.items() if c in codes.split(",")]
+            else:       # all the stations that no other box shows
+                taken = {b.group.station for b in boxes if b.group}
+                listed = {c for k in kinds if k.startswith("stations:") for c in k[9:].split(",")}
+                box.groups = [g for c, g in groups.items() if c not in listed and g.station not in taken]
     big = drawings().get(big_art)
     used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
     for box in boxes:

@@ -31,7 +31,9 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 .bad{color:#d3262b;font-weight:600}@media(prefers-color-scheme:dark){.bad{color:#ff8a8d}}
 .head{display:flex;justify-content:space-between;align-items:baseline}
 .mine{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.mine>div{flex:1}.mine small{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.link{background:none;border:0;padding:0;text-decoration:underline;color:inherit;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.box{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.box .head{align-items:center;margin-bottom:8px}.box .head div{display:flex;gap:6px}.box .head button{min-width:44px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}#addbox{width:100%;border-style:dashed;font-weight:700}
+.link{background:none;border:0;padding:0;text-decoration:underline;color:inherit;font:inherit}
 </style></head><body><main>
 <h1>Train Frame</h1>
 <nav role="tablist"><button type="button" role="tab" id="tab-frames" aria-selected="true">Frames</button><button type="button" role="tab" id="tab-settings" aria-selected="false">Settings</button></nav>
@@ -61,10 +63,10 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p><button type="button" id="test">Test the live times</button> <span id="testout" role="status"></span></p></section>
 
 <section id="picture"><h2>Picture</h2>
-<label for="layout">Layout</label><select id="layout"><option value="classic">Large train, special train and train list</option><option value="boxes3">Large train and 3 boxes</option><option value="boxes4">Large train and 4 boxes</option></select>
+<label for="bottom">Bottom half of the screen</label><select id="bottom"><option value="boxes">Boxes</option><option value="classic">Special train and train list</option></select>
 <label for="big_picture">Large train</label><select id="big_picture"><option value="next">The next train that leaves</option><option value="rotate">Each type of train in turn</option></select><small id="bighelp"></small>
-<div id="boxes"></div>
-<small id="boxhelp">"My stations, in rows" shows all your stations in one box. It does not repeat a station that has its own box. "Next station" is a station that no other box shows. If a box has nothing to show, it shows any train.</small>
+<div id="boxarea"><small>The boxes show in this order, top to bottom.</small><div id="boxes"></div><button type="button" id="addbox">+ Add a box</button>
+<small id="boxhelp">A box with one station shows a large card. A box with more stations shows one row for each station. If a box has nothing to show, it shows any train.</small></div>
 <small id="kindshelp">To select the types of train for Train Fact, <a href="#advanced" id="tokinds">open Advanced</a>.</small>
 <label class="check" id="listrow"><input type="checkbox" id="show_list"><span>Show the train list</span></label>
 <div class="row wide"><div><label for="fact_set">Facts</label><select id="fact_set"><option value="turns">Fun and nerdy, in turn</option><option value="fun">Fun only</option><option value="nerdy">Nerdy only</option></select></div>
@@ -110,7 +112,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <script>
 const $=id=>document.getElementById(id),base=location.pathname.replace(/\/?$/,"/");
 const NUM=["interval_minutes","start_hour","end_hour","window_minutes","per_direction","frame_margin","prepare_minutes","special_hold_hours","special_until_hour"],
- TXT=["timetable_places","list_mode","big_picture","background","layout","fact_set","photo_url"],BOOL=["push_schedule","show_list","night_picture","demo"],
+ TXT=["timetable_places","list_mode","big_picture","background","fact_set","photo_url"],BOOL=["push_schedule","show_list","night_picture","demo"],
  KEYS={ldbws_key:"Rail Data Marketplace key",rtt_token:"Realtime Trains key",photo_token:"Access token of the photo server (if it has one)"},
  KEYBOX={ldbws_key:"ldbws",rtt_token:"rtt",photo_token:"photokey"};
 let S={},C={},stations=[],saved="",changed=false;
@@ -121,9 +123,9 @@ async function api(path,body){const r=await fetch(base+"api/"+path,body===undefi
 function say(id,t,bad){$(id).textContent=t;$(id).className=bad?"bad":"soft"}
 // Hides a control that has no effect now. Its value stays; a hidden number that is not valid goes back to the saved one.
 function show(id,on){const e=$(id);e.hidden=!on;if(!on)e.querySelectorAll("input[type=number]").forEach(i=>{if(!i.checkValidity())i.value=S[i.id]})}
-function relevant(){const n=C.layouts[$("layout").value]||0,special=n?readBoxes().slice(0,n).includes("special"):true;
+function relevant(){const n=$("bottom").value=="boxes"?boxes.length:0,special=n?boxes.some(x=>x.kind=="special"):true;
  show("w1",$("list_mode").value=="window");show("w2",$("list_mode").value!="window");
- show("listrow",!n);show("boxhelp",n);show("kindsmore",n);show("kindshelp",n);show("hold",special);
+ show("listrow",!n);show("boxarea",n);show("kindsmore",n);show("kindshelp",n);show("hold",special);
  show("places",!$("ldbws_key").value&&(!S.ldbws_key_set||$("clear_ldbws_key").checked));
  $("bighelp").textContent=$("big_picture").value=="next"?"If the last picture showed the same type of train, this picture shows the next train of a different type.":"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train."}
 // The order of the stations has no effect.
@@ -132,11 +134,11 @@ function dirty(){const now=state()!=saved;if(now!=changed)say("msg",now?"You hav
 let mine=[];
 const meta=s=>s.crs.length==3?"Train":"Tram";
 const known=c=>stations.find(x=>x.crs==c)||{crs:c,name:c};
-function drawStations(){const kept=$("boxes").children.length?readBoxes():S.boxes;
+function drawStations(){
  $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)})),
   el("button",{type:"button",textContent:"✕",ariaLabel:`Remove ${s.name}`,onclick:()=>choose(mine.filter(x=>x!=c))}))}));
  $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);show("full",mine.length>=C.max_stations);
- drawFound();drawBoxes(kept)}
+ drawFound();drawBoxes()}
 function chip(s){return el("button",{type:"button",textContent:"+ "+s.name,onclick:()=>{if(!stations.some(x=>x.crs==s.crs))stations.push(s);$("find_name").value="";choose([...mine,s.crs])}})}
 let typed=[];
 function drawFound(){const q=$("find_name").value.trim();$("found").replaceChildren(...(q.length>1?typed:[]).filter(s=>!mine.includes(s.crs)).slice(0,6).map(chip))}
@@ -146,14 +148,31 @@ $("find_name").oninput=()=>{const q=$("find_name").value.trim();clearTimeout(fin
  if(q.length>1)finding=setTimeout(async()=>{try{const j=await(await api("station-search",{q})).json();if($("find_name").value.trim()!=q)return;typed=j.stations;$("findnote").textContent=typed.length?"":"No station has this name.";drawFound()}catch(e){$("findnote").textContent=e.message}},250)};
 $("find_name").onkeydown=e=>{if(e.key=="Enter")e.preventDefault()};
 const checked=()=>[...mine];
-function readBoxes(){return [...$("boxes").children].map(d=>{const [k,s]=d.querySelectorAll("select");return k.value=="station"&&s.value?"station:"+s.value:k.value})}
-function drawBoxes(list){const n=C.layouts[$("layout").value]||0,codes=checked();
- $("boxes").replaceChildren(...list.map((v,i)=>{const [kind,code=""]=v.split(":"),k=el("select"),s=el("select"),d=el("div");
-  for(const [a,b] of [["special","Special train"],["station","One station"],["stations","My stations, in rows"],["facts","Any train, with a fact"]])opt(k,a,b);k.value=kind;
-  opt(s,"","Next station");codes.forEach(c=>opt(s,c,(stations.find(x=>x.crs==c)||{name:c}).name));s.value=codes.includes(code)?code:"";
-  const w=el("div",{hidden:kind!="station"},el("label",{},`Station in box ${i+1}`,s));d.className="row";d.hidden=i>=n;
-  k.onchange=()=>{w.hidden=k.value!="station"};
-  d.append(el("div",{},el("label",{},`Box ${i+1}`,k)),w);return d}))}
+// A box is {kind, codes}. No codes: "stations" shows all stations that no other box shows.
+let boxes=[];
+const nameOf=c=>known(c).name;
+function readBoxes(){const list=boxes.map(x=>x.kind!="stations"?x.kind:x.raw||(x.codes.length>1?"stations:"+x.codes.join():x.codes.length?"station:"+x.codes[0]:"stations"));
+ while(list.length<4)list.push("facts");return list}
+// An older "station" (the next station that no other box shows) becomes the station that it showed.
+function loadBoxes(list){const fixed=list.map(v=>v.startsWith("station:")?v.slice(8):"");const free=mine.filter(c=>!fixed.includes(c));
+ return list.map((v,i)=>{const [kind,codes=""]=v.split(":");if(kind=="special"||kind=="facts")return {kind,codes:[]};
+  if(kind=="station"){const c=mine.includes(codes)?codes:free.shift();return c?{kind:"stations",codes:[c]}:mine.length?{kind:"facts",codes:[]}:{kind:"stations",codes:[],raw:v}}
+  return {kind:"stations",codes:codes?codes.split(",").filter(c=>mine.includes(c)):[]}})}
+const changedBoxes=()=>{drawBoxes();$("boxes").dispatchEvent(new Event("change",{bubbles:true}))};
+function shown(x){if(x.codes.length||x.raw)return x.codes;const taken=boxes.flatMap(y=>y.codes);return mine.filter(c=>!taken.includes(c))}
+function drawBoxes(){boxes.forEach(x=>{x.codes=x.codes.filter(c=>mine.includes(c));if(mine.length)delete x.raw});
+ $("boxes").replaceChildren(...boxes.map((x,i)=>{const k=el("select",{ariaLabel:`Box ${i+1} shows`}),d=el("div",{className:"box"});
+  for(const [a,b] of [["stations","Stations"],["facts","Train fact"],["special","Special train"]])opt(k,a,b);k.value=x.kind;
+  k.onchange=()=>{boxes[i]={kind:k.value,codes:[]};changedBoxes()};
+  const move=(t,label,to,off)=>el("button",{type:"button",textContent:t,ariaLabel:`${label} box ${i+1}`,disabled:off,onclick:()=>{const [y]=boxes.splice(i,1);if(to>=0)boxes.splice(to,0,y);changedBoxes()}});
+  d.append(el("div",{className:"head"},el("strong",{textContent:`Box ${i+1}`}),el("div",{},move("\u2191","Move up",i-1,!i),move("\u2193","Move down",i+1,i==boxes.length-1),move("\u2715","Remove",-1,boxes.length<2))),k);
+  if(x.kind=="stations"){const on=shown(x);
+   d.append(el("div",{className:"chips",role:"group",ariaLabel:`Stations in box ${i+1}`},...mine.map(c=>el("button",{type:"button",textContent:(on.includes(c)?"\u2713 ":"")+nameOf(c),ariaPressed:String(on.includes(c)),
+    onclick:()=>{const next=mine.filter(m=>m==c?!on.includes(c):on.includes(m));if(!next.length)return;x.codes=next;changedBoxes()}}))),
+    el("small",{textContent:mine.length?"Tap the stations for this box.":"Add a station to My Stations first."}))}
+  return d}));
+ $("addbox").hidden=boxes.length>=4}
+$("addbox").onclick=()=>{boxes.push({kind:boxes.some(x=>x.kind=="facts")?"stations":"facts",codes:[]});changedBoxes()};
 function photoTime(t={days:"all",from:"09:00",to:"15:00"}){const d=el("div",{className:"row"}),days=el("select");days.dataset.k="days";
  for(const [a,b] of [["all","Every day"],["weekdays","Monday to Friday"],["weekends","Saturday and Sunday"]])opt(days,a,b);days.value=t.days;
  d.append(el("div",{},el("label",{},"Days",days)));for(const [k,l] of [["from","From"],["to","To"]]){const i=el("input",{type:"time",value:t[k]});i.dataset.k=k;d.append(el("div",{},el("label",{},l,i)))}
@@ -166,8 +185,8 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  $("kinds").replaceChildren(...Object.entries(C.categories).map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
  opt($("art"),"","As now");C.art.forEach(a=>opt($("art"),a,/^\d/.test(a)?"Class "+a:{CR4000:"Tram CR4000",VARIO:"Tram Variobahn",BUS:"Bus"}[a]||a[0].toUpperCase()+a.slice(1)));
  while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
- [...NUM,...TXT].forEach(k=>$(k).value=S[k]);$("boxes").replaceChildren();BOOL.forEach(k=>$(k).checked=S[k]);
- mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
+ [...NUM,...TXT].forEach(k=>$(k).value=S[k]);boxes=[];$("bottom").value=S.layout=="classic"?"classic":"boxes";BOOL.forEach(k=>$(k).checked=S[k]);
+ mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);boxes=loadBoxes(S.boxes.slice(0,C.layouts[S.layout]||4));drawStations();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
  $("photos").open=!!S.photo_times.length;
  for(const k in KEYS){const set=S[k+"_set"],box=$(KEYBOX[k]);box.replaceChildren(el("label",{htmlFor:k,textContent:KEYS[k]}),el("input",{id:k,type:"password",autocomplete:"new-password",placeholder:set?"It is saved. Type here to replace it.":"Not set"}));
@@ -175,8 +194,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  $("problems").hidden=!j.problems.length;$("problems").textContent=j.problems[0]=="all"?"The saved settings were damaged. The app now uses the usual settings. Set your stations and your keys again, and select Save.":`These saved settings were not valid, and now have their usual values: ${j.problems.join(", ").replaceAll("_"," ")}. The other settings did not change. Check them in Settings, and select Save.`;
  relevant();saved=state();changed=false}
 function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
- o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes(); return o}
-$("stations").onchange=()=>drawBoxes(readBoxes());$("layout").onchange=()=>drawBoxes(readBoxes());
+ o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();o.layout=$("bottom").value=="classic"?"classic":"boxes"+boxes.length; return o}
 $("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
 $("add_photo").onclick=()=>photoTime();
 $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=read();o.clear_keys=[];

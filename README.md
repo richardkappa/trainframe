@@ -10,7 +10,7 @@ Train Frame is an app for Home Assistant. It makes pictures of the next trains a
 
 - A large drawing of the next train: where it goes, its time, its line and type, and one fact.
 - The next trains from a maximum of 6 stations in Great Britain. London Trams can be one of them.
-- A layout that you select: 3 or 4 boxes below the large train, or a train list. Each box shows a station, a special train or a Train Fact.
+- A layout that you select: 1 to 4 boxes below the large train, or a train list. Each box shows one or more stations, a special train or a Train Fact.
 - **Train Fact:** a train from anywhere, shown from front to back, with a fun or nerdy fact. You select the types of train.
 - More than 200 drawings: local, high speed, Underground, tram, sleeper, freight and steam trains, famous trains of the world, and work trains old and new.
 - Special trains, for example steam trains, from a built-in list.
@@ -50,7 +50,7 @@ HACS and the Marketplace of Home Assistant cannot install this app, because they
 
 All the other settings are optional. For example:
 
-- Below **Picture**, select the layout and what each box shows.
+- Below **Picture**, add boxes and select what each box shows. A box can show one station or some stations.
 - Below **Advanced**, select the types of train for Train Fact.
 
 ## 3. Link your frame

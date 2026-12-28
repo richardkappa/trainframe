@@ -1,5 +1,11 @@
 # Changes
 
+## 0.27.0
+
+- New box selection: each box is one card. Tap the stations inside a box, and add, move or remove boxes (1 to 4).
+- A single box is as wide as the screen in landscape.
+- Clearer facts about the number of people who can stand.
+
 ## 0.26.0
 
 - New box: "My stations, in rows" shows all your stations in one box.

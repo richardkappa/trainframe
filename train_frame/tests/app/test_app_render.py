@@ -333,3 +333,12 @@ def test_a_box_with_my_stations_in_rows():
     assert {"King's Cross", "St Pancras", "To KGX", "To STP"} <= words
     s = scene(snap, AppSettings(layout="boxes3", boxes=["station:KGX", "stations", "facts", "facts"]))
     assert [g.station for g in s.boxes[1].groups] == ["London St Pancras"]      # no station two times
+
+
+def test_a_box_with_selected_stations_and_one_or_two_boxes():
+    st = [("KGX", "London King's Cross"), ("STP", "London St Pancras"), ("EUS", "London Euston")]
+    snap = make_snapshot([(c, f"To {c}", "LO", "378", [5]) for c, _ in st], st)
+    s = scene(snap, AppSettings(layout="boxes2", boxes=["stations:KGX,EUS", "stations", "facts", "facts"]))
+    assert [[g.station for g in b.groups] for b in s.boxes] == [["London King's Cross", "London Euston"], ["London St Pancras"]]
+    one = scene(snap, AppSettings(layout="boxes1", boxes=["stations:KGX,STP", "facts", "facts", "facts"]))
+    assert len(one.boxes) == 1 and orange_side.svg(one, 1200, 1600) and orange_side.svg(one, 1600, 1200)

@@ -623,7 +623,7 @@ def _landscape(scene: Scene, w, h) -> str:
         first, *others = scene.boxes
         room = min(230, top - 34 - base - 20)
         (sh, n), = _box_sizes([first], room)
-        _box(c, scene, first, m - 10, top - 34 - sh, left_w, sh, n)
+        _box(c, scene, first, m - 10, top - 34 - sh, left_w if others else w - 2 * m + 20, sh, n)
         if others:
             room = top - 44 - 34
             sizes = _box_sizes(others, room)

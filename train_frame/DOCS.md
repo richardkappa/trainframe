@@ -9,7 +9,7 @@
 
 All the other settings are optional. For example:
 
-- Below **Picture**, select the layout and what each box shows.
+- Below **Picture**, add boxes and select what each box shows. A box can show one station or some stations.
 - Below **Advanced**, select the types of train for Train Fact.
 
 ## 2. Link your frame

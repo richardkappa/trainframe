@@ -19,7 +19,7 @@ INTERVALS = (15, 20, 30, 60, 120, 180)
 
 MAX_STATIONS = 6
 
-LAYOUTS = {"classic": 0, "boxes3": 3, "boxes4": 4}      # name -> number of boxes below (or beside) the large train
+LAYOUTS = {"classic": 0, "boxes1": 1, "boxes2": 2, "boxes3": 3, "boxes4": 4}      # name -> number of boxes below (or beside) the large train
 MAX_BOXES = max(LAYOUTS.values())
 FACT_SETS = ("turns", "fun", "nerdy")
 STATION_CODE = r"[A-Z]{3}|940GZZCR[A-Z0-9]{3}"
@@ -204,7 +204,7 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             d[k] = _choice(v, tuple(LAYOUTS), "The layout")
         elif k == "boxes":
             if not isinstance(v, list) or len(v) != MAX_BOXES or \
-                    any(not isinstance(b, str) or not re.fullmatch(rf"special|facts|stations|station(:({STATION_CODE}))?", b) for b in v):
+                    any(not isinstance(b, str) or not re.fullmatch(rf"special|facts|stations(:({STATION_CODE})(,({STATION_CODE})){{0,5}})?|station(:({STATION_CODE}))?", b) for b in v):
                 raise SettingsError("The contents of the boxes are not valid")
             d[k] = list(v)
         elif k == "background":
