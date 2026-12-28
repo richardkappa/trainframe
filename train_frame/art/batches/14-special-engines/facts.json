@@ -62,6 +62,10 @@
     "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
     "sum": "In the picture: a black engine. A male blackbird is black.",
     "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
+   },
+   {
+    "text": "Arthur in Thomas the Tank Engine is this type of engine.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
    }
   ]
  },
@@ -195,6 +199,10 @@
     "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
     "sum": "In the picture: a black engine. A male blackbird is black.",
     "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
+   },
+   {
+    "text": "Murdoch in Thomas the Tank Engine is this type of engine.",
+    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
    }
   ]
  },
@@ -323,6 +331,10 @@
     "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
     "sum": "Type 4-6-2: 12 wheels, without the tender. An insect has 6 legs, 2 x 6 = 12.",
     "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "Rebecca in Thomas is this type, but in the first shape.",
+    "source": "https://hero.fandom.com/wiki/Rebecca_the_Happy_Engine"
    }
   ]
  },
@@ -388,6 +400,10 @@
    {
     "text": "Many of its sisters have the name of a place in the west of England.",
     "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
+   },
+   {
+    "text": "Rebecca in Thomas is this type, but in the first shape.",
+    "source": "https://hero.fandom.com/wiki/Rebecca_the_Happy_Engine"
    }
   ]
  },
@@ -455,6 +471,12 @@
    {
     "text": "Some of its sisters went to work in Hungary and Bulgaria.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
+   },
+   {
+    "text": "It has the same number of wheels as 4 bicycles.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
+    "sum": "8 wheels / 2 = 4. We say that a bicycle has 2 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Bicycle"
    }
   ]
  },

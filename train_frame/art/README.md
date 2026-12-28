@@ -90,6 +90,10 @@ Rules for the two sets:
 - Use short, plain sentences: about 75 characters, never more than 80. Do not copy sentences from the source.
 - Read the source page first. If you cannot find a source, do not add the fact. Do not write facts that become old quickly.
 - A fact is for the real class only. The app does not show it for a similar class.
+- **Work trains: more than half of the facts in each set say how the machine works**, step by step.
+- **Thomas & Friends, Studio Ghibli:** write "is this type of engine" only if a source gives this class. If not, write "is a cousin of", "is based on this real engine" or "too".
+- **Books by Julia Donaldson, Emily Gravett and Richard Scarry:** good subjects. Say only what a source says about the book. No quotes.
+- **Bicycles and scooters:** a bicycle has 2 wheels, a scooter for a small child can have 3, and a 16-inch wheel is 0.4 metres high.
 
 More rules for `fun`:
 

@@ -13,7 +13,7 @@
    {"text": "The rails are 69 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"}
   ],
   "fun": [
-   {"text": "It gave the idea for Skarloey in the books about Thomas.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "Skarloey in the Thomas books is based on this real engine.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
    {"text": "It is as blue as a blue tit's hat.", "source": "https://www.talyllyn.co.uk/about/rolling-stock/locos/talyllyn/", "sum": "In the picture: a blue engine. We say that a blue tit has a blue hat."},
    {"text": "It weighs as much as 2 elephants.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)", "sum": "12.2 tonnes / 6 = 2.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)", "sum": "Built in 1864. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
@@ -41,7 +41,9 @@
    {"text": "It has the same number of wheels as an octopus has arms.", "source": "https://www.festipedia.org.uk/wiki/Double_Fairlie", "sum": "Type 0-4-4-0: 8 wheels. An octopus has 8 arms.", "compare": "https://en.wikipedia.org/wiki/Octopus"},
    {"text": "It is as red as a strawberry.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George", "sum": "In the picture: a red engine. We say that a strawberry is red."},
    {"text": "It is as old as the book The Rainbow Fish.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George", "sum": "First work: 1992. First book: 1992.", "compare": "https://en.wikipedia.org/wiki/The_Rainbow_Fish"},
-   {"text": "Long ago, horses pulled wagons up the hill, and then rode down again.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"}
+   {"text": "Long ago, horses pulled wagons up the hill, and then rode down again.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"},
+   {"text": "Mighty Mac in Thomas is this type of engine, with two faces!", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"},
+   {"text": "Its wheels are as high as about 2 wheels of a small bicycle.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George", "sum": "0.81 metres / 0.4 = 2.0. A small bicycle (16 inches) has wheels of about 0.4 metres.", "compare": "https://en.wikipedia.org/wiki/Bicycle_wheel"}
   ]
  },
  "welsh-highland-garratt": {"name": "Garratt No. 143",
@@ -63,7 +65,9 @@
    {"text": "It weighs as much as about 10 elephants.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "60.05 tonnes / 6 = 10.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "It is longer than a London bus.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "14.76 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
    {"text": "It is as green as a crocodile.", "source": "https://en.wikipedia.org/wiki/List_of_Welsh_Highland_Railway_rolling_stock", "sum": "In the picture: a green engine. We say that a crocodile is green."},
-   {"text": "It is as old as Paddington Bear.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "Built in 1958. First book: 1958.", "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"}
+   {"text": "It is as old as Paddington Bear.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "Built in 1958. First book: 1958.", "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"},
+   {"text": "Kwaku in Thomas the Tank Engine is a Garratt engine too.", "source": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/ThomasAndFriendsForeignEngines"},
+   {"text": "It has the same number of wheels as 10 bicycles.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "20 wheels / 2 = 10. We say that a bicycle has 2 wheels.", "compare": "https://en.wikipedia.org/wiki/Bicycle"}
   ]
  },
  "snowdon-wyddfa": {"name": "Wyddfa, No. 3",
@@ -85,7 +89,8 @@
    {"text": "You can run faster than this train.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "5 miles per hour. We say that a child runs faster than 5 miles per hour."},
    {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "Type 0-4-2: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
    {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "Built in 1895. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
-   {"text": "A different engine on this mountain has the name Yeti.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"}
+   {"text": "A different engine on this mountain has the name Yeti.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "Wilfred in the Thomas books is based on this real engine.", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"}
   ]
  },
  "rheidol-prince-of-wales": {"name": "Prince of Wales, No. 9",
@@ -146,7 +151,8 @@
    {"text": "It carries its water on its back, like a saddle on a horse.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "Type 0-4-0ST: ST is saddle tank. We say that a saddle goes on a horse."},
    {"text": "It has 4 wheels. A horse has 4 legs.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "Type 0-4-0: 4 wheels. We say that a horse has 4 legs."},
    {"text": "It is as red as a ladybird.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "In the picture: a red engine. We say that a ladybird is red."},
-   {"text": "It moved heavy stone. The stone was for roofs.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "It worked at a slate quarry. We say that slate is a stone for roofs."}
+   {"text": "It moved heavy stone. The stone was for roofs.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "It worked at a slate quarry. We say that slate is a stone for roofs."},
+   {"text": "It has the same number of wheels as 2 bicycles.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "4 wheels / 2 = 2. We say that a bicycle has 2 wheels.", "compare": "https://en.wikipedia.org/wiki/Bicycle"}
   ]
  },
  "romney-green-goddess": {"name": "Green Goddess",
@@ -229,7 +235,9 @@
    {"text": "Its smooth nose helps it to go through the wind.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4", "sum": "It is streamlined. We say that a smooth nose goes through the wind."},
    {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "2.03 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
    {"text": "It is as old as the film Snow White.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "Built in 1937. First shown: 1937.", "compare": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"},
-   {"text": "A station on its railway is in the Harry Potter films.", "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"}
+   {"text": "A station on its railway is in the Harry Potter films.", "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"},
+   {"text": "Spencer in Thomas the Tank Engine is this type of engine.", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"},
+   {"text": "Its big wheels are as high as about 5 wheels of a small bicycle.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "2.03 metres / 0.4 = 5.1. A small bicycle (16 inches) has wheels of about 0.4 metres.", "compare": "https://en.wikipedia.org/wiki/Bicycle_wheel"}
   ]
  },
  "moors-repton": {"name": "Repton",
@@ -314,7 +322,9 @@
    {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
    {"text": "It weighs as much as 8 elephants.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "48.3 tonnes / 6 = 8.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "It is shorter than a London bus.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "9.5 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
-   {"text": "It is as brown as a chocolate bar.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "In the picture: a dark brown engine. The source says brown. We say that chocolate is brown."}
+   {"text": "It is as brown as a chocolate bar.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "In the picture: a dark brown engine. The source says brown. We say that chocolate is brown."},
+   {"text": "Duck in Thomas the Tank Engine is this type of engine.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It has as many wheels as 2 small scooters with 3 wheels each.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "6 wheels / 3 = 2. Many scooters for small children have 3 wheels.", "compare": "https://en.wikipedia.org/wiki/Kick_scooter"}
   ]
  },
  "worth-valley-bahamas": {"name": "Bahamas",
@@ -356,7 +366,8 @@
    {"text": "The engine has 12 wheels, like a box of 12 eggs.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "Type 4-6-2: 4 + 6 + 2 = 12, without the tender. We say that a large box has 12 eggs."},
    {"text": "It is about as long as 4 giraffes are high.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "20.54 metres, with the tender; 20.54 / 5 = 4.1. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).", "compare": "https://en.wikipedia.org/wiki/Giraffe"},
    {"text": "It has the name of a small city.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "Its name is City of Wells. We say that Wells is a small city."},
-   {"text": "It is green, with yellow lines like a bee.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "In the picture: a green engine with yellow lines. We say that a bee has yellow lines."}
+   {"text": "It is green, with yellow lines like a bee.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "In the picture: a green engine with yellow lines. We say that a bee has yellow lines."},
+   {"text": "Rebecca in Thomas the Tank Engine is this type of engine.", "source": "https://hero.fandom.com/wiki/Rebecca_the_Happy_Engine"}
   ]
  },
  "dartmouth-goliath": {"name": "Goliath",
@@ -439,7 +450,8 @@
    {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
    {"text": "It weighs as much as about 5 elephants.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "29 tonnes / 6 = 4.8. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "It is much shorter than a London bus.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "7.01 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
-   {"text": "Its cab has round windows, like a ship.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "In the picture: a round window. We say that a ship has round windows."}
+   {"text": "Its cab has round windows, like a ship.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "In the picture: a round window. We say that a ship has round windows."},
+   {"text": "This real engine is in the Thomas book about Stepney.", "source": "https://sodor-island.com/stepneythebluebellengine"}
   ]
  },
  "watercress-506": {"name": "Engine 506",
@@ -460,7 +472,8 @@
    {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
    {"text": "With its tender, it weighs as much as 23 elephants.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "138.2 tonnes / 6 = 23.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "With its tender, it is as long as about 4 giraffes are high.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "19.98 metres / 5 = 4.0. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).", "compare": "https://en.wikipedia.org/wiki/Giraffe"},
-   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"}
+   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"},
+   {"text": "Merlin in Thomas the Tank Engine is a cousin of this engine.", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"}
   ]
  },
  "great-central-48305": {"name": "Engine 48305",
@@ -480,7 +493,8 @@
    {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "Type 2-8-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
    {"text": "The engine weighs as much as about 12 elephants.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "73.26 tonnes / 6 = 12.2. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "Here two steam trains can pass each other, side by side.", "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)", "sum": "A double track, from Loughborough to Rothley. We say that trains pass side by side there."},
-   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"}
+   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"},
+   {"text": "Henry in Thomas the Tank Engine is a cousin of this engine.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"}
   ]
  },
  "north-norfolk-b12": {"name": "B12 No. 8572",
@@ -525,7 +539,8 @@
    {"text": "It has no roof. The driver gets wet in the rain.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "In the picture: only a rail for the driver. We say that rain makes you wet."},
    {"text": "The engine has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "Type 2-2-2: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
    {"text": "The old Fire Fly was faster than a racehorse.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "50 miles per hour. The fastest racehorse: 44 miles per hour.", "compare": "https://en.wikipedia.org/wiki/Horse"},
-   {"text": "Its boiler is brown, like a wooden toy.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "In the picture: a brown boiler. We say that a wooden toy can be brown."}
+   {"text": "Its boiler is brown, like a wooden toy.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "In the picture: a brown boiler. We say that a wooden toy can be brown."},
+   {"text": "Its big wheels are as high as about 5 wheels of a small bicycle.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "2.1 metres / 0.4 = 5.3. A small bicycle (16 inches) has wheels of about 0.4 metres.", "compare": "https://en.wikipedia.org/wiki/Bicycle_wheel"}
   ]
  },
  "beamish-steam-elephant": {"name": "Steam Elephant",
@@ -567,7 +582,8 @@
    {"text": "The engine has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
    {"text": "The engine weighs almost as much as 8 elephants.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "46.38 tonnes / 6 = 7.7. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
    {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "Built in 1899. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
-   {"text": "It is as blue as a blueberry.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "In the picture: a blue engine. We say that a blueberry is blue."}
+   {"text": "It is as blue as a blueberry.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "In the picture: a blue engine. We say that a blueberry is blue."},
+   {"text": "Donald and Douglas in Thomas the Tank Engine are this type of engine.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"}
   ]
  },
  "boness-419": {"name": "Engine 419",

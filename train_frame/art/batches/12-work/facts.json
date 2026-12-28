@@ -11,10 +11,6 @@
     "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    },
    {
-    "text": "It weighs 113 tonnes.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
-   },
-   {
     "text": "Its engine has 700 horsepower.",
     "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    },
@@ -35,16 +31,28 @@
     "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    },
    {
-    "text": "Its fuel tank holds 4,500 litres.",
+    "text": "First it drives along the track and measures it.",
     "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    },
    {
-    "text": "Three of the machines can also work on points and crossings.",
-    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
+    "text": "Then a computer calculates where the track must go.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    },
    {
-    "text": "An older test machine had the name PBI 84.",
-    "source": "https://en.wikipedia.org/wiki/Stoneblower"
+    "text": "It lifts the track and pushes nozzles down through the stones.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "Compressed air blows small stones through the nozzles, below the sleeper.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "Then it puts the track down and goes to the next two sleepers.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "The small stones are 20 millimetres wide or less.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    }
   ],
   "fun": [
@@ -53,15 +61,17 @@
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
    },
    {
+    "text": "First it measures the track. Then it goes back and mends it.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "It has a crane with a grabber, to fill itself up with stones.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
     "text": "It can carry stones that weigh as much as about 3 elephants.",
     "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/",
     "sum": "16 tonnes / 6 = 2.7. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "It weighs as much as about 19 elephants.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/",
-    "sum": "113 tonnes / 6 = 18.8. A large male elephant weighs 6 tonnes.",
     "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
@@ -71,27 +81,25 @@
     "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
    },
    {
-    "text": "It has a crane with a grabber, to fill itself up with stones.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
-   },
-   {
-    "text": "First it measures the track. Then it goes back and mends it.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
-   },
-   {
-    "text": "Its helpers have the names captain, technician and maintainer.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
-   },
-   {
-    "text": "It has more power than a big lorry.",
-    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/",
-    "sum": "700 horsepower / 460 = 1.5. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
-    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
-   },
-   {
     "text": "It is yellow, like a banana.",
     "source": "https://www.ontrackplant.com/otp/80217",
     "sum": "The livery is yellow. We say that a banana is yellow."
+   },
+   {
+    "text": "Some track sinks down a little. This machine makes it level again.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
+   },
+   {
+    "text": "It pushes pipes into the stones, like straws into a drink.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "The air blows the little stones into the empty space under the track.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
+   },
+   {
+    "text": "Lift, blow, down, go! Then it does the next piece of track.",
+    "source": "https://www.railwaygazette.com/news/1997/09/01/stoneblower-provides-ballast-maintenance-solution/"
    }
   ]
  },
@@ -99,15 +107,7 @@
   "name": "Rail grinding train",
   "facts": [
    {
-    "text": "The company Loram from Minneapolis in the USA made it.",
-    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
-   },
-   {
     "text": "Network Rail got three of these new trains in 2017.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/innovative-new-grinding-trains-will-help-passenger-and-freight-trains-run-smoothly-and-safely-for-years-to-come"
-   },
-   {
-    "text": "The three trains cost 36 million pounds.",
     "source": "https://www.networkrailmediacentre.co.uk/news/innovative-new-grinding-trains-will-help-passenger-and-freight-trains-run-smoothly-and-safely-for-years-to-come"
    },
    {
@@ -135,12 +135,24 @@
     "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
    },
    {
-    "text": "Lasers measure the shape of the rail.",
+    "text": "Lasers at the front and the rear measure the rail, before and after.",
+    "source": "https://en.wikipedia.org/wiki/Railgrinder"
+   },
+   {
+    "text": "A computer calculates how the stones must grind the rail.",
     "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
    },
    {
-    "text": "Each train should work for 30 years.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/innovative-new-grinding-trains-will-help-passenger-and-freight-trains-run-smoothly-and-safely-for-years-to-come"
+    "text": "Groups of stones stand at different angles, to give the correct shape.",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
+   },
+   {
+    "text": "Diesel engines turn generators. These make the electricity for the train.",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
+   },
+   {
+    "text": "The train collects the dust of the steel and the stones.",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
    }
   ],
   "fun": [
@@ -157,14 +169,12 @@
     "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
    },
    {
-    "text": "It has a toilet and lockers for the people who work in it.",
-    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
+    "text": "Two short ones can join up to make one long one.",
+    "source": "https://loram.com/en-gb/track-maintenance/rail-grinding/production-rail-grinding/c44/"
    },
    {
-    "text": "The longest one is as long as about 6 blue whales.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/innovative-new-grinding-trains-will-help-passenger-and-freight-trains-run-smoothly-and-safely-for-years-to-come",
-    "sum": "150 metres / 25 = 6. A blue whale is 25 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+    "text": "It has a toilet and lockers for the people who work in it.",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
    },
    {
     "text": "On its way to work, it can go faster than a cheetah.",
@@ -173,14 +183,20 @@
     "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
-    "text": "Two short ones can join up to make one long one.",
-    "source": "https://loram.com/en-gb/track-maintenance/rail-grinding/production-rail-grinding/c44/"
+    "text": "Bumps on the rails make a loud noise. This train takes the bumps away.",
+    "source": "https://en.wikipedia.org/wiki/Railgrinder"
    },
    {
-    "text": "The first ones are as old as the film Paddington 2.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/innovative-new-grinding-trains-will-help-passenger-and-freight-trains-run-smoothly-and-safely-for-years-to-come",
-    "sum": "Trains: 2017. Film: 10 November 2017.",
-    "compare": "https://en.wikipedia.org/wiki/Paddington_2"
+    "text": "It puts its stones down on the rail. Then the stones grind. Zzzzz!",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
+   },
+   {
+    "text": "It catches the dust that it makes, like a vacuum cleaner.",
+    "source": "https://www.railengineer.co.uk/in-case-you-missed-it-impressive-new-rail-grinders/"
+   },
+   {
+    "text": "It looks at the rail, grinds it, and then looks again.",
+    "source": "https://en.wikipedia.org/wiki/Railgrinder"
    }
   ]
  },
@@ -193,10 +209,6 @@
    },
    {
     "text": "The rails come from Scunthorpe and Eastleigh.",
-    "source": "https://www.railfreight.com/business/2020/02/06/re-railing-britain-after-the-derailments/"
-   },
-   {
-    "text": "The factory in Scunthorpe is almost one mile long.",
     "source": "https://www.railfreight.com/business/2020/02/06/re-railing-britain-after-the-derailments/"
    },
    {
@@ -216,15 +228,27 @@
     "source": "https://www.modernrailways.com/article/108-metre-long-rails-austria"
    },
    {
-    "text": "In 2019, 108-metre rails came from Austria through the Channel Tunnel.",
-    "source": "https://www.modernrailways.com/article/108-metre-long-rails-austria"
-   },
-   {
-    "text": "A similar train in the Netherlands can carry rails of up to 360 metres.",
+    "text": "The rails lie on rollers. This makes it easier to load and unload them.",
     "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
    },
    {
-    "text": "That Dutch train can carry 24 rails at a time.",
+    "text": "Special wagons hold the rails tight on the journey.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "Safety locks stop the rails from sliding along the train.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "To unload, a machine lifts the rails into channels at the side.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "Rollers guide the rails while the train moves out from below them.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "On a Dutch train like this, it takes 3 to 5 hours to unload all the rails.",
     "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
    }
   ],
@@ -234,16 +258,26 @@
     "source": "https://www.geograph.org.uk/photo/8146176"
    },
    {
+    "text": "The rails lie on little rollers, so that they can slide.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "The rails slide off, and the train drives away from under them.",
+    "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
+   },
+   {
+    "text": "When the train goes round a bend, the long rails go round too.",
+    "source": "https://www.geograph.org.uk/photo/8146176"
+   },
+   {
+    "text": "One rail is so long that it lies across many wagons.",
+    "source": "https://www.geograph.org.uk/photo/8146176"
+   },
+   {
     "text": "One rail is as long as about 2 football pitches.",
     "source": "https://www.find-tender.service.gov.uk/Notice/018420-2023",
     "sum": "216 metres / 105 = 2.06. A football pitch is 105 metres long.",
     "compare": "https://en.wikipedia.org/wiki/Football_pitch"
-   },
-   {
-    "text": "One rail is as long as about 9 blue whales in a line.",
-    "source": "https://www.find-tender.service.gov.uk/Notice/018420-2023",
-    "sum": "216 metres / 25 = 8.6. A blue whale is 25 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    },
    {
     "text": "One long rail weighs as much as about 2 elephants.",
@@ -252,19 +286,11 @@
     "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
-    "text": "One rail is so long that it lies across many wagons.",
-    "source": "https://www.geograph.org.uk/photo/8146176"
-   },
-   {
-    "text": "When the train goes round a bend, the long rails go round too.",
-    "source": "https://www.geograph.org.uk/photo/8146176"
-   },
-   {
-    "text": "The rails slide off, and the train drives away from under them.",
+    "text": "Strong clamps hold the rails, so that they do not slide on the way.",
     "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
    },
    {
-    "text": "The rails lie on little rollers, so that they can slide.",
+    "text": "A machine on the train lifts the long rails off.",
     "source": "https://www.voestalpine.com/track-solutions-netherlands/en/logistics/rail-transport/"
    }
   ]
@@ -289,20 +315,8 @@
     "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
    },
    {
-    "text": "The company Windhoff from Germany built it.",
-    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
-   },
-   {
-    "text": "It cost about 40 million pounds.",
-    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
-   },
-   {
     "text": "It can carry 30 steel masts for one night of work.",
     "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
-   },
-   {
-    "text": "Its base is in Swindon.",
-    "source": "https://www.railengineer.co.uk/great-western-electrification-arrival-new-high-output-plant-system/"
    },
    {
     "text": "It travels at up to 60 miles per hour.",
@@ -313,12 +327,28 @@
     "source": "https://www.railengineer.co.uk/great-western-electrification-arrival-new-high-output-plant-system/"
    },
    {
-    "text": "The plan was to do 1.6 kilometres of track in one night.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/electrification-train-to-transform-railway-improvements"
+    "text": "Step 1: a machine shakes steel piles into the ground.",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
    },
    {
-    "text": "One part of the train mixes concrete.",
+    "text": "If the ground is too hard, a big hammer hits the piles down.",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
+   },
+   {
+    "text": "Step 2: a digger digs holes, and a mixer makes concrete.",
     "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
+   },
+   {
+    "text": "Step 3: the next part puts up the masts.",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
+   },
+   {
+    "text": "Step 4: the next part puts up the smaller wires and small parts.",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
+   },
+   {
+    "text": "Step 5: the last part puts up the main wires and keeps them tight.",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
    }
   ],
   "fun": [
@@ -329,16 +359,6 @@
    {
     "text": "It is a factory on wheels!",
     "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
-   },
-   {
-    "text": "It works at night, when most people are asleep.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
-   },
-   {
-    "text": "All its parts together are as long as about 5 football pitches.",
-    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/",
-    "sum": "500 metres / 105 = 4.8. A football pitch is 105 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
    },
    {
     "text": "It can split into 5 trains. Each one has a different job.",
@@ -356,6 +376,22 @@
     "text": "When it works, it goes very slowly, as slowly as you walk.",
     "source": "https://www.railengineer.co.uk/great-western-electrification-arrival-new-high-output-plant-system/",
     "sum": "3 miles per hour at most. We say that a person walks at about 3 miles per hour."
+   },
+   {
+    "text": "It works at night, when most people are asleep.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
+   },
+   {
+    "text": "If the ground is very hard, it uses a giant hammer. Bang!",
+    "source": "https://www.railwaygazette.com/infrastructure/2013/09/02/high-output-electrification-train-ready-to-roll/"
+   },
+   {
+    "text": "It mixes its own concrete on the train.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
+   },
+   {
+    "text": "It pulls the wires tight while it puts them up.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/groundbreaking-factory-train-to-cut-years-off-great-western-electrification"
    }
   ]
  },
@@ -371,28 +407,12 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
    },
    {
-    "text": "They were made in the city of Münster.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
-   },
-   {
-    "text": "Most of them work in pairs.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
-   },
-   {
-    "text": "25 pairs were ordered first. Seven more pairs came later.",
-    "source": "https://en.wikipedia.org/wiki/Windhoff_CargoSprinter"
-   },
-   {
     "text": "The engines are under the floor.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
    },
    {
     "text": "The two engines have 355 horsepower each.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
-   },
-   {
-    "text": "If both vehicles have engines, the top speed is 75 miles per hour.",
-    "source": "https://en.wikipedia.org/wiki/Windhoff_CargoSprinter"
    },
    {
     "text": "32 of these vehicles clean leaves off the rails in autumn.",
@@ -407,8 +427,24 @@
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
    },
    {
-    "text": "In 2005, two of them pulled trains of timber in Wales.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
+    "text": "In winter it scrapes ice off the third rail.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "Then it sprays a hot liquid that stops new ice on the rail.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "In spring and summer it carries tanks with weed killer.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "In autumn a strong pump puts gel with sand on the rails.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "The sand in the gel helps the wheels to grip.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
    }
   ],
   "fun": [
@@ -425,27 +461,29 @@
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
    },
    {
-    "text": "It once helped a steam railway to clear the weeds.",
-    "source": "https://www.networkrail.co.uk/stories/five-things-you-didnt-know-about-our-fleet/"
-   },
-   {
     "text": "It can carry sticky gel with sand, so that wheels do not slip.",
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "It once helped a steam railway to clear the weeds.",
+    "source": "https://www.networkrail.co.uk/stories/five-things-you-didnt-know-about-our-fleet/"
    },
    {
     "text": "People voted for a funny name for one: Ctrl Alt Deleaf.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_MPV"
    },
    {
-    "text": "It has more power than a big lorry.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_MPV",
-    "sum": "2 engines x 355 horsepower = 710 / 460 = 1.5. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
-    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
-   },
-   {
     "text": "In the picture it is blue and yellow, like a blue tit.",
     "source": "https://commons.wikimedia.org/wiki/File:York_-_Network_Rail_MPV_DR98955-98905.JPG",
     "sum": "Colours from the photo. We say that the small bird is blue and yellow."
+   },
+   {
+    "text": "Strong jets of water wash the leaves off the rails. Whoosh!",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "It stops the weeds, so that drivers can see the signals.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
    }
   ]
  }
