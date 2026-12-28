@@ -155,6 +155,7 @@ def test_a_train_card_says_where_the_train_runs():
     assert scene._where("flying-scotsman", "Flying Scotsman") == "Main line tours"
 
 
-def test_a_train_with_no_known_class_shows_the_likely_classes():
+def test_a_train_with_no_known_class_states_no_class():
     s = show([("ZZZ", "Sevenoaks", "SE", "", [5])])
-    assert s.sentence.endswith("Class 376 or 707") and s.art in ("376", "707")      # 5 coaches
+    assert "Class" not in s.sentence and s.art in ("376", "707")      # 5 coaches
+    assert " - " not in s.sentence and s.sentence.startswith("Next stop: Sevenoaks!")

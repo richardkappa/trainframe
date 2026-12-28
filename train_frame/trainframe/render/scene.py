@@ -215,16 +215,12 @@ def _sentence(d: Departure, is_next: bool, station: str, line: str, train: str) 
     return "\n".join(w for w in words if w)
 
 
-def _likely(d: Departure) -> str:
-    """"Class 376, 465 or 707" when the class of a train is not known. Empty if there are more than three."""
+def _only_class(d: Departure) -> str:
+    """The class of a train when only one class is possible. Empty when the class is not known."""
     if d.train_class == "BUS" or d.operator_code == "TRAM":
         return ""
-    names = [class_name(k) for k in classes.likely(d.operator_code, d.station_crs, d.coaches, d.destination)]
-    if not 0 < len(names) <= 3:
-        return ""
-    if len(names) > 1 and all(n.startswith("Class ") for n in names):
-        names[1:] = [n.removeprefix("Class ") for n in names[1:]]
-    return f"{', '.join(names[:-1])} or {names[-1]}" if len(names) > 1 else names[0]
+    found = classes.likely(d.operator_code, d.station_crs, d.coaches, d.destination)
+    return class_name(found[0]) if len(found) == 1 else ""
 
 
 def _where(folder: str, name: str) -> str:
@@ -415,7 +411,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         line = ""
     if big and not force_art:
         track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
-        sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _likely(big))
+        sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _only_class(big))
 
     by_station: dict[str, Group] = {}
     for crs in order:

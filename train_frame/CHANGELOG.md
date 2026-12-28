@@ -1,5 +1,9 @@
 # Changes
 
+## 0.27.2
+
+- The large train does not state a type when the type is not known.
+
 ## 0.27.1
 
 - Film and TV facts now give the name of the film or show.
