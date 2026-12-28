@@ -1,5 +1,9 @@
 # Changes
 
+## 0.20.1
+
+- The Special trains card is removed from the settings. The built-in list is always in use.
+
 ## 0.20.0
 
 - Pictures for all the panels of esp32-photoframe: 13.3, 10.3, 7.5, 7.3, 4.7 and 4.26 inch; colour, grays, and black and white.

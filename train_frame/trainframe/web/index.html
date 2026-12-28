@@ -82,11 +82,6 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <div id="photo_times"></div><p><button type="button" id="add_photo">Add a photo time</button></p>
 <small>The address is the "Image URL" that the frame has now. If the frame also has an access token for the photo server, write that token here. Then put the two values from "Add a frame" on the frame. If the photo server does not answer, the frame shows the trains. A time can go past midnight.</small></details></section>
 
-<section><h2>Special trains</h2>
-<label class="check" id="specialrow"><input type="checkbox" id="show_special"><span>Show a special train, for example a steam train</span></label>
-<p class="soft" id="specialnote">No box shows a special train now. To see one, go to Picture and set a box to "Special train".</p>
-<div id="specialmore"><label class="check"><input type="checkbox" id="builtin_specials"><span>Use the built-in list<small>Steam trains and other special trains, from public pages of December 2026.</small></span></label>
-<p class="soft">You can add your own trains. Always check the date and the time with the operator.</p><div id="specials"></div><p><button type="button" id="add">Add a special train</button> <button type="button" id="old">Remove old trains</button></p></div></section>
 
 <section><details id="advanced"><summary><h2>Advanced</h2></summary><p class="soft">The usual values are good for most homes.</p>
 <h3>Trains at your stations</h3>
@@ -109,7 +104,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <script>
 const $=id=>document.getElementById(id),base=location.pathname.replace(/\/?$/,"/");
 const NUM=["walk_minutes","interval_minutes","start_hour","end_hour","window_minutes","per_direction","frame_margin","prepare_minutes","special_hold_hours","special_until_hour"],
- TXT=["timetable_places","postcode","list_mode","big_picture","background","layout","fact_set","photo_url"],BOOL=["push_schedule","show_list","show_special","builtin_specials","night_picture","demo"],
+ TXT=["timetable_places","postcode","list_mode","big_picture","background","layout","fact_set","photo_url"],BOOL=["push_schedule","show_list","night_picture","demo"],
  KEYS={ldbws_key:"Rail Data Marketplace key",rtt_token:"Realtime Trains key",photo_token:"Access token of the photo server (if it has one)"},
  KEYBOX={ldbws_key:"ldbws",rtt_token:"rtt",photo_token:"photokey"};
 let S={},C={},stations=[],saved="",changed=false;
@@ -120,9 +115,9 @@ async function api(path,body){const r=await fetch(base+"api/"+path,body===undefi
 function say(id,t,bad){$(id).textContent=t;$(id).className=bad?"bad":"soft"}
 // Hides a control that has no effect now. Its value stays; a hidden number that is not valid goes back to the saved one.
 function show(id,on){const e=$(id);e.hidden=!on;if(!on)e.querySelectorAll("input[type=number]").forEach(i=>{if(!i.checkValidity())i.value=S[i.id]})}
-function relevant(){const n=C.layouts[$("layout").value]||0,special=n?readBoxes().slice(0,n).includes("special"):$("show_special").checked;
+function relevant(){const n=C.layouts[$("layout").value]||0,special=n?readBoxes().slice(0,n).includes("special"):true;
  show("w1",$("list_mode").value=="window");show("w2",$("list_mode").value!="window");
- show("listrow",!n);show("specialrow",!n);show("boxhelp",n);show("kindsmore",n);show("kindshelp",n);show("specialnote",n&&!special);show("specialmore",special);show("hold",special);
+ show("listrow",!n);show("boxhelp",n);show("kindsmore",n);show("kindshelp",n);show("hold",special);
  show("places",!$("ldbws_key").value&&(!S.ldbws_key_set||$("clear_ldbws_key").checked));
  $("bighelp").textContent=$("big_picture").value=="next"?"If the last picture showed the same type of train, this picture shows the next train of a different type.":"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train."}
 // The order of the stations has no effect.
@@ -145,12 +140,6 @@ function photoTime(t={days:"all",from:"09:00",to:"15:00"}){const d=el("div",{cla
  for(const [a,b] of [["all","Every day"],["weekdays","Monday to Friday"],["weekends","Saturday and Sunday"]])opt(days,a,b);days.value=t.days;
  d.append(el("div",{},el("label",{},"Days",days)));for(const [k,l] of [["from","From"],["to","To"]]){const i=el("input",{type:"time",value:t[k]});i.dataset.k=k;d.append(el("div",{},el("label",{},l,i)))}
  d.append(el("div",{},el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()})));$("photo_times").append(d)}
-function special(s={}){const f=(l,k,t,v)=>{const i=el("input",{type:t,value:v||""});i.dataset.k=k;return el("div",{},el("label",{},l,i))};
- const sel=el("select");sel.dataset.k="kind";for(const [v,t] of [["steam","Steam"],["pullman","Pullman"],["other","Other"]])opt(sel,v,t);sel.value=s.kind||"steam";const near=el("select");near.dataset.k="near";for(const [v,t] of [["","Not known"],["true","Yes"],["false","No"]])opt(near,v,t);near.value=s.near==null?"":String(s.near);
- const d=el("details",{className:"special",open:!s.title}),sm=el("summary");
- const head=()=>{const q=k=>d.querySelector(`[data-k=${k}]`).value,w=q("when");sm.textContent=(q("title")||"New special train")+(w?" – "+new Date(w).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"")};
- d.oninput=head;d.append(sm,el("div",{className:"row"},f("Name","title","text",s.title),f("Date and time","when","datetime-local",(s.when||"").slice(0,16)),f("Place","place","text",s.place),el("div",{},el("label",{},"Type",sel)),el("div",{},el("label",{},"Near home",near))),
- el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()}));head();$("specials").append(d)}
 function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$("rules").rows=j.rules.length;
  for(const id of ["interval_minutes","start_hour","end_hour","special_until_hour","background","art"])$(id).replaceChildren();
  C.intervals.forEach(m=>opt($("interval_minutes"),m,m<60?m+" minutes":m/60+(m==60?" hour":" hours")));
@@ -162,17 +151,16 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);$("boxes").replaceChildren();BOOL.forEach(k=>$(k).checked=S[k]);
  if(!stations.length)stations=S.stations.map(c=>({crs:c,name:c}));stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
- $("specials").replaceChildren();S.manual_specials.forEach(special);$("photos").open=!!S.photo_times.length;
+ $("photos").open=!!S.photo_times.length;
  for(const k in KEYS){const set=S[k+"_set"],box=$(KEYBOX[k]);box.replaceChildren(el("label",{htmlFor:k,textContent:KEYS[k]}),el("input",{id:k,type:"password",autocomplete:"new-password",placeholder:set?"It is saved. Type here to replace it.":"Not set"}));
   if(set)box.append(el("label",{className:"check"},el("input",{type:"checkbox",id:"clear_"+k}),"Remove the saved "+(k=="photo_token"?"token":"key")))}
  $("problems").hidden=!j.problems.length;$("problems").textContent=j.problems[0]=="all"?"The saved settings were damaged. The app now uses the usual settings. Set your stations and your keys again, and select Save.":`These saved settings were not valid, and now have their usual values: ${j.problems.join(", ").replaceAll("_"," ")}. The other settings did not change. Check them in Settings, and select Save.`;
  relevant();saved=state();changed=false}
 function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
- o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();
- o.manual_specials=[...$("specials").children].map(d=>{const o=Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value]));o.near=o.near?o.near=="true":null;return o});return o}
-$("stations").onchange=()=>{limit();drawBoxes(readBoxes())};$("layout").onchange=()=>drawBoxes(readBoxes());$("old").onclick=()=>{const now=new Date();[...$("specials").children].forEach(d=>{const w=d.querySelector("[data-k=when]").value;if(w&&new Date(w)<now)d.remove()})};
+ o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes(); return o}
+$("stations").onchange=()=>{limit();drawBoxes(readBoxes())};$("layout").onchange=()=>drawBoxes(readBoxes());
 $("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
-$("add").onclick=()=>special();$("add_photo").onclick=()=>photoTime();
+$("add_photo").onclick=()=>photoTime();
 $("find").onclick=async()=>{S.stations=read().stations;$("find").disabled=true;
  try{const j=await(await api("stations",{postcode:$("postcode").value,walk_minutes:Number($("walk_minutes").value)})).json();
   stations=[...j.stations,...stations.filter(s=>S.stations.includes(s.crs)&&!j.stations.some(x=>x.crs==s.crs))];drawStations();if(!stations.length)$("stations").textContent="There are no stations in this walk. Use a larger number of minutes."}
@@ -187,7 +175,7 @@ let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The a
 $("show").onclick=preview;
 const sync=()=>{if(C.layouts){relevant();dirty()}};
 $("form").addEventListener("input",sync);
-$("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="postcode"&&!e.target.closest("#photos,#specials")){clearTimeout(wait);wait=setTimeout(preview,600)}});
+$("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="postcode"&&!e.target.closest("#photos")){clearTimeout(wait);wait=setTimeout(preview,600)}});
 $("form").addEventListener("click",()=>setTimeout(sync));
 // The browser cannot show an error in a closed part, so open that part.
 $("form").addEventListener("invalid",e=>{for(let d=e.target.closest("details");d;d=d.parentElement.closest("details"))d.open=true},true);
