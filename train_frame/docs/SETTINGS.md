@@ -1,0 +1,35 @@
+# Settings and frame: details
+
+The settings page explains each setting. This page has only the details that are not there.
+
+## Picture
+
+- **Layout.** In the layouts with boxes, the train stays large. A station with many destinations shows only the first ones, and "+2 more" shows how many others there are.
+- **Large train.** "The next train that leaves" shows a different type than the last picture. If all the trains are the same type, it shows the next train. "Each type of train in turn" can show a later train.
+- **Facts.** A nerdy fact is, for example, the top speed of the train. A fun fact compares the train with a thing that you know. The fact changes at each refresh.
+- **Red times** are late. A line through a time means that the train is cancelled. A red bus replaces a train.
+- **The train class** ("Class 378") is an estimate from the operator and the line. It can be incorrect.
+- The page shows only the settings that have an effect in the selected layout. A hidden setting keeps its value.
+
+## Special trains
+
+- Each picture shows a different special train, selected at random.
+- A special train that can pass near your home stays on the picture from 24 hours before its time until it has gone past. If its time is not known, it stays until 20:00. You can change the two values in **Advanced**.
+- The built-in list comes from public pages (`SPECIALS.md`). A train can change or stop. Always check with the operator.
+- The Realtime Trains key is not necessary. To get one, make a free account at [api-portal.rtt.io](https://api-portal.rtt.io) and ask for a token for the new API.
+
+## Photo times
+
+At these times, the picture address of Train Frame gives a picture from your photo server. The frame uses one address for photos and trains. If the photo server has an access token, write it in **When > Show your photos at some times**. The frame itself sends only the token of Train Frame.
+
+## Frame
+
+- **Same times.** "New picture every", "First picture" and "Last picture" must agree with the schedule rules of the frame.
+- **Ready before the frame asks.** The app makes each picture 3 minutes before the refresh. A frame that wakes a maximum of 3 minutes early gets the same picture. You can change this in **Advanced**.
+- **No change, no refresh.** If the frame asks two times for the same picture, the server answers "304" and the frame does not refresh.
+- **Send the picture times to the frame.** This setting is off. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("manage config" in the schedule).
+- **Colours.** The PNG contains only the six exact values that the firmware uses. They are in `trainframe/render/palette.py`.
+
+## Files with keys
+
+The keys are in `/data/settings.json`, and the access token is in `/data/access-token.txt`. A Home Assistant backup contains these files.

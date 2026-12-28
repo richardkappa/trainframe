@@ -1,0 +1,68 @@
+"""Sample data. Uses no network. The times are invented."""
+from __future__ import annotations
+
+from datetime import datetime, timedelta
+
+from ..model import Departure, Settings, SpecialTrain, Station
+from . import geo, tfl
+from .classes import CHATHAM_METRO, WINDRUSH, estimate_class
+from .ldbws import BoardRow
+
+WALKS = {"KGX": 4.0, "STP": 7.0}       # minutes, for the default postcode
+
+NAMES = {"LO": "London Overground", "SN": "Southern", "SE": "Southeastern", "TL": "Thameslink", "GR": "LNER", "TRAM": tfl.NAME}
+
+# (first minute, repeat, operator, destination, CRS, coaches, minutes late or None=cancelled)
+KINGS_CROSS = [(5, 30, "GR", "Edinburgh", "EDB", 9, 0),
+               (9, 30, "GR", "Leeds", "LDS", 9, 6),
+               (18, 30, "GR", "York", "YRK", 9, 0),
+               (27, 60, "GR", "Newcastle", "NCL", 9, None)]
+ST_PANCRAS = [(7, 15, "TL", "Brighton", "BTN", 12, 0),
+              (12, 15, "TL", "Bedford", "BDM", 12, 0),
+              (16, 30, "TL", "Cambridge", "CBG", 8, 3)]
+WINDRUSH_LINE = [(4, 15, "LO", "Highbury & Islington", "HHY", 5, 0),
+                 (13, 15, "LO", "West Croydon", "WCY", 5, 0),
+                 (11, 30, "LO", "Crystal Palace", "CYP", 5, 4)]
+METRO_LINE = [(6, 15, "SE", "London Victoria", "VIC", 8, 0),
+              (9, 15, "SE", "Orpington", "ORP", 8, 2)]
+TRAMS = [(6, 10, "TRAM", "Wimbledon", "", None, 0), (11, 15, "TRAM", "West Croydon", "", None, 0),
+         (14, 20, "TRAM", "New Addington", "", None, 0)]
+OTHER = [(5, 20, "SN", "London Victoria", "VIC", 8, 0), (12, 20, "SN", "Brighton", "BTN", 8, 0)]
+
+
+def pattern(crs: str) -> list[tuple]:
+    if crs in ("KGX", "STP"):
+        return KINGS_CROSS if crs == "KGX" else ST_PANCRAS
+    if tfl.is_tram(crs):
+        return TRAMS
+    return WINDRUSH_LINE if crs in WINDRUSH else METRO_LINE if crs in CHATHAM_METRO else OTHER
+
+
+def stations(settings: Settings) -> list[Station]:
+    index = {**{c: ("Tram stop", 0.0, 0.0) for c in settings.stations if tfl.is_tram(str(c))},
+             **geo.station_index(), **tfl.stops(network=False)}
+    codes = [c for c in dict.fromkeys(str(c).strip().upper() for c in settings.stations) if c in index]
+    codes = codes or ["KGX", "STP"]
+    result = [Station(c, *index[c], WALKS.get(c, 10.0), True) for c in codes]
+    return sorted(result, key=lambda s: s.walk_minutes)
+
+
+def rows(chosen: list[Station], now: datetime, minutes: int) -> list[BoardRow]:
+    start = now.replace(second=0, microsecond=0)
+    result = []
+    for station in chosen:
+        for first, repeat, code, name, crs, coaches, late in pattern(station.crs):
+            for offset in range(first, minutes + 1, repeat):
+                scheduled = start + timedelta(minutes=offset)
+                result.append(BoardRow(Departure(
+                    station.crs, name, scheduled,
+                    None if late is None else scheduled + timedelta(minutes=late),
+                    late is None, code, NAMES[code], coaches,
+                    ("CR4000", "VARIO")[offset % 2] if code == "TRAM"
+                    else estimate_class(code, station.crs, coaches)), crs))
+    return result
+
+
+def special(now: datetime, place: str) -> SpecialTrain:
+    when = (now + timedelta(days=1)).replace(hour=11, minute=5, second=0, microsecond=0)
+    return SpecialTrain("Sample Pullman train", when, place, "pullman", True, "Sample")

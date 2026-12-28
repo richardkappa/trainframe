@@ -1,0 +1,1700 @@
+{
+ "139": {
+  "name": "Class 139 People Mover",
+  "facts": [
+   {
+    "text": "Built by Parry People Movers.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "Two of these trains work at Stourbridge.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "It is 9.6 metres long and 2.4 metres wide.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "Its speed on the line is 20 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "It uses gas (LPG) in an engine from Ford.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "A heavy wheel turns inside it and keeps energy for the next start.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "The wheel turns up to 2,600 times in one minute.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "It has 20 to 25 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "It started work in 2009.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139"
+   },
+   {
+    "text": "The line is only 0.8 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Stourbridge_Town_branch_line"
+   },
+   {
+    "text": "Six trains go each hour.",
+    "source": "https://en.wikipedia.org/wiki/Stourbridge_Town_branch_line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One train has the name of a cat: George the Station Cat.",
+    "source": "https://www.westmidlandsrailway.co.uk/about-us/news-desk/west-midlands-railway-names-stourbridge-shuttle-after-famous-feline"
+   },
+   {
+    "text": "George is a ginger cat. His job at the station is to catch mice.",
+    "source": "https://www.westmidlandsrailway.co.uk/about-us/news-desk/west-midlands-railway-names-stourbridge-shuttle-after-famous-feline"
+   },
+   {
+    "text": "The trip takes about 3 minutes. You can sing two songs!",
+    "source": "https://en.wikipedia.org/wiki/Stourbridge_Town_branch_line",
+    "sum": "The page says about three minutes. We say that a short song takes one and a half minutes."
+   },
+   {
+    "text": "It is shorter than one London bus.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139",
+    "sum": "The train is 9.6 metres long. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "An ostrich can run faster than this train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139",
+    "sum": "The train: 20 miles per hour. An ostrich: 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
+   },
+   {
+    "text": "One big lorry has the same power as about 5 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139",
+    "sum": "460 / 86 horsepower = 5.3. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "About 10 llamas could sit on it, with two seats each.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139",
+    "sum": "20 seats / 2 = 10. We say that one llama needs two seats."
+   },
+   {
+    "text": "It is as old as the book Stick Man.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_139",
+    "sum": "The two trains: built in 2008. The book: 2008.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   }
+  ]
+ },
+ "150": {
+  "name": "Class 150 Sprinter",
+  "facts": [
+   {
+    "text": "Built at York from 1984 to 1987.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "137 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "Each car has its own diesel engine with 286 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "One car is about 20 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "One car weighs 34 to 38 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "The body has the same design as the Mark 3 coach.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "Most trains have 2 cars. The first two trains had 3.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   },
+   {
+    "text": "One kind has a door in the front and the other kind does not.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The first ones are as old as Thomas the Tank Engine on television.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "First trains: 1984. First programme: October 1984.",
+    "compare": "https://en.wikipedia.org/wiki/Thomas_%26_Friends"
+   },
+   {
+    "text": "It is made of the same thing as a building crane: steel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "The body is steel. A tower crane is steel.",
+    "compare": "https://en.wikipedia.org/wiki/Tower_crane"
+   },
+   {
+    "text": "With 2 cars, it has 8 doors, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "Two double doors on each side of a car x 2 sides x 2 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It can go faster than a swift can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "The train: 75 miles per hour. A swift: 69 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_swift"
+   },
+   {
+    "text": "It has enough power to pull 12 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "Two cars of about 36 tonnes = 72 tonnes / 6 = 12.0. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Two cars together have a little more power than one big lorry.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "Two engines of 286 = 572 horsepower / 460 = 1.2. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "A tall giraffe is higher than this train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150",
+    "sum": "The train is 3.77 metres high. A tall giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   }
+  ]
+ },
+ "150-GW": {
+  "facts": [
+   {
+    "text": "It goes to St Ives, Looe, Falmouth and Gunnislake.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)"
+   },
+   {
+    "text": "The line from Liskeard to Looe is about 9 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Looe_Valley_Line"
+   },
+   {
+    "text": "The line from St Erth to St Ives is about 4 miles long.",
+    "source": "https://en.wikipedia.org/wiki/St_Ives_Bay_Line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "From the train to Looe, you can see herons and egrets in the river.",
+    "source": "https://www.visitlooe.co.uk/see-and-do/looe-valley-line-p2970723"
+   },
+   {
+    "text": "It goes through a green valley where many wild animals live.",
+    "source": "https://www.visitlooe.co.uk/see-and-do/looe-valley-line-p2970723"
+   },
+   {
+    "text": "The train to St Ives goes along the cliffs, above the beach.",
+    "source": "https://en.wikipedia.org/wiki/St_Ives_Bay_Line"
+   },
+   {
+    "text": "On the way to Looe, it stops and then goes backwards!",
+    "source": "https://en.wikipedia.org/wiki/Looe_Valley_Line"
+   },
+   {
+    "text": "In the picture, it is dark green, like a crocodile.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)",
+    "sum": "The page says dark green. We say that a crocodile is dark green."
+   }
+  ]
+ },
+ "150-LM": {
+  "facts": [
+   {
+    "text": "It goes from Bletchley to Bedford on the Marston Vale line.",
+    "source": "https://en.wikipedia.org/wiki/Marston_Vale_line"
+   },
+   {
+    "text": "The Marston Vale line opened in 1846.",
+    "source": "https://en.wikipedia.org/wiki/Marston_Vale_line"
+   },
+   {
+    "text": "Three of these trains came to this line. They started on 20 November 2023.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_150"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One train has a windy name: Brickfield Breeze. Whoosh!",
+    "source": "https://www.londonnorthwesternrailway.co.uk/about-us/news-desk/london-northwestern-railway-honours-bedfords-historical-roots-train-naming"
+   },
+   {
+    "text": "One train is called Bletchley Codebreakers. They read secret messages.",
+    "source": "https://www.londonnorthwesternrailway.co.uk/about-us/news-desk/london-northwestern-railway-names-train-in-honour-bletchley-park-ww2-heroes"
+   },
+   {
+    "text": "Near the line, birds called sand martins have their own wall for nests.",
+    "source": "https://www.londonnorthwesternrailway.co.uk/destinations/travel-inspiration/12-best-things-do-in-marston-vale"
+   },
+   {
+    "text": "It is green, like a frog.",
+    "source": "https://railsofsheffield.com/products/bachmann-32-943sd-class-150-1-2-car-dmu-150139-london-northwestern-railway",
+    "sum": "The shop says green and grey. We say that a frog is green."
+   }
+  ]
+ },
+ "150-AW": {
+  "facts": [
+   {
+    "text": "In autumn 2026, it did the short trip to Cardiff Bay.",
+    "source": "https://www.railjournal.com/fleet/software-problem-halts-south-wales-metro-tram-train-fleet/"
+   },
+   {
+    "text": "Transport for Wales has it on lines near Cardiff and in West Wales.",
+    "source": "https://en.wikipedia.org/wiki/Transport_for_Wales_Rail"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is red and white, like strawberries and cream.",
+    "source": "https://www.bachmann.co.uk/product/class-150-2-2-car-dmu-150213-transport-for-wales/32-945db",
+    "sum": "The page says white, red and grey. We say that strawberries are red and cream is white."
+   },
+   {
+    "text": "It goes to Cardiff Bay, near the sea.",
+    "source": "https://www.railjournal.com/fleet/software-problem-halts-south-wales-metro-tram-train-fleet/"
+   }
+  ]
+ },
+ "153": {
+  "name": "Class 153 Super Sprinter",
+  "facts": [
+   {
+    "text": "Each one was half of a longer train, the Class 155.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "The Class 155 trains were built at Workington in 1987 and 1988.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "They were cut into single cars at Kilmarnock in 1991 and 1992.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "70 of these cars were made.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "It is 23.2 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "It weighs 41.2 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "It has one diesel engine with 285 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "One cab is smaller than the other cab.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   }
+  ],
+  "fun": [
+   {
+    "text": "This train is only one car. It has a driver’s cab at each end.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "Long ago it had a twin. A longer train was cut into two!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "It has enough power to pull 7 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "One car = 41.2 tonnes / 6 = 6.9. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "One big lorry has more power than this train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "The train: 285 horsepower. A big lorry: about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It is as long as about 2 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "23.2 metres / 11.23 = 2.1. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It has 4 doors for the people, the same as the legs of a dog.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "Two doors on each side x 2 sides = 4. We say that a dog has 4 legs."
+   },
+   {
+    "text": "It is about as old as Pingu.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "Made in 1991 and 1992. First programme: March 1990.",
+    "compare": "https://en.wikipedia.org/wiki/Pingu"
+   },
+   {
+    "text": "It is made of the same thing as a building crane: steel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "The body is steel. A tower crane is steel.",
+    "compare": "https://en.wikipedia.org/wiki/Tower_crane"
+   },
+   {
+    "text": "It can go faster than a swift can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
+    "sum": "The train: 75 miles per hour. A swift: 69 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_swift"
+   }
+  ]
+ },
+ "153-AW": {
+  "facts": [
+   {
+    "text": "It goes along the Heart of Wales line, about 90 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Heart_of_Wales_line"
+   },
+   {
+    "text": "The Heart of Wales line has 29 stations.",
+    "source": "https://en.wikipedia.org/wiki/Heart_of_Wales_line"
+   },
+   {
+    "text": "Transport for Wales made 26 of these trains like new by July 2022.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   }
+  ],
+  "fun": [
+   {
+    "text": "From this train, you can see big birds called red kites.",
+    "source": "https://www.heart-of-wales.co.uk/"
+   },
+   {
+    "text": "It goes over a bridge that has little castle towers.",
+    "source": "https://en.wikipedia.org/wiki/Heart_of_Wales_line"
+   },
+   {
+    "text": "It goes over a tall bridge with 18 arches. Can you count them?",
+    "source": "https://en.wikipedia.org/wiki/Cynghordy_Viaduct"
+   },
+   {
+    "text": "The bridge with 18 arches is as high as about 7 giraffes.",
+    "source": "https://en.wikipedia.org/wiki/Cynghordy_Viaduct",
+    "sum": "33 metres / 5 = 6.6. A tall giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   }
+  ]
+ },
+ "158": {
+  "name": "Class 158 Express Sprinter",
+  "facts": [
+   {
+    "text": "Built at Derby from 1989 to 1992.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "About 180 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "Top speed: 90 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "Passengers used it for the first time on 17 September 1990.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "One car is 22.57 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "One car weighs 38.5 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "Most trains have 2 cars. Some have 3.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "Each car has its own diesel engine.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   },
+   {
+    "text": "Six trains for Thailand had the same design.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The first ones are as old as Wallace and Gromit.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "First trains: 1989. Their first film: November 1989.",
+    "compare": "https://en.wikipedia.org/wiki/Wallace_%26_Gromit"
+   },
+   {
+    "text": "It has enough power to pull 13 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "Two cars of 38.5 tonnes = 77 tonnes / 6 = 12.8. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "The body is aluminium. Most drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   },
+   {
+    "text": "With 2 cars, it has 8 doors, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "Two double doors on each side of a car x 2 sides x 2 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "With 2 cars, it is as long as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "2 x 22.57 = 45.14 metres / 11.23 = 4.0. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "Two cars together have more power than one big lorry.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
+    "sum": "Two engines of 350 or more = 700 horsepower / 460 = 1.5. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "Trains almost the same as this one went to Thailand, a very hot place.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   }
+  ]
+ },
+ "158-EM": {
+  "facts": [
+   {
+    "text": "It goes from Liverpool to Norwich, through Sheffield and Nottingham.",
+    "source": "https://news.eastmidlandsrailway.co.uk/news/158-refurb"
+   },
+   {
+    "text": "East Midlands Railway has 26 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/East_Midlands_Railway"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes through a forest where roe deer, rabbits and hares live.",
+    "source": "https://en.wikipedia.org/wiki/Thetford_Forest",
+    "sum": "The line goes through Thetford Forest: see the page of the Breckland line. We say that animals of the forest live near the line."
+   },
+   {
+    "text": "One train has a castle in its name: Lincoln Castle Explorer.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158"
+   }
+  ]
+ },
+ "158-GW": {
+  "facts": [
+   {
+    "text": "It goes on the Tarka Line, from Exeter to Barnstaple.",
+    "source": "https://en.wikipedia.org/wiki/Tarka_Line"
+   },
+   {
+    "text": "The Tarka Line is 39 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Tarka_Line"
+   },
+   {
+    "text": "Great Western Railway has 18 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes on the Tarka Line. Tarka is an otter in a book.",
+    "source": "https://en.wikipedia.org/wiki/Tarka_Line"
+   },
+   {
+    "text": "It is dark green, like a Christmas tree.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)",
+    "sum": "The page says dark green. We say that a Christmas tree is dark green."
+   }
+  ]
+ },
+ "158-AW": {
+  "facts": [
+   {
+    "text": "It goes from Shrewsbury to Aberystwyth on the Cambrian Line.",
+    "source": "https://en.wikipedia.org/wiki/Cambrian_Line"
+   },
+   {
+    "text": "Shrewsbury to Aberystwyth is about 81 miles.",
+    "source": "https://en.wikipedia.org/wiki/Cambrian_Line"
+   },
+   {
+    "text": "Transport for Wales has 24 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/Transport_for_Wales_Rail"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes near the nests of ospreys, big birds that catch fish.",
+    "source": "https://www.visitwales.com/destinations/north-wales/explore-cambrian-coast-railway-line"
+   },
+   {
+    "text": "It goes to Aberystwyth, where many starlings dance in the sky.",
+    "source": "https://tfw.wales/places/things-to-do-in/welsh-wildlife-and-animals"
+   }
+  ]
+ },
+ "172": {
+  "name": "Class 172 Turbostar",
+  "facts": [
+   {
+    "text": "Built at Derby in 2010 and 2011.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "39 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Trains with a front door have 2 or 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "27 of these trains have a door in the front.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "An end car is 23.62 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Each car has a diesel engine with 480 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It has 6 gears.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "A three-car train has 192 fixed seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One train has the name of Roger, who drove trains for a very long time.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "With 2 cars, it has the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "Two engines of 480 = 960 horsepower / 460 = 2.1. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It has enough power to pull 14 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "41.87 + 42.49 = 84.4 tonnes / 6 = 14.1. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "You can walk from one train to the next through a door in the front.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "With 2 cars, it has 8 doors, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "Two double doors on each side of a car x 2 sides x 2 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "Its body is made of the same metal as kitchen foil.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "The body is aluminium. Kitchen foil is aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "The first ones are as old as the book Zog.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "First trains: 2010. The book: 2010.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "With 2 cars, it is as long as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "2 x 23.62 = 47.24 metres / 11.23 = 4.2. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   }
+  ]
+ },
+ "172/0": {
+  "name": "Class 172/0 Turbostar",
+  "facts": [
+   {
+    "text": "Built at Derby in 2010.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "8 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Each train has 2 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It has 124 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It started work in July 2010.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Its first work was in London, from Gospel Oak to Barking.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Now it works for West Midlands Trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "Each car has a diesel engine with 480 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It weighs about 84 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   }
+  ],
+  "fun": [
+   {
+    "text": "This train moved house! First it worked in London.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It has no door in the front, so the front is smooth.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   },
+   {
+    "text": "It has the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "Two engines of 480 = 960 horsepower / 460 = 2.1. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It has enough power to pull 14 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "41.85 + 42.4 = 84.25 tonnes / 6 = 14.0. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It has 8 doors, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "Two double doors on each side of a car x 2 sides x 2 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It is as old as the book Zog.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "The trains: 2010. The book: 2010.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172",
+    "sum": "The body is aluminium. Most drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   }
+  ]
+ },
+ "172-LM": {
+  "facts": [
+   {
+    "text": "It works on the Snow Hill lines through Birmingham.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_172"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its doors are orange, like a carrot.",
+    "source": "https://www.railwaymagazine.co.uk/6595/coming-up-in-the-september-2018-issue-of-the-rm-more-west-midlands-multiple-units-receive-a-fresh-new-look/",
+    "sum": "The magazine says gold, and other people say orange. We say that a carrot is orange."
+   }
+  ]
+ },
+ "172/0-LM": {
+  "fun": [
+   {
+    "text": "Its doors are orange, like a carrot.",
+    "source": "https://www.railwaymagazine.co.uk/6595/coming-up-in-the-september-2018-issue-of-the-rm-more-west-midlands-multiple-units-receive-a-fresh-new-look/",
+    "sum": "The magazine says gold, and other people say orange. We say that a carrot is orange."
+   }
+  ]
+ },
+ "175": {
+  "name": "Class 175 Coradia",
+  "facts": [
+   {
+    "text": "Built at Washwood Heath in Birmingham from 1999 to 2001.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "27 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "Passengers used it for the first time on 20 June 2000.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "Trains have 2 or 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "A two-car train has 136 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "An end car is 23.71 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "Each car has its own diesel engine with 450 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "It worked in Wales for many years.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   }
+  ],
+  "fun": [
+   {
+    "text": "With 2 cars, it has the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "Two engines of 450 = 900 horsepower / 460 = 2.0. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It has enough power to pull 19 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "56.5 + 57.5 = 114 tonnes / 6 = 19.0. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is made of the same thing as a building crane: steel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "The body is steel. A tower crane is steel.",
+    "compare": "https://en.wikipedia.org/wiki/Tower_crane"
+   },
+   {
+    "text": "The first ones are as old as Bob the Builder on television.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "First trains: 1999. First programme: April 1999.",
+    "compare": "https://en.wikipedia.org/wiki/Bob_the_Builder"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "With 2 cars, it is as long as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
+    "sum": "2 x 23.71 = 47.42 metres / 11.23 = 4.2. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "One of these trains had the name Bruce, and one had the name Mum.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   }
+  ]
+ },
+ "175-GW": {
+  "facts": [
+   {
+    "text": "Its first trip for Great Western Railway was on 15 December 2025.",
+    "source": "https://www.railvolution.net/news/first-gwr-s-recommissioned-class-175-dmu-entered-passenger-service"
+   },
+   {
+    "text": "That first trip went from Plymouth to Penzance.",
+    "source": "https://www.railvolution.net/news/first-gwr-s-recommissioned-class-175-dmu-entered-passenger-service"
+   },
+   {
+    "text": "Great Western Railway rents 26 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes over a river on a bridge as high as about 6 giraffes.",
+    "source": "https://en.wikipedia.org/wiki/Royal_Albert_Bridge",
+    "sum": "The bridge is about 30 metres above the water / 5 = 6. A tall giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   {
+    "text": "It is dark green, like a cucumber.",
+    "source": "https://en.wikipedia.org/wiki/Great_Western_Railway_(train_operating_company)",
+    "sum": "The page says dark green. We say that a cucumber is dark green."
+   }
+  ]
+ },
+ "196": {
+  "name": "Class 196 Civity",
+  "facts": [
+   {
+    "text": "The last work on the trains was at Newport in Wales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "26 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "12 trains have 2 cars and 14 trains have 4 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "A four-car train has 311 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "It started work on 17 October 2022.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "Its first line was from Birmingham to Shrewsbury.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "Each car has a diesel engine with 520 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "It took the place of the Class 170.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One train has the name of Charles Darwin, who studied animals.",
+    "source": "https://www.westmidlandsrailway.co.uk/about-us/news-desk/west-midlands-railway-unveils-brand-new-train-fleet"
+   },
+   {
+    "text": "With 4 cars, it has more power than 4 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196",
+    "sum": "2090 horsepower / 460 = 4.5. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "You can walk from one train to the next through a door in the front.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196"
+   },
+   {
+    "text": "With 4 cars, it has 8 doors on each side, like spider legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196",
+    "sum": "Two double doors on each side of a car x 4 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196",
+    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "The first ones are as old as the book The Smeds and the Smoos.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196",
+    "sum": "First trains: 2019. The book: 2019.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "There is a place on the train for 3 bikes.",
+    "source": "https://busandtrainuser.com/2022/11/15/new-trains-for-west-midlands/"
+   },
+   {
+    "text": "Its front is as orange as a pumpkin.",
+    "source": "https://busandtrainuser.com/2022/11/15/new-trains-for-west-midlands/",
+    "sum": "The writer says bright orange and purple. We say that a pumpkin is orange."
+   }
+  ]
+ },
+ "197": {
+  "name": "Class 197 Civity",
+  "facts": [
+   {
+    "text": "Built at Newport in Wales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "The body shells came from Spain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "77 of these trains were ordered.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "51 trains have 2 cars and 26 trains have 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "A two-car train is 48 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "It started work on 14 November 2022.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "Each car has a diesel engine with 503 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "A two-car train has 116 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "It goes through a railway tunnel more than 2 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Conwy_Valley_line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Children chose names for these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "One train has the name of a red dragon.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "One train has the name of a bird: Philadelphia Robin.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "One train has big pictures of Welsh dragons on its sides.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197"
+   },
+   {
+    "text": "Some go along the sea where dolphins live.",
+    "source": "https://www.visitwales.com/destinations/north-wales/explore-cambrian-coast-railway-line"
+   },
+   {
+    "text": "From the train by the sea, you can see two castles.",
+    "source": "https://www.visitwales.com/destinations/north-wales/explore-cambrian-coast-railway-line"
+   },
+   {
+    "text": "With 2 cars, it has the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
+    "sum": "1010 horsepower / 460 = 2.2. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "With 2 cars, it is as long as about 2 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
+    "sum": "48.05 metres / 25 = 1.9. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "With 2 cars, it has 8 doors, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
+    "sum": "Two double doors on each side of a car x 2 sides x 2 cars = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
+    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   }
+  ]
+ },
+ "230": {
+  "name": "Class 230 D-Train",
+  "facts": [
+   {
+    "text": "It is made from old trains of the London Underground.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "The Underground trains were built from 1978 to 1981.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_D78_Stock"
+   },
+   {
+    "text": "A company with the name Vivarail rebuilt them.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "Its top speed is 60 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "It has 2 or 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "An end car is 18.65 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "The first trip with passengers in Wales was on 3 April 2023.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "In 2025, one went 200.5 miles on one battery charge: a record.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "On the Underground, the first trip was on 28 January 1980.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_D78_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Long ago, this train worked under the streets of London.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "It got a second life. Old trains were made new again!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "Its body is about as old as Postman Pat.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230",
+    "sum": "The Underground trains: 1980. First programme: September 1981.",
+    "compare": "https://en.wikipedia.org/wiki/Postman_Pat"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230",
+    "sum": "The body is aluminium. Most drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   },
+   {
+    "text": "It can go faster than a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230",
+    "sum": "The train: 60 miles per hour. A puffin: 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "With 3 cars, it is as long as about 5 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230",
+    "sum": "2 x 18.652 + 18.399 = 55.7 metres / 11.23 = 5.0. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   }
+  ]
+ },
+ "230-AW": {
+  "facts": [
+   {
+    "text": "It goes from Wrexham to Bidston, on a line 27 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Borderlands_line"
+   },
+   {
+    "text": "Transport for Wales has 5 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/Transport_for_Wales_Rail"
+   },
+   {
+    "text": "It uses diesel engines and batteries.",
+    "source": "https://news.tfw.wales/news/uks-first-hybrid-train-enters-service-on-borderlands-line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its engines have the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230",
+    "sum": "789 horsepower / 460 = 1.7. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It has batteries, like a toy train.",
+    "source": "https://news.tfw.wales/news/uks-first-hybrid-train-enters-service-on-borderlands-line"
+   }
+  ]
+ },
+ "230-GW": {
+  "facts": [
+   {
+    "text": "It goes from West Ealing to Greenford.",
+    "source": "https://en.wikipedia.org/wiki/Greenford_branch_line"
+   },
+   {
+    "text": "The line is 2.5 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Greenford_branch_line"
+   },
+   {
+    "text": "It first carried passengers on 31 January 2026.",
+    "source": "https://en.wikipedia.org/wiki/Greenford_branch_line"
+   },
+   {
+    "text": "A test showed that it can charge in 3 and a half minutes.",
+    "source": "https://en.wikipedia.org/wiki/Greenford_branch_line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has no diesel engine. It uses only batteries, like a toy train.",
+    "source": "https://www.railadvent.co.uk/2026/01/great-western-railway-to-introduce-record-breaking-battery-train-into-passenger-service.html"
+   },
+   {
+    "text": "It has a world record for its long trip on one battery charge.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_230"
+   },
+   {
+    "text": "It can charge in about the time that you brush your teeth two times.",
+    "source": "https://en.wikipedia.org/wiki/Greenford_branch_line",
+    "sum": "A charge takes 3 and a half minutes. We say that you brush your teeth for 2 minutes."
+   }
+  ]
+ },
+ "231": {
+  "name": "Class 231 FLIRT",
+  "facts": [
+   {
+    "text": "The bodies were made in Hungary. The trains were completed in Switzerland.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "11 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It started work on 18 January 2023.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "The train is 80.7 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It weighs 154.3 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "Top speed: 90 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It has 4 diesel engines in a small car in the middle.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It has 170 fixed seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It goes from Rhymney to Barry Island.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One train has the name of a pony: Sultan. A boy aged 12 chose it.",
+    "source": "https://www.caerphilly.gov.uk/news/news-bulletin/april-2023/train-naming-competition-winner-pays-special-visit"
+   },
+   {
+    "text": "One train has the name of a TV show: Gavin and Stacey.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It takes people to the seaside at Barry Island.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   },
+   {
+    "text": "It has the same power as about 4 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
+    "sum": "2000 horsepower / 460 = 4.3. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It is as long as about 3 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
+    "sum": "80.7 metres / 25 = 3.2. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It has 6 doors on each side, the same as a ladybird has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
+    "sum": "The page says six doors on each side. A ladybird is an insect: 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "Its body is made of the same metal as kitchen foil.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
+    "sum": "The body is aluminium. Kitchen foil is aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
+    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "Its engines are in a tiny car of their own, in the middle.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231"
+   }
+  ]
+ },
+ "756": {
+  "name": "Class 756 FLIRT",
+  "facts": [
+   {
+    "text": "Built at Bussnang in Switzerland from 2021 to 2023.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "24 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "7 trains have 3 cars and 17 trains have 4 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "A four-car train is 80.7 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "It can use overhead wires, batteries or a diesel engine.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "It started work in November 2024.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "A four-car train has 158 fixed seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "It goes from Cardiff to Merthyr Tydfil, Aberdare and Treherbert.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can use wires, batteries or an engine. That is 3 ways to go!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "One train has the name of a castle: Castell Coch. It means red castle.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756"
+   },
+   {
+    "text": "On electric wires, it has the same power as about 8 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "3500 horsepower / 460 = 7.6. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "With 4 cars, it is as long as about 3 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "80.7 metres / 25 = 3.2. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "With 4 cars, it has 7 doors on each side, like the days in a week.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "The page says 7 doors on each side. We say that a week has 7 days."
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "The body is aluminium. Most drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   },
+   {
+    "text": "It started work in the year of the book Jonty Gentoo, a penguin.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "The trains: November 2024. The book: 2024.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It can go faster than a swift can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_756",
+    "sum": "The train: 75 miles per hour. A swift: 69 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_swift"
+   }
+  ]
+ },
+ "398": {
+  "name": "Class 398 Citylink",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "36 of these tram-trains were ordered.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "It has 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "It is 40 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "It has 126 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "Its first trip with passengers was on 23 June 2026.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "It gets power from wires at 25,000 volts, or from batteries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "Its top speed as a train is 60 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "As a tram, its top speed is 45 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "Its home is the depot at Taff’s Well.",
+    "source": "https://www.britishtramsonline.co.uk/fleets/southwales.html"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is a train and a tram at the same time!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398"
+   },
+   {
+    "text": "King Charles drove one of them.",
+    "source": "https://nation.cymru/news/first-new-metro-tram-trains-enters-passenger-services/"
+   },
+   {
+    "text": "It has the same power as about 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "805 horsepower / 460 = 1.8. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It is as long as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "40.07 metres / 11.23 = 3.6. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It has 3 doors on each side: one for each of the Three Bears!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "One door on each side of a car x 3 cars = 3. We say that there are Three Bears in the story."
+   },
+   {
+    "text": "It can go faster than a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "The train: 60 miles per hour. A puffin: 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It is red, white and black, like a woodpecker.",
+    "source": "https://www.britishtramsonline.co.uk/fleets/southwales.html",
+    "sum": "The page says white, red and black. We say that a great spotted woodpecker is black, white and red."
+   },
+   {
+    "text": "It started work in the year of a new Shaun the Sheep film.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "The trains: June 2026. The film The Beast of Mossy Bottom: September 2026.",
+    "compare": "https://en.wikipedia.org/wiki/Wallace_%26_Gromit"
+   },
+   {
+    "text": "It is made of the same thing as a shiny spoon: stainless steel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_398",
+    "sum": "The page says stainless steel. We say that a spoon is stainless steel."
+   }
+  ]
+ },
+ "67": {
+  "name": "Class 67",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain, in 1999 and 2000.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "30 of these locomotives were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "Top speed: 125 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "In a test in Spain, one went at 143 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "It is 19.71 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "It weighs about 90 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "Its diesel engine has 3,200 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "It can carry 5,400 litres of fuel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "Its first job was to pull mail trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Some of these engines pull the King’s own train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "It has the same power as about 7 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "3200 horsepower / 460 = 7.0. A big lorry has about 460 horsepower (450 to 500 is usual).",
+    "compare": "https://www.transportengineer.org.uk/article-images/251031/Downsizing.pdf"
+   },
+   {
+    "text": "It has enough power to pull 15 elephants: its own weight.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "One engine = 90 tonnes / 6 = 15.0. The engines move at least the weight of the train itself. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It can go about two times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "The train: 125 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It has 8 wheels, the same as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "Two bogies (Bo-Bo) x 2 axles x 2 wheels = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It is as old as the Gruffalo.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "The first engine came in October 1999. The book: 1999.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It is shorter than two London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "The engine is 19.71 metres long. Two New Routemaster buses are 22.46 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "Its first job was to carry letters, like a very fast postman.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   }
+  ]
+ },
+ "67-AW": {
+  "facts": [
+   {
+    "text": "It pulls trains from Holyhead to Cardiff.",
+    "source": "https://en.wikipedia.org/wiki/Premier_Service"
+   },
+   {
+    "text": "The trip from Holyhead to Cardiff takes about 4 hours 30 minutes.",
+    "source": "https://en.wikipedia.org/wiki/Premier_Service"
+   },
+   {
+    "text": "Its Mark 4 coaches worked on the line to Scotland before.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Mark_4"
+   }
+  ],
+  "fun": [
+   {
+    "text": "You can eat a real meal on its train.",
+    "source": "https://tfw.wales/on-board/board-catering"
+   },
+   {
+    "text": "Some of these engines are black and red, like a ladybird.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67",
+    "sum": "The page says black and red for some engines. We say that a ladybird is red and black."
+   }
+  ]
+ },
+ "730": {
+  "name": "Class 730 Aventra",
+  "facts": [
+   {
+    "text": "Built at Derby from 2020 to 2024.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "84 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "48 trains have 3 cars and 36 trains have 5 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "A three-car train has 201 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "One car is about 24 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "It gets electric power from wires at 25,000 volts.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "The first trip with passengers was on 13 November 2023.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "The longer trains can go at 110 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   },
+   {
+    "text": "A three-car train has room for 546 people.",
+    "source": "https://www.westmidlandsrailway.co.uk/about-us/news-desk/new-era-rail-travel-begin-west-midlands-railway-unveils-electric-train-fleet"
+   }
+  ],
+  "fun": [
+   {
+    "text": "With 3 cars, it is as long as about 3 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730",
+    "sum": "3 x 24 = 72 metres / 25 = 2.9. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "With 3 cars, it has 6 doors on each side, like the legs of a ladybird.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730",
+    "sum": "Two double doors on each side of a car x 3 cars = 6. A ladybird is an insect: 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730",
+    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "The floor is warm in winter, like a cosy bed.",
+    "source": "https://www.westmidlandsrailway.co.uk/about-us/news-desk/new-era-rail-travel-begin-west-midlands-railway-unveils-electric-train-fleet"
+   },
+   {
+    "text": "With 3 cars, it is as long as about 6 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730",
+    "sum": "3 x 24 = 72 metres / 11.23 = 6.4. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "The trains get the names of famous places near Birmingham.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730"
+   }
+  ]
+ },
+ "730-LM": {
+  "facts": [
+   {
+    "text": "It goes from Lichfield through Birmingham to Redditch and Bromsgrove.",
+    "source": "https://en.wikipedia.org/wiki/Cross-City_Line"
+   },
+   {
+    "text": "The Cross-City Line is 32 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Cross-City_Line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It stops next to a big chocolate factory!",
+    "source": "https://en.wikipedia.org/wiki/Bournville_railway_station"
+   },
+   {
+    "text": "It stops at a station that is partly purple, like a chocolate wrapper.",
+    "source": "https://en.wikipedia.org/wiki/Bournville_railway_station"
+   },
+   {
+    "text": "Its doors are orange, like a carrot.",
+    "source": "https://busandtrainuser.com/2023/11/21/class-730s-start-running-for-lnwr/",
+    "sum": "The writer says that the train is orange and purple. The doors are orange. We say that a carrot is orange."
+   }
+  ]
+ },
+ "170-EM": {
+  "facts": [
+   {
+    "text": "It goes to Skegness, Matlock, Lincoln, Crewe and Cleethorpes.",
+    "source": "https://news.eastmidlandsrailway.co.uk/news/big-regional-refurb-emr-welcomes-first-revamped-class-170-train-into-service"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes to the seaside at Skegness.",
+    "source": "https://news.eastmidlandsrailway.co.uk/news/big-regional-refurb-emr-welcomes-first-revamped-class-170-train-into-service"
+   },
+   {
+    "text": "It goes past Attenborough, where kingfishers and otters live.",
+    "source": "https://www.nottinghamshirewildlife.org/attenborough"
+   }
+  ]
+ }
+}

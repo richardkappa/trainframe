@@ -1,0 +1,21 @@
+{
+ "class43-scotrail": {"front": [52, 1798], "car": [1798, 3024], "half": true, "top": -8},
+ "class150-northern": {"front": [6, 1997], "back": true, "top": 1},
+ "class155-northern": {"front": [6, 2343], "back": true, "top": 1},
+ "class158-northern": {"front": [6, 2301], "back": true, "top": -6},
+ "class170-northern": {"front": [6, 2444], "back": true, "top": -9},
+ "class323-northern": {"front": [6, 2304], "back": true, "top": -10},
+ "class331-northern": {"front": [6, 2421], "back": true, "top": -12},
+ "class333-northern": {"front": [6, 2397], "back": true, "top": -10},
+ "class769-northern": {"front": [6, 2001], "back": true, "top": -10},
+ "class777-merseyrail": {"front": [6, 1763], "back": true, "top": -8},
+ "class153-scotrail": {"front": [6, 2360], "top": 1},
+ "class156-scotrail": {"front": [6, 2306], "back": true, "top": 1},
+ "class158-scotrail": {"front": [6, 2301], "back": true, "top": -6},
+ "class170-scotrail": {"front": [6, 2444], "back": true, "top": -9},
+ "class318-scotrail": {"front": [6, 2001], "back": true, "top": -10},
+ "class320-scotrail": {"front": [6, 2001], "back": true, "top": -10},
+ "class334-scotrail": {"front": [6, 2124], "back": true, "top": -10},
+ "class380-scotrail": {"front": [6, 2401], "back": true, "top": -10},
+ "class385-scotrail": {"front": [6, 2387], "back": true, "top": -10}
+}

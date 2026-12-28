@@ -1,0 +1,613 @@
+{
+ "talyllyn-no1": {"name": "Talyllyn, No. 1",
+  "facts": [
+   {"text": "Built in Whitehaven, England, in 1864.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "It came to the railway in September 1864.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "It is one of the oldest engines that still work.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "It weighs 12 tons.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "At first it had four wheels. The small back wheels came in 1867.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "The big wheels are 71 centimetres high.", "source": "https://www.talyllyn.co.uk/about/rolling-stock/locos/talyllyn/"},
+   {"text": "It came back into service in May 2024.", "source": "https://www.talyllyn.co.uk/about/rolling-stock/locos/talyllyn/"},
+   {"text": "The railway is 7 miles long, on the coast of Wales.", "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"},
+   {"text": "In 1951 this was the first railway in the world that volunteers saved.", "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"},
+   {"text": "The rails are 69 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"}
+  ],
+  "fun": [
+   {"text": "It gave the idea for Skarloey in the books about Thomas.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)"},
+   {"text": "It is as blue as a blue tit's hat.", "source": "https://www.talyllyn.co.uk/about/rolling-stock/locos/talyllyn/", "sum": "In the picture: a blue engine. We say that a blue tit has a blue hat."},
+   {"text": "It weighs as much as 2 elephants.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)", "sum": "12.2 tonnes / 6 = 2.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)", "sum": "Built in 1864. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Talyllyn_(locomotive)", "sum": "Type 0-4-2: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "Near its railway there is a waterfall. It is called Dolgoch Falls.", "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"}
+  ]
+ },
+ "ffestiniog-fairlie": {"name": "David Lloyd George",
+  "facts": [
+   {"text": "Built at the railway's own works, Boston Lodge.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "It first worked in July 1992.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "It is the strongest steam engine that worked on this railway.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "It is 9.6 metres long.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "Its wheels are 81 centimetres high.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "At first it burned oil. Now it burns coal.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "It can pull 12 carriages.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
+   {"text": "This type of engine is a double Fairlie.", "source": "https://en.wikipedia.org/wiki/Fairlie_locomotive"},
+   {"text": "The railway opened in 1836.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"},
+   {"text": "The line goes 13 miles from the sea to the mountains.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"}
+  ],
+  "fun": [
+   {"text": "Is it going or coming? The two ends look the same.", "source": "https://www.festipedia.org.uk/wiki/Double_Fairlie"},
+   {"text": "It has two chimneys. Can you find them?", "source": "https://en.wikipedia.org/wiki/Fairlie_locomotive", "sum": "In the picture: two chimneys. The boiler has a smokebox at each end. We say that each one has a chimney."},
+   {"text": "The driver stands on one side, and the fireman on the other side.", "source": "https://en.wikipedia.org/wiki/Fairlie_locomotive"},
+   {"text": "It has the same number of wheels as an octopus has arms.", "source": "https://www.festipedia.org.uk/wiki/Double_Fairlie", "sum": "Type 0-4-4-0: 8 wheels. An octopus has 8 arms.", "compare": "https://en.wikipedia.org/wiki/Octopus"},
+   {"text": "It is as red as a strawberry.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George", "sum": "In the picture: a red engine. We say that a strawberry is red."},
+   {"text": "It is as old as the book The Rainbow Fish.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George", "sum": "First work: 1992. First book: 1992.", "compare": "https://en.wikipedia.org/wiki/The_Rainbow_Fish"},
+   {"text": "Long ago, horses pulled wagons up the hill, and then rode down again.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"}
+  ]
+ },
+ "welsh-highland-garratt": {"name": "Garratt No. 143",
+  "facts": [
+   {"text": "Built in Manchester, England, in 1958.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "It is almost 15 metres long.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "It weighs about 60 tonnes.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "34 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "This type worked in South Africa.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "The driving wheels are 84 centimetres high.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "The first ones were built in Belgium in 1937.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "The railway is 25 miles long, from Caernarfon to Porthmadog.", "source": "https://en.wikipedia.org/wiki/List_of_British_heritage_and_private_railways"},
+   {"text": "It got a new boiler and came back at the end of 2022.", "source": "https://en.wikipedia.org/wiki/List_of_Welsh_Highland_Railway_rolling_stock"}
+  ],
+  "fun": [
+   {"text": "Engines like this one came all the way from Africa.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2"},
+   {"text": "It is really two engines with one boiler in the middle.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "Type 2-6-2+2-6-2: two sets of wheels. We say that each set is one engine."},
+   {"text": "It has 20 wheels. That is one for each finger and each toe.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "2 + 6 + 2 + 2 + 6 + 2 = 20. We say that a child has 10 fingers and 10 toes."},
+   {"text": "It weighs as much as about 10 elephants.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "60.05 tonnes / 6 = 10.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is longer than a London bus.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "14.76 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
+   {"text": "It is as green as a crocodile.", "source": "https://en.wikipedia.org/wiki/List_of_Welsh_Highland_Railway_rolling_stock", "sum": "In the picture: a green engine. We say that a crocodile is green."},
+   {"text": "It is as old as Paddington Bear.", "source": "https://en.wikipedia.org/wiki/South_African_Class_NG_G16_2-6-2%2B2-6-2", "sum": "Built in 1958. First book: 1958.", "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"}
+  ]
+ },
+ "snowdon-wyddfa": {"name": "Wyddfa, No. 3",
+  "facts": [
+   {"text": "Built in 1895.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The railway opened in 1896.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The line is almost 5 miles long.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "It goes up 957 metres.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "Its usual speed is about 5 miles per hour.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The trip up takes about an hour.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The rails are 80 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The steepest part goes up 1 metre in 5.5 metres.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The boiler has a slope of 9 degrees.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"}
+  ],
+  "fun": [
+   {"text": "It climbs the highest mountain in Wales.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "Its boiler leans over. On the steep mountain, it is level.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "The engine pushes its carriage up the mountain.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"},
+   {"text": "You can run faster than this train.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "5 miles per hour. We say that a child runs faster than 5 miles per hour."},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "Type 0-4-2: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway", "sum": "Built in 1895. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
+   {"text": "A different engine on this mountain has the name Yeti.", "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"}
+  ]
+ },
+ "rheidol-prince-of-wales": {"name": "Prince of Wales, No. 9",
+  "facts": [
+   {"text": "Built in Swindon, England, in 1924.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It weighs more than 25 tons.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It is more than 2.4 metres wide.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It got its name in 1956.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It has two sisters: No. 7 and No. 8.", "source": "https://vor.wales/locomotives/"},
+   {"text": "The driving wheels are only 76 centimetres high.", "source": "https://en.wikipedia.org/wiki/GWR_Rheidol_Tanks"},
+   {"text": "The railway opened in 1902.", "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"},
+   {"text": "The line is almost 12 miles long.", "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"},
+   {"text": "It goes from Aberystwyth to Devil's Bridge, in Wales.", "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"}
+  ],
+  "fun": [
+   {"text": "It is as blue as a summer sky.", "source": "https://vor.wales/locomotives/", "sum": "In the picture: a blue engine. We say that the sky in summer is blue."},
+   {"text": "It has a name like a real prince.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It has 10 wheels, one for each of your fingers.", "source": "https://vor.wales/locomotives/", "sum": "Type 2-6-2: 10 wheels. We say that two hands have 10 fingers."},
+   {"text": "It has a green sister and a black sister.", "source": "https://vor.wales/locomotives/"},
+   {"text": "It weighs more than 4 elephants.", "source": "https://vor.wales/locomotives/", "sum": "More than 25 tons, or 25.4 tonnes / 6 = 4.2. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "Its trains can stop at a waterfall. It is called Rheidol Falls.", "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"}
+  ]
+ },
+ "welshpool-the-earl": {"name": "The Earl",
+  "facts": [
+   {"text": "Built in Manchester, England, in 1902.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "The railway opened in 1903.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "The line is 8.5 miles long.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "The rails are 76 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "The steepest hill goes up 1 metre in 29 metres.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "Volunteers opened the railway again in 1963.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "Its repairs from 2019 to 2021 were at a different steam railway.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "The last trains for passengers in the old days ran in 1931.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"}
+  ],
+  "fun": [
+   {"text": "It has a twin sister. Her name is Countess.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "Some of its carriages came from Austria and Hungary.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway"},
+   {"text": "It is as green as the leaves in a forest.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway", "sum": "In the picture: a dark green engine. We say that leaves are green."},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "It is about as old as Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Welshpool_and_Llanfair_Light_Railway", "sum": "Built in 1902. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"}
+  ]
+ },
+ "bala-maid-marian": {"name": "Maid Marian",
+  "facts": [
+   {"text": "Built in Leeds, England.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "It worked in a slate quarry in Wales.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "Fans bought it in 1965 to save it.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "It got a new boiler in 2006.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "It came to this railway in 1975.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "The rails are about 60 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)"},
+   {"text": "The railway is 4.5 miles long.", "source": "https://en.wikipedia.org/wiki/Bala_Lake_Railway"},
+   {"text": "The railway opened on 13 August 1972.", "source": "https://en.wikipedia.org/wiki/Bala_Lake_Railway"},
+   {"text": "A long time ago, big trains used this line. They started in 1868.", "source": "https://en.wikipedia.org/wiki/Bala_Lake_Railway"}
+  ],
+  "fun": [
+   {"text": "It has the name of Robin Hood's friend.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "Its name is Maid Marian. We say that Maid Marian is a friend of Robin Hood."},
+   {"text": "Its railway goes along the side of a big lake.", "source": "https://en.wikipedia.org/wiki/Bala_Lake_Railway"},
+   {"text": "It carries its water on its back, like a saddle on a horse.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "Type 0-4-0ST: ST is saddle tank. We say that a saddle goes on a horse."},
+   {"text": "It has 4 wheels. A horse has 4 legs.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "Type 0-4-0: 4 wheels. We say that a horse has 4 legs."},
+   {"text": "It is as red as a ladybird.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "In the picture: a red engine. We say that a ladybird is red."},
+   {"text": "It moved heavy stone. The stone was for roofs.", "source": "https://en.wikipedia.org/wiki/Maid_Marian_(locomotive)", "sum": "It worked at a slate quarry. We say that slate is a stone for roofs."}
+  ]
+ },
+ "romney-green-goddess": {"name": "Green Goddess",
+  "facts": [
+   {"text": "Built in 1925.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "The railway opened on 16 July 1927.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "The line is 13.5 miles long, on the coast of Kent.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "The rails are only 38 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "It runs at 20 miles per hour.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "Its colour is Apple Green.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "Its wheels are in the order 4-6-2.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "The railway has 11 steam engines.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "From 1977 to 2015, the railway had a school train.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"}
+  ],
+  "fun": [
+   {"text": "It is as green as an apple.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway", "sum": "In the picture: a light green engine. The source calls the colour Apple Green. We say that an apple is green."},
+   {"text": "The engines on this railway are small, but the trips are long.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway", "sum": "Rails 38 centimetres apart, and a line of 13.5 miles. We say that this is small and long."},
+   {"text": "Children went to school on a train of this railway.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "One of its friends has the name The Bug.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"},
+   {"text": "It is as old as Winnie-the-Pooh.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway", "sum": "Built in 1925. First story with his name: December 1925.", "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"},
+   {"text": "It has 12 wheels, like a box of 12 eggs. Do not count the tender.", "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway", "sum": "Type 4-6-2: 4 + 6 + 2 = 12. We say that a large box has 12 eggs."}
+  ]
+ },
+ "lynton-lyn": {"name": "Lyn",
+  "facts": [
+   {"text": "This is a new engine. It first had steam on 8 July 2017.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "It is a copy of an engine from 1898.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "The old Lyn was made in Philadelphia, in the USA.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "The old Lyn came to England by ship, in parts.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "The driving wheels of the old Lyn were 84 centimetres high.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "Its number is 762.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "The old railway was 19 miles long. It closed in 1935.", "source": "https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway"},
+   {"text": "A short part of the line opened again in 2004.", "source": "https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway"},
+   {"text": "Its station, Woody Bay, is 305 metres above the sea.", "source": "https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway"}
+  ],
+  "fun": [
+   {"text": "The first Lyn came from America on a ship.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)"},
+   {"text": "It came in many parts, like a very big toy to build.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)", "sum": "Made in Philadelphia, taken apart, sent, and built again in Barnstaple. We say that this is like a toy to build."},
+   {"text": "The engine has the same number of wheels as a spider has legs.", "source": "https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway", "sum": "Type 2-4-2: 8 wheels. A spider has 8 legs.", "compare": "https://en.wikipedia.org/wiki/Spider"},
+   {"text": "It is as green as a pea.", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)", "sum": "In the picture: a green engine. We say that a pea is green."},
+   {"text": "Its station is one of the highest in the south of England.", "source": "https://en.wikipedia.org/wiki/Lynton_and_Barnstaple_Railway"},
+   {"text": "It has three round bumps on its back. Can you count them?", "source": "https://en.wikipedia.org/wiki/Lyn_(locomotive)", "sum": "In the picture: two domes and one small dome. We say that these are bumps."}
+  ]
+ },
+ "leighton-chaloner": {"name": "Chaloner",
+  "facts": [
+   {"text": "Built in 1877.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "A company with the name De Winton made it.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "It worked in a slate quarry in Wales until 1960.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "It came to Leighton Buzzard in 1968.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "The railway opened in 1919, to move sand.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "The line is about 3 miles long.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "The rails are 61 centimetres apart.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"},
+   {"text": "It runs on special days only, because it is so small.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway"}
+  ],
+  "fun": [
+   {"text": "Its boiler stands up, like a bottle.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "The type 0-4-0VBT has a vertical boiler. We say that a bottle stands up."},
+   {"text": "Its railway carried sand, like the sand in a sandpit.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "The line carried sand from quarries. We say that a sandpit has sand."},
+   {"text": "It has 4 wheels, like a car.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "Type 0-4-0: 4 wheels. We say that a car has 4 wheels."},
+   {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "Built in 1877. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
+   {"text": "It is black, like a cat at night.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "In the picture: a black engine with red lines. We say that a cat can be black."},
+   {"text": "Its train stops at roads, to let the driver look for cars.", "source": "https://en.wikipedia.org/wiki/Leighton_Buzzard_Light_Railway", "sum": "The line has open level crossings where trains stop. We say that the driver looks for cars."}
+  ]
+ },
+ "moors-sir-nigel-gresley": {"name": "Sir Nigel Gresley",
+  "facts": [
+   {"text": "Built in Doncaster, England, in 1937.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "Its top speed was 112 miles per hour, in 1959.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "It has the name of the man who designed it.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "The big wheels are 2 metres high.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "35 engines of this type were built. Six still exist.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "It was the 100th big express engine from the same designer.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "This engine has had three numbers: 4498, 7 and 60007.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley"},
+   {"text": "Its sister Mallard is the fastest steam engine in the world.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4"},
+   {"text": "The railway runs for 24 miles.", "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"}
+  ],
+  "fun": [
+   {"text": "It is faster than a cheetah.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "112 miles per hour in 1959. A cheetah: 65 miles per hour.", "compare": "https://en.wikipedia.org/wiki/Cheetah"},
+   {"text": "It is as blue as a kingfisher.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "In the picture: a blue engine. We say that a kingfisher is blue."},
+   {"text": "Its smooth nose helps it to go through the wind.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4", "sum": "It is streamlined. We say that a smooth nose goes through the wind."},
+   {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "2.03 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "It is as old as the film Snow White.", "source": "https://en.wikipedia.org/wiki/LNER_Class_A4_4498_Sir_Nigel_Gresley", "sum": "Built in 1937. First shown: 1937.", "compare": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"},
+   {"text": "A station on its railway is in the Harry Potter films.", "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"}
+  ]
+ },
+ "moors-repton": {"name": "Repton",
+  "facts": [
+   {"text": "Built in Eastleigh, England, in 1934.", "source": "https://www.steamlocomotives.org/preserved-locomotives/repton"},
+   {"text": "40 engines of this type were built. Three still exist.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "All 40 engines have the names of schools.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "The big wheels are 2 metres high.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "With its tender, it is almost 18 metres long.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "It can carry 18,000 litres of water.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "A sister engine went at 95 miles per hour in 1938.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "It worked in Canada after 1969.", "source": "https://www.steamlocomotives.org/preserved-locomotives/repton"},
+   {"text": "It came back to Britain in 1989.", "source": "https://www.steamlocomotives.org/preserved-locomotives/repton"}
+  ],
+  "fun": [
+   {"text": "It has the name of a school. Its sisters have names of schools too.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class"},
+   {"text": "It went to America on holiday, and stayed for about twenty years.", "source": "https://www.steamlocomotives.org/preserved-locomotives/repton", "sum": "About twenty years in North America. We say that this was a holiday."},
+   {"text": "The engine has the same number of wheels as a spider has legs.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class", "sum": "Type 4-4-0: 8 wheels, without the tender. A spider has 8 legs.", "compare": "https://en.wikipedia.org/wiki/Spider"},
+   {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class", "sum": "2.01 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "It is as green as a grasshopper.", "source": "https://www.steamlocomotives.org/preserved-locomotives/repton", "sum": "In the picture: a green engine. We say that a grasshopper is green."},
+   {"text": "A station on its railway is in the Harry Potter films.", "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"},
+   {"text": "The engine and tender weigh more than 18 elephants.", "source": "https://en.wikipedia.org/wiki/SR_V_Schools_class", "sum": "111.3 tonnes / 6 = 18.6. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"}
+  ]
+ },
+ "severn-hagley-hall": {"name": "Hagley Hall",
+  "facts": [
+   {"text": "Built in Swindon, England, in May 1929.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "It weighs 76 tonnes.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "The big wheels are 1.8 metres high.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "The Severn Valley Railway bought it in 1972.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "It came back in 2022, after 36 years without work.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "It worked for British Railways until 1963.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall"},
+   {"text": "The railway is 16 miles long.", "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"},
+   {"text": "It goes from Bridgnorth to Kidderminster.", "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"}
+  ],
+  "fun": [
+   {"text": "It has the name of a big house.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "Its name is Hagley Hall. We say that a hall is a big house."},
+   {"text": "Its train goes over a river on a big old bridge.", "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "Its big wheels are about as high as a llama.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "1.83 metres (6 ft). A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "The engine weighs as much as about 13 elephants.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "76.4 tonnes / 6 = 12.7. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is green, like a frog.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "In the picture: a green engine. We say that a frog is green."},
+   {"text": "It went to sleep for many years. Now it is awake again.", "source": "https://en.wikipedia.org/wiki/GWR_4900_Class_4930_Hagley_Hall", "sum": "Out of service from 1986 to 2022. We say that it was asleep."}
+  ]
+ },
+ "somerset-odney-manor": {"name": "Odney Manor",
+  "facts": [
+   {"text": "Built in Swindon, England, in 1950.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "30 engines of this type were built. Nine still exist.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "The big wheels are 1.7 metres high.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "With its tender, it is almost 19 metres long.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "The engine weighs 70 tonnes.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "It can carry 7 tonnes of coal.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "It can carry 16,000 litres of water.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class"},
+   {"text": "Its trains go 20 miles, from Bishops Lydeard to Minehead.", "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"},
+   {"text": "It is the longest railway of its kind in Britain.", "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"}
+  ],
+  "fun": [
+   {"text": "It has the name of a big house in the country.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class", "sum": "Its name is Odney Manor. We say that a manor is a big house."},
+   {"text": "Its train goes to the seaside.", "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"},
+   {"text": "The Beatles, a famous band, made a film on its railway.", "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "With its tender, it is longer than a London bus.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class", "sum": "18.83 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
+   {"text": "It is about as old as Noddy.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class", "sum": "Built in 1950. First book: 1949.", "compare": "https://en.wikipedia.org/wiki/Noddy_(character)"},
+   {"text": "It is as green as a lime.", "source": "https://en.wikipedia.org/wiki/GWR_7800_Class", "sum": "In the picture: a green engine. We say that a lime is green."}
+  ]
+ },
+ "worth-valley-5775": {"name": "Pannier tank 5775",
+  "facts": [
+   {"text": "Built in Swindon, England, in 1929.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "863 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "16 of these engines still exist.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It is 9.5 metres long.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It weighs 48 tonnes.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "The wheels are 1.4 metres high.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It can carry 5,500 litres of water.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It also worked for London Transport, with the number L89.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"}
+  ],
+  "fun": [
+   {"text": "It is in the film The Railway Children.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class"},
+   {"text": "It carries water in two boxes, like a donkey with two bags.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "The tanks are on the two sides of the boiler. We say that a donkey carries two bags."},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "It weighs as much as 8 elephants.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "48.3 tonnes / 6 = 8.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is shorter than a London bus.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "9.5 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
+   {"text": "It is as brown as a chocolate bar.", "source": "https://en.wikipedia.org/wiki/GWR_5700_Class", "sum": "In the picture: a dark brown engine. The source says brown. We say that chocolate is brown."}
+  ]
+ },
+ "worth-valley-bahamas": {"name": "Bahamas",
+  "facts": [
+   {"text": "Built in Glasgow, Scotland, in 1934.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "It started work in January 1935.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "The big wheels are more than 2 metres high.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "The engine weighs 81 tonnes.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "Its tender weighs 56 tonnes.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "Fans bought it in 1967 to save it.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "It has a double chimney. That was a test in 1961.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "Its number was 5596. Now it is 45596.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"}
+  ],
+  "fun": [
+   {"text": "It has the name of some warm islands with beaches.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas", "sum": "Its name is Bahamas. We say that the Bahamas are warm islands."},
+   {"text": "Its chimney is really two chimneys in one.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas"},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas", "sum": "2.06 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "With its tender, it weighs more than 22 elephants.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas", "sum": "80.83 + 55.53 = 136.4 tonnes; 136.4 / 6 = 22.7. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is as green as a pine tree.", "source": "https://en.wikipedia.org/wiki/LMS_Jubilee_Class_5596_Bahamas", "sum": "In the picture: a green engine. We say that a pine tree is green."},
+   {"text": "The film The Railway Children was made on its railway.", "source": "https://en.wikipedia.org/wiki/Keighley_and_Worth_Valley_Railway"}
+  ]
+ },
+ "east-lancs-city-of-wells": {"name": "City of Wells",
+  "facts": [
+   {"text": "Built in Brighton, England.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "110 engines of this type were built from 1945 to 1951.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "With its tender, it is 20.5 metres long.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "The engine weighs 87 tonnes.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "The big wheels are 1.9 metres high.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "People call this type Light Pacifics.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "A sister pulled the train for Winston Churchill in 1965.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"},
+   {"text": "The railway is 12 miles long.", "source": "https://en.wikipedia.org/wiki/East_Lancashire_Railway"},
+   {"text": "The railway opened again on 25 July 1987.", "source": "https://en.wikipedia.org/wiki/East_Lancashire_Railway"}
+  ],
+  "fun": [
+   {"text": "People call these engines Spam Cans. Its sides are like a tin.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "Nickname: Spam Cans. We say that a tin has smooth sides."},
+   {"text": "Its big wheels have holes, not spokes. Can you see them?", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "In the picture: round holes. The source calls them BFB wheels. We say that a spoke is a thin bar."},
+   {"text": "The engine has 12 wheels, like a box of 12 eggs.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "Type 4-6-2: 4 + 6 + 2 = 12, without the tender. We say that a large box has 12 eggs."},
+   {"text": "It is about as long as 4 giraffes are high.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "20.54 metres, with the tender; 20.54 / 5 = 4.1. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).", "compare": "https://en.wikipedia.org/wiki/Giraffe"},
+   {"text": "It has the name of a small city.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "Its name is City of Wells. We say that Wells is a small city."},
+   {"text": "It is green, with yellow lines like a bee.", "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes", "sum": "In the picture: a green engine with yellow lines. We say that a bee has yellow lines."}
+  ]
+ },
+ "dartmouth-goliath": {"name": "Goliath",
+  "facts": [
+   {"text": "Built in Swindon, England, in 1924.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "It worked for British Railways until 1963.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "100 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "It weighs 83 tonnes.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "It can carry 8,200 litres of water.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "The wheels are 1.4 metres high.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "It came back to Dartmouth in 2020, after repairs.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class"},
+   {"text": "Its trains go from Paignton to Kingswear, in Devon.", "source": "https://en.wikipedia.org/wiki/Dartmouth_Steam_Railway"},
+   {"text": "A station on this line is near the house of Agatha Christie.", "source": "https://en.wikipedia.org/wiki/Dartmouth_Steam_Railway"}
+  ],
+  "fun": [
+   {"text": "It has the name of a giant.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class", "sum": "Its name is Goliath. We say that Goliath was a giant."},
+   {"text": "At the end of the line you can go on a boat over the river.", "source": "https://en.wikipedia.org/wiki/Dartmouth_Steam_Railway"},
+   {"text": "It weighs as much as about 14 elephants.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class", "sum": "83 tonnes / 6 = 13.8. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "The water in its tanks can fill very many baths.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class", "sum": "8,200 litres / 80 = 102.5. We say that a full bath is 80 litres: https://www.ccw.org.uk/save-money-and-water/averagewateruse/"},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class", "sum": "Type 2-8-0: 10 wheels. We say that two hands have 10 fingers."},
+   {"text": "It is as green as a cucumber.", "source": "https://en.wikipedia.org/wiki/GWR_5205_Class", "sum": "In the picture: a green engine. We say that a cucumber is green."}
+  ]
+ },
+ "swanage-m7": {"name": "M7 No. 30053",
+  "facts": [
+   {"text": "Built in December 1905.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "105 engines of this type were built. Two still exist.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "It is 10.6 metres long.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "It weighs 61 tonnes.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "The big wheels are 1.7 metres high.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "In 1967 it was sold to a museum in the USA.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "It came back to Britain in 1987.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class"},
+   {"text": "The railway is 9.5 miles long.", "source": "https://en.wikipedia.org/wiki/Swanage_Railway"}
+  ],
+  "fun": [
+   {"text": "It crossed the big ocean two times, to America and back.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class", "sum": "Sold to Vermont, USA, in 1967, and back in 1987. We say that the ocean is between them."},
+   {"text": "Its train goes past an old castle. The castle is broken.", "source": "https://en.wikipedia.org/wiki/Swanage_Railway"},
+   {"text": "Its train goes to the seaside.", "source": "https://en.wikipedia.org/wiki/Swanage_Railway"},
+   {"text": "It has the same number of wheels as an octopus has arms.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class", "sum": "Type 0-4-4: 8 wheels. An octopus has 8 arms.", "compare": "https://en.wikipedia.org/wiki/Octopus"},
+   {"text": "It weighs as much as about 10 elephants.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class", "sum": "61.2 tonnes / 6 = 10.2. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"},
+   {"text": "It is a little shorter than a London bus.", "source": "https://en.wikipedia.org/wiki/LSWR_M7_class", "sum": "10.57 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"}
+  ]
+ },
+ "wight-calbourne": {"name": "Calbourne, W24",
+  "facts": [
+   {"text": "Built in London in December 1891.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "It moved to the Isle of Wight in April 1925.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "It has the name of a village on the island.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "Fans bought it in 1967.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "60 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_class"},
+   {"text": "It is 9.4 metres long.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_class"},
+   {"text": "It weighs 49 tonnes.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_class"},
+   {"text": "The railway is 5.5 miles long.", "source": "https://en.wikipedia.org/wiki/Isle_of_Wight_Steam_Railway"},
+   {"text": "The oldest carriage on this railway is from 1864.", "source": "https://en.wikipedia.org/wiki/Isle_of_Wight_Steam_Railway"}
+  ],
+  "fun": [
+   {"text": "It is the last engine of its type in the world.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "It lives on an island.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne"},
+   {"text": "It has the same number of wheels as a spider has legs.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_class", "sum": "Type 0-4-4: 8 wheels. A spider has 8 legs.", "compare": "https://en.wikipedia.org/wiki/Spider"},
+   {"text": "It weighs as much as about 8 elephants.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_class", "sum": "49.18 tonnes / 6 = 8.2. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne", "sum": "Built in 1891. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
+   {"text": "It is as green as a parrot.", "source": "https://en.wikipedia.org/wiki/LSWR_O2_Class_W24_Calbourne", "sum": "In the picture: a green engine. We say that a parrot can be green."}
+  ]
+ },
+ "bluebell-323": {"name": "Bluebell, No. 323",
+  "facts": [
+   {"text": "8 engines of this type were built. Four still exist.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "These engines were built in 1909 and 1910.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "It is only 7 metres long.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "It weighs 29 tonnes.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "The wheels are 1.1 metres high.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "Three of the four sisters are at the Bluebell Railway.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "One sister has the name Primrose.", "source": "https://en.wikipedia.org/wiki/SECR_P_class"},
+   {"text": "The Bluebell Railway is 11 miles long.", "source": "https://en.wikipedia.org/wiki/Bluebell_Railway"}
+  ],
+  "fun": [
+   {"text": "It is as blue as a bluebell flower.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "In the picture: a blue engine. We say that a bluebell is blue."},
+   {"text": "It has a sister with the name of a yellow flower: Primrose.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "The name of No. 27 is Primrose. We say that a primrose is yellow."},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "It weighs as much as about 5 elephants.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "29 tonnes / 6 = 4.8. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is much shorter than a London bus.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "7.01 metres. A New Routemaster bus is 11.23 metres long.", "compare": "https://en.wikipedia.org/wiki/New_Routemaster"},
+   {"text": "Its cab has round windows, like a ship.", "source": "https://en.wikipedia.org/wiki/SECR_P_class", "sum": "In the picture: a round window. We say that a ship has round windows."}
+  ]
+ },
+ "watercress-506": {"name": "Engine 506",
+  "facts": [
+   {"text": "It is from the first group of these engines, from 1920.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "45 engines of this type were built, in Eastleigh.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "With its tender, it is almost 20 metres long.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "With its tender, it weighs 138 tonnes.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "The big wheels are 1.7 metres high.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "It came back on 2 June 2019, after 18 years of repairs.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "The railway is 10 miles long.", "source": "https://en.wikipedia.org/wiki/Watercress_Line"},
+   {"text": "The highest point of the line is 199 metres above the sea.", "source": "https://en.wikipedia.org/wiki/Watercress_Line"},
+   {"text": "Its hills are steep. People call them the Alps.", "source": "https://en.wikipedia.org/wiki/Watercress_Line"}
+  ],
+  "fun": [
+   {"text": "Its railway has the name of a green salad plant: watercress.", "source": "https://en.wikipedia.org/wiki/Watercress_Line", "sum": "The line carried watercress to London. We say that watercress is a green salad plant."},
+   {"text": "A film about Christopher Robin has an engine of the same type.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class"},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "With its tender, it weighs as much as 23 elephants.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "138.2 tonnes / 6 = 23.0. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "With its tender, it is as long as about 4 giraffes are high.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "19.98 metres / 5 = 4.0. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).", "compare": "https://en.wikipedia.org/wiki/Giraffe"},
+   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LSWR_S15_class", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"}
+  ]
+ },
+ "great-central-48305": {"name": "Engine 48305",
+  "facts": [
+   {"text": "Built in Crewe, England, in November 1943.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "852 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "With its tender, it is 19.2 metres long.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "The engine weighs 73 tonnes.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "The big wheels are 1.4 metres high.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "These engines also worked in Egypt, Turkey and Iraq.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F"},
+   {"text": "The railway is 8 miles long, near Leicester.", "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)"},
+   {"text": "Most steam railways go at 25 miles per hour or less.", "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)"}
+  ],
+  "fun": [
+   {"text": "Two of its sisters are at the bottom of the sea. Fish swim there.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "Two are visible on the wreck of a ship. We say that fish swim in the sea."},
+   {"text": "Some of its sisters worked in hot countries, like Egypt.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "They worked in Egypt, Iran and Iraq. We say that Egypt is hot."},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "Type 2-8-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "The engine weighs as much as about 12 elephants.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "73.26 tonnes / 6 = 12.2. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "Here two steam trains can pass each other, side by side.", "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)", "sum": "A double track, from Loughborough to Rothley. We say that trains pass side by side there."},
+   {"text": "It is black, like a blackbird.", "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_8F", "sum": "In the picture: a black engine. A male blackbird is black.", "compare": "https://en.wikipedia.org/wiki/Common_blackbird"}
+  ]
+ },
+ "north-norfolk-b12": {"name": "B12 No. 8572",
+  "facts": [
+   {"text": "Built in Manchester, England, in 1928.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "81 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "It is the only one of its type that still exists.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "With its tender, it is 17.6 metres long.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "The big wheels are 2 metres high.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "It worked for British Railways until 1961.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "It went to Germany for big repairs in the 1990s.", "source": "https://preservedbritishsteamlocomotives.com/61572-lner-8572-lner-7486-lner-1572-br-61572/"},
+   {"text": "The railway goes from Sheringham to Holt, in Norfolk.", "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway"},
+   {"text": "The line is a little more than 5 miles long.", "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway"}
+  ],
+  "fun": [
+   {"text": "Its railway has the name of a red flower: the Poppy Line.", "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway", "sum": "Also known as the Poppy Line. We say that a poppy is red."},
+   {"text": "It went to Germany to get better, and then came home.", "source": "https://preservedbritishsteamlocomotives.com/61572-lner-8572-lner-7486-lner-1572-br-61572/", "sum": "Restored at Kloster Mansfeld, near Leipzig. We say that it got better."},
+   {"text": "It is the last engine of its type.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12"},
+   {"text": "It is as green as an apple.", "source": "https://preservedbritishsteamlocomotives.com/61572-lner-8572-lner-7486-lner-1572-br-61572/", "sum": "In the picture: a light green engine. The source says apple green. We say that an apple is green."},
+   {"text": "The engine has a wheel for each of your fingers.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12", "sum": "Type 4-6-0: 10 wheels, without the tender. We say that two hands have 10 fingers."},
+   {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/LNER_Class_B12", "sum": "1.98 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "You can see the sea from its railway.", "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway", "sum": "The page speaks of the seaward side of the trains. We say that you can see the sea there."}
+  ]
+ },
+ "didcot-fire-fly": {"name": "Fire Fly",
+  "facts": [
+   {"text": "This is a new copy of an engine from 1840.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "The first engines of this type are from 1840 to 1842.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "The big wheels are 2.1 metres high.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "The old Fire Fly went at 50 miles per hour.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "A sister engine went at 61 miles per hour in 1845.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "A sister pulled the first train trip of Queen Victoria, in 1842.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "Its rails are more than 2.1 metres apart.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "The copy was ready in 2005. It is in Didcot.", "source": "https://didcotrailwaycentre.org.uk/article.php/81/fire-fly"},
+   {"text": "It weighs about 24 tons.", "source": "https://didcotrailwaycentre.org.uk/article.php/81/fire-fly"},
+   {"text": "Daniel Gooch designed the first Fire Fly.", "source": "https://didcotrailwaycentre.org.uk/article.php/81/fire-fly"}
+  ],
+  "fun": [
+   {"text": "It has the name of a small insect that shines at night.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "Its name is Fire Fly. We say that a firefly shines at night."},
+   {"text": "One of its sisters pulled a train for a queen.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class"},
+   {"text": "Its very big wheel is higher than a llama.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "2.13 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "It has no roof. The driver gets wet in the rain.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "In the picture: only a rail for the driver. We say that rain makes you wet."},
+   {"text": "The engine has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "Type 2-2-2: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "The old Fire Fly was faster than a racehorse.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "50 miles per hour. The fastest racehorse: 44 miles per hour.", "compare": "https://en.wikipedia.org/wiki/Horse"},
+   {"text": "Its boiler is brown, like a wooden toy.", "source": "https://en.wikipedia.org/wiki/GWR_Firefly_Class", "sum": "In the picture: a brown boiler. We say that a wooden toy can be brown."}
+  ]
+ },
+ "beamish-steam-elephant": {"name": "Steam Elephant",
+  "facts": [
+   {"text": "This is a new copy of an engine from 1815.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "The old one worked near Newcastle.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "Its speed is about 4.5 miles per hour.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "It weighs about 7.5 tons.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "It can pull 90 tons.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "People used an old painting to make the copy.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "The copy carried its first passengers in 2002.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "You can ride behind it at Beamish, in the north of England.", "source": "https://en.wikipedia.org/wiki/Beamish_Museum"}
+  ],
+  "fun": [
+   {"text": "Its name is Steam Elephant.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant"},
+   {"text": "It weighs a little more than one real elephant.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant", "sum": "7.5 tons is 7.6 tonnes; 7.6 / 6 = 1.3. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "Is its high chimney like the trunk of an elephant?", "source": "https://en.wikipedia.org/wiki/Steam_Elephant", "sum": "A tall chimney that gets thinner at the top. We say that a trunk is long and thin."},
+   {"text": "It has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant", "sum": "Type six wheels: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "You can run faster than this train.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant", "sum": "4.5 miles per hour. We say that a child runs faster than 4.5 miles per hour."},
+   {"text": "The first Steam Elephant is much older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Steam_Elephant", "sum": "The first engine: 1815. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"}
+  ]
+ },
+ "strathspey-828": {"name": "Engine 828",
+  "facts": [
+   {"text": "Built in Glasgow, Scotland, in 1899.", "source": "https://preservedbritishsteamlocomotives.com/57566-cr828-lms-17566-br-57566"},
+   {"text": "96 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "It is the only one of its type that still exists.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "The big wheels are 1.5 metres high.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "The engine weighs 46 tonnes.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "These engines pulled fast goods trains and boat trains.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "It came back into service in 2010.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "Belgium made copies of this type of engine.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "Since 2022 it has also worked in Kent, in England.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "Its home is the Strathspey Railway, in Scotland.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"}
+  ],
+  "fun": [
+   {"text": "It is the last engine of its type in the world.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes"},
+   {"text": "From its home railway you can see a big mountain: Cairn Gorm.", "source": "https://en.wikipedia.org/wiki/Strathspey_Railway_(preserved)"},
+   {"text": "The engine has the same number of wheels as a ladybird has legs.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.", "compare": "https://en.wikipedia.org/wiki/Insect"},
+   {"text": "The engine weighs almost as much as 8 elephants.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "46.38 tonnes / 6 = 7.7. A large male elephant weighs 6 tonnes.", "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"},
+   {"text": "It is older than Peter Rabbit.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "Built in 1899. First book: 1901.", "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"},
+   {"text": "It is as blue as a blueberry.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_812_and_652_Classes", "sum": "In the picture: a blue engine. We say that a blueberry is blue."}
+  ]
+ },
+ "boness-419": {"name": "Engine 419",
+  "facts": [
+   {"text": "Built in Glasgow, Scotland, in 1907.", "source": "https://www.srpssteam.com/?p=292"},
+   {"text": "It took people to work and home again.", "source": "https://www.srpssteam.com/?p=292"},
+   {"text": "It also pushed heavy trains up steep hills.", "source": "https://www.srpssteam.com/?p=292"},
+   {"text": "Its first working life ended in December 1962.", "source": "https://www.srpssteam.com/?p=292"},
+   {"text": "Big repairs were ready in 2018.", "source": "https://www.srpssteam.com/?p=292"},
+   {"text": "92 engines of this type were built.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_439_Class"},
+   {"text": "The big wheels are 1.75 metres high.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_439_Class"},
+   {"text": "The Museum of Scottish Railways is next to the line.", "source": "https://en.wikipedia.org/wiki/Bo%27ness_and_Kinneil_Railway"}
+  ],
+  "fun": [
+   {"text": "In its life it was blue, and then black, and then blue again.", "source": "https://www.srpssteam.com/?p=292", "sum": "Caledonian blue, black, and blue in 2018. We say that these are its colours."},
+   {"text": "It pushed heavy trains up hills. It was a strong helper.", "source": "https://www.srpssteam.com/?p=292", "sum": "It did banking work. We say that banking is to push a train up a hill."},
+   {"text": "It has the same number of wheels as a spider has legs.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_439_Class", "sum": "Type 0-4-4: 8 wheels. A spider has 8 legs.", "compare": "https://en.wikipedia.org/wiki/Spider"},
+   {"text": "Its big wheels are about as high as a llama.", "source": "https://en.wikipedia.org/wiki/Caledonian_Railway_439_Class", "sum": "1.75 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "It is older than Winnie-the-Pooh.", "source": "https://www.srpssteam.com/?p=292", "sum": "Built in 1907. First story with his name: December 1925.", "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"},
+   {"text": "In the picture it is as blue as the sky.", "source": "https://www.srpssteam.com/?p=292", "sum": "In the picture: a light blue engine. We say that the sky is blue."}
+  ]
+ },
+ "slieve-gullion": {"name": "Slieve Gullion, No. 171",
+  "facts": [
+   {"text": "Built in Manchester, England, in 1913.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "It got big repairs in Dundalk, Ireland, in 1938.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "It came back on 27 July 2024, after long repairs.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "It pulled its first main line train since 2002 in November 2025.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "The Railway Preservation Society of Ireland bought it in 2003.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "Five engines of this type were built.", "source": "https://en.wikipedia.org/wiki/GNRI_Class_S"},
+   {"text": "The big wheels are 2 metres high.", "source": "https://en.wikipedia.org/wiki/GNRI_Class_S"},
+   {"text": "It has its wheels in the order 4-4-0.", "source": "https://en.wikipedia.org/wiki/GNRI_Class_S"}
+  ],
+  "fun": [
+   {"text": "It has the name of a mountain.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171", "sum": "Its name is Slieve Gullion. We say that Slieve Gullion is a mountain in Northern Ireland."},
+   {"text": "It is in a film. For the film, people painted it black.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "It has had many colours: green, black and blue.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171"},
+   {"text": "The engine has the same number of wheels as an octopus has arms.", "source": "https://en.wikipedia.org/wiki/GNRI_Class_S", "sum": "Type 4-4-0: 8 wheels, without the tender. An octopus has 8 arms.", "compare": "https://en.wikipedia.org/wiki/Octopus"},
+   {"text": "Its big wheels are higher than a llama.", "source": "https://en.wikipedia.org/wiki/GNRI_Class_S", "sum": "2.01 metres. A llama is 1.7 to 1.8 metres high.", "compare": "https://en.wikipedia.org/wiki/Llama"},
+   {"text": "It is as blue as the sky.", "source": "https://steamtrainsireland.com/rpsi-collection/1/no171", "sum": "In the picture: a light blue engine. We say that the sky is blue."}
+  ]
+ }
+}

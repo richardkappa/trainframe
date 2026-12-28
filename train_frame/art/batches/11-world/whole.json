@@ -1,0 +1,21 @@
+{
+ "shinkansen-0": {"front": [49, 2537], "back": true, "top": -7},
+ "shinkansen-n700s": {"front": [46, 2755], "back": true, "top": 6},
+ "shinkansen-e5": {"front": [46, 2670], "back": true, "top": 2},
+ "doctor-yellow": {"front": [44, 2755], "back": true, "top": -41},
+ "tgv-sud-est": {"front": [47, 2249], "car": [2249, 3190], "half": true, "top": -43},
+ "ice3": {"front": [46, 2601], "back": true, "top": -18},
+ "frecciarossa-1000": {"front": [45, 2528], "back": true, "top": -22},
+ "glacier-express": {"front": [9, 1505], "car": [1505, 3400], "top": -39},
+ "bernina-express": {"front": [24, 1682], "car": [1682, 3479], "top": -27},
+ "gornergrat-polaris": {"front": [40, 3404], "top": -23},
+ "jungfrau": {"front": [40, 1580], "back": true, "top": -21},
+ "orient-express": {"front": [14, 2432], "car": [2432, 4826], "most": 2, "top": -7},
+ "shanghai-maglev": {"front": [15, 2718], "back": true, "top": -9},
+ "acela": {"front": [55, 2162], "car": [2162, 3114], "half": true, "top": -33},
+ "canadian": {"front": [11, 1860], "car": [1860, 2542], "half": true, "top": 42},
+ "california-zephyr": {"front": [22, 1815], "car": [1815, 3604], "most": 1, "top": 43},
+ "rocky-mountaineer": {"front": [20, 1744], "car": [1744, 3464], "most": 1, "top": 42},
+ "darjeeling": {"front": [13, 1049], "car": [1049, 2060], "top": -22},
+ "the-ghan": {"front": [49, 2205], "car": [2205, 3328], "half": true, "top": -24}
+}

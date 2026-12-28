@@ -1,0 +1,949 @@
+{
+ "1973": {
+  "name": "1973 Tube Stock",
+  "facts": [
+   {
+    "text": "Built in Birmingham, England, from 1974 to 1977.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It started work on 19 July 1975.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "Each train has 6 cars.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "The train is almost 107 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "It has 228 seats.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Top speed: 45 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "In 1977 it began to go to Heathrow Airport.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "The train is less than 3 metres high.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Its trains got a new inside between 1996 and 2001.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "Without people, a train weighs almost 160 tonnes.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is about as long as a football pitch.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock",
+    "sum": "106.81 metres. A football pitch is 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "About 19 llamas could sit in one car, with two seats each.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "228 seats / 6 cars / 2 = 19.0. We say that one llama needs two seats."
+   },
+   {
+    "text": "It has extra room for suitcases, because it goes to the airport.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"
+   },
+   {
+    "text": "It can go about as fast as a racehorse.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock",
+    "sum": "45 miles per hour, and 44 for the fastest racehorse.",
+    "compare": "https://en.wikipedia.org/wiki/Horse"
+   },
+   {
+    "text": "It is as high as about 3 emperor penguins.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "Almost 3 metres. We say that an emperor penguin is 1 metre high.",
+    "compare": "https://en.wikipedia.org/wiki/Emperor_penguin"
+   },
+   {
+    "text": "It has the same colours as the British flag: red, white and blue.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors, a white side and a blue line at the bottom.",
+    "compare": "https://en.wikipedia.org/wiki/Union_Jack"
+   },
+   {
+    "text": "It has the same number of cars as a ladybird has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock",
+    "sum": "6 cars. A ladybird is an insect, and an insect has 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It is about as old as Bagpuss, the cat on TV.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock",
+    "sum": "First passengers: 1975. First on TV: 1974.",
+    "compare": "https://en.wikipedia.org/wiki/Bagpuss"
+   },
+   {
+    "text": "It can go about as fast as an ostrich can run.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock",
+    "sum": "45 miles per hour, and about 43 for an ostrich.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
+   }
+  ]
+ },
+ "1992": {
+  "name": "1992 Tube Stock",
+  "facts": [
+   {
+    "text": "Built in Derby, England, from 1991 to 1994.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The first one started work on 7 April 1993.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock"
+   },
+   {
+    "text": "It works on the Central line and the Waterloo and City line.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock"
+   },
+   {
+    "text": "Each car is a little more than 16 metres long.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The train is less than 3 metres high.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The wheels are only 70 centimetres high.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "All the wheels have motors to turn them.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One car is longer than the dinosaur T. rex.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "16.25 metres. A large T. rex was 12 to 13 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+   },
+   {
+    "text": "It can go about as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is as high as about 3 emperor penguins.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "Almost 3 metres. We say that an emperor penguin is 1 metre high.",
+    "compare": "https://en.wikipedia.org/wiki/Emperor_penguin"
+   },
+   {
+    "text": "One car weighs as much as about 14 hippos.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "20.5 to 22.5 tonnes / 1.5 = 13.7 to 15. A male hippo weighs 1.5 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/Hippopotamus"
+   },
+   {
+    "text": "The doors slide along the outside of the train.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Its doors are as red as a ladybird.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors. A seven-spot ladybird is red.",
+    "compare": "https://en.wikipedia.org/wiki/Coccinella_septempunctata"
+   },
+   {
+    "text": "It is about as old as the book The Rainbow Fish.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "First passengers: 1993. First book: 1992.",
+    "compare": "https://en.wikipedia.org/wiki/The_Rainbow_Fish"
+   },
+   {
+    "text": "It is older than Peppa Pig.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "First passengers: 1993. First on TV: 2004.",
+    "compare": "https://en.wikipedia.org/wiki/Peppa_Pig"
+   }
+  ]
+ },
+ "1992-CENTRAL": {
+  "facts": [
+   {
+    "text": "Each Central line train has 8 cars.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The Central line has 85 of these trains.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "A Central line train has 272 seats.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "On the Central line, a computer can drive the train.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The Central line is the longest Underground line.",
+    "source": "https://en.wikipedia.org/wiki/Central_line_(London_Underground)"
+   },
+   {
+    "text": "About 17 llamas could sit in one car, with two seats each.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "272 seats / 8 cars / 2 = 17.0. We say that one llama needs two seats."
+   },
+   {
+    "text": "A Central line train has the same number of cars as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "8 cars. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "The Central line goes to a forest where deer live: Epping Forest.",
+    "source": "https://en.wikipedia.org/wiki/Epping_Forest",
+    "sum": "Stations from Leytonstone to Epping are near the forest. Fallow deer live there.",
+    "compare": "https://en.wikipedia.org/wiki/Epping_Forest"
+   }
+  ]
+ },
+ "1992-WATERLOO-CITY": {
+  "facts": [
+   {
+    "text": "Each Waterloo and City line train has only 4 cars.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The Waterloo and City line has only 5 trains.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "The Waterloo and City line has only 2 stations.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "The trip from Waterloo to Bank takes about 4 minutes.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "In 2006 a very large crane lifted these trains.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "The Waterloo and City line opened in 1898.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People call this line The Drain.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "It goes under the River Thames.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "This line sleeps on Saturday and Sunday.",
+    "source": "https://en.wikipedia.org/wiki/Waterloo_%26_City_line"
+   },
+   {
+    "text": "This train has the same number of cars as a cat has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
+    "sum": "4 cars. We say that a cat has 4 legs."
+   }
+  ]
+ },
+ "1995": {
+  "name": "1995 Tube Stock",
+  "facts": [
+   {
+    "text": "Built in Birmingham, England.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "It started work on 12 June 1998.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "Each train has 6 cars.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "The train is more than 108 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "The Northern line has 106 of these trains.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It has 200 seats, and 48 more seats that fold up.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "A computer can drive the train.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Its trains were made like new from 2013 to 2015.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "On the outside, it looks almost the same as the 1996 train.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is a little longer than a football pitch.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock",
+    "sum": "108.47 metres. A football pitch is 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "About 21 llamas could sit in one car, with two seats each.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "248 seats / 6 cars / 2 = 20.7. We say that one llama needs two seats."
+   },
+   {
+    "text": "It can go about as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock",
+    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "A puffin needs about 21 minutes to fly as far as its longest tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Northern_line",
+    "sum": "27.8 kilometres = 17.3 miles / 50 miles per hour x 60 = 20.8 minutes. A puffin can fly at 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It has the same colours as the British flag: red, white and blue.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors, a white side and a blue line at the bottom.",
+    "compare": "https://en.wikipedia.org/wiki/Union_Jack"
+   },
+   {
+    "text": "It has the same number of cars as a ladybird has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock",
+    "sum": "6 cars. A ladybird is an insect, and an insect has 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It is about as old as the Teletubbies.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock",
+    "sum": "First passengers: 1998. First on TV: 1997.",
+    "compare": "https://en.wikipedia.org/wiki/Teletubbies"
+   }
+  ]
+ },
+ "1996": {
+  "name": "1996 Tube Stock",
+  "facts": [
+   {
+    "text": "It started work on Christmas Eve in 1997.",
+    "source": "https://www.squarewheels.org.uk/rly/stock/1996tubeStock/"
+   },
+   {
+    "text": "Each train has 7 cars.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "At first it had 6 cars. It got one more in 2005.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "The train is more than 126 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "The Jubilee line has 63 of these trains.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It has 234 seats.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "Since 2011, computers drive the trains on the full line.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "Some of the cars were built in Spain.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its first seats had a pattern with the letter J, for Jubilee.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"
+   },
+   {
+    "text": "When it starts, it sounds as if it changes gear.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"
+   },
+   {
+    "text": "A train like this is in the James Bond film Skyfall.",
+    "source": "https://thebeautyoftransport.com/2013/05/15/trainfall-skyfall-dir-sam-mendes-2012/"
+   },
+   {
+    "text": "It is as long as about 11 London buses.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock",
+    "sum": "126.49 metres / 11.23 = 11.3. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "Its line goes under the River Thames four times.",
+    "source": "https://en.wikipedia.org/wiki/Jubilee_line"
+   },
+   {
+    "text": "The door in the front can open and become stairs.",
+    "source": "https://www.squarewheels.org.uk/rly/stock/1996tubeStock/"
+   },
+   {
+    "text": "Its doors are as red as a ladybird.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors. A seven-spot ladybird is red.",
+    "compare": "https://en.wikipedia.org/wiki/Coccinella_septempunctata"
+   },
+   {
+    "text": "It has a car for each colour of the rainbow.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock",
+    "sum": "7 cars. We say that a rainbow has 7 colours."
+   },
+   {
+    "text": "It is as old as the Teletubbies.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock",
+    "sum": "First passengers: 1997. First on TV: 1997.",
+    "compare": "https://en.wikipedia.org/wiki/Teletubbies"
+   }
+  ]
+ },
+ "2009": {
+  "name": "2009 Tube Stock",
+  "facts": [
+   {
+    "text": "Built in Derby, England, from 2007 to 2011.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It started work on 21 July 2009.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   },
+   {
+    "text": "Each train has 8 cars.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   },
+   {
+    "text": "The train is more than 133 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   },
+   {
+    "text": "The Victoria line has 47 of these trains.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It has 252 seats, and more seats that fold up.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   },
+   {
+    "text": "Each train has 24 motors.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "It has spaces for wheelchairs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   },
+   {
+    "text": "It replaced trains from 1967.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It weighs almost as much as 2 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "197.3 tonnes / 100 = 2.0. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It is as long as about 12 London buses.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "133.28 metres / 11.23 = 11.9. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It is as high as about 3 emperor penguins.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "2.883 metres. We say that an emperor penguin is 1 metre high.",
+    "compare": "https://en.wikipedia.org/wiki/Emperor_penguin"
+   },
+   {
+    "text": "In 1969, Queen Elizabeth II had a ride on this line.",
+    "source": "https://en.wikipedia.org/wiki/Victoria_line"
+   },
+   {
+    "text": "Many stations are on a small hill. The hill helps the train to stop.",
+    "source": "https://en.wikipedia.org/wiki/Victoria_line"
+   },
+   {
+    "text": "Its front is as red as a ladybird.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red at the front. A seven-spot ladybird is red.",
+    "compare": "https://en.wikipedia.org/wiki/Coccinella_septempunctata"
+   },
+   {
+    "text": "It has the same number of cars as an octopus has arms.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "8 cars. An octopus has 8 arms.",
+    "compare": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "It is about as old as the book Stick Man.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "First passengers: 2009. First book: 2008.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "50 miles per hour. A puffin can fly at 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It has about the same power as 5 lorries.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock",
+    "sum": "24 motors x 75 kilowatts = 1,800 kilowatts = 2,414 horsepower / 460 = 5.2. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "S7": {
+  "name": "S7 Stock",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It started work on 6 July 2012.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "Each train has 7 cars. You can walk through all of them.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "The train is more than 117 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "There are 133 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It works on the Circle, District, and Hammersmith and City lines.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It has cold air inside for hot days.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It has 256 seats, and more seats that fold up.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   },
+   {
+    "text": "When it brakes, it sends electricity back to the rails.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "About 18 llamas could sit in one car, with two seats each.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "256 seats / 7 cars / 2 = 18.3. We say that one llama needs two seats."
+   },
+   {
+    "text": "It is longer than a football pitch.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "117.45 metres. A football pitch is 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "It can go about as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "If it stood on its end, it would be higher than Big Ben.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "117.45 metres. The tower of Big Ben is 96 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Big_Ben"
+   },
+   {
+    "text": "It has the same colours as the British flag: red, white and blue.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors, a white side and a blue line at the bottom.",
+    "compare": "https://en.wikipedia.org/wiki/Union_Jack"
+   },
+   {
+    "text": "Each car has the same number of wide doors as a ladybird has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "3 doors x 2 sides = 6. A ladybird is an insect, and an insect has 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It has a car for each day of the week.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "7 cars. We say that a week has 7 days."
+   },
+   {
+    "text": "It is as old as the book Superworm.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "First passengers: 2012. First book: 2012.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "Its body is made of the same metal as kitchen foil.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "The body is aluminium. Kitchen foil is aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   }
+  ]
+ },
+ "S8": {
+  "name": "S8 Stock",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It started work on 31 July 2010.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "Each train has 8 cars. You can walk through all of them.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "The train is more than 133 metres long.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "There are 59 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It works on the Metropolitan line.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It was the first Underground train with cold air inside.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"
+   },
+   {
+    "text": "It has 306 seats, and more seats that fold up.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf"
+   }
+  ],
+  "fun": [
+   {
+    "text": "About 19 llamas could sit in one car, with two seats each.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "306 seats / 8 cars / 2 = 19.1. We say that one llama needs two seats."
+   },
+   {
+    "text": "It is as long as about 12 London buses.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "133.68 metres / 11.23 = 11.9. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go about as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "If it stood on its end, it would be higher than Big Ben.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "133.68 metres. The tower of Big Ben is 96 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Big_Ben"
+   },
+   {
+    "text": "It has the same colours as the British flag: red, white and blue.",
+    "source": "https://foi.tfl.gov.uk/FOI-0237-2223/RS%20Info%20Sheets%204%20Edition.pdf",
+    "sum": "In the picture: red doors, a white side and a blue line at the bottom.",
+    "compare": "https://en.wikipedia.org/wiki/Union_Jack"
+   },
+   {
+    "text": "It has the same number of cars as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "8 cars. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It is as old as the book Zog.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "First passengers: 2010. First book: 2010.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
+    "sum": "The body is aluminium. About three in four drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   }
+  ]
+ },
+ "B92": {
+  "name": "DLR B92 train",
+  "facts": [
+   {
+    "text": "Built in Bruges, Belgium.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   },
+   {
+    "text": "47 of these cars were built, from 1993 to 1995.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   },
+   {
+    "text": "Each car is 28 metres long.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   },
+   {
+    "text": "Each car has a joint in the middle, so it can bend.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "It has no cab for a driver. A computer drives it.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "You can sit at the front and look at the track.",
+    "source": "https://www.thetrams.co.uk/dlr/trains/"
+   },
+   {
+    "text": "Two or three cars together make a train.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   },
+   {
+    "text": "The front was red. In 2013 it became black, after a vote.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has no driver’s cab, so you can look out of the front window.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "One car weighs as much as about 6 elephants.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "36 tonnes / 6 = 6.0. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "One car has more seats than a London bus.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "70 seats. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go faster than a racehorse.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "50 miles per hour, and 44 for the fastest racehorse.",
+    "compare": "https://en.wikipedia.org/wiki/Horse"
+   },
+   {
+    "text": "One car is about as long as a blue whale.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "28 metres / 25 = 1.1. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "Each car has 4 doors on each side.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock"
+   },
+   {
+    "text": "Each car has the same number of doors as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "4 doors x 2 sides = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It is as red as a tomato, with blue waves.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "In the picture: a red train with blue waves. We say that a tomato is red."
+   },
+   {
+    "text": "It is older than the Gruffalo.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "First passengers: 1993. First book: 1999.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/DLR_B92_stock",
+    "sum": "50 miles per hour. A puffin can fly at 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "The DLR has a station near a farm with sheep, ducks and chickens.",
+    "source": "https://en.wikipedia.org/wiki/Mudchute_Park_and_Farm",
+    "sum": "The station Mudchute has the name of the park and farm.",
+    "compare": "https://en.wikipedia.org/wiki/Mudchute_Park_and_Farm"
+   }
+  ]
+ },
+ "B07": {
+  "name": "DLR B07 train",
+  "facts": [
+   {
+    "text": "Built in Bautzen, Germany.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "55 of these cars were built.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "It started work in September 2008.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "Each car is 28 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "It has no cab for a driver. A computer drives it.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "Trains with three cars began in February 2010.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "31 more were ordered for the London Olympics.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has no driver’s cab, so you can look out of the front window.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
+   },
+   {
+    "text": "One car weighs as much as about 6 elephants.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "36 tonnes / 6 = 6.0. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "Three cars can carry as many people as about 9 full London buses.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "688 people / 80 = 8.6. A full New Routemaster bus has 80 people.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go faster than a racehorse.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "50 miles per hour, and 44 for the fastest racehorse.",
+    "compare": "https://en.wikipedia.org/wiki/Horse"
+   },
+   {
+    "text": "One car is about as long as a blue whale.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "28 metres / 25 = 1.1. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "Each car has 4 double doors on each side.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "It has larger windows than the older DLR trains.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock"
+   },
+   {
+    "text": "Each car has the same number of doors as an octopus has arms.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "4 double doors x 2 sides = 8. An octopus has 8 arms.",
+    "compare": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "It is as red as a strawberry, with a blue wave.",
+    "source": "https://topstastic.blogspot.com/2018/05/docklands-light-railway-b07-stock.html",
+    "sum": "In the picture: a red train with a blue wave. We say that a strawberry is red."
+   },
+   {
+    "text": "It is about as old as Igglepiggle from In the Night Garden.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "First passengers: 2008. First on TV: 2007.",
+    "compare": "https://en.wikipedia.org/wiki/In_the_Night_Garden..."
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
+    "sum": "50 miles per hour. A puffin can fly at 50 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "The DLR has a station near a farm with sheep, ducks and chickens.",
+    "source": "https://en.wikipedia.org/wiki/Mudchute_Park_and_Farm",
+    "sum": "The station Mudchute has the name of the park and farm.",
+    "compare": "https://en.wikipedia.org/wiki/Mudchute_Park_and_Farm"
+   }
+  ]
+ }
+}

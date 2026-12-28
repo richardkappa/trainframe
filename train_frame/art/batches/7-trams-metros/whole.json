@@ -1,0 +1,12 @@
+{
+ "tram-manchester-m5000": {"front": [47, 1417], "back": true, "top": -19},
+ "tram-sheffield-supertram": {"front": [49, 1752], "back": true, "top": -17},
+ "class399-sheffield": {"front": [59, 1863], "back": true, "top": -33},
+ "tram-west-midlands": {"front": [47, 1696], "back": true, "top": -17},
+ "tram-edinburgh": {"front": [47, 1696], "back": true, "top": -17},
+ "tram-nottingham-incentro": {"front": [47, 1696], "back": true, "top": -17},
+ "tram-nottingham-citadis": {"front": [47, 1696], "back": true, "top": -17},
+ "tram-blackpool-flexity": {"front": [47, 1696], "back": true, "top": -17},
+ "class555-tyne-wear": {"front": [6, 1354], "back": true, "top": 10},
+ "glasgow-subway": {"front": [6, 1535], "back": true, "top": 115}
+}

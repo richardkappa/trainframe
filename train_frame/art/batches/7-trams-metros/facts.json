@@ -1,0 +1,852 @@
+{
+ "M5000": {
+  "name": "Metrolink M5000 tram",
+  "facts": [
+   {
+    "text": "147 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "They were built in Germany and in Austria.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "Passengers used it for the first time on 16 December 2009.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "One tram is 28.4 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "One tram weighs 39.7 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "Trams in Cologne and Bonn in Germany have a similar design.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "One tram can carry 206 people.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "It gets power at 750 volts from a wire above the track.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "Manchester has 99 tram stops.",
+    "source": "https://en.wikipedia.org/wiki/Manchester_Metrolink"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Two trams can join together and make one long tram.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "It has a joint in the middle, so it can bend round corners.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000"
+   },
+   {
+    "text": "Its front is as yellow as a banana.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "In the picture: a yellow front. We say that a banana is yellow."
+   },
+   {
+    "text": "It weighs as much as about 7 elephants.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "39.7 tonnes / 6 = 6.6. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is about as long as a blue whale.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "28.4 metres / 25 = 1.1. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "50 miles per hour, and 50 for a puffin.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It is made of the same thing as kitchen foil: aluminium.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "The page says aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "It has more power than a big lorry.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_M5000",
+    "sum": "640 horsepower / 460 = 1.4. A big lorry has about 460 horsepower.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "SUPERTRAM": {
+  "name": "Siemens-Duewag Supertram",
+  "facts": [
+   {
+    "text": "Built in Düsseldorf, Germany, in 1992.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "25 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It is 34.75 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It weighs 52 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It has 86 seats.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "All its axles have motors, because Sheffield has steep hills.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It can climb a hill of 1 in 10.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "The trams were tested in Düsseldorf before they came to Sheffield.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It was the longest tram in the UK before the Edinburgh trams.",
+    "source": "https://en.wikipedia.org/wiki/South_Yorkshire_Supertram"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is very good at climbing steep hills.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It came to England on a ship.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "It has 3 cars: one for each of the Three Bears!",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram",
+    "sum": "We say that there are Three Bears in the story."
+   },
+   {
+    "text": "It has 4 doors on each side. Can you count them?",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram"
+   },
+   {
+    "text": "Its doors are as orange as a carrot.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram",
+    "sum": "In the picture: orange doors. We say that a carrot is orange."
+   },
+   {
+    "text": "It is as long as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram",
+    "sum": "34.75 metres / 11.23 = 3.1. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It weighs as much as about 9 elephants.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram",
+    "sum": "52 tonnes / 6 = 8.7. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It has more seats than a London bus.",
+    "source": "https://en.wikipedia.org/wiki/Siemens-Duewag_Supertram",
+    "sum": "86 seats. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   }
+  ]
+ },
+ "399": {
+  "name": "Class 399 Citylink",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain, in 2014 and 2015.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It was the first tram-train in the UK.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "Passengers used it for the first time on 14 September 2017.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "The full tram-train service started on 25 October 2018.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It is 37.2 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It weighs about 66 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "Top speed: 62 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It has 96 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It can use wires with 750 volts or 25,000 volts.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "It has 6 motors.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes in the street like a tram and on the railway like a train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399"
+   },
+   {
+    "text": "Only 7 were made: one for each day of the week!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "We say that a week has 7 days."
+   },
+   {
+    "text": "It is made of the same thing as a shiny spoon: stainless steel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "The page says stainless steel. We say that a spoon is stainless steel."
+   },
+   {
+    "text": "It weighs as much as about 11 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "66 tonnes / 6 = 11.0. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It can go faster than a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "62 miles per hour, and 50 for a puffin.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It is longer than 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "37.2 metres / 11.23 = 3.3. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It has more power than 2 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "1,170 horsepower / 460 = 2.5. A big lorry has about 460 horsepower.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "It is blue, red, yellow and orange. Can you find each colour?",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_399",
+    "sum": "In the picture: a blue side, a red and yellow cab and orange doors. We say that these are the colours."
+   }
+  ]
+ },
+ "URBOSWM": {
+  "name": "Urbos 3 tram, West Midlands",
+  "facts": [
+   {
+    "text": "The Spanish company CAF built it.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It is 33 metres long.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It has 54 seats.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It can carry 210 people.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "Top speed: 43 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "Passengers used it for the first time in 2014.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "West Midlands Metro has 42 of these trams.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It goes from the Library to Edgbaston with no wires.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "The first trams to Wolverhampton station were on 17 September 2023.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It replaced 16 older trams.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   }
+  ],
+  "fun": [
+   {
+    "text": "In some streets it has no wire. It uses batteries, like a toy!",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It is as blue as the sky.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro",
+    "sum": "In the picture: a blue tram. We say that the sky is blue."
+   },
+   {
+    "text": "It is blue now, but the first ones were pink.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+   },
+   {
+    "text": "It is as long as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro",
+    "sum": "33.0 metres / 11.23 = 2.9. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go as fast as an ostrich can run.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro",
+    "sum": "43 miles per hour (70 km/h), and 43 for an ostrich.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
+   },
+   {
+    "text": "It has fewer seats than a London bus, but more space to stand.",
+    "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro",
+    "sum": "54 seats and 156 standing places. A New Routemaster bus has 62 seats and space for 80 people in total.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   }
+  ]
+ },
+ "URBOSED": {
+  "name": "Urbos 3 tram, Edinburgh",
+  "facts": [
+   {
+    "text": "Built in Beasain, Spain, from 2009 to 2011.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "27 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It is 42.8 metres long.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It weighs 56 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It has 78 seats.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It can carry 250 people.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "The tram line opened on 31 May 2014.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "Top speed: 43 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "People saw the first tram in Princes Street in April 2010.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "Trams go every 7 minutes for most of the day.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Trams"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has 7 parts: one for each day of the week!",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)",
+    "sum": "The page says 7 cars for each tram. We say that a week has 7 days."
+   },
+   {
+    "text": "It is as long as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)",
+    "sum": "42.86 metres / 11.23 = 3.8. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It puts oil on its own wheels, so that they do not squeak.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It goes to the airport. Look for the planes!",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Trams"
+   },
+   {
+    "text": "It has the same colours as a bus in Edinburgh: white and dark red.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)"
+   },
+   {
+    "text": "It can go as fast as an ostrich can run.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)",
+    "sum": "43 miles per hour (70 km/h), and 43 for an ostrich.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
+   },
+   {
+    "text": "It weighs as much as about 9 elephants.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)",
+    "sum": "56 tonnes / 6 = 9.3. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is made of the same thing as a shiny spoon: stainless steel.",
+    "source": "https://en.wikipedia.org/wiki/CAF_Urbos_3_(Edinburgh)",
+    "sum": "The page says stainless steel. We say that a spoon is stainless steel."
+   }
+  ]
+ },
+ "INCENTRO": {
+  "name": "Incentro tram",
+  "facts": [
+   {
+    "text": "Built in Derby, England, in 2002 and 2003.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "15 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "Passengers used it for the first time on 9 March 2004.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "It is 33 metres long and 2.4 metres wide.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "It weighs 39.3 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "It has 8 motors.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "Trams in Nantes, France, are almost the same, but longer.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "The body is stainless steel and the roof is aluminium.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   }
+  ],
+  "fun": [
+   {
+    "text": "One of these trams has the name Robin Hood.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "It has 5 parts: one for each finger of your hand!",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5",
+    "sum": "The page says five sections. We say that a hand has 5 fingers."
+   },
+   {
+    "text": "One tram has the names of two ice skaters: Torvill and Dean.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "Its floor is low, so you do not climb steps.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5"
+   },
+   {
+    "text": "It weighs as much as about 7 elephants.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5",
+    "sum": "39.3 tonnes / 6 = 6.5. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is as long as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5",
+    "sum": "33.0 metres / 11.23 = 2.9. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5",
+    "sum": "50 miles per hour, and 50 for a puffin.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   },
+   {
+    "text": "It has about the same power as a big lorry.",
+    "source": "https://en.wikipedia.org/wiki/Bombardier_Incentro_AT6/5",
+    "sum": "480 horsepower / 460 = 1.0. A big lorry has about 460 horsepower.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "CITADIS": {
+  "name": "Citadis 302 tram",
+  "facts": [
+   {
+    "text": "22 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "The company Alstom built it.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "It is 32 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "It has 58 seats.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "Top speed: 43 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "The first one came to Nottingham on 10 September 2013.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "Its first day with passengers was 27 July 2014.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "The trams have the numbers 216 to 237.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "They were made for the new lines to Beeston and Clifton.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Each tram has the name of a local hero.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "It can go as fast as an ostrich can run.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit",
+    "sum": "43 miles per hour (70 km/h), and 43 for an ostrich.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
+   },
+   {
+    "text": "It is as long as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit",
+    "sum": "32.0 metres / 11.23 = 2.8. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "In 2018, a special Nottingham tram took people to a wedding.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "Part of its line is next to the Robin Hood railway line.",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+   },
+   {
+    "text": "Its nose is between blue and green. Which colour do you see?",
+    "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit",
+    "sum": "In the picture: a dark blue-green front. We say that it is between blue and green."
+   }
+  ]
+ },
+ "FLEXITY2": {
+  "name": "Flexity 2 tram",
+  "facts": [
+   {
+    "text": "18 of these trams were built.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "They were built in Germany and in Austria.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "Blackpool was the first place in the world with this type of tram.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "The first tram was shown to people on 8 September 2011.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "Passengers used it for the first time in April 2012.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "It is 32.23 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "It weighs 40.9 tonnes when it is empty.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "It has 74 seats.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)"
+   },
+   {
+    "text": "Blackpool has had electric trams since 1885.",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Tramway"
+   },
+   {
+    "text": "The tram line is 11 miles long, from Starr Gate to Fleetwood.",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Tramway"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes along the coast. Look for the sea!",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Tramway"
+   },
+   {
+    "text": "It has the same number of doors as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "4 doors x 2 sides = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "Its front is as purple as a plum.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "In the picture: a purple front. We say that a plum is purple."
+   },
+   {
+    "text": "One old Blackpool tram looks like a fishing boat.",
+    "source": "https://en.wikipedia.org/wiki/Blackpool_Tramway"
+   },
+   {
+    "text": "It has 5 parts: one for each finger of your hand!",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "The page says five sections. We say that a hand has 5 fingers."
+   },
+   {
+    "text": "It weighs as much as about 7 elephants.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "40.9 tonnes / 6 = 6.8. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is as long as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "32.23 metres / 11.23 = 2.9. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It has more seats than a London bus.",
+    "source": "https://en.wikipedia.org/wiki/Flexity_2_(Blackpool)",
+    "sum": "74 seats. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   }
+  ]
+ },
+ "555": {
+  "name": "Class 555 Metro",
+  "facts": [
+   {
+    "text": "Built in St. Margrethen, Switzerland, from 2021 to 2025.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "46 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "Passengers used it for the first time on 18 December 2024.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It is 59.9 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It weighs 98 tonnes when it is empty.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It has 104 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It can carry 600 people.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "Top speed: 50 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It replaced trains that started work in 1980.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "Two trains were tested in the Czech Republic.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is as yellow as a banana.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555",
+    "sum": "In the picture: a yellow train. We say that a banana is yellow."
+   },
+   {
+    "text": "A small step slides out at each door, so there is no gap.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It has 8 doors on each side, like the 8 arms of an octopus.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555",
+    "sum": "8 doors on each side. An octopus has 8 arms.",
+    "compare": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "If the wires have no power, its battery takes it to a station.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555"
+   },
+   {
+    "text": "It goes to the airport. Look for the planes!",
+    "source": "https://en.wikipedia.org/wiki/Tyne_and_Wear_Metro"
+   },
+   {
+    "text": "It weighs as much as about 16 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555",
+    "sum": "98 tonnes / 6 = 16.3. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It is longer than 5 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555",
+    "sum": "59.9 metres / 11.23 = 5.3. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go as fast as a puffin can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_555",
+    "sum": "50 miles per hour, and 50 for a puffin.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
+   }
+  ]
+ },
+ "GLASGOW": {
+  "name": "Glasgow Subway train",
+  "facts": [
+   {
+    "text": "Built in Altenrhein, Switzerland.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "17 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "Passengers used it for the first time on 11 December 2023.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "It is 39.51 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "It is only 2.64 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "Top speed: 36 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "The rails are only 4 feet apart. This is very rare.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   },
+   {
+    "text": "The Subway opened on 14 December 1896.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway"
+   },
+   {
+    "text": "It is the third-oldest underground railway of its type in the world.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway"
+   },
+   {
+    "text": "It gets its power from a third rail at 600 volts.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes round and round in a circle.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway"
+   },
+   {
+    "text": "One train goes round like a clock. The other goes the other way.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway"
+   },
+   {
+    "text": "It goes under a river, the River Clyde.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway"
+   },
+   {
+    "text": "It is a small train. A giraffe is almost two times as high!",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+    "sum": "5 metres / 2.64 = 1.9. A giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   {
+    "text": "It has 4 cars. A cat has 4 legs!",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+    "sum": "We say that a cat has 4 legs."
+   },
+   {
+    "text": "Its doors are as orange as a carrot.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+    "sum": "In the picture: orange doors. We say that a carrot is orange."
+   },
+   {
+    "text": "It is made of the same thing as kitchen foil: aluminium.",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock",
+    "sum": "The page says aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "It has 6 doors on each side. Can you count them?",
+    "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+   }
+  ]
+ }
+}

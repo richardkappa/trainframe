@@ -1,0 +1,21 @@
+name: Train Frame
+version: "0.17.0"
+slug: train_frame
+description: Pictures of the next local trains for an e-ink frame and for computers
+url: https://github.com/richardkappa/trainframe
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:train
+panel_title: Train Frame
+ports:
+  8765/tcp: 8765
+ports_description:
+  8765/tcp: Train pictures (no settings, no keys)
+watchdog: "http://[HOST]:[PORT:8765]/health"
+tmpfs: true

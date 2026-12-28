@@ -1,0 +1,1019 @@
+{
+ "freight-class66": {
+  "name": "Class 66",
+  "facts": [
+   {
+    "text": "Many were built in London. But this London is a city in Canada.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "The first one came to Britain in June 1998.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "Its engine has 3,200 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "It weighs about 127 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "It is more than 21 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "The first ones can carry 8,180 litres of fuel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "It has 6 axles, in two groups of 3.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "480 were built for Britain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "The last one got the name Evening Star in 2016.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "These locomotives also work in many other countries of Europe.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its nickname is the Shed, because of the shape of its roof.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "A 6-year-old drew the paint for one: a sun, a moon and an alien.",
+    "source": "https://www.railstaff.co.uk/2011/07/22/gb-railfreight-reveals-newly-painted-locomotive-jayne-6/"
+   },
+   {
+    "text": "It weighs as much as about 21 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
+    "sum": "127 tonnes / 6 = 21.2. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "In the first ones, the fuel can weigh more than an elephant!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
+    "sum": "8,180 litres x 0.84 kilograms = 6.9 tonnes. We say that 1 litre of diesel is 0.84 kilograms. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "One of them has a very pretty name: Evening Star.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "This one is orange and blue, like a kingfisher.",
+    "source": "https://www.modelraildatabase.com/locomotives/details/614",
+    "compare": "https://en.wikipedia.org/wiki/Common_kingfisher"
+   },
+   {
+    "text": "It has 12 wheels. That is the same as the legs of two bees.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
+    "sum": "2 bogies x 3 axles x 2 wheels = 12. 2 bees x 6 legs = 12.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It has about the same power as 7 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
+    "sum": "3,200 horsepower / 460 = 7.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "freight-class70": {
+  "name": "Class 70 PowerHaul",
+  "facts": [
+   {
+    "text": "Built in the city of Erie in the USA.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "The first two came to Newport in Wales on 8 November 2009.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "Its engine has 3,690 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "37 were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "It weighs 129 tonnes when it is empty.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "It is 21.7 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "It can carry 6,000 litres of fuel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "Each wheel is a little more than 1 metre high.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "The first one got the name PowerHaul in Leeds.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "In 2019, one pulled a train of 4,624 tonnes.",
+    "source": "https://www.railfreight.com/?p=13607"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It came to Britain from America on a ship.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "It is as long as about 2 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
+    "sum": "21.71 metres / 11.23 = 1.93. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "Its fuel can weigh as much as about 3 hippos!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
+    "sum": "6,000 litres x 0.84 kilograms = 5.0 tonnes / 1.5 = 3.4. We say that 1 litre of diesel is 0.84 kilograms. A hippo weighs 1.5 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/Hippopotamus"
+   },
+   {
+    "text": "People can walk along the outside of it.",
+    "source": "https://www.modelraildatabase.com/classes/details/12"
+   },
+   {
+    "text": "It has 12 wheels. How many can you see?",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)"
+   },
+   {
+    "text": "This one is green and yellow, like a parrot.",
+    "source": "https://www.modelraildatabase.com/classes/details/12",
+    "sum": "The budgerigar is a small green and yellow parrot.",
+    "compare": "https://en.wikipedia.org/wiki/Budgerigar"
+   },
+   {
+    "text": "The first ones came in the year of the Gruffalo film: 2009.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
+    "sum": "First two locomotives: 8 November 2009. Film: 25 December 2009.",
+    "compare": "https://en.wikipedia.org/wiki/The_Gruffalo_(film)"
+   },
+   {
+    "text": "One pulled a coal train as heavy as about 13 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
+    "sum": "1,300 tonnes / 100 = 13. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It has about the same power as 8 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
+    "sum": "3,690 horsepower / 460 = 8.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "freight-class68": {
+  "name": "Class 68",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "The first one came to Britain in January 2014.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "Its engine has 3,800 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "34 were built, from 2013 to 2017.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It weighs about 85 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It can carry 5,000 litres of fuel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It has 4 electric motors, one for each axle.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "Its diesel engine has 16 cylinders.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It can pull freight trains and passenger trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Some have strong names: Titan, Hornet and Fearless.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
+    "sum": "100 miles per hour is more than 65. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It weighs as much as about 14 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
+    "sum": "85 tonnes / 6 = 14.2. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "One day it pulls people. The next day it can pull big boxes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It came here from Spain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "It has the same number of wheels as a spider has legs: 8.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
+    "sum": "2 bogies x 2 axles x 2 wheels = 8.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "The first one came in the year of the first Paddington film: 2014.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
+    "sum": "First locomotive in Britain: January 2014. Film: 28 November 2014.",
+    "compare": "https://en.wikipedia.org/wiki/Paddington_(film)"
+   },
+   {
+    "text": "It has about the same power as 8 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
+    "sum": "3,800 horsepower / 460 = 8.3. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "freight-class88": {
+  "name": "Class 88",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain, in 2015 and 2016.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "There are only 10 of these locomotives.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "With the overhead wires it has 5,400 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "Its small diesel engine has 940 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It weighs 86 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It started work in June 2017.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "About 70 percent of its parts are the same as in the Class 68.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It can go from 0 to 60 miles per hour in about 13 seconds, with no wagons.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It was tested in the Czech Republic in 2016.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "In a test, it pulled a train of 1,500 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can use electric wires, or its own engine. Clever!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "In a test, it pulled as much as about 15 blue whales weigh.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88",
+    "sum": "1,500 tonnes / 100 = 15. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "Three of them have the names Juno, Diana and Pandora.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88",
+    "sum": "100 miles per hour is more than 65. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "When it slows down, it can give electricity back to the wires.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "Its first job was to carry things for a supermarket.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88"
+   },
+   {
+    "text": "It has the same number of wheels as an octopus has arms: 8.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88",
+    "sum": "2 bogies x 2 axles x 2 wheels = 8.",
+    "compare": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "With the wires, it has about the same power as 12 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_88",
+    "sum": "5,400 horsepower / 460 = 11.7. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "freight-class92": {
+  "name": "Class 92",
+  "facts": [
+   {
+    "text": "Put together in Loughborough, England.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "46 were built, from 1993 to 1996.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "Top speed: 87 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "With overhead wires it has 6,760 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It can use overhead wires or a third rail.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It weighs 126 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It is more than 21 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It was made to pull freight trains through the Channel Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "Since 2015 it pulls the night trains from London to Scotland.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "The first two were tested in the Czech Republic.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can go through a long tunnel below the sea.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It pulls a train with beds. The people sleep all the way to Scotland!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "Some have names of writers and composers, such as Shakespeare.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "One was once called Bart the Engine.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "In 2017, one pulled the first goods train from China to Britain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92"
+   },
+   {
+    "text": "It weighs as much as about 21 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92",
+    "sum": "126 tonnes / 6 = 21. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "This one is grey, like an elephant.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant",
+    "sum": "Our drawing has the first colours: two greys, with a dark blue roof."
+   },
+   {
+    "text": "The first one is as old as the penguin in Wallace and Gromit.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92",
+    "sum": "First locomotive: April 1993. The Wrong Trousers, with Feathers McGraw: 26 December 1993.",
+    "compare": "https://en.wikipedia.org/wiki/The_Wrong_Trousers"
+   },
+   {
+    "text": "With the wires, it has about the same power as 15 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_92",
+    "sum": "6,760 horsepower / 460 = 14.7. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "freight-class99": {
+  "name": "Class 99",
+  "facts": [
+   {
+    "text": "Built in Valencia, Spain.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "The first two came to the port of Bristol in June 2025.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "30 were ordered in 2022.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "With overhead wires it has 8,270 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "Its diesel engine has 2,400 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It weighs 113 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It is about 23 metres long.",
+    "source": "https://ledicoferroviaire.mediarail.be/class-99-gbrf-en/"
+   },
+   {
+    "text": "It pulled its first goods train in service on 28 July 2026.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It can carry 3,000 litres of fuel.",
+    "source": "https://www.stadlerrail.com/api/docs/x/c52016d4e5/lc99_beacon0924_en.pdf"
+   },
+   {
+    "text": "People saw it at a big train show in Berlin in 2024.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can use electric wires, or its own engine.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It can lift its arm up to the wires while it moves.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It has cameras to help the driver to see.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99"
+   },
+   {
+    "text": "It is as long as about 2 London buses.",
+    "source": "https://ledicoferroviaire.mediarail.be/class-99-gbrf-en/",
+    "sum": "23 metres / 11.23 = 2.05. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It weighs as much as about 19 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
+    "sum": "113 tonnes / 6 = 18.8. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It has 12 wheels. That is the same as the legs of two bees.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
+    "sum": "2 bogies x 3 axles x 2 wheels = 12. 2 bees x 6 legs = 12.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "With the wires, it has about the same power as 18 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
+    "sum": "8,270 horsepower / 460 = 18.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "leaf-train": {
+  "name": "Leaf-cleaning train",
+  "facts": [
+   {
+    "text": "Its real name is Rail Head Treatment Train.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "Its water jets have a pressure of 1,500 bar.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "It can carry 17,000 litres of water.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "It can put sticky gel on the rails at 60 miles per hour.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "A tank holds about 1,000 litres of the gel.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "The gel has sand and very small bits of steel in it.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/leaf-busting-machines-ready-to-tackle-autumn-season-on-the-railway"
+   },
+   {
+    "text": "In 2019 the leaf trains cleaned 895,217 miles of track.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/leaf-busting-machines-ready-to-tackle-autumn-season-on-the-railway"
+   },
+   {
+    "text": "In 2021 Britain had 67 leaf-cleaning trains and vehicles.",
+    "source": "https://www.networkrail.co.uk/stories/leaf-busting-trains-prepare-for-autumn/"
+   },
+   {
+    "text": "The trains are made ready for autumn in York.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "About 500 billion leaves fall on the railway each year.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-gears-up-for-autumn-as-ctrl-alt-deleaf-takes-to-the-tracks"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It washes squashed leaves off the rails.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "It carries water that weighs as much as about 3 elephants.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/",
+    "sum": "17,000 litres = 17 tonnes / 6 = 2.8. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "People chose a funny name for one leaf cleaner: Ctrl Alt Deleaf.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-gears-up-for-autumn-as-ctrl-alt-deleaf-takes-to-the-tracks"
+   },
+   {
+    "text": "In one autumn, leaf trains go as far as the Moon and back, twice.",
+    "source": "https://www.networkrail.co.uk/stories/leaf-busting-trains-prepare-for-autumn/",
+    "sum": "1.04 million miles / (2 x 239,000) = 2.2. Network Rail also says the Moon and back twice.",
+    "compare": "https://www.networkrail.co.uk/stories/leaf-busting-trains-prepare-for-autumn/"
+   },
+   {
+    "text": "Leaves make rails slippery. This train helps the wheels to grip.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   }
+  ]
+ },
+ "measurement-train": {
+  "name": "New Measurement Train",
+  "facts": [
+   {
+    "text": "It checks the track at up to 125 miles per hour.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It goes about 115,000 miles in a year.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It started this work on 9 May 2003.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
+   },
+   {
+    "text": "It was made from an InterCity High Speed Train.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It has a Class 43 power car at each end.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It has 14 sensors.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It takes a picture of the track every 8 millimetres.",
+    "source": "https://www.railengineer.co.uk/riding-network-rails-new-measurement-train/"
+   },
+   {
+    "text": "Seven cameras look at the track.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It can go up to 1,000 miles in one shift.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "Its power cars were built in Crewe.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its nickname is the Flying Banana, because it is so yellow!",
+    "source": "https://www.networkrail.co.uk/stories/flying-banana-train-what-our-new-measurement-train-does-and-how-it-saves-us-millions-of-pounds/"
+   },
+   {
+    "text": "It has kitchens inside.",
+    "source": "https://filming.networkrail.co.uk/filming-locations/nmt/"
+   },
+   {
+    "text": "It can go almost two times as fast as a cheetah.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/",
+    "sum": "125 miles per hour / 65 = 1.9. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "On misty nights it can make a blue glow.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
+   },
+   {
+    "text": "In one year it goes as far as more than 4 times around the Earth.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/",
+    "sum": "115,000 miles / 24,901 = 4.6. The Earth is 24,901 miles around.",
+    "compare": "https://en.wikipedia.org/wiki/Earth%27s_circumference"
+   },
+   {
+    "text": "It looks for problems in the track, so that trains can go safely.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "The part with the driver has 8 wheels. A spider has 8 legs!",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
+    "sum": "The power car has 2 bogies with 2 axles: 8 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It started in the same year as the film Finding Nemo: 2003.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train",
+    "sum": "Train: 9 May 2003. Film: first shown on 18 May 2003, in America.",
+    "compare": "https://en.wikipedia.org/wiki/Finding_Nemo"
+   }
+  ]
+ },
+ "tamper": {
+  "name": "Tamper",
+  "facts": [
+   {
+    "text": "It pushes stones under the track to make it level.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
+   },
+   {
+    "text": "This type has the name 09-3X. It was first built in 1996.",
+    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html"
+   },
+   {
+    "text": "More than 300 of this type were made for the world.",
+    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html"
+   },
+   {
+    "text": "It works on three sleepers at the same time.",
+    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic"
+   },
+   {
+    "text": "The newest machines can do up to 2,200 metres of track in an hour.",
+    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic"
+   },
+   {
+    "text": "The engine of this type has 630 horsepower.",
+    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html"
+   },
+   {
+    "text": "A concrete sleeper weighs more than 250 kilograms.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "Before there were machines, people did this work by hand.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "About 65 tampers work on the railway in Britain.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
+   },
+   {
+    "text": "It can move by itself. It does not need a locomotive.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines"
+   },
+   {
+    "text": "Its fingers shake about 42 times in one second.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has metal fingers that push the stones under the track.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "Its fingers shake very fast, faster than you can count. Brrrr!",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "In one hour it can do about 21 football pitches of track.",
+    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic",
+    "sum": "2,200 metres / 105 = 21. A football pitch is about 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "Trains push the track out of place. The tamper puts it back.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines"
+   },
+   {
+    "text": "It does 3 sleepers at a time: one for each of the Three Bears!",
+    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic",
+    "compare": "https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears"
+   },
+   {
+    "text": "It has more power than a big lorry.",
+    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html",
+    "sum": "630 horsepower / 460 = 1.4. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "rail-crane": {
+  "name": "Kirow railway crane",
+  "facts": [
+   {
+    "text": "It can lift up to 125 tonnes.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "The crane weighs 108 tonnes.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "A locomotive can pull it at up to 60 miles per hour.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Its arm can become 10 metres longer.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "It can put a load down 24 metres away.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "It is less than 4 metres high when it travels.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "The crane of Network Rail came to Britain in July 2016.",
+    "source": "https://www.volkerrail.co.uk/en/news/network-rails-kirow-crane-be-operated-volkerrail"
+   },
+   {
+    "text": "The company that makes these cranes is in Leipzig, Germany.",
+    "source": "https://colasrail.co.uk/?p=62680"
+   },
+   {
+    "text": "In Newark, two of these cranes lifted 60 tonnes together.",
+    "source": "https://www.volkerrail.co.uk/en/projects/newark-flat-crossing"
+   },
+   {
+    "text": "Legs at the sides hold it still when it lifts.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can lift as much as about 20 elephants weigh.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf",
+    "sum": "125 tonnes / 6 = 20.8. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It can lift more than its own weight. Can you?",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Its arm gets longer and longer, like a telescope.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Two cranes can work as a team to lift very big things.",
+    "source": "https://www.volkerrail.co.uk/en/projects/newark-flat-crossing"
+   },
+   {
+    "text": "One crane went by boat to Germany to get new parts.",
+    "source": "https://colasrail.co.uk/?p=62680"
+   },
+   {
+    "text": "It has 16 wheels. That is the same as the legs of two spiders.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf",
+    "sum": "108 tonnes / 13.5 tonnes for each axle = 8 axles = 16 wheels. 2 spiders x 8 legs = 16.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   }
+  ]
+ },
+ "snow-plough": {
+  "name": "Beilhack snow plough",
+  "facts": [
+   {
+    "text": "Ten of these ploughs were made, from 1984 to 1990.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "They were made at Stratford in London.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "Eight of the ten ploughs are still there.",
+    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough"
+   },
+   {
+    "text": "It uses the wheels of old Class 40 and Class 45 locomotives.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "The blade has the name of the German company Beilhack.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "It has six wheels and no engine.",
+    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough"
+   },
+   {
+    "text": "At least two locomotives must push it.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "A heavy box on top holds it down on the rails.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "The first tests of these blades were in Scotland, in 1982.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "Without a plough, trains must stop if the snow is deeper than 30 cm.",
+    "source": "https://www.networkrail.co.uk/stories/keeping-trains-moving-in-snow-and-ice/"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its blade is a big V. It throws the snow to both sides. Whoosh!",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "It rolls on the wheels of an old locomotive.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "It is not too tall, so that the driver can look over it.",
+    "source": "https://www.networkrail.co.uk/stories/five-things-you-didnt-know-about-our-winter-fleet/"
+   },
+   {
+    "text": "It needs two strong locomotives to push it.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "It is black and yellow, like a bumblebee.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range",
+    "compare": "https://en.wikipedia.org/wiki/Bumblebee"
+   },
+   {
+    "text": "It has 6 wheels. A bee has 6 legs!",
+    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "The first ones are as old as Thomas the Tank Engine on television.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range",
+    "sum": "First ploughs: 1984 to 1985. First Thomas programme: 9 October 1984.",
+    "compare": "https://en.wikipedia.org/wiki/Thomas_%26_Friends"
+   }
+  ]
+ },
+ "ballast-cleaner": {
+  "name": "Ballast cleaner",
+  "facts": [
+   {
+    "text": "Ballast is the name of the stones under the track.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "The company Plasser and Theurer from Austria built it.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "The complete train is about 800 metres long.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "The complete train weighs about 3,200 tonnes.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "It has 44 wagons for old and new stones.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "It can clean about 600 yards of track in one night.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "It carries 800 tonnes of new stones each night.",
+    "source": "https://networkrail.co.uk/high-output-machines"
+   },
+   {
+    "text": "Network Rail has five of these trains.",
+    "source": "https://networkrail.co.uk/high-output-machines"
+   },
+   {
+    "text": "Locomotives pull it to its work at up to 60 miles per hour.",
+    "source": "https://www.railengineer.co.uk/high-outputs-new-ballast-cleaner/"
+   },
+   {
+    "text": "Ballast cleaning machines started in Britain in the 1950s.",
+    "source": "https://www.networkrail.co.uk/stories/high-output-25-years-of-innovation-in-renewals/"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is as long as about 8 football pitches.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
+    "sum": "800 metres / 105 = 7.6. A football pitch is 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "It weighs as much as about 6 of the longest Pendolino trains.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
+    "sum": "3,200 tonnes / 567 = 5.6. A Pendolino with 11 cars weighs 567 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/British_Rail_Class_390"
+   },
+   {
+    "text": "It takes out dirty stones, shakes them, and puts clean ones back.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "It is the longest train on the railway in Britain.",
+    "source": "https://networkrail.co.uk/high-output-machines"
+   },
+   {
+    "text": "It works at night, when most people are asleep.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
+   },
+   {
+    "text": "It is yellow, like a banana.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
+    "compare": "https://en.wikipedia.org/wiki/Banana"
+   }
+  ]
+ }
+}

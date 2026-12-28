@@ -1,0 +1,845 @@
+{
+ "395": {
+  "name": "Class 395 Javelin",
+  "facts": [
+   {
+    "text": "Built in Japan by Hitachi.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "It came to England on a ship. The first one arrived in August 2007.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "Top speed: 140 miles per hour on the High Speed 1 line.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "On normal lines, its top speed is 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "Each train has 6 cars and is about 122 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "Two trains can join in less than one minute. Then there are 12 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "There are 29 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "It uses overhead wires on the fast line and a third rail on other lines.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "In 2012 it took people to the Olympic Games in London.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "It has 340 seats, and 12 more that fold up.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "One train has the name of the runner Dame Kelly Holmes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "It has 16 electric motors.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has the nickname Javelin because of the Olympic Games.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
+   },
+   {
+    "text": "It can go about two times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "140 miles per hour / 65 = 2.2. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It weighs almost as much as 3 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "265 tonnes / 100 = 2.6. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It is as long as about 5 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "122 metres / 25 = 4.9. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "In 2025, one of these trains met a toy model of itself.",
+    "source": "https://newsroom.southeasternrailway.co.uk/news/big-train-meets-little-train-a-railway-200-encounter"
+   },
+   {
+    "text": "Its doors are as blue as the sky on a sunny day.",
+    "source": "https://commons.wikimedia.org/wiki/File:395023_at_Dover_Priory.jpg",
+    "sum": "In the picture: light blue doors. We say that the sky is light blue on a sunny day."
+   },
+   {
+    "text": "It has the same number of cars as a ladybird has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "6 cars. A ladybird is an insect, and an insect has 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It is about as old as the book Stick Man.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "First passengers: 2009. First book: 2008.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "Its body is made of the same metal as kitchen foil.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "The body is aluminium. Kitchen foil is aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "It has about the same power as 10 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
+    "sum": "4,510 horsepower / 460 = 9.8. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "707": {
+  "name": "Class 707 Desiro City",
+  "facts": [
+   {
+    "text": "Built in Krefeld, Germany.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "There are 30 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "Each train has 5 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "The train is almost 102 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "It has 275 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "It gets electricity from a third rail, at 750 volts.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "It started work in August 2017.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "The train weighs 165 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "Two trains were first tested with overhead wires.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is as long as about 9 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "101.6 metres / 11.23 = 9.0. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It weighs almost as much as 2 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "165 tonnes / 100 = 1.6. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "If it stood on its end, it would be higher than Big Ben.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "101.6 metres. The tower of Big Ben is 96 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Big_Ben"
+   },
+   {
+    "text": "It has as many seats as about 4 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "275 seats / 62 = 4.4. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It has 10 wide doors on each side, like your 10 fingers.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "5 cars x 2 doors = 10. We say that two hands have 10 fingers."
+   },
+   {
+    "text": "Each car has the same number of wheels as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "2 bogies x 4 wheels = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "The first one is about as old as Bluey.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "First passengers: 2017. First on TV: 2018.",
+    "compare": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "The body is aluminium. About three in four drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   },
+   {
+    "text": "It has more power than 3 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
+    "sum": "1,600 horsepower / 460 = 3.5. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "707-SE": {
+  "name": "Class 707 City Beam",
+  "facts": [
+   {
+    "text": "Southeastern gave it the name City Beam.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   },
+   {
+    "text": "Its first trips with Southeastern were in September 2021.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is dark with a yellow nose, like a blackbird with its yellow beak.",
+    "source": "https://commons.wikimedia.org/wiki/File:20220519_Southeastern_707026.jpg",
+    "sum": "In the picture: a very dark blue train, yellow at the front. A male blackbird is black with an orange-yellow beak.",
+    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
+   }
+  ]
+ },
+ "377-SE": {
+  "facts": [
+   {
+    "text": "Southeastern uses these trains on its main lines in Kent.",
+    "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"
+   },
+   {
+    "text": "Some Southeastern ones came from Southern. In 2026 one was still green.",
+    "source": "https://commons.wikimedia.org/wiki/File:Bodyside_of_377_133.jpg"
+   }
+  ],
+  "fun": [
+   {
+    "text": "In the picture, its doors are as blue as the sky on a sunny day.",
+    "source": "https://commons.wikimedia.org/wiki/File:Southeastern_Class_377-5.png",
+    "sum": "In the picture: light blue doors. We say that the sky is light blue on a sunny day."
+   },
+   {
+    "text": "In the picture, it is dark blue and yellow, like the moon at night.",
+    "source": "https://commons.wikimedia.org/wiki/File:Southeastern_Class_377-5.png",
+    "sum": "In the picture: a dark blue train with a yellow frame at the first windows. We say that the moon is yellow and the night sky is dark blue."
+   }
+  ]
+ },
+ "171": {
+  "name": "Class 171 Turbostar",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "It is a diesel train. It does not need electric rails.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "Each car has its own diesel engine.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "Each car is almost 24 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "It goes on lines that have no electric rails, for example to Uckfield.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "Its first line was from Ashford to Hastings, in 2003.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "It replaced old diesel trains with the nickname Thumper.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "A two-car train has 107 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "In an emergency, it can join to an electric Class 377 train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   },
+   {
+    "text": "Some of these trains were Class 170 before. They got new couplers.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "One car is as long as about 2 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "23.62 metres / 11.23 = 2.1. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "With 2 cars, it has as many seats as about 2 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "107 seats / 62 = 1.7. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "A two-car train weighs as much as about 15 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "90.41 tonnes / 6 = 15.1. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It goes across a very flat place: Romney Marsh.",
+    "source": "https://en.wikipedia.org/wiki/Marshlink_line"
+   },
+   {
+    "text": "Its front is the same colour as a parrot: green.",
+    "source": "https://commons.wikimedia.org/wiki/File:Southern_Class_171-4-8.png",
+    "sum": "In the picture: a green front. A ring-necked parakeet is a green parrot.",
+    "compare": "https://en.wikipedia.org/wiki/Rose-ringed_parakeet"
+   },
+   {
+    "text": "A three-car train has as many cars as a tricycle has wheels.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "3 cars. We say that a tricycle has 3 wheels."
+   },
+   {
+    "text": "The first ones are as old as the book The Snail and the Whale.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "First passengers: 2003. First book: 2003.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "From this train, you can see sheep near Rye.",
+    "source": "https://scenicrailbritain.com/lines/marshlink-line/"
+   },
+   {
+    "text": "It goes to Uckfield, near the forest of Winnie-the-Pooh.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "Uckfield is one of the stations near Ashdown Forest, the place of the stories.",
+    "compare": "https://en.wikipedia.org/wiki/Ashdown_Forest"
+   },
+   {
+    "text": "A two-car train has about the same power as 2 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171",
+    "sum": "2 engines x 422 horsepower = 844 / 460 = 1.8. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "387": {
+  "name": "Class 387 Electrostar",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Built from 2014 to 2017.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "More than 100 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Each train has 4 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Top speed: 110 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "It can use overhead wires or a third rail.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Each car is about 20 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Its first passengers went between Bedford and Brighton in 2014.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Three trains can join to make one train with 12 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "Some of these trains take people to Heathrow Airport.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It can go much faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "110 miles per hour / 65 = 1.7. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is as long as about 7 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "81.56 metres / 11.23 = 7.3. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "One car is longer than the dinosaur T. rex.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "20.39 metres. A large T. rex was 12 to 13 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+   },
+   {
+    "text": "Three trains together are as long as about 10 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "244.7 metres / 25 = 9.8. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "One car is as long as about 4 giraffes are high.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "20.39 metres / 5 = 4.1. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   {
+    "text": "Each car has the same number of wheels as a spider has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "2 bogies x 4 wheels = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It has the same number of cars as a cat has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "4 cars. We say that a cat has 4 legs."
+   },
+   {
+    "text": "The first one is as old as Hey Duggee.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "First passengers: December 2014. First on TV: December 2014.",
+    "compare": "https://en.wikipedia.org/wiki/Hey_Duggee"
+   },
+   {
+    "text": "It has about the same power as 5 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "2,250 horsepower / 460 = 4.9. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "387-GX": {
+  "facts": [
+   {
+    "text": "The red trains started work on 29 February 2016.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "It goes from London Victoria to Gatwick Airport and Brighton.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It takes people to their aeroplanes at Gatwick Airport.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   },
+   {
+    "text": "It is as red as a ladybird.",
+    "source": "https://commons.wikimedia.org/wiki/File:Gatwick_Express_Class_387-2.png",
+    "sum": "In the picture: a red train. A seven-spot ladybird is red.",
+    "compare": "https://en.wikipedia.org/wiki/Coccinella_septempunctata"
+   }
+  ]
+ },
+ "387-GN": {
+  "facts": [
+   {
+    "text": "It goes from London to Cambridge and King's Lynn.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is as white as a polar bear, with green doors.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
+    "sum": "In the picture: a white train with dark green doors. We say that a polar bear is white."
+   }
+  ]
+ },
+ "387-SN": {
+  "facts": [
+   {
+    "text": "Southern uses these trains on lines near the south coast.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"
+   }
+  ],
+  "fun": [
+   {
+    "text": "In the picture, it is white with blue doors, like snow and blueberries.",
+    "source": "https://commons.wikimedia.org/wiki/File:SN_387_302.jpg",
+    "sum": "In the picture: a white train with dark blue doors. Some of these trains have other colours. We say that snow is white and blueberries are blue."
+   }
+  ]
+ },
+ "379": {
+  "name": "Class 379 Electrostar",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "Built in 2010 and 2011.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "30 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "Each train has 4 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "It gets electricity from overhead wires, at 25,000 volts.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "It has 209 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "At first, it took people to Stansted Airport.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "In 2015, one of these trains used batteries for a test.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "With batteries, it could run for up to one hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "It started work with Great Northern in February 2025.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has as many seats as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "209 seats / 62 = 3.4. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "In 2015, one of these trains used batteries, like a toy train.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "It took people to their aeroplanes at Stansted Airport.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379"
+   },
+   {
+    "text": "It is as white as a snowman.",
+    "source": "https://commons.wikimedia.org/wiki/File:379018_at_Kings_Cross.jpg",
+    "sum": "In the picture: a white train. We say that a snowman is white."
+   },
+   {
+    "text": "Each car has the same number of wheels as an octopus has arms.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "2 bogies x 4 wheels = 8. An octopus has 8 arms.",
+    "compare": "https://en.wikipedia.org/wiki/Octopus"
+   },
+   {
+    "text": "It has the same number of cars as a dog has legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "4 cars. We say that a dog has 4 legs."
+   },
+   {
+    "text": "It is about as old as the book Zog.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "First passengers: 2011. First book: 2010.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "It has about the same power as 5 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
+    "sum": "2,250 horsepower / 460 = 4.9. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "717": {
+  "name": "Class 717 Desiro City",
+  "facts": [
+   {
+    "text": "Built in Krefeld, Germany.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "There are 25 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "Each train has 6 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "The train is almost 122 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "Top speed: 85 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "It has 362 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "It can use overhead wires or a third rail.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "It replaced trains that were about 40 years old.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "The train weighs 204 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "It goes under London to Moorgate.",
+    "source": "https://en.wikipedia.org/wiki/Northern_City_Line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It weighs as much as about 2 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "204 tonnes / 100 = 2.0. A blue whale weighs about 100 tonnes (average: 72 to 135).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It is as long as about 11 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "121.7 metres / 11.23 = 10.8. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "If it stood on its end, it would be higher than Big Ben.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "121.7 metres. The tower of Big Ben is 96 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Big_Ben"
+   },
+   {
+    "text": "It has as many seats as about 6 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "362 seats / 62 = 5.8. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "Long ago, people called its line the Big Tube.",
+    "source": "https://en.wikipedia.org/wiki/Northern_City_Line"
+   },
+   {
+    "text": "It has a door at each end, for an emergency in the tunnels.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"
+   },
+   {
+    "text": "It has 12 wide doors on each side, like a box of 12 eggs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "6 cars x 2 doors = 12. We say that a large box has 12 eggs."
+   },
+   {
+    "text": "Its doors are as blue as the sky on a sunny day.",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Northern_Class_717.png",
+    "sum": "In the picture: blue doors. We say that the sky is blue on a sunny day."
+   },
+   {
+    "text": "The first one is as old as Bluey.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "First passengers: 2018. First on TV: 2018.",
+    "compare": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+   },
+   {
+    "text": "Its body is made of the same metal as kitchen foil.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "The body is aluminium. Kitchen foil is aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
+   },
+   {
+    "text": "It has more power than 3 lorries.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717",
+    "sum": "1,600 horsepower / 460 = 3.5. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   }
+  ]
+ },
+ "710": {
+  "name": "Class 710 Aventra",
+  "facts": [
+   {
+    "text": "Built in Derby, England.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "There are 54 of these trains.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "Most of these trains have 4 cars. Six trains have 5 cars.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "A four-car train is almost 83 metres long.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "Top speed: 75 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "A four-car train can carry 678 people.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "It started work on 23 May 2019.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "Its first line was from Gospel Oak to Barking.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "All of them use overhead wires. Some can also use a third rail.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "A four-car train has 189 seats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"
+   },
+   {
+    "text": "The trains came late, so passengers got a month of free travel.",
+    "source": "https://en.wikipedia.org/wiki/Suffragette_line"
+   }
+  ],
+  "fun": [
+   {
+    "text": "A four-car train can carry as many people as about 8 full London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "678 people / 80 = 8.5. A full New Routemaster bus has 80 people.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "A four-car train weighs as much as about 24 elephants.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "147.5 tonnes / 6 = 24.6. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "A four-car train is as long as about 7 London buses.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "82.87 metres / 11.23 = 7.4. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It can go faster than a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "75 miles per hour / 65 = 1.2. The best sure speed of a cheetah is 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "Its orange doors and black and white sides are like a tiger.",
+    "source": "https://commons.wikimedia.org/wiki/File:London_Overground_Class_710_Aventra_EMU_710268.jpg",
+    "sum": "In the picture: black and white sides and orange doors. We say that a tiger is orange, black and white."
+   },
+   {
+    "text": "A four-car train has 8 wide doors on each side, like spider legs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "4 cars x 2 doors = 8. A spider has 8 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Spider"
+   },
+   {
+    "text": "It is as old as the book The Smeds and the Smoos.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "First passengers: 2019. First book: 2019.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
+   },
+   {
+    "text": "Some of these trains go to Chingford, near a forest with deer.",
+    "source": "https://en.wikipedia.org/wiki/Weaver_line",
+    "sum": "The forest is Epping Forest. Fallow deer live there.",
+    "compare": "https://en.wikipedia.org/wiki/Epping_Forest"
+   },
+   {
+    "text": "It can go faster than a swift can fly.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "75 miles per hour, and 69 for a swift that does not dive.",
+    "compare": "https://en.wikipedia.org/wiki/Common_swift"
+   },
+   {
+    "text": "Its body is made of the same metal as most drinks cans.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
+    "sum": "The body is aluminium. About three in four drinks cans are aluminium.",
+    "compare": "https://en.wikipedia.org/wiki/Drink_can"
+   }
+  ]
+ }
+}

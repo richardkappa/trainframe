@@ -1,0 +1,286 @@
+"""Get the train data and make the pictures.
+
+Each picture is for one refresh time (schedule.py). The data is read one time for each refresh, so the
+picture and its ETag do not change until the next one. A thread makes the picture some minutes before
+the refresh; if it is not ready, it is made when the frame asks.
+"""
+from __future__ import annotations
+
+import json
+import threading
+import time
+from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
+from dataclasses import asdict, replace
+from datetime import datetime, timedelta
+
+from . import render
+from .access import Access
+from .files import write_safe
+from .frames import Frames
+from .model import Snapshot
+from .render.scene import LONDON
+from . import photos
+from .data import geo
+from .data.http import DataError
+from .schedule import night_of, picture_time, to_prepare
+from .settings import LAYOUTS, AppSettings, Store
+
+RETRY_SECONDS = 60      # after an error, look again
+KEEP_FACTS = 4
+DATA_TIMEOUT = 15       # the frame stops after 30 seconds without data
+
+
+def _data_provider(settings, now):
+    from .data import get_snapshot
+    return get_snapshot(settings, now)
+
+
+class Service:
+    def __init__(self, store: Store, provider=_data_provider, clock=None):
+        self.store = store
+        self.provider = provider
+        self.clock = clock or (lambda: datetime.now(LONDON))
+        self._pool = ThreadPoolExecutor(4, thread_name_prefix="data")
+        self._lock = threading.Lock()
+        self._fact_lock = threading.Lock()
+        self._draw = threading.Semaphore(2)          # limits the memory in use
+        self._fetch = threading.Lock()               # two requests at the same time must get the same data
+        self._snaps: OrderedDict[tuple, tuple[float, Snapshot]] = OrderedDict()
+        self._asked: dict[tuple, datetime] = {("frame", "png"): self.clock()}    # pictures to make before a refresh
+        self._ready = None
+        self._pictures: OrderedDict[str, bytes] = OrderedDict()
+        self.frame_status: dict = {}
+        self.frames = Frames(store.path.parent)
+        self.access = Access(store.path.parent)
+        self._facts_file = store.path.with_name("facts-shown.json")
+        try:                    # {"377|fun": [[slot, fact], ...], "special": [[slot, name], ...], "big": [[slot, drawing], ...],
+                                # "facts1": [[slot, folder], ...]}, the newest last
+            self._facts = {str(k): [[str(a), str(b)] for a, b in v] for k, v in json.loads(self._facts_file.read_text()).items()}
+        except (OSError, ValueError, TypeError, AttributeError):
+            self._facts = {}
+        self._seen_file = store.path.with_name("seen-near-home.json")
+        try:                    # {drawing folder: [station code, station name]}
+            self._seen = {str(k): [str(a), str(b)] for k, (a, b) in json.loads(self._seen_file.read_text()).items()}
+        except (OSError, ValueError, TypeError, AttributeError):
+            self._seen = {}
+        self._push_file = store.path.with_name("pushed.json")
+        try:
+            self._pushed = dict(json.loads(self._push_file.read_text()))
+        except (OSError, ValueError, TypeError):
+            self._pushed = {}
+
+    # ---- data ---------------------------------------------------------------
+    def snapshot(self, settings: AppSettings, at: datetime | None = None) -> Snapshot:
+        """The data for the picture of the time `at` (usual: the refresh time of now)."""
+        at = at or picture_time(settings, self.clock())
+        if LAYOUTS[settings.layout] and "special" in settings.boxes and not settings.show_special:
+            settings = replace(settings, show_special=True)     # that setting is only for the classic layout
+        key = (json.dumps(asdict(settings), sort_keys=True, default=str), at)
+        with self._fetch:
+            with self._lock:
+                made, snap = self._snaps.get(key, (0, None))
+            if snap and (not snap.error or time.monotonic() - made < RETRY_SECONDS):
+                return snap
+            # A picture made late in its slot gets the trains from now, not those that left since the refresh.
+            start = max(at, self.clock().replace(second=0, microsecond=0))
+            try:
+                new = self._pool.submit(self.provider, settings, start).result(DATA_TIMEOUT)
+            except FutureTimeout:
+                new = Snapshot(at, error="The train data did not come in time")
+            except Exception as e:          # the picture must always be made
+                print(f"train data: {type(e).__name__}", flush=True)
+                new = Snapshot(at, error=f"The train data failed ({type(e).__name__})")
+            if snap and snap.departures and not new.departures and new.error:
+                new = snap                  # the second look was worse: keep the first
+            else:
+                new = replace(new, generated=self.clock())      # the real time, for "Updated"
+            with self._lock:
+                self._snaps[key] = (time.monotonic(), new)
+                while len(self._snaps) > 4:
+                    self._snaps.popitem(last=False)
+        return new
+
+    def station_names(self) -> dict[str, str]:
+        """{code: name} for the selected stations and for those of the last pictures."""
+        codes = self.store.get().stations
+        try:
+            index = geo.places(codes)
+        except DataError:       # TfL does not answer: the rail stations still have names
+            index = geo.station_index()
+        with self._lock:
+            return {**{c: index[c][0] for c in codes if c in index},
+                    **{s.crs: s.name for _, snap in self._snaps.values() for s in snap.stations}}
+
+    def scene(self, settings, battery=None, art=None, keep=True, at=None):
+        at = at or picture_time(settings, self.clock())
+        if art is None and (evening := night_of(settings, at)):
+            local = {f: name for f, (crs, name) in self._seen.items() if crs in settings.stations}
+            return render.build_night(evening, battery, settings.frame_margin, local)
+        snap, slot = self.snapshot(settings, at), render.refresh_slot(settings, at)
+
+        def avoid(key):         # what the picture before this one showed
+            return next((v for t, v in reversed(self._facts.get(key, [])) if t < slot), "")
+
+        if keep and art is None:
+            self._remember(snap)
+        with self._fact_lock:
+            scene = render.build_scene(snap, settings, at, battery, art, avoid)
+            shown = scene.shown()
+            new = {k: v for k, v in shown.items() if all(t != slot for t, _ in self._facts.get(k, []))}
+            if keep and new:
+                for k, v in new.items():
+                    self._facts[k] = sorted([*self._facts.get(k, []), [slot, v]])[-KEEP_FACTS:]
+                try:
+                    write_safe(self._facts_file, json.dumps(self._facts))
+                except OSError as e:
+                    print(f"cannot save facts-shown.json: {type(e).__name__}", flush=True)
+        return scene
+
+    def _remember(self, snap):
+        """Which trains call near home, for the station names of the night picture."""
+        names = {s.crs: s.name.removesuffix(" Tram Stop") for s in snap.stations}
+        have = render.drawings()
+        with self._fact_lock:
+            new = dict(self._seen)
+            for d in snap.departures:
+                key = render.key_for(d.train_class, d.operator_code)
+                if d.train_class and d.station_crs in names and key in have:
+                    new.setdefault(have[key].folder, [d.station_crs, names[d.station_crs]])
+            if new != self._seen:
+                self._seen = new
+                try:
+                    write_safe(self._seen_file, json.dumps(new))
+                except OSError as e:
+                    print(f"cannot save seen-near-home.json: {type(e).__name__}", flush=True)
+
+    # ---- pictures -----------------------------------------------------------
+    def _cached(self, key: str, make) -> bytes:
+        with self._lock:
+            if key in self._pictures:
+                self._pictures.move_to_end(key)
+                return self._pictures[key]
+        with self._draw:
+            body = make()
+        with self._lock:
+            self._pictures[key] = body
+            while len(self._pictures) > 12:
+                self._pictures.popitem(last=False)
+        return body
+
+    def frame(self, fmt="png", battery=None, at=None):
+        """Return (etag, function that makes the picture)."""
+        s = self.store.get()
+        if at is None:
+            self._asked = {k: v for k, v in self._asked.items() if k[0] != "frame"} | {("frame", fmt): self.clock()}
+        at = at or picture_time(s, self.clock())
+        scene = self.scene(s, battery, at=at)
+        tag = render.etag(scene, s.style, f"frame-{fmt}")
+        # The battery number is not in the key: the picture that is ready shows the last report.
+        return tag, lambda: self._cached(f"{tag}|{at}", lambda: render.render_frame(scene, s.style, fmt))
+
+    def photo(self, headers):
+        """The photo for the frame if it is a photo time: (body, type, headers), or None for the trains."""
+        s = self.store.get()
+        if not s.photo_url or not photos.photo_time(s.photo_times, self.clock()):
+            return None
+        # The token of this app must not go to the photo server.
+        send = {k: v for k, v in headers.items()
+                if k.lower() != "authorization" or not (s.require_token or self.access.matches(v))}
+        return photos.fetch(s.photo_url, send, s.photo_token)
+
+    def screen(self, width, height, at=None):
+        s = self.store.get()
+        if at is None:
+            self._asked[("screen", width, height)] = self.clock()
+        at = at or picture_time(s, self.clock())
+        scene = self.scene(s, at=at)
+        tag = render.etag(scene, s.style, f"{width}x{height}")
+        return tag, lambda: self._cached(f"{tag}|{at}", lambda: render.render_screen(scene, s.style, width, height))
+
+    def prepare(self) -> bool:
+        """Make the pictures of the coming refresh if it is time. True if it made them."""
+        s, now = self.store.get(), self.clock()
+        at = to_prepare(s, now)
+        if at is None or self._ready == (at, s):
+            return False
+        for kind, *what in [k for k, t in list(self._asked.items()) if k[0] == "frame" or now - t < timedelta(days=1)]:
+            if kind == "frame":
+                self.frame(*what, battery=self.frame_status.get("battery"), at=at)[1]()
+            else:
+                self.screen(*what, at=at)[1]()
+        self._ready = (at, s)
+        return True
+
+    def keep_ready(self, stop: threading.Event) -> None:
+        """Run in a thread: prepare each picture before its refresh."""
+        while not stop.wait(5):
+            try:
+                if self.prepare():
+                    print(f"the picture for {self._ready[0]:%H:%M} is ready", flush=True)
+            except Exception as e:      # the frame can still ask for a picture
+                print(f"prepare: {type(e).__name__}", flush=True)
+                stop.wait(30)
+
+    def preview(self, settings, kind: str, art: str | None) -> bytes:
+        scene = self.scene(settings, 80 if kind == "frame" else None, art, keep=False)
+        with self._draw:
+            if kind == "frame":
+                return render.render_frame(scene, settings.style, "looks")
+            w, h = (int(n) for n in kind.split("x"))
+            return render.render_screen(scene, settings.style, w, h)
+
+    # ---- frame --------------------------------------------------------------
+    def saw_frame(self, headers) -> int | None:
+        """Keep the last report of the frame. Returns the battery level, or None."""
+        try:
+            battery = int(headers.get("X-Battery-Percentage", ""))
+            battery = battery if 0 <= battery <= 100 else None
+        except ValueError:
+            battery = None
+        if headers.get("X-Firmware-Version") or battery is not None:
+            self.frame_status = {
+                "seen": self.clock().strftime("%Y-%m-%d %H:%M"), "battery": battery,
+                "firmware": (headers.get("X-Firmware-Version") or "")[:40],
+                "token": self.access.matches(headers.get("Authorization")),
+                "size": f"{headers.get('X-Display-Width', '?')[:5]}x{headers.get('X-Display-Height', '?')[:5]}",
+            }
+        return battery
+
+    def keep_picture(self, address: str, headers, tag: str, body: bytes | None) -> None:
+        """Keep what this frame shows now. `body` is the PNG that it got, or None."""
+        if not (headers.get("X-Firmware-Version") or headers.get("X-Battery-Percentage")):
+            return      # not a frame: for example a person who opens the picture in a browser
+
+        def picture():
+            if body:
+                return body
+            at = picture_time(self.store.get(), self.clock())
+            return self.frame("png", self.frame_status.get("battery"), at=at)[1]()
+
+        try:
+            self.frames.saw(address, dict(self.frame_status), tag, picture)
+        except Exception as e:      # the frame already has its picture
+            print(f"frames: {type(e).__name__}", flush=True)
+
+    def schedule_push(self, headers) -> str | None:
+        """New wake times for the frame, sent one time for each change.
+
+        The frame changes X-Config-Last-Updated when it takes them. If a person
+        changes the frame later, the server does not change it back.
+        """
+        from .schedule import config_payload
+        s = self.store.get()
+        stamp = headers.get("X-Config-Last-Updated")
+        if not s.push_schedule or stamp is None:
+            return None
+        payload = config_payload(s, headers.get("X-Config-Format"), headers.get("X-Rotation-Schedule"))
+        if payload is None or (self._pushed.get("payload") == payload and self._pushed.get("stamp") != stamp):
+            return None
+        self._pushed = {"payload": payload, "stamp": stamp}
+        try:
+            write_safe(self._push_file, json.dumps(self._pushed))
+        except OSError as e:
+            print(f"cannot save pushed.json: {type(e).__name__}", flush=True)
+        return payload

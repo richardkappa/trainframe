@@ -1,0 +1,12 @@
+{
+ "class395-southeastern": {"classes": ["395"], "operators": ["SE"], "station": "London St Pancras", "group": "South of England", "label": "Southeastern", "front": "NAVY"},
+ "class707-southeastern": {"classes": ["707"], "operators": ["SE"], "station": "London Cannon Street", "group": "South of England", "label": "Southeastern", "front": "MIDNIGHT"},
+ "class377-southeastern": {"classes": ["377"], "operators": ["SE"], "station": "London Victoria", "group": "South of England", "label": "Southeastern", "front": "MIDNIGHT"},
+ "class171-southern": {"classes": ["171"], "operators": ["SN"], "station": "London Bridge", "group": "South of England", "label": "Southern", "front": "LEAF"},
+ "class387-southern": {"classes": ["387"], "operators": ["SN"], "station": "Brighton", "group": "South of England", "label": "Southern", "front": "WHITE"},
+ "class387-gatwick-express": {"classes": ["387"], "operators": ["GX"], "station": "Gatwick Airport", "group": "South of England", "label": "Gatwick Express", "front": "RED"},
+ "class387-great-northern": {"classes": ["387"], "operators": ["GN"], "station": "Cambridge", "group": "East of England", "label": "Great Northern", "front": "WHITE"},
+ "class379-great-northern": {"classes": ["379"], "operators": ["GN"], "station": "London King’s Cross", "group": "East of England", "label": "Great Northern", "front": "WHITE"},
+ "class717-great-northern": {"classes": ["717"], "operators": ["GN"], "station": "Finsbury Park", "group": "London", "label": "Great Northern", "front": "WHITE"},
+ "class710-overground": {"classes": ["710"], "operators": ["LO"], "station": "London Liverpool Street", "group": "London", "label": "London Overground", "front": "WHITE"}
+}

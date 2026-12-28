@@ -1,0 +1,19 @@
+{
+ "class444-swr": {"front": [6, 2395], "back": true, "top": -10},
+ "class450-swr": {"front": [6, 2073], "back": true, "top": -10},
+ "class158-swr": {"front": [6, 2301], "back": true, "top": -6},
+ "class484-island-line": {"front": [6, 1924], "back": true, "top": 5},
+ "class357-c2c": {"front": [6, 2083], "back": true, "top": 3},
+ "class720-c2c": {"front": [6, 2220], "back": true, "top": -9},
+ "class720-greater-anglia": {"front": [6, 2220], "back": true, "top": -9},
+ "class745-greater-anglia": {"front": [6, 2056], "back": true, "top": -18},
+ "class755-greater-anglia": {"front": [6, 2362], "back": true, "top": -18},
+ "class165-chiltern": {"front": [6, 2392], "back": true, "top": 1},
+ "class168-chiltern": {"front": [6, 2444], "back": true, "top": -9},
+ "class68-chiltern": {"front": [13, 2074], "car": [2074, 3256], "half": true, "top": 0},
+ "class165-gwr": {"front": [6, 2392], "back": true, "top": 1},
+ "class387-gwr": {"front": [6, 2076], "back": true, "top": 3},
+ "class387-heathrow-express": {"front": [6, 2076], "back": true, "top": 3},
+ "class350-lnr": {"front": [6, 2073], "back": true, "top": -10},
+ "class730-lnr": {"front": [6, 2073], "back": true, "top": -10}
+}

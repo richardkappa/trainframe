@@ -1,0 +1,439 @@
+"""What a picture must show, without any drawing. Styles turn a Scene into SVG."""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+from dataclasses import asdict, dataclass, field, replace
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from ..categories import category
+from ..lines import heading, line_for
+from ..model import Departure, Settings, Snapshot
+from ..schedule import slot_number, slot_start
+from ..settings import LAYOUTS
+from ..specials import GENERIC, about_picture, choose, picture
+from .. import artdata
+from ..data import classes
+from . import art as artwork
+from .art import PLAIN, drawings, fact_kind, key_for, known_classes, name_and_fact
+
+LONDON = ZoneInfo("Europe/London")
+
+MAX_STATIONS = 3        # the picture never lists more stations than this
+
+TUBE = {"BAKERLOO", "CENTRAL", "CIRCLE", "DISTRICT", "JUBILEE", "METROPOLITAN", "NORTHERN", "PICCADILLY",
+        "VICTORIA", "WATERLOO-CITY"}
+# names that people use for a train, when its title does not have it
+NICKNAMES = {"freight-class66": "The Shed", "class43-scotrail": "InterCity 125", "class222-emr": "Meridian"}
+
+
+def local(t: datetime | None) -> datetime | None:
+    """London wall-clock time without a zone. A time without a zone is London time."""
+    if t is None or t.tzinfo is None:
+        return t
+    return t.astimezone(LONDON).replace(tzinfo=None)
+
+
+def class_key(train_class: str | None) -> str | None:
+    """'375/376' -> '375', 'Class 465' -> '465'. Trams and buses have a word: 'CR4000', 'BUS'."""
+    if train_class in known_classes():
+        return train_class
+    digits = "".join(c if c.isdigit() else " " for c in train_class or "").split()
+    return digits[0] if digits else None
+
+
+def class_name(key: str) -> str:
+    return f"Class {key}" if key.isdigit() and len(key) == 3 else f"{key} Stock" if key.isdigit() else key
+
+
+def art_for(d: Departure) -> str:
+    return key_for(class_key(d.train_class or d.possible_class), d.operator_code)
+
+
+@dataclass
+class Time:
+    text: str
+    late: bool = False
+    cancelled: bool = False
+
+
+@dataclass
+class Row:
+    destination: str
+    art: str
+    times: list[Time] = field(default_factory=list)
+
+
+@dataclass
+class Group:
+    station: str
+    rows: list[Row] = field(default_factory=list)
+
+
+@dataclass
+class Special:
+    title: str
+    detail: str
+    art: str
+    near: bool
+    label: str = "SPECIAL TRAIN"
+    fact: str = ""          # box layouts only
+    fact_key: str = ""      # as in Scene
+    about: str = ""         # the name of the engine in the picture, if it is possibly not the engine of the train
+
+    @property
+    def line(self) -> str:
+        """The text at the bottom of the box."""
+        return " ".join(t for t in (self.about, self.fact) if t)
+
+
+@dataclass
+class TrainFact:
+    name: str
+    fact: str
+    art: str                # folder in art/
+    subject: str            # its entry in facts.json
+    fact_key: str           # as in Scene
+    line: str = ""          # where it runs, or its usual name
+
+
+@dataclass
+class Box:
+    """One box of a box layout. Only one of the three is set. A group with no rows: no trains are due."""
+    number: int             # 1 is the first
+    special: Special | None = None
+    group: Group | None = None
+    train: TrainFact | None = None
+
+
+@dataclass
+class Scene:
+    title: str
+    subtitle: str
+    art: str
+    caption: str
+    fact: str
+    fact_key: str             # train and set of the fact, for example "377|fun", or ""
+    groups: list[Group]
+    special: Special | None
+    show_list: bool
+    empty_text: str
+    note: str                 # bottom left
+    updated: str              # bottom right; not part of the fingerprint
+    battery: int | None = None
+    battery_low: bool = False
+    background: str = "orange"
+    frame_margin: int = 100   # empty pixels at the top and bottom of the tall pictures
+    boxes: list[Box] = field(default_factory=list)      # if there are some, `groups` and `special` are empty
+    heading: str = ""         # line and operator of the large train, above its name
+    sentence: str = ""        # tall pictures: all the data of the large train in one sentence, below it
+
+    def shown(self) -> dict[str, str]:
+        """What the next picture must not show again: the values that `avoid_fact` gives."""
+        out = {"big": self.art}
+        if self.fact:
+            out[self.fact_key] = self.fact
+        specials = [s for s in [self.special, *(b.special for b in self.boxes)] if s]
+        out |= {f"special{i or ''}": s.title for i, s in enumerate(specials)}
+        out |= {s.fact_key: s.fact for s in specials if s.fact}
+        for b in self.boxes:
+            if b.train:
+                out[f"facts{b.number}"] = b.train.art
+                out[b.train.fact_key] = b.train.fact
+        return out
+
+    def fingerprint(self) -> str:
+        """Changes only when the picture has something new to show."""
+        d = asdict(self)
+        d.pop("updated")
+        d.pop("battery")
+        return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:24]
+
+
+def _when(d: Departure) -> datetime:
+    return local(d.expected) or local(d.scheduled)
+
+
+def _listed(deps: list[Departure], settings: Settings, now: datetime) -> list[Departure]:
+    coming = sorted((d for d in deps if _when(d) >= now), key=_when)
+    if settings.list_mode == "count":
+        seen: dict[tuple, int] = {}
+        out = []
+        for d in coming:
+            k = (d.station_crs, d.destination)
+            seen[k] = seen.get(k, 0) + 1
+            if seen[k] <= settings.per_direction:
+                out.append(d)
+        return out
+    end = now + timedelta(minutes=settings.window_minutes)
+    return [d for d in coming if _when(d) <= end]
+
+
+def _pick_big(coming: list[Departure], settings: Settings, now: datetime, last: str) -> Departure | None:
+    """The next train; but if the last picture showed that type, the first train of a different type."""
+    if not coming:
+        return None
+    if settings.big_picture == "rotate":
+        first: dict[str, Departure] = {}
+        for d in coming:
+            first.setdefault(art_for(d), d)
+        kinds = sorted(first)
+        slot = int((now - datetime(2020, 1, 1)).total_seconds() // (60 * max(1, settings.interval_minutes)))
+        return first[kinds[slot % len(kinds)]]
+    return next((d for d in coming if art_for(d) != last), coming[0])
+
+
+def _subtitle(d: Departure, is_next: bool) -> str:
+    kind = "bus" if d.train_class == "BUS" else "tram" if d.operator_code == "TRAM" else "train"
+    clock = f"{_when(d):%H:%M}"
+    if d.arrives:
+        return f"{'Next tram arrives' if is_next else 'Tram arrives'} at {clock}"
+    if is_next:
+        return f"Next {kind} {clock} to {d.destination}"
+    return f"{'Bus ' if kind == 'bus' else ''}{clock} to {d.destination}"
+
+
+def _sentence(d: Departure, is_next: bool, station: str, line: str, train: str) -> str:
+    """The words below the large train, short. The first line is the large one.
+
+    "Next stop: Y!" / "15:05 from X" / "Z line · Class 1". Parts that are not known are left out."""
+    clock = f"{_when(d):%H:%M}"
+    kind = "bus" if d.train_class == "BUS" else "tram" if d.operator_code == "TRAM" else "train"
+    if d.arrives:
+        words = [f"Here comes the {kind}!", f"{clock} at {station}"]
+    else:
+        words = [f"{'Next stop:' if is_next else 'Going to'} {d.destination}!", f"{clock} from {station}"]
+    line = line.removeprefix("the ")
+    words.append(" - ".join(p for p in (line, train) if p))
+    return "\n".join(w for w in words if w)
+
+
+def _likely(d: Departure) -> str:
+    """"Class 376, 465 or 707" when the class of a train is not known. Empty if there are more than three."""
+    if d.train_class == "BUS" or d.operator_code == "TRAM":
+        return ""
+    names = [class_name(k) for k in classes.likely(d.operator_code, d.station_crs, d.coaches, d.destination)]
+    if not 0 < len(names) <= 3:
+        return ""
+    if len(names) > 1 and all(n.startswith("Class ") for n in names):
+        names[1:] = [n.removeprefix("Class ") for n in names[1:]]
+    return f"{', '.join(names[:-1])} or {names[-1]}" if len(names) > 1 else names[0]
+
+
+def _where(folder: str, name: str) -> str:
+    """The line or the operator of a drawing, for a train card. Empty if the name says it already."""
+    op = artwork.operator(folder)
+    tube = op.replace("-", " & ").title() if op in TUBE else ""
+    where = f"{tube} line" if tube else line_for(op, "", "") or artdata.trains().get(folder, {}).get("label", "")
+    if op == "LO":
+        where = "London Overground"
+    known = NICKNAMES.get(folder, "")
+    if known and known.lower() not in name.lower():
+        return " · ".join(p for p in (f"“{known}”", where) if p)
+    return "" if where.lower() in name.lower() else where
+
+
+MAX_LINE = 80       # letters in the last line of a special box, as the longest fact
+
+
+def _special(snap: Snapshot, settings: Settings, now: datetime, avoid: str | None, used=()) -> Special | None:
+    """`used`: titles that the picture already shows."""
+    items = [replace(s, when=local(s.when), end=local(s.end)) for s in snap.specials or [snap.special]
+             if s and s.title not in used]
+    s = choose(items, now, refresh_slot(settings, now), avoid, getattr(settings, "special_hold_hours", 24),
+               getattr(settings, "special_until_hour", 20))
+    if s is None:
+        return None
+
+    def day(t):
+        if t.date() == now.date():
+            return "Today"
+        if t.date() == now.date() + timedelta(days=1):
+            return "Tomorrow"
+        return f"{t:%a} {t.day} {t:%b}" + (f" {t.year}" if t.year != now.year and (t - now).days > 300 else "")
+    if s.end and s.when.date() < now.date():
+        date = "Last day today" if s.end.date() == now.date() else f"Until {s.end.day} {s.end:%b}"
+    elif s.end:
+        date = f"{s.when.day} {s.when:%b} to {s.end.day} {s.end:%b}"
+    else:
+        date = day(s.when) + (f" {s.when:%H:%M}" if (s.when.hour, s.when.minute) != (0, 0) else "")
+    label = "SPECIAL TRAIN"
+    if s.may_pass:                  # the route is not published: do not say that it will pass
+        label += f" · MAY PASS {s.may_pass.upper()}"
+    elif s.near:
+        label += " · NEAR HOME"
+    return Special(s.title, f"{date} · {s.place}" if s.place else date, picture(s), bool(s.near), label,
+                   about=about_picture(s))
+
+
+def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wanted=None) -> TrainFact | None:
+    """A train selected at random for box `number`, and one fact. `used`: subjects that the picture already shows."""
+    free = [f for f in artwork.all_trains() if artdata.subject(f) not in used
+            and (kinds_wanted is None or category(f) in kinds_wanted)]
+    last = {avoid(f"facts{i}") for i in range(1, max(LAYOUTS.values()) + 1)}
+    rng = random.Random(f"facts{number}|{slot}")
+    rng.shuffle(free)
+    for folder in sorted(free, key=lambda f: f in last):        # the trains of the last picture come last
+        subject = artdata.subject(folder)
+        if found := fact(subject, number, artwork.operator(folder)):
+            name, text, key = found
+            return TrainFact(name, text, folder, subject, key, _where(folder, name))
+    return None
+
+
+def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_art: str, avoid, fact,
+           kinds_wanted=None) -> list[Box]:
+    """Fill the boxes. A box that has nothing to show gets a train fact.
+
+    groups: {station code: group}, in the order of the stations. specials(avoid, used) gives a special train.
+    fact(subject, box number, operator) gives a name, a fact and its key."""
+    fixed = [k.partition(":")[2] if k.partition(":")[2] in groups else "" for k in kinds]
+    free = [c for c in groups if c not in fixed]
+    boxes, titles, folders = [], [], []
+    for i, kind in enumerate(kinds):
+        box = Box(i + 1)
+        if kind == "special":
+            box.special = specials(avoid(f"special{len(titles) or ''}"), titles)
+            if box.special:
+                subject = artdata.subject(box.special.art)
+                about = box.special.about
+                typical = about and box.special.art == GENERIC      # its facts are for a different trip
+                if not typical and (found := fact(subject, box.number, artwork.operator(box.special.art))) \
+                        and (not about or len(f"{about} {found[1]}") <= MAX_LINE):
+                    box.special = replace(box.special, fact=found[1], fact_key=found[2])
+                titles.append(box.special.title)
+                folders.append(box.special.art)
+        elif kind.startswith("station") and (code := fixed[i] or (free.pop(0) if free else "")):
+            box.group = groups[code]
+        boxes.append(box)
+    big = drawings().get(big_art)
+    used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
+    for box in boxes:
+        if not box.special and not box.group:
+            box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
+            if box.train:
+                used.add(box.train.subject)
+    return [b for b in boxes if b.special or b.group or b.train]
+
+
+def refresh_slot(settings: Settings, now: datetime) -> str:
+    """Name of the time between two refreshes. In this time, the fact and the special train do not change."""
+    return f"{slot_start(settings, local(now)):%Y-%m-%d %H:%M}"
+
+
+def _fact_finder(settings: Settings, now: datetime, avoid):
+    """fact(subject, place, operator) -> (name, fact, key) or None. place: 0 is the large train, 1 is box 1, ...
+
+    If the sets take turns, the set of a place changes at each refresh, and two places side by side are different.
+    The last fact of a train is known for each set, so a fact does not come two times, also when the sets take turns."""
+    slot, wanted = refresh_slot(settings, now), getattr(settings, "fact_set", "turns")
+
+    def fact(subject, place, operator=""):
+        kind = wanted if wanted != "turns" else ("fun", "nerdy")[(slot_number(settings, now) + place) % 2]
+        kind = fact_kind(subject, kind, operator)
+        key = f"{subject}|{kind}"
+        found = name_and_fact(subject, slot, avoid(key), operator, kind)
+        return found and (*found, key)
+    return fact
+
+
+def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int | None = None,
+                force_art: str | None = None, avoid_fact=lambda key: None) -> Scene:
+    """`avoid_fact(key)` gives the last fact of that train, so that it does not come two times.
+    The key has the train and the set: "377|fun". `avoid_fact("special")` gives the name of the last special train, and `avoid_fact("big")` the last large drawing.
+    All the keys are in Scene.shown()."""
+    now = local(now)
+    names = {s.crs: s.name for s in snap.stations}
+    order = list(dict.fromkeys([s.crs for s in snap.stations] + [d.station_crs for d in snap.departures]))
+    order = order[:max(1, min(MAX_STATIONS, settings.max_stations))]
+    departures = [d for d in snap.departures if d.station_crs in order]
+    # The picture says "as at" the time of the data: a train that left before that minute is not shown.
+    # Data from before the refresh (a picture made early) does not change the start.
+    start = max(now, local(snap.generated).replace(second=0, microsecond=0))
+    listed = _listed(departures, settings, start)
+    running = sorted((d for d in departures if not d.cancelled and _when(d) >= start), key=_when)
+    in_list = [d for d in listed if not d.cancelled]
+    last = avoid_fact("big") or ""
+    big = _pick_big(in_list if settings.big_picture == "rotate" and in_list else running, settings, now, last)
+    buses = [c for c in snap.buses if c in order]
+    if buses and last != "BUS" and (big is None or art_for(big) == last):
+        big = None                      # buses with no times: also a different picture
+
+    operator = line = sentence = ""
+    if big:
+        if big.train_class != "BUS":
+            line = heading(big.operator_code, big.operator, big.station_crs, big.destination)
+        title = names.get(big.station_crs, big.station_crs)
+        subtitle = _subtitle(big, big is running[0])
+        art, key = art_for(big), class_key(big.train_class)
+        if not (big.train_class or big.possible_class) and big.operator_code != "TRAM":
+            # the picture shows one of the classes that the words give
+            likely = classes.likely(big.operator_code, big.station_crs, big.coaches, big.destination)
+            drawn = [key_for(class_key(k), big.operator_code) for k in likely]
+            if drawn and art not in drawn:
+                art = drawn[0]
+        if art == PLAIN:
+            key = None                  # a class name below a train that does not look like it is not correct
+        operator = big.operator_code
+        caption = big.operator or "Train" if key is None else class_name(key)
+    elif buses:
+        title, subtitle = names.get(buses[0], buses[0]), "Buses replace trams now"
+        art, key, caption = "BUS", "BUS", "Bus"
+    else:
+        title = snap.stations[0].name if snap.stations else "Trains"
+        subtitle = "Live train times are not available now" if snap.error else "No trains are due now"
+        # a class that is a number: not a tram, a bus or a special train
+        kinds = [k for k, d in drawings().items() if d.classes and d.classes[0].isdigit() and k != last] or [PLAIN]
+        art, key, caption = random.Random(f"big|{refresh_slot(settings, now)}").choice(kinds), None, "Train"
+    if force_art:
+        art, line = force_art, ""
+    if force_art or not (big or buses):
+        if d := drawings().get(art):
+            key, operator = d.subject, next(iter(d.operators), "")
+            caption = {"steam": "Steam train", "pullman": "Pullman train", PLAIN: "Train"}.get(art) or class_name(key)
+    # A fact is for the real class only, not for a similar train that uses the same drawing.
+    find_fact = _fact_finder(settings, now, avoid_fact)
+    caption, fact, fact_key = find_fact(key, 0, operator) or (caption, "", "")
+    if line == caption:             # a train with no class name: the operator is its name
+        line = ""
+    if big and not force_art:
+        track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
+        sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _likely(big))
+
+    by_station: dict[str, Group] = {}
+    for crs in order:
+        rows: dict[tuple, Row] = {}
+        for d in listed:
+            if d.station_crs == crs:
+                r = rows.setdefault((d.destination, d.train_class == "BUS"), Row(d.destination, art_for(d)))
+                late = bool(d.expected) and (local(d.expected) - local(d.scheduled)) >= timedelta(minutes=1)
+                shown = local(d.scheduled) if d.cancelled else _when(d)
+                r.times.append(Time(f"{shown:%H:%M}", late and not d.cancelled, d.cancelled))
+        if crs in buses and not rows:
+            rows[("", True)] = Row("Buses replace trams", "BUS")
+        by_station[crs] = Group(names.get(crs, crs), list(rows.values()))
+    groups = [g for g in by_station.values() if g.rows]
+
+    def special(avoid, used=()):
+        return _special(snap, settings, now, avoid, used)
+    boxes = []
+    if n := LAYOUTS.get(getattr(settings, "layout", ""), 0):
+        boxes = _boxes(settings.boxes[:n], by_station, special, refresh_slot(settings, now), art, avoid_fact, find_fact,
+                       getattr(settings, "random_kinds", None))
+        groups = []
+
+    # Only fixed text goes on the picture: an error message could hold private data.
+    note = "" if snap.demo else "Planned times, no delays" if snap.timetable and departures else "Live times are not available" if snap.error and not departures \
+        else "Powered by National Rail Enquiries and TfL Open Data" if any(d.operator_code == "TRAM" for d in departures) or buses \
+        else "Powered by National Rail Enquiries"
+    low = battery is not None and 0 < battery < 20
+    return Scene(title, subtitle, art, caption, fact, fact_key if fact else "", groups,
+                 special(avoid_fact("special")) if settings.show_special and not boxes else None,
+                 settings.show_list,
+                 "Live train times are not available now" if snap.error
+                 else f"No trains in the next {settings.window_minutes} minutes" if settings.list_mode == "window"
+                 else "No trains are due now",
+                 note, f"Train times as at {local(snap.generated):%H:%M}", battery, low,
+                 getattr(settings, "background", "orange"), getattr(settings, "frame_margin", 100), boxes, line, sentence)

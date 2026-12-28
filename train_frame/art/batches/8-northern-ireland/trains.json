@@ -1,0 +1,41 @@
+{
+ "class3000-ni-railways": {
+  "classes": [
+   "3000"
+  ],
+  "operators": [
+   "NIR"
+  ],
+  "station": "Belfast Grand Central",
+  "group": "Northern Ireland",
+  "label": "NI Railways",
+  "front": "NAVY",
+  "category": "local"
+ },
+ "class4000-ni-railways": {
+  "classes": [
+   "4000"
+  ],
+  "operators": [
+   "NIR"
+  ],
+  "station": "Belfast Lanyon Place",
+  "group": "Northern Ireland",
+  "label": "NI Railways",
+  "front": "NAVY",
+  "category": "local"
+ },
+ "enterprise-201": {
+  "classes": [
+   "201"
+  ],
+  "operators": [
+   "ENTERPRISE"
+  ],
+  "station": "Belfast Grand Central",
+  "group": "Northern Ireland",
+  "label": "Enterprise, Belfast to Dublin",
+  "front": "WHITE",
+  "category": "international"
+ }
+}

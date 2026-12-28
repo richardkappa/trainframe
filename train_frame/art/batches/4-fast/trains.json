@@ -1,0 +1,20 @@
+{
+ "class91-lner": {"classes": ["91"], "operators": ["GR"], "station": "London King’s Cross", "group": "Fast trains", "label": "LNER", "front": "UMBER"},
+ "class807-avanti": {"classes": ["807"], "operators": ["VT"], "station": "Liverpool Lime Street", "group": "Fast trains", "label": "Avanti West Coast", "front": "MIDNIGHT"},
+ "class222-emr": {"classes": ["222"], "operators": ["EM"], "station": "Sheffield", "group": "Fast trains", "label": "East Midlands Railway", "front": "PLUM"},
+ "class222-lumo": {"classes": ["222"], "operators": ["LD"], "station": "Stirling", "group": "Fast trains", "label": "Lumo", "front": "BLUE"},
+ "class803-lumo": {"classes": ["803"], "operators": ["LD"], "station": "Edinburgh Waverley", "group": "Fast trains", "label": "Lumo", "front": "BLUE"},
+ "class802-hull-trains": {"classes": ["802"], "operators": ["HT"], "station": "Hull", "group": "Fast trains", "label": "Hull Trains", "front": "MIDNIGHT"},
+ "class802-transpennine": {"classes": ["802"], "operators": ["TP"], "station": "Newcastle", "group": "Fast trains", "label": "TransPennine Express", "front": "ROOF"},
+ "class810-emr": {"classes": ["810"], "operators": ["EM"], "station": "Nottingham", "group": "Fast trains", "label": "East Midlands Railway", "front": "PLUM"},
+ "class360-emr": {"classes": ["360"], "operators": ["EM"], "station": "Corby", "group": "Midlands", "label": "East Midlands Railway", "front": "PLUM"},
+ "class185-transpennine": {"classes": ["185"], "operators": ["TP"], "station": "Manchester Piccadilly", "group": "North of England", "label": "TransPennine Express", "front": "YELLOW"},
+ "class397-transpennine": {"classes": ["397"], "operators": ["TP"], "station": "Carlisle", "group": "Fast trains", "label": "TransPennine Express", "front": "ROOF"},
+ "class220-crosscountry": {"classes": ["220", "221"], "operators": ["XC"], "station": "Birmingham New Street", "group": "Fast trains", "label": "CrossCountry", "front": "YELLOW"},
+ "class221-grand-central": {"classes": ["221"], "operators": ["GC"], "station": "Bradford Interchange", "group": "Fast trains", "label": "Grand Central", "front": "INK"},
+ "class180-grand-central": {"classes": ["180"], "operators": ["GC"], "station": "York", "group": "Fast trains", "label": "Grand Central", "front": "INK"},
+ "class170-crosscountry": {"classes": ["170"], "operators": ["XC"], "station": "Leicester", "group": "Midlands", "label": "CrossCountry", "front": "UMBER"},
+ "class92-caledonian-sleeper": {"classes": ["92"], "operators": ["CS"], "station": "London Euston", "group": "Scotland", "label": "Caledonian Sleeper", "front": "TEAL"},
+ "class73-caledonian-sleeper": {"classes": ["73"], "operators": ["CS"], "station": "Fort William", "group": "Scotland", "label": "Caledonian Sleeper", "front": "TEAL"},
+ "class57-night-riviera": {"classes": ["57"], "operators": ["GW"], "station": "London Paddington", "group": "Wales and the West", "label": "Night Riviera", "front": "FOREST"}
+}

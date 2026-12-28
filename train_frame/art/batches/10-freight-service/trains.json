@@ -1,0 +1,14 @@
+{
+ "freight-class66": {"station": "Peterborough", "group": "Freight and work trains", "label": "Freight", "front": "YELLOW"},
+ "freight-class70": {"station": "Southampton Central", "group": "Freight and work trains", "label": "Freight", "front": "YELLOW"},
+ "freight-class68": {"station": "Crewe", "group": "Freight and work trains", "label": "Freight", "front": "YELLOW"},
+ "freight-class88": {"station": "Carlisle", "group": "Freight and work trains", "label": "Freight", "front": "YELLOW"},
+ "freight-class92": {"station": "London Euston", "group": "Freight and work trains", "label": "Freight and night trains", "front": "YELLOW"},
+ "freight-class99": {"station": "Ipswich", "group": "Freight and work trains", "label": "Freight", "front": "YELLOW"},
+ "leaf-train": {"station": "York", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "measurement-train": {"station": "Derby", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "tamper": {"station": "Derby", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "rail-crane": {"station": "Newark Northgate", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "snow-plough": {"station": "Inverness", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "ballast-cleaner": {"station": "Rugby", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"}
+}

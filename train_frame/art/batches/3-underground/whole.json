@@ -1,0 +1,11 @@
+{
+ "piccadilly-1973": {"front": [26, 1828], "back": true, "top": 89},
+ "central-1992": {"front": [26, 1722], "back": true, "top": 89},
+ "waterloo-city-1992": {"front": [26, 1722], "back": true, "top": 89},
+ "northern-1995": {"front": [26, 1875], "back": true, "top": 89},
+ "jubilee-1996": {"front": [26, 1875], "back": true, "top": 89},
+ "victoria-2009": {"front": [26, 1760], "back": true, "top": 89},
+ "s-stock": {"front": [6, 1865], "back": true, "top": -2},
+ "dlr-b92": {"front": [6, 2828], "top": 14},
+ "dlr-b07": {"front": [6, 2828], "top": 12}
+}

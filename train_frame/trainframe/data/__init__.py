@@ -1,0 +1,191 @@
+"""Data for the train pictures. Public: get_snapshot, nearby_stations, DataError."""
+from __future__ import annotations
+
+import logging
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
+from datetime import datetime, timedelta
+
+from ..model import Departure, Settings, Snapshot, SpecialTrain, Station
+from . import demo, geo, heritage, ldbws, rtt, tfl, tfl_rail
+from .geo import nearby_stations
+from .http import DataError
+from .timeutil import like, parse_iso, to_london
+
+__all__ = ["DataError", "get_snapshot", "nearby_stations"]
+
+_log = logging.getLogger(__name__)
+_CENTRE = (51.5074, -0.1278)  # Charing Cross
+MAX_STATIONS = 8
+AHEAD = 10      # minutes: the board starts at the real time, and `now` can be the coming refresh
+NEAR_FIRST = timedelta(days=7)
+
+
+def _towards_london(row: ldbws.BoardRow) -> bool:
+    """Direction: does the train end nearer to central London than this station?"""
+    index = geo.station_index()
+    here, end = index.get(row.departure.station_crs), index.get(row.destination_crs)
+    if not here or not end:
+        return row.departure.destination.startswith("London ")
+    return geo.distance_m(*_CENTRE, *end[1:]) < geo.distance_m(*_CENTRE, *here[1:])
+
+
+def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> list[Departure]:
+    """Apply list_mode, soonest first."""
+    count_mode = settings.list_mode == "count"
+    minutes = 120 if count_mode else int(settings.window_minutes)
+    rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, minutes)),
+                  key=lambda r: r.departure.expected or r.departure.scheduled)
+    if not count_mode:
+        return [r.departure for r in rows]
+    used: dict[tuple, int] = {}
+    result = []
+    for row in rows:
+        group = (row.departure.station_crs, row.departure.destination if tfl.is_tram(row.departure.station_crs)
+                 else _towards_london(row))
+        used[group] = used.get(group, 0) + 1
+        if used[group] <= int(settings.per_direction):
+            result.append(row.departure)
+    return result
+
+
+def _manual(items: list[dict], stations: list[Station], errors: list[str]) -> list[SpecialTrain]:
+    names = {n.lower() for s in stations for n in (s.name, s.crs)}
+    result = []
+    for item in items or []:
+        try:
+            when = parse_iso(item["when"])
+            if when is None or not item["title"]:
+                raise ValueError
+            place = str(item.get("place") or "")
+            here = place.strip().lower() in names       # then the time is the time at that station
+            near = item.get("near")
+            if not isinstance(near, bool):
+                near = True if here else None
+            kind = item.get("kind") if item.get("kind") in ("steam", "pullman", "other") else "other"
+            result.append(SpecialTrain(str(item["title"]), when, place, kind, near, "Added by hand",
+                                       time_known=here))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            errors.append("A special train that was added by hand is not valid")
+    return result
+
+
+def _pick_special(items: list[SpecialTrain], now: datetime) -> SpecialTrain | None:
+    """A train on a nearby line in the next 7 days wins; else the next one."""
+    future = [s for s in items if s.when >= now]
+    return min(future, default=None,
+               key=lambda s: (not (s.near is True and s.when <= now + NEAR_FIRST), s.when))
+
+
+def _all_specials(settings: Settings, stations: list[Station], errors: list[str]) -> list[SpecialTrain]:
+    items = _manual(settings.manual_specials, stations, errors)
+    if getattr(settings, "builtin_specials", False):
+        items += heritage.specials(stations)
+    return items
+
+
+def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:
+    """The stations in settings, or all in walking distance if that list is empty."""
+    wanted = list(dict.fromkeys(str(c).strip().upper() for c in settings.stations or []))
+    try:
+        index = geo.places(wanted)
+    except DataError as exc:
+        errors.append(str(exc))
+        index = geo.station_index()
+    codes = [c for c in wanted if c in index][:MAX_STATIONS]
+    if len(codes) < len(wanted):
+        errors.append("Some station codes are not known" if len(wanted) <= MAX_STATIONS
+                      else f"Only {MAX_STATIONS} stations are used")
+    if not codes:
+        return nearby_stations(settings.postcode, settings.walk_minutes)[:MAX_STATIONS]
+    try:
+        home = geo.locate_postcode(settings.postcode)
+    except DataError as exc:
+        errors.append(str(exc))
+        home = None
+    return geo.make_stations(home, codes)
+
+
+def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) -> None:
+    snap.stations = _resolve_stations(settings, errors)
+    if not snap.stations:
+        errors.append("No station is in walking distance")
+    minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
+
+    has_key = bool(str(settings.ldbws_key or "").strip())
+
+    def board(station: Station):
+        try:
+            if tfl.is_tram(station.crs):
+                trams, buses = tfl.fetch(station, now)
+                if not buses and all(r.departure.arrives for r in trams):    # the end of a line
+                    try:
+                        trams = tfl_rail.fetch_trams(station, now) or trams
+                    except DataError:
+                        pass
+                return trams, buses
+            if not has_key:
+                also = tuple(p.strip() for p in settings.timetable_places.split(",") if p.strip())[:8]
+                return tfl_rail.fetch(station, now, also), False
+            return ldbws.fetch_board(settings.ldbws_key, station.crs, now, minutes + AHEAD), False
+        except DataError as exc:
+            return exc
+
+    timetable = not has_key and bool(settings.timetable_places.strip())
+    stations = [s for s in snap.stations if has_key or timetable or tfl.is_tram(s.crs)]
+    if len(stations) < len(snap.stations) or not has_key and not stations:
+        errors.append("No Live Departure Board key is set")
+    rows: list[ldbws.BoardRow] = []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for station, answer in zip(stations, pool.map(board, stations)):
+            if isinstance(answer, DataError):
+                errors.append(str(answer))
+            else:
+                rows += answer[0]
+                snap.buses += [station.crs] if answer[1] else []
+    snap.departures = _choose(rows, settings, now)
+    snap.timetable = timetable
+
+    if settings.show_special:
+        specials = _all_specials(settings, snap.stations, errors)
+        if settings.rtt_token.strip():
+            try:
+                specials += rtt.find_specials(settings.rtt_token, [s for s in snap.stations if not tfl.is_tram(s.crs)], now)
+            except DataError as exc:
+                errors.append(str(exc))
+        snap.specials, snap.special = specials, _pick_special(specials, now)
+
+
+def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
+    """Never raises. Times are London time, and naive only if `now` is naive."""
+    snap = Snapshot(generated=now, demo=bool(settings.demo))
+    errors: list[str] = []
+    try:
+        local_now = to_london(now)
+        if settings.demo:
+            snap.stations = demo.stations(settings)
+            minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
+            snap.departures = _choose(demo.rows(snap.stations, local_now, minutes), settings, local_now)
+            if settings.show_special:
+                snap.specials = _all_specials(settings, snap.stations, errors)
+                snap.special = _pick_special(snap.specials, local_now)
+                if snap.special is None:
+                    snap.special = demo.special(local_now, snap.stations[0].name)
+                    snap.specials.append(snap.special)
+        else:
+            _live(settings, local_now, snap, errors)
+        for departure in snap.departures:
+            departure.scheduled = like(departure.scheduled, now)
+            departure.expected = like(departure.expected, now)
+        # copies: a special can be shared with the cache in rtt.py
+        snap.specials = [replace(s, when=like(s.when, now), end=like(s.end, now)) for s in snap.specials]
+        if snap.special:
+            snap.special = replace(snap.special, when=like(snap.special.when, now), end=like(snap.special.end, now))
+    except DataError as exc:
+        errors.append(str(exc))
+    except Exception as exc:  # the contract: never raise. Log the type only, not the text.
+        _log.error("get_snapshot failed: %s", type(exc).__name__)
+        errors.append("The train data could not be made")
+    if errors:
+        snap.error = "; ".join(dict.fromkeys(errors))
+    return snap

@@ -1,0 +1,132 @@
+{
+ "tram-manchester-m5000": {
+  "classes": [
+   "M5000"
+  ],
+  "operators": [
+   "METROLINK"
+  ],
+  "station": "Manchester Piccadilly",
+  "group": "Trams and city trains",
+  "label": "Manchester Metrolink",
+  "front": "YELLOW",
+  "category": "trams"
+ },
+ "tram-sheffield-supertram": {
+  "classes": [
+   "SUPERTRAM"
+  ],
+  "operators": [
+   "SYS"
+  ],
+  "station": "Sheffield",
+  "group": "Trams and city trains",
+  "label": "Sheffield Supertram",
+  "front": "RED",
+  "category": "trams"
+ },
+ "class399-sheffield": {
+  "classes": [
+   "399"
+  ],
+  "operators": [
+   "SYS"
+  ],
+  "station": "Rotherham Central",
+  "group": "Trams and city trains",
+  "label": "Sheffield Supertram",
+  "front": "INK",
+  "category": "trams"
+ },
+ "tram-west-midlands": {
+  "classes": [
+   "URBOSWM"
+  ],
+  "operators": [
+   "WMM"
+  ],
+  "station": "Birmingham New Street",
+  "group": "Trams and city trains",
+  "label": "West Midlands Metro",
+  "front": "SKY",
+  "category": "trams"
+ },
+ "tram-edinburgh": {
+  "classes": [
+   "URBOSED"
+  ],
+  "operators": [
+   "EDT"
+  ],
+  "station": "Edinburgh Haymarket",
+  "group": "Trams and city trains",
+  "label": "Edinburgh Trams",
+  "front": "WHITE",
+  "category": "trams"
+ },
+ "tram-nottingham-incentro": {
+  "classes": [
+   "INCENTRO"
+  ],
+  "operators": [
+   "NET"
+  ],
+  "station": "Nottingham",
+  "group": "Trams and city trains",
+  "label": "Nottingham Express Transit",
+  "front": "TEAL",
+  "category": "trams"
+ },
+ "tram-nottingham-citadis": {
+  "classes": [
+   "CITADIS"
+  ],
+  "operators": [
+   "NET"
+  ],
+  "station": "Nottingham",
+  "group": "Trams and city trains",
+  "label": "Nottingham Express Transit",
+  "front": "TEAL",
+  "category": "trams"
+ },
+ "tram-blackpool-flexity": {
+  "classes": [
+   "FLEXITY2"
+  ],
+  "operators": [
+   "BPT"
+  ],
+  "station": "Blackpool North",
+  "group": "Trams and city trains",
+  "label": "Blackpool Tramway",
+  "front": "PLUM",
+  "category": "trams"
+ },
+ "class555-tyne-wear": {
+  "classes": [
+   "555"
+  ],
+  "operators": [
+   "TWM"
+  ],
+  "station": "Newcastle Central",
+  "group": "Trams and city trains",
+  "label": "Tyne and Wear Metro",
+  "front": "YELLOW",
+  "category": "trams"
+ },
+ "glasgow-subway": {
+  "classes": [
+   "GLASGOW"
+  ],
+  "operators": [
+   "SPT"
+  ],
+  "station": "Buchanan Street",
+  "group": "Trams and city trains",
+  "label": "Glasgow Subway",
+  "front": "INK",
+  "category": "trams"
+ }
+}

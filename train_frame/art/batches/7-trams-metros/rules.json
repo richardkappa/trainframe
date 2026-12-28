@@ -1,0 +1,125 @@
+{
+ "usual": {
+  "METROLINK": "M5000",
+  "WMM": "URBOSWM",
+  "EDT": "URBOSED",
+  "BPT": "FLEXITY2",
+  "TWM": "555",
+  "SPT": "GLASGOW",
+  "SYS": "SUPERTRAM",
+  "NET": "CITADIS"
+ },
+ "rules": [
+  {
+   "operator": "METROLINK",
+   "class": "M5000",
+   "source": "https://en.wikipedia.org/wiki/Manchester_Metrolink"
+  },
+  {
+   "operator": "WMM",
+   "class": "URBOSWM",
+   "source": "https://en.wikipedia.org/wiki/West_Midlands_Metro"
+  },
+  {
+   "operator": "EDT",
+   "class": "URBOSED",
+   "source": "https://en.wikipedia.org/wiki/Edinburgh_Trams"
+  },
+  {
+   "operator": "BPT",
+   "class": "FLEXITY2",
+   "source": "https://en.wikipedia.org/wiki/Blackpool_Tramway"
+  },
+  {
+   "operator": "TWM",
+   "class": "555",
+   "source": "https://en.wikipedia.org/wiki/Tyne_and_Wear_Metro"
+  },
+  {
+   "operator": "SPT",
+   "class": "GLASGOW",
+   "source": "https://en.wikipedia.org/wiki/Glasgow_Subway_rolling_stock"
+  },
+  {
+   "operator": "SYS",
+   "to": [
+    "Rotherham Parkgate",
+    "Parkgate"
+   ],
+   "class": "399",
+   "source": "https://en.wikipedia.org/wiki/South_Yorkshire_Supertram"
+  },
+  {
+   "operator": "SYS",
+   "one_of": [
+    "SUPERTRAM",
+    "399"
+   ],
+   "source": "https://en.wikipedia.org/wiki/South_Yorkshire_Supertram"
+  },
+  {
+   "operator": "NET",
+   "one_of": [
+    "CITADIS",
+    "INCENTRO"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Nottingham_Express_Transit"
+  }
+ ],
+ "examples": [
+  {
+   "operator": "METROLINK",
+   "at": "WAT",
+   "class": "M5000"
+  },
+  {
+   "operator": "WMM",
+   "at": "WAT",
+   "class": "URBOSWM"
+  },
+  {
+   "operator": "EDT",
+   "at": "WAT",
+   "class": "URBOSED"
+  },
+  {
+   "operator": "BPT",
+   "at": "WAT",
+   "class": "FLEXITY2"
+  },
+  {
+   "operator": "TWM",
+   "at": "WAT",
+   "class": "555"
+  },
+  {
+   "operator": "SPT",
+   "at": "WAT",
+   "class": "GLASGOW"
+  },
+  {
+   "operator": "SYS",
+   "at": "SHF",
+   "to": "Rotherham Parkgate",
+   "class": "399"
+  },
+  {
+   "operator": "SYS",
+   "at": "SHF",
+   "class": null,
+   "one_of": [
+    "SUPERTRAM",
+    "399"
+   ]
+  },
+  {
+   "operator": "NET",
+   "at": "NOT",
+   "class": null,
+   "one_of": [
+    "CITADIS",
+    "INCENTRO"
+   ]
+  }
+ ]
+}

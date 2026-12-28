@@ -1,0 +1,7 @@
+{
+ "stoneblower": {"front": [-4, 3224], "top": -27},
+ "rail-grinder": {"front": [-6, 1104], "car": [1104, 2736], "most": 1, "back": true, "top": 11},
+ "rail-train": {"front": [-22, 5060], "top": -11},
+ "wire-train": {"front": [-4, 3965], "top": -28},
+ "windhoff-mpv": {"front": [-4, 4044], "top": 27}
+}

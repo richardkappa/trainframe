@@ -1,0 +1,19 @@
+{
+ "class444-swr": {"classes": ["444"], "operators": ["SW"], "station": "Southampton Central", "group": "South of England", "label": "South Western Railway", "front": "MIDNIGHT"},
+ "class450-swr": {"classes": ["450"], "operators": ["SW"], "station": "Woking", "group": "South of England", "label": "South Western Railway", "front": "MIDNIGHT"},
+ "class158-swr": {"classes": ["158", "159"], "operators": ["SW"], "station": "Salisbury", "group": "South of England", "label": "South Western Railway", "front": "MIDNIGHT"},
+ "class484-island-line": {"classes": ["484"], "operators": ["IL", "SW"], "station": "Ryde Pier Head", "group": "South of England", "label": "Island Line", "front": "MIDNIGHT"},
+ "class357-c2c": {"classes": ["357"], "operators": ["CC"], "station": "London Fenchurch Street", "group": "East of England", "label": "c2c", "front": "WHITE"},
+ "class720-c2c": {"classes": ["720"], "operators": ["CC"], "station": "Southend Central", "group": "East of England", "label": "c2c", "front": "WHITE"},
+ "class720-greater-anglia": {"classes": ["720"], "operators": ["LE"], "station": "Colchester", "group": "East of England", "label": "Greater Anglia", "front": "WHITE"},
+ "class745-greater-anglia": {"classes": ["745"], "operators": ["LE", "SX"], "station": "Norwich", "group": "East of England", "label": "Greater Anglia", "front": "WHITE"},
+ "class755-greater-anglia": {"classes": ["755"], "operators": ["LE"], "station": "Ipswich", "group": "East of England", "label": "Greater Anglia", "front": "WHITE"},
+ "class165-chiltern": {"classes": ["165"], "operators": ["CH"], "station": "London Marylebone", "group": "Midlands", "label": "Chiltern Railways", "front": "WHITE"},
+ "class168-chiltern": {"classes": ["168"], "operators": ["CH"], "station": "Banbury", "group": "Midlands", "label": "Chiltern Railways", "front": "ROOF"},
+ "class68-chiltern": {"classes": ["68"], "operators": ["CH"], "station": "Birmingham Moor Street", "group": "Midlands", "label": "Chiltern Railways", "front": "BLUE"},
+ "class165-gwr": {"classes": ["165", "166"], "operators": ["GW"], "station": "Bristol Temple Meads", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class387-gwr": {"classes": ["387"], "operators": ["GW"], "station": "Reading", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class387-heathrow-express": {"classes": ["387"], "operators": ["HX"], "station": "London Paddington", "group": "London", "label": "Heathrow Express", "front": "ROOF"},
+ "class350-lnr": {"classes": ["350"], "operators": ["LM"], "station": "Milton Keynes Central", "group": "Midlands", "label": "London Northwestern Railway", "front": "FOREST"},
+ "class730-lnr": {"classes": ["730/2"], "operators": ["LM"], "station": "London Euston", "group": "Midlands", "label": "London Northwestern Railway", "front": "FOREST"}
+}

@@ -1,0 +1,7 @@
+{
+ "stoneblower": {"category": "work", "station": "Warwick", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "rail-grinder": {"category": "work", "station": "Derby", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "rail-train": {"category": "work", "station": "Doncaster", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "wire-train": {"category": "work", "station": "Swindon", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "windhoff-mpv": {"category": "work", "station": "Salisbury", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"}
+}

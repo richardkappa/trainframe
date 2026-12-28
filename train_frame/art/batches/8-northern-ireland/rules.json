@@ -1,0 +1,37 @@
+{
+ "usual": {
+  "NIR": "3000",
+  "ENTERPRISE": "201"
+ },
+ "rules": [
+  {
+   "operator": "ENTERPRISE",
+   "class": "201",
+   "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+  },
+  {
+   "operator": "NIR",
+   "one_of": [
+    "3000",
+    "4000"
+   ],
+   "source": "https://en.wikipedia.org/wiki/NI_Railways"
+  }
+ ],
+ "examples": [
+  {
+   "operator": "ENTERPRISE",
+   "at": "WAT",
+   "class": "201"
+  },
+  {
+   "operator": "NIR",
+   "at": "WAT",
+   "class": null,
+   "one_of": [
+    "3000",
+    "4000"
+   ]
+  }
+ ]
+}

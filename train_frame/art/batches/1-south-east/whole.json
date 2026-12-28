@@ -1,0 +1,12 @@
+{
+ "class395-southeastern": {"front": [43, 2156], "back": true, "top": -31},
+ "class707-southeastern": {"front": [6, 2110], "back": true, "top": -14},
+ "class377-southeastern": {"front": [6, 2076], "back": true, "top": 3},
+ "class171-southern": {"front": [6, 2444], "back": true, "top": -9},
+ "class387-southern": {"front": [6, 2076], "back": true, "top": 3},
+ "class387-gatwick-express": {"front": [6, 2076], "back": true, "top": 3},
+ "class387-great-northern": {"front": [6, 2076], "back": true, "top": 3},
+ "class379-great-northern": {"front": [6, 2076], "back": true, "top": 3},
+ "class717-great-northern": {"front": [6, 2110], "back": true, "top": -14},
+ "class710-overground": {"front": [6, 2220], "back": true, "top": -9}
+}

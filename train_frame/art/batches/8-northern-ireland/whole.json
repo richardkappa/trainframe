@@ -1,0 +1,5 @@
+{
+ "class3000-ni-railways": {"front": [6, 2330], "back": true, "top": -3},
+ "class4000-ni-railways": {"front": [6, 2330], "back": true, "top": -3},
+ "enterprise-201": {"front": [17, 2082], "car": [2082, 3254], "half": true, "top": -21}
+}

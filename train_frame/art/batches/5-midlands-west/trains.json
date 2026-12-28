@@ -1,0 +1,23 @@
+{
+ "class158-emr": {"classes": ["158"], "operators": ["EM"], "station": "Nottingham", "group": "Midlands", "label": "East Midlands Railway", "front": "PLUM"},
+ "class170-emr": {"classes": ["170"], "operators": ["EM"], "station": "Nottingham", "group": "Midlands", "label": "East Midlands Railway", "front": "PLUM"},
+ "class172-west-midlands": {"classes": ["172"], "operators": ["LM"], "station": "Birmingham Snow Hill", "group": "Midlands", "label": "West Midlands Railway", "front": "ORANGE"},
+ "class172-0-west-midlands": {"classes": ["172/0"], "operators": ["LM"], "station": "Leamington Spa", "group": "Midlands", "label": "West Midlands Railway", "front": "ORANGE"},
+ "class196-west-midlands": {"classes": ["196"], "operators": ["LM"], "station": "Shrewsbury", "group": "Midlands", "label": "West Midlands Railway", "front": "ORANGE"},
+ "class730-west-midlands": {"classes": ["730"], "operators": ["LM"], "station": "Birmingham New Street", "group": "Midlands", "label": "West Midlands Railway", "front": "PLUM"},
+ "class139-west-midlands": {"classes": ["139"], "operators": ["LM"], "station": "Stourbridge Junction", "group": "Midlands", "label": "West Midlands Railway", "front": "ORANGE"},
+ "class150-gwr": {"classes": ["150"], "operators": ["GW"], "station": "Plymouth", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class150-london-northwestern": {"classes": ["150"], "operators": ["LM"], "station": "Bletchley", "group": "Midlands", "label": "London Northwestern Railway", "front": "FOREST"},
+ "class150-tfw": {"classes": ["150"], "operators": ["AW"], "station": "Cardiff Central", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"},
+ "class158-gwr": {"classes": ["158"], "operators": ["GW"], "station": "Bristol Temple Meads", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class158-tfw": {"classes": ["158"], "operators": ["AW"], "station": "Shrewsbury", "group": "Wales and the West", "label": "Transport for Wales", "front": "WHITE"},
+ "class175-gwr": {"classes": ["175"], "operators": ["GW"], "station": "Exeter St Davids", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class230-tfw": {"classes": ["230"], "operators": ["AW"], "station": "Wrexham General", "group": "Wales and the West", "label": "Transport for Wales", "front": "WHITE"},
+ "class230-gwr": {"classes": ["230"], "operators": ["GW"], "station": "West Ealing", "group": "Wales and the West", "label": "Great Western Railway", "front": "FOREST"},
+ "class153-tfw": {"classes": ["153"], "operators": ["AW"], "station": "Swansea", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"},
+ "class197-tfw": {"classes": ["197"], "operators": ["AW"], "station": "Chester", "group": "Wales and the West", "label": "Transport for Wales", "front": "WHITE"},
+ "class231-tfw": {"classes": ["231"], "operators": ["AW"], "station": "Cardiff Queen Street", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"},
+ "class756-tfw": {"classes": ["756"], "operators": ["AW"], "station": "Cardiff Queen Street", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"},
+ "class398-tfw": {"classes": ["398"], "operators": ["AW"], "station": "Pontypridd", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"},
+ "class67-tfw": {"classes": ["67"], "operators": ["AW"], "station": "Cardiff Central", "group": "Wales and the West", "label": "Transport for Wales", "front": "RED"}
+}

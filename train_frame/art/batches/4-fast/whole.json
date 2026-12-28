@@ -1,0 +1,20 @@
+{
+ "class91-lner": {"front": [55, 1980], "car": [1980, 3107], "half": true, "top": -37},
+ "class807-avanti": {"front": [45, 2620], "back": true, "top": -12},
+ "class222-emr": {"front": [47, 2407], "back": true, "top": -10},
+ "class222-lumo": {"front": [47, 2407], "back": true, "top": -10},
+ "class803-lumo": {"front": [45, 2620], "back": true, "top": -12},
+ "class802-hull-trains": {"front": [45, 2620], "back": true, "top": -12},
+ "class802-transpennine": {"front": [45, 2620], "back": true, "top": -12},
+ "class810-emr": {"front": [47, 2420], "back": true, "top": -12},
+ "class360-emr": {"front": [6, 2057], "back": true, "top": -43},
+ "class185-transpennine": {"front": [6, 2399], "back": true, "top": -10},
+ "class397-transpennine": {"front": [49, 2425], "back": true, "top": -43},
+ "class220-crosscountry": {"front": [47, 2407], "back": true, "top": -10},
+ "class221-grand-central": {"front": [47, 2407], "back": true, "top": -10},
+ "class180-grand-central": {"front": [47, 2393], "back": true, "top": -10},
+ "class170-crosscountry": {"front": [6, 2444], "back": true, "top": -9},
+ "class92-caledonian-sleeper": {"front": [-3, 2148], "car": [2148, 3275], "half": true, "top": -33},
+ "class73-caledonian-sleeper": {"front": [-3, 1648], "car": [1648, 2775], "half": true, "top": 8},
+ "class57-night-riviera": {"front": [-3, 1950], "car": [1950, 3077], "half": true, "top": 4}
+}

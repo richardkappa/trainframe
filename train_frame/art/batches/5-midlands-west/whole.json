@@ -1,0 +1,23 @@
+{
+ "class158-emr": {"front": [6, 2280], "back": true, "top": -12},
+ "class170-emr": {"front": [6, 2444], "back": true, "top": -9},
+ "class172-west-midlands": {"front": [6, 2444], "back": true, "top": -9},
+ "class172-0-west-midlands": {"front": [6, 2444], "back": true, "top": -9},
+ "class196-west-midlands": {"front": [6, 2421], "back": true, "top": -12},
+ "class730-west-midlands": {"front": [6, 2220], "back": true, "top": -9},
+ "class139-west-midlands": {"front": [51, 989], "top": 46},
+ "class150-gwr": {"front": [6, 1997], "back": true, "top": 1},
+ "class150-london-northwestern": {"front": [6, 1997], "back": true, "top": 1},
+ "class150-tfw": {"front": [6, 1997], "back": true, "top": 1},
+ "class158-gwr": {"front": [6, 2280], "back": true, "top": -12},
+ "class158-tfw": {"front": [6, 2280], "back": true, "top": -12},
+ "class175-gwr": {"front": [6, 2394], "back": true, "top": -10},
+ "class230-tfw": {"front": [6, 1888], "back": true, "top": 1},
+ "class230-gwr": {"front": [6, 1888], "back": true, "top": 1},
+ "class153-tfw": {"front": [6, 2360], "top": 1},
+ "class197-tfw": {"front": [6, 2421], "back": true, "top": -12},
+ "class231-tfw": {"front": [51, 1877], "back": true, "top": -10},
+ "class756-tfw": {"front": [51, 1877], "back": true, "top": -10},
+ "class398-tfw": {"front": [63, 1518], "back": true, "top": -37},
+ "class67-tfw": {"front": [-5, 1994], "car": [1994, 3121], "half": true, "top": -4}
+}

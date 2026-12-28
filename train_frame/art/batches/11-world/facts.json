@@ -1,0 +1,1341 @@
+{
+ "shinkansen-0": {
+  "name": "Shinkansen 0 Series",
+  "facts": [
+   {
+    "text": "It was the first bullet train. It started on 1 October 1964.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "At first, its top speed was 130 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "From 1986 it could go at 220 km/h.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "In all, 3,216 cars were built, from 1963 to 1986.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "The last ones stopped on 14 December 2008.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "The cars at the two ends are 25.15 metres long.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "A train with 16 cars has 15,880 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "In 1965 it won a prize from the train fans of Japan.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "It started nine days before the Tokyo Olympic Games of 1964.",
+    "source": "https://en.wikipedia.org/wiki/Shinkansen"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People call it the bullet train. Its nose looks like a bullet.",
+    "source": "https://en.wikipedia.org/wiki/Shinkansen"
+   },
+   {
+    "text": "It can go twice as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen",
+    "sum": "130 miles per hour / 65 = 2.0. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "One of these trains from Japan is in a museum in York.",
+    "source": "https://en.wikipedia.org/wiki/National_Railway_Museum"
+   },
+   {
+    "text": "Some of these trains had a car where people could see films.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen"
+   },
+   {
+    "text": "Its colours are white and blue, like clouds in the sky.",
+    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen",
+    "sum": "White with blue bands. We say that clouds are white and the sky is blue."
+   }
+  ]
+ },
+ "shinkansen-n700s": {
+  "name": "Shinkansen N700S",
+  "facts": [
+   {
+    "text": "It started work on 1 July 2020.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "In a test in 2019, it went at 363 km/h (226 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "Its top speed with passengers is 300 km/h.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "A train with 16 cars has 1,323 seats.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "The cars at the two ends are 27.35 metres long.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "The companies Hitachi and Nippon Sharyo build it.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "It uses about 7% less power than the train before it.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "In 2021 it won the Laurel Prize in Japan.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "Its batteries can move it slowly if the power stops.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The letter S in its name means Supreme. That means: the best.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen"
+   },
+   {
+    "text": "Its nose has the shape of the bill of a duck.",
+    "source": "https://runwaygirlnetwork.com/2020/10/inside-japans-brand-new-n700s-shinkansen/"
+   },
+   {
+    "text": "The lights in the train get brighter before a station.",
+    "source": "https://runwaygirlnetwork.com/2020/10/inside-japans-brand-new-n700s-shinkansen/"
+   },
+   {
+    "text": "It can go almost 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
+    "sum": "300 km/h = 186 miles per hour. 186 / 65 = 2.9. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is about as old as Bluey the dog.",
+    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
+    "sum": "First passengers: July 2020. First on TV: October 2018.",
+    "compare": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
+   }
+  ]
+ },
+ "shinkansen-e5": {
+  "name": "Shinkansen E5",
+  "facts": [
+   {
+    "text": "It started work on 5 March 2011.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "Its top speed is 320 km/h (200 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "A train has 10 cars and is 253 metres long.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "It has 32 motors, with 12,900 horsepower in all.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "It has 731 seats. Only 18 of them are in the best class.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "In curves, the cars can lean 1.5 degrees.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "In 2012 it won the Blue Ribbon Award in Japan.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "Hitachi and Kawasaki build it.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   },
+   {
+    "text": "Its nose is about 15 metres long.",
+    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its name is Hayabusa. That is a very fast bird: a falcon.",
+    "source": "https://en.wikipedia.org/wiki/Hayabusa_(train)"
+   },
+   {
+    "text": "Its nose is longer than a London bus.",
+    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained",
+    "sum": "The nose: about 15 metres. The bus: 11.23 metres.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "Its nose is as long as 3 tall giraffes are high.",
+    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained",
+    "sum": "15 metres / 5 = 3. A tall giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   },
+   {
+    "text": "The long nose helps it to be quiet when it goes into a tunnel.",
+    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained"
+   },
+   {
+    "text": "It can go 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen",
+    "sum": "200 miles per hour / 65 = 3.1. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is green and white, with a pink line. The pink is named Hayate.",
+    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen"
+   }
+  ]
+ },
+ "doctor-yellow": {
+  "name": "Doctor Yellow",
+  "facts": [
+   {
+    "text": "It looks for faults in the track and in the wires.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "It can do its tests at 270 km/h (168 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "It goes from Tokyo to Hakata and back about three times in a month.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "The test train T1 worked from 1964 to 1976.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "The train T4 came in 2001. Its last trip was on 29 January 2025.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "T4 has the shape of the 700 Series bullet train.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "One older yellow train went into a museum in Nagoya in 2011.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "The 700 Series cars at the ends are 27.35 metres long.",
+    "source": "https://en.wikipedia.org/wiki/700_Series_Shinkansen"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is a doctor for the railway. It finds the parts that are not well.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "People say that you have good luck if you see it.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "It has no timetable for people. To see it is a surprise.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   },
+   {
+    "text": "It is the same colour as a banana.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow",
+    "sum": "The train is yellow. We say that a banana is yellow."
+   },
+   {
+    "text": "It has a flat nose, like the bill of a duck.",
+    "source": "https://en.wikipedia.org/wiki/700_Series_Shinkansen"
+   },
+   {
+    "text": "On its last trip, one train had the words Thank You on it.",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
+   }
+  ]
+ },
+ "tgv-sud-est": {
+  "name": "TGV Sud-Est",
+  "facts": [
+   {
+    "text": "It started on 27 September 1981, from Paris to Lyon.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   },
+   {
+    "text": "It was built from 1978 to 1988.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "In all, 111 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "The train is 200 metres long and weighs 385 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "Its top speed was 300 km/h (186 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "The last ones stopped work in December 2019.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "It has an engine at each end, and 8 cars between them.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "One set has 345 seats.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est"
+   },
+   {
+    "text": "Jacques Cooper designed the inside and the outside of the TGV.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   },
+   {
+    "text": "In 2007 a special TGV went at 574.8 km/h.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   }
+  ],
+  "fun": [
+   {
+    "text": "TGV means high-speed train in French.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   },
+   {
+    "text": "The first train of this type had a nickname: Patrick.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   },
+   {
+    "text": "In the picture it is orange, like a carrot.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
+    "sum": "The first colours were orange, grey and white. We say that a carrot is orange."
+   },
+   {
+    "text": "Some yellow TGV trains carried letters and not people.",
+    "source": "https://en.wikipedia.org/wiki/TGV"
+   },
+   {
+    "text": "It can go almost 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
+    "sum": "186 miles per hour / 65 = 2.9. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is as long as 8 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
+    "sum": "200 metres / 25 = 8. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   }
+  ]
+ },
+ "ice3": {
+  "name": "ICE 3",
+  "facts": [
+   {
+    "text": "Its top speed with passengers is 320 km/h, in France.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "In a test it went at 368 km/h (229 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "It started in the year 2000.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "It has 16 motors below the floor and no separate engine.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "The motors have 10,728 horsepower in all.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "The train is 200.84 metres long.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "The first type, Class 403, has 50 trains.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "The companies Siemens and Adtranz led the work to build it.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "It also goes to France, Belgium and the Netherlands.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   }
+  ],
+  "fun": [
+   {
+    "text": "At the front, only a glass wall is between you and the driver.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3"
+   },
+   {
+    "text": "It is as long as 8 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3",
+    "sum": "200.84 metres / 25 = 8.0. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It can go 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/ICE_3",
+    "sum": "320 km/h = 199 miles per hour. 199 / 65 = 3.1. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "LEGO made a toy train that looks like the ICE.",
+    "source": "https://en.wikipedia.org/wiki/Intercity-Express"
+   },
+   {
+    "text": "The train is grey with one long red line.",
+    "source": "https://en.wikipedia.org/wiki/Intercity-Express"
+   }
+  ]
+ },
+ "frecciarossa-1000": {
+  "name": "Frecciarossa 1000",
+  "facts": [
+   {
+    "text": "It started work on 14 June 2015.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "Its top speed with passengers is 300 km/h (186 miles per hour).",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "In 2016 it went at 393.8 km/h in a test.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "The train is 202 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "It has 457 seats in four classes.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "Its motors have about 13,400 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "Its body is made of aluminium.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "It goes in Italy, and also in Spain and France.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "In all, 50 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its name means Red Arrow in Italian.",
+    "source": "https://ledicoferroviaire.mediarail.be/frecciarossa-trenitalia-en/"
+   },
+   {
+    "text": "The first train has the name of a very fast runner: Pietro Mennea.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
+   },
+   {
+    "text": "It is as long as 8 blue whales.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
+    "sum": "202 metres / 25 = 8.1. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   },
+   {
+    "text": "It can go almost 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
+    "sum": "186 miles per hour / 65 = 2.9. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is red like a tomato.",
+    "source": "https://ledicoferroviaire.mediarail.be/frecciarossa-trenitalia-en/",
+    "sum": "The colours are red, black, grey and silver. We say that a tomato is red."
+   },
+   {
+    "text": "It is about as old as Hey Duggee.",
+    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
+    "sum": "First passengers: June 2015. First on TV: December 2014.",
+    "compare": "https://en.wikipedia.org/wiki/Hey_Duggee"
+   }
+  ]
+ },
+ "glacier-express": {
+  "name": "Glacier Express",
+  "facts": [
+   {
+    "text": "It goes from Zermatt to St. Moritz in Switzerland.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "The trip is 291 km long and takes about 8 hours.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "It goes over 291 bridges and through 91 tunnels.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "Its highest place is the Oberalp Pass, 2,033 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "The first train went in June 1930.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "For almost 24 km it climbs with a rail that has teeth.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "The Furka Base Tunnel is 15.4 km long. It opened in 1982.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "Its Landwasser Viaduct is 65 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Landwasser_Viaduct"
+   },
+   {
+    "text": "The engine in the picture has 2,590 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/HGe_4/4_II"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People call it the slowest express train in the world.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "It has the name of a glacier: a big river of ice.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "Its windows go up into the roof, so you can see the mountains.",
+    "source": "https://www.glacierexpress.ch/en/about-us"
+   },
+   {
+    "text": "One bridge goes from a rock wall into a tunnel, on 6 arches.",
+    "source": "https://en.wikipedia.org/wiki/Landwasser_Viaduct"
+   },
+   {
+    "text": "On steep hills, a wheel with teeth helps it to climb.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   },
+   {
+    "text": "This train has its own wine glass. It leans, like the hills.",
+    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
+   }
+  ]
+ },
+ "bernina-express": {
+  "name": "Bernina Express",
+  "facts": [
+   {
+    "text": "It goes from Chur in Switzerland to Tirano in Italy.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "The trip takes about 4 hours.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "It goes over 196 bridges and through 55 tunnels.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "Its highest station is Ospizio Bernina, 2,253 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "The line over the mountain was built from 1908 to 1910.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "In 2008 the line became a World Heritage Site.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express"
+   },
+   {
+    "text": "Its round bridge at Brusio opened on 1 July 1908.",
+    "source": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+   },
+   {
+    "text": "The red train in the picture is the ABe 8/12. There are 15.",
+    "source": "https://en.wikipedia.org/wiki/Rhaetian_Railway_ABe_8/12"
+   },
+   {
+    "text": "In 2009, one of these red trains went at 139 km/h in a tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Rhaetian_Railway_ABe_8/12"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes from mountains with ice to a town with palm trees.",
+    "source": "https://www.rhb.ch/en/panoramic-trains/bernina-express"
+   },
+   {
+    "text": "One bridge is a big circle. The train goes round and under it.",
+    "source": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+   },
+   {
+    "text": "The round bridge has 9 arches.",
+    "source": "https://en.wikipedia.org/wiki/Brusio_spiral_viaduct"
+   },
+   {
+    "text": "A steam snow plough from 1913 can clear the snow from its line.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_railway"
+   },
+   {
+    "text": "It climbs steep hills with no teeth on its wheels.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_railway"
+   },
+   {
+    "text": "In the picture it is as red as a strawberry.",
+    "source": "https://en.wikipedia.org/wiki/Bernina_Express",
+    "sum": "In the picture: a red train. We say that a strawberry is red."
+   }
+  ]
+ },
+ "gornergrat-polaris": {
+  "name": "Gornergrat Railway",
+  "facts": [
+   {
+    "text": "The line opened on 20 August 1898.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "It was the first electric railway with a tooth rail in Switzerland.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "The line is 9.3 km long and starts in Zermatt.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "The top station is 3,089 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "From the top, you can see 29 mountains higher than 4,000 metres.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "Each new train is 34.6 metres long and has 104 seats.",
+    "source": "https://www.gornergrat.ch/en/pages/polaris"
+   },
+   {
+    "text": "Uphill, its top speed is 30 km/h.",
+    "source": "https://www.gornergrat.ch/en/pages/polaris"
+   },
+   {
+    "text": "The first new train came to Zermatt on 8 April 2022.",
+    "source": "https://www.gornergrat.ch/en/pages/polaris"
+   },
+   {
+    "text": "Designers from Pininfarina in Italy drew the new train.",
+    "source": "https://www.gornergrat.ch/en/pages/polaris"
+   }
+  ],
+  "fun": [
+   {
+    "text": "From the top you can see the Matterhorn, a very pointed mountain.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "It uses a wheel with teeth to climb, like a zip.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   },
+   {
+    "text": "Trains that go down make power for the trains that go up.",
+    "source": "https://www.gornergrat.ch/en/pages/polaris"
+   },
+   {
+    "text": "Sheep with black noses live near the line.",
+    "source": "https://www.gornergrat.ch/en/stories"
+   },
+   {
+    "text": "It is orange, like a carrot.",
+    "source": "https://transportdesigned.com/?p=9507",
+    "sum": "The page says burnt orange. We say that a carrot is orange."
+   },
+   {
+    "text": "In 2023, a very old engine at the top was painted gold.",
+    "source": "https://en.wikipedia.org/wiki/Gornergrat_Railway"
+   }
+  ]
+ },
+ "jungfrau": {
+  "name": "Jungfrau Railway",
+  "facts": [
+   {
+    "text": "It goes to the highest railway station in Europe: 3,454 metres.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "The line is 9.34 km long. Most of it is in a tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "The long tunnel has a length of 7,122 metres.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "People built the line from 1896 to 1912.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "The top station opened on 1 August 1912.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "Adolf Guyer-Zeller had the idea for this railway.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "On the steepest hills it goes at 12.5 km/h.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "The steepest part is 25%: one metre up for each four metres.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "Trains that go down give back about half of the power.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The train goes up through the inside of a mountain.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "At one stop, people look out of windows in the mountain.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "At the top there is a palace of ice, with a penguin made of ice.",
+    "source": "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/"
+   },
+   {
+    "text": "The ice palace also has a bear and an eagle made of ice.",
+    "source": "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/"
+   },
+   {
+    "text": "At the top there is a chocolate shop.",
+    "source": "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/"
+   },
+   {
+    "text": "It climbs with a wheel that has teeth.",
+    "source": "https://en.wikipedia.org/wiki/Jungfrau_Railway"
+   },
+   {
+    "text": "From the top you can see a river of ice, the Aletsch Glacier.",
+    "source": "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/"
+   }
+  ]
+ },
+ "orient-express": {
+  "name": "Orient Express",
+  "facts": [
+   {
+    "text": "This train had its first trip on 25 May 1982.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "Its oldest coaches are from 1926.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "The train has 18 coaches. In 12 of them, people sleep.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "It has three restaurant cars and one bar car.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "Its main trip is from Paris to Venice.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "Usually, it goes to Istanbul one time each year.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "James Sherwood bought 35 old coaches to make this train.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "One of its dining cars has glass by the artist René Lalique.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "New bogies let it go at 160 km/h.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "The first Orient Express started in 1883.",
+    "source": "https://www.luxury-trains.co.uk/venice-simplon-orient-express.htm"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It is a hotel on wheels. People eat and sleep on it.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "In the bar car, a person plays the piano.",
+    "source": "https://www.luxury-trains.co.uk/venice-simplon-orient-express.htm"
+   },
+   {
+    "text": "Each coach has a small fire that keeps the cabins warm.",
+    "source": "https://www.luxury-trains.co.uk/venice-simplon-orient-express.htm"
+   },
+   {
+    "text": "It is in a Mission: Impossible film.",
+    "source": "https://en.wikipedia.org/wiki/Venice-Simplon_Orient_Express"
+   },
+   {
+    "text": "One coach sat in deep snow for 10 days in 1929.",
+    "source": "https://www.belmond.com/stories/history-of-the-venice-simplon-orient-express"
+   },
+   {
+    "text": "Its coaches are dark blue, like the sky at night.",
+    "source": "https://www.luxury-trains.co.uk/venice-simplon-orient-express.htm",
+    "sum": "The page says dark blue. We say that the sky at night is dark blue."
+   },
+   {
+    "text": "Some of its coaches are about as old as Winnie-the-Pooh.",
+    "source": "https://www.belmond.com/stories/history-of-the-venice-simplon-orient-express",
+    "sum": "The oldest coaches: 1926. First story with his name: December 1925.",
+    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
+   }
+  ]
+ },
+ "shanghai-maglev": {
+  "name": "Shanghai Maglev",
+  "facts": [
+   {
+    "text": "In a test on 12 November 2003, it went at 501 km/h.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "For many years, its top speed was 431 km/h.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "From May 2021, its top speed is 300 km/h.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "The line is about 30 km long, from the city to the airport.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "At 300 km/h, the trip takes 8 minutes and 10 seconds.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "The train is 153 metres long and 3.7 metres wide.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "Companies from Germany made the train.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "The gap between the train and the track is only 1 cm.",
+    "source": "https://dewesoft.com/blog/testing-worlds-fastest-train"
+   },
+   {
+    "text": "The same motor moves the train and stops it.",
+    "source": "https://en.wikipedia.org/wiki/Transrapid"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It has no wheels. Magnets hold it up, so it floats.",
+    "source": "https://en.wikipedia.org/wiki/Transrapid"
+   },
+   {
+    "text": "It floats as high above the track as your finger is wide.",
+    "source": "https://dewesoft.com/blog/testing-worlds-fastest-train",
+    "sum": "The gap is about 1 centimetre. We say that a finger of a child is about 1 centimetre wide."
+   },
+   {
+    "text": "Its line has only 2 stations.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
+   },
+   {
+    "text": "It holds the edges of its track, like a hand on a bar.",
+    "source": "https://en.wikipedia.org/wiki/Transrapid"
+   },
+   {
+    "text": "It can go almost 3 times as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
+    "sum": "300 km/h = 186 miles per hour. 186 / 65 = 2.9. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   }
+  ]
+ },
+ "acela": {
+  "name": "Acela",
+  "facts": [
+   {
+    "text": "The first trip with passengers was on 11 December 2000.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "It goes from Boston to Washington, 457 miles.",
+    "source": "https://en.wikipedia.org/wiki/Acela"
+   },
+   {
+    "text": "The first trains had a top speed of 150 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "In all, 20 trains of the first type were built.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "A power car is 21.22 metres long and weighs 93 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "Each power car has four motors.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "Each of the first trains has 304 seats.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "New Acela trains started on 28 August 2025.",
+    "source": "https://en.wikipedia.org/wiki/Acela"
+   },
+   {
+    "text": "Bombardier and Alstom built the first trains.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its name comes from two words: acceleration and excellence.",
+    "source": "https://en.wikipedia.org/wiki/Acela"
+   },
+   {
+    "text": "In a curve it can lean, like a person on a bicycle.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "It has an engine at each end, so it does not have to turn round.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
+   },
+   {
+    "text": "The people who tested it had a funny name for it: the pig.",
+    "source": "https://en.wikipedia.org/wiki/Acela"
+   },
+   {
+    "text": "It can go more than twice as fast as a cheetah.",
+    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)",
+    "sum": "150 miles per hour / 65 = 2.3. A cheetah: 65 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "The first ones are grey, with a blue roof and a red line.",
+    "source": "https://en.wikipedia.org/wiki/Amtrak_paint_schemes"
+   }
+  ]
+ },
+ "canadian": {
+  "name": "The Canadian",
+  "facts": [
+   {
+    "text": "Its first trip was on 24 April 1955.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "It goes from Toronto to Vancouver, 4,466 km.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "The trip has four nights.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "In 1953 the railway ordered 155 steel cars for its trains.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "It goes through five provinces of Canada.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "It has 65 stops. At 55 of them it stops only if a person asks.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "The car in the picture is 26 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   },
+   {
+    "text": "There were 18 of these last cars. Each has the name of a park.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   },
+   {
+    "text": "The Budd Company built the cars in 1954.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People go up into a glass dome to see the mountains.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   },
+   {
+    "text": "The dome has 24 seats.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   },
+   {
+    "text": "This train is on a bank note of Canada: the ten dollar note.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "The last car has a round end with windows, for the view.",
+    "source": "https://en.wikipedia.org/wiki/Park_series"
+   },
+   {
+    "text": "It is made of steel with no paint, like a spoon.",
+    "source": "https://en.wikipedia.org/wiki/Park_series",
+    "sum": "The page says stainless steel with no paint. We say that a spoon is made of steel."
+   },
+   {
+    "text": "You sleep on the train for 4 nights.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
+   },
+   {
+    "text": "It is older than Paddington Bear.",
+    "source": "https://en.wikipedia.org/wiki/Canadian_(train)",
+    "sum": "First trip: 1955. The first book: 1958.",
+    "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"
+   }
+  ]
+ },
+ "california-zephyr": {
+  "name": "California Zephyr",
+  "facts": [
+   {
+    "text": "It goes from Chicago to a town near San Francisco.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "The trip is 2,438 miles long and takes more than 52 hours.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "The first California Zephyr started on 20 March 1949.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "This Amtrak train started on 16 July 1983.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "It goes through seven states of the USA.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "The Moffat Tunnel on its line is 6.2 miles long.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "The cars are 25.91 metres long and 4.93 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   },
+   {
+    "text": "In all, 50 of these lounge cars were built.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   },
+   {
+    "text": "The first lounge car started work on 6 January 1981.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   }
+  ],
+  "fun": [
+   {
+    "text": "This car has a top floor and a bottom floor, like a bus.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)",
+    "sum": "The car has two floors. We say that a red London bus also has two floors."
+   },
+   {
+    "text": "The windows go up into the roof, so you can see the hills.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   },
+   {
+    "text": "Some chairs on the top floor can turn round.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   },
+   {
+    "text": "There is a café on the bottom floor.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
+   },
+   {
+    "text": "It goes along big rivers and over high mountains.",
+    "source": "https://en.wikipedia.org/wiki/California_Zephyr"
+   },
+   {
+    "text": "These cars are almost as high as a tall giraffe.",
+    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)",
+    "sum": "The car is 4.93 metres high. A tall giraffe is about 5 metres high.",
+    "compare": "https://en.wikipedia.org/wiki/Giraffe"
+   }
+  ]
+ },
+ "rocky-mountaineer": {
+  "name": "Rocky Mountaineer",
+  "facts": [
+   {
+    "text": "Its first trip was on 27 May 1990.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "It goes from Vancouver to Banff or Jasper in Canada.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "It has 26 of these glass cars with two floors.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "The first glass cars came from a company in Colorado.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "The newer glass cars are from Stadler.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "A new glass car is 89 feet long. That is about 27 metres.",
+    "source": "https://www.railwayage.com/?p=31794"
+   },
+   {
+    "text": "A new glass car has 72 seats on the top floor.",
+    "source": "https://www.newswire.ca/news-releases/rocky-mountaineer-expands-capacity-with-new-luxury-rail-cars-844755313.html"
+   },
+   {
+    "text": "In 2010 its engines got a paint of dark blue and gold.",
+    "source": "https://thedieselshop.us/RMRX.HTML"
+   },
+   {
+    "text": "The trains go from April to October.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   }
+  ],
+  "fun": [
+   {
+    "text": "It goes only in the day, so you can see all the mountains.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "At night, the people sleep in a hotel and not on the train.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "From the train, people can see bears, eagles and goats.",
+    "source": "https://en.wikipedia.org/wiki/Rocky_Mountaineer"
+   },
+   {
+    "text": "The windows can get darker when the sun is bright.",
+    "source": "https://www.newswire.ca/news-releases/rocky-mountaineer-expands-capacity-with-new-luxury-rail-cars-844755313.html"
+   },
+   {
+    "text": "The seats can turn round, so that friends can sit together.",
+    "source": "https://www.newswire.ca/news-releases/rocky-mountaineer-expands-capacity-with-new-luxury-rail-cars-844755313.html"
+   },
+   {
+    "text": "One car is as long as a blue whale.",
+    "source": "https://www.railwayage.com/?p=31794",
+    "sum": "89 feet = 27 metres. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
+    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
+   }
+  ]
+ },
+ "darjeeling": {
+  "name": "Darjeeling Toy Train",
+  "facts": [
+   {
+    "text": "The line opened to Darjeeling on 4 July 1881.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "The rails are only 61 centimetres apart.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "The line is about 88 km long.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "Its highest station is Ghum, 2,258 metres high.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "In 1999 it became a World Heritage Site.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "The Batasia Loop was built in 1919.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "34 of these small steam engines were built.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
+   },
+   {
+    "text": "They were built from 1889 to 1925.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
+   },
+   {
+    "text": "One engine weighs 14 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
+   },
+   {
+    "text": "The big wheels are 66 centimetres high.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
+   }
+  ],
+  "fun": [
+   {
+    "text": "People call it the toy train, because it is so small.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "At one place, the train goes round in a big circle on a hill.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "At 6 places it goes forward, back and forward to climb a hill.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "An engine of this type is in the film Planes.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "It blows its whistle very often, so that people hear it.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
+   },
+   {
+    "text": "One of these engines has the name Tusker.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
+   },
+   {
+    "text": "The engine is blue, like the sky.",
+    "source": "https://en.wikipedia.org/wiki/DHR_B_Class",
+    "sum": "The page says Caledonian blue with white lines. We say that the sky is blue."
+   },
+   {
+    "text": "It is older than Winnie-the-Pooh.",
+    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway",
+    "sum": "The line: 1881. First story with his name: December 1925.",
+    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
+   }
+  ]
+ },
+ "the-ghan": {
+  "name": "The Ghan",
+  "facts": [
+   {
+    "text": "It goes from Adelaide to Darwin in Australia, 2,979 km.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "The trip takes about 53 hours, with stops for tours.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "The first Ghan started on 4 August 1929.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "The first train came to Darwin on 3 February 2004.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "A usual train is 774 metres long.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "A usual train weighs 1,400 tonnes.",
+    "source": "https://www.journeybeyondrail.com.au/?p=555"
+   },
+   {
+    "text": "Its coaches are made of stainless steel.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "The engine is an NR class. It is 22 metres long.",
+    "source": "https://en.wikipedia.org/wiki/NR_class"
+   },
+   {
+    "text": "120 of these engines were built, from 1996 to 1998.",
+    "source": "https://en.wikipedia.org/wiki/NR_class"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its sign is a camel and the person who leads it.",
+    "source": "https://www.journeybeyondrail.com.au/?p=555"
+   },
+   {
+    "text": "It has the name of the people who used camels in the desert.",
+    "source": "https://www.journeybeyondrail.com.au/?p=555"
+   },
+   {
+    "text": "It goes past places where wild camels live.",
+    "source": "https://www.nationalgeographic.com/travel/article/ride-the-ghan"
+   },
+   {
+    "text": "It is about as long as 7 football pitches.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan",
+    "sum": "774 metres / 105 = 7.4. A football pitch: 105 metres.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "There is a piano on the train.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   },
+   {
+    "text": "In the picture, the engine is as red as a tomato.",
+    "source": "https://en.wikipedia.org/wiki/The_Ghan",
+    "sum": "The page says red engines. We say that a tomato is red."
+   }
+  ]
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "3000": {
+  "name": "Class 3000",
+  "facts": [
+   {
+    "text": "The Spanish company CAF built it in 2004 and 2005.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "23 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "It has 3 cars.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "It has 201 seats.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "Top speed: 90 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "The rails in Northern Ireland are 5 feet 3 inches apart.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "The first six trains can also go to the Republic of Ireland.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "It replaced trains from the 1970s.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Two of these trains had rainbow colours. The name was Trainbow!",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "It can go faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
+    "sum": "90 miles per hour, and 65 for a cheetah.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It has 3 cars: one for each of the Three Bears!",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
+    "sum": "We say that there are Three Bears in the story."
+   },
+   {
+    "text": "Its nose is as yellow as a banana.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
+    "sum": "In the picture: a yellow front. We say that a banana is yellow."
+   },
+   {
+    "text": "It goes to Bangor, a town at the seaside.",
+    "source": "https://en.wikipedia.org/wiki/NI_Railways"
+   },
+   {
+    "text": "It has as many seats as about 3 London buses.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
+    "sum": "201 seats / 62 = 3.2. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "All its cars have an engine. They all help to push and pull.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   }
+  ]
+ },
+ "4000": {
+  "name": "Class 4000",
+  "facts": [
+   {
+    "text": "The Spanish company CAF built it.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "20 of these trains were built.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "Passengers used it for the first time on 29 September 2011.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "A train with 3 cars has 212 seats.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "Top speed: 90 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "Each car has its own engine with 520 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "It uses less fuel than the Class 3000.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "Seven trains became longer: 6 cars and not 3.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   },
+   {
+    "text": "The first train with 6 cars started work in September 2021.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The engine of each car has more power than a big lorry.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "520 horsepower / 460 = 1.1. A big lorry has about 460 horsepower.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "The long ones have 6 cars. A ladybird has 6 legs!",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "6 cars. A ladybird is an insect and has 6 legs.",
+    "compare": "https://en.wikipedia.org/wiki/Insect"
+   },
+   {
+    "text": "It can go faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "90 miles per hour, and 65 for a cheetah.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It goes to Larne. Most of this line is next to the sea.",
+    "source": "https://en.wikipedia.org/wiki/NI_Railways"
+   },
+   {
+    "text": "The long ones have as many seats as about 7 London buses.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "442 seats / 62 = 7.1. A New Routemaster bus has 62 seats.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
+   },
+   {
+    "text": "It is dark blue and silver, with a yellow nose.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "In the picture: a dark blue and silver side and a yellow nose. We say that these are the colours."
+   }
+  ]
+ },
+ "201": {
+  "name": "201 Class, Enterprise",
+  "facts": [
+   {
+    "text": "Built in London, Ontario, in Canada, in 1994 and 1995.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "Its engine has 3,200 horsepower.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "It weighs 109 tonnes.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "It is 20.955 metres long.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "Top speed: 100 miles per hour.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "It is the most powerful type of diesel engine in Ireland.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "The Enterprise goes between Belfast and Dublin.",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+   },
+   {
+    "text": "One train has 7 coaches and one engine.",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+   },
+   {
+    "text": "The coaches are French. De Dietrich built 28 of them.",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+   },
+   {
+    "text": "The first engine flew to Dublin on 9 June 1994.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   }
+  ],
+  "fun": [
+   {
+    "text": "The first of these engines came to Ireland in a big aeroplane!",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "Each engine has the name of a river.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class"
+   },
+   {
+    "text": "It goes from one country to a different country.",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+   },
+   {
+    "text": "It has the same power as about 7 big lorries.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class",
+    "sum": "3,200 horsepower / 460 = 7.0. A big lorry has about 460 horsepower.",
+    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "The engine weighs as much as about 18 elephants.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class",
+    "sum": "109 tonnes / 6 = 18.2. A large male elephant weighs 6 tonnes.",
+    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+   },
+   {
+    "text": "It can go faster than a cheetah can run.",
+    "source": "https://en.wikipedia.org/wiki/IE_201_Class",
+    "sum": "100 miles per hour, and 65 for a cheetah.",
+    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "Old Enterprise engines had names of birds: Eagle, Falcon, Merlin.",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)"
+   },
+   {
+    "text": "It has 7 coaches: one for each day of the week!",
+    "source": "https://en.wikipedia.org/wiki/Enterprise_(train_service)",
+    "sum": "The page says seven coaches. We say that a week has 7 days."
+   }
+  ]
+ }
+}

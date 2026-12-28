@@ -1,0 +1,31 @@
+{
+ "groups": {
+  "windrush": ["HHY", "CNN", "DLJ", "HGG", "HOX", "SDC", "ZLW", "SDE", "WPE", "ROE", "ZCW", "SQE", "NWX", "NXG", "BCY", "HPA", "FOH", "SYD", "CYP", "PNW", "ANZ", "NWD", "WCY", "QRP", "PMR", "DMK", "CLP", "WWR"],
+  "chatham-metro": ["BRX", "HNH", "WDU", "SYH", "PNE", "KTH", "BKJ", "SRT", "BMS", "BKL", "PET"]
+ },
+ "similar": {"707": "465", "387": "377", "171": "377", "710": "378", "717": "700", "196": "195", "197": "195", "331": "195", "150": "156", "153": "156", "155": "156", "158": "156", "807": "805", "802": "800"},
+ "usual": {"LO": "378", "SN": "377", "SE": "465", "TL": "700", "GX": "377", "GR": "801", "GN": "700", "VT": "390", "NT": "195", "ES": "374", "TRAM": "CR4000", "XR": "345", "SW": "701", "GW": "800", "DLR": "B23", "BAKERLOO": "1972"},
+ "rules": [
+  {"operator": "LO", "at": ["windrush"], "class": "378", "source": "docs/DATA.md"},
+  {"operator": "XR", "class": "345", "source": "docs/DATA.md"},
+  {"operator": "SN", "class": "377", "source": "docs/DATA.md"},
+  {"operator": "TL", "class": "700", "source": "docs/DATA.md"},
+  {"operator": "GR", "class": "801", "source": "docs/DATA.md"},
+  {"operator": "GX", "class": "387", "source": "docs/DATA.md"},
+  {"operator": "SE", "at": ["chatham-metro"], "coaches": [5, 10], "class": "707", "source": "Our estimate from the length: a 707 has 5 cars and a 465 has 4"},
+  {"operator": "SE", "at": ["chatham-metro"], "class": "465", "source": "docs/DATA.md"}
+ ],
+ "examples": [
+  {"operator": "LO", "at": "HHY", "coaches": 5, "class": "378"},
+  {"operator": "LO", "at": "EUS", "coaches": 5, "class": null},
+  {"operator": "XR", "at": "PAD", "to": "Abbey Wood", "class": "345"},
+  {"operator": "SN", "at": "BTN", "coaches": 8, "class": "377"},
+  {"operator": "TL", "at": "STP", "coaches": 8, "class": "700"},
+  {"operator": "GR", "at": "KGX", "coaches": 9, "class": "801"},
+  {"operator": "GX", "at": "VIC", "coaches": 8, "class": "387"},
+  {"operator": "SE", "at": "BRX", "coaches": 8, "class": "465"},
+  {"operator": "SE", "at": "BRX", "coaches": 10, "class": "707"},
+  {"operator": "SW", "at": "WAT", "coaches": 10, "class": null},
+  {"operator": "GW", "at": "PAD", "coaches": 9, "class": null}
+ ]
+}

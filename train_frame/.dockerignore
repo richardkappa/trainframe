@@ -1,0 +1,12 @@
+*
+!trainframe
+!run.sh
+!art
+art/**/*.png
+art/*.png
+art/*.py
+!art/trainart.py
+art/batches/**/*.py
+art/shapes
+art/**/*.md
+**/__pycache__

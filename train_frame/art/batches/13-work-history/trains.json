@@ -1,0 +1,10 @@
+{
+ "mail-train": {"category": "work", "station": "Peterborough", "group": "Freight and work trains", "label": "Work train", "front": "RED"},
+ "mail-rail": {"category": "work", "station": "Paddington", "group": "Freight and work trains", "label": "Work train under London", "front": "RED"},
+ "steam-crane": {"category": "work", "station": "Crewe", "group": "Freight and work trains", "label": "Work train", "front": "RED"},
+ "pump-trolley": {"category": "work", "station": "Swindon", "group": "Freight and work trains", "label": "Work train", "front": "ORANGE"},
+ "rotary-plough": {"category": "work", "station": "Skagway", "group": "Around the world", "label": "Alaska, USA", "front": "RED"},
+ "track-layer": {"category": "work", "station": "Derby", "group": "Freight and work trains", "label": "Work train", "front": "YELLOW"},
+ "tunnel-cleaner": {"category": "work", "station": "Ealing", "group": "Freight and work trains", "label": "London Underground", "front": "YELLOW"},
+ "fire-train": {"category": "work", "station": "Olten", "group": "Around the world", "label": "Switzerland", "front": "RED"}
+}

@@ -1,0 +1,11 @@
+{
+ "piccadilly-1973": {"classes": ["1973"], "operators": ["PICCADILLY"], "station": "South Kensington", "group": "London", "label": "Piccadilly line", "front": "RED"},
+ "central-1992": {"classes": ["1992"], "operators": ["CENTRAL"], "station": "Oxford Circus", "group": "London", "label": "Central line", "front": "RED"},
+ "waterloo-city-1992": {"classes": ["1992"], "operators": ["WATERLOO-CITY"], "station": "Bank", "group": "London", "label": "Waterloo and City line", "front": "RED"},
+ "northern-1995": {"classes": ["1995"], "operators": ["NORTHERN"], "station": "Euston", "group": "London", "label": "Northern line", "front": "RED"},
+ "jubilee-1996": {"classes": ["1996"], "operators": ["JUBILEE"], "station": "Westminster", "group": "London", "label": "Jubilee line", "front": "RED"},
+ "victoria-2009": {"classes": ["2009"], "operators": ["VICTORIA"], "station": "Victoria", "group": "London", "label": "Victoria line", "front": "RED"},
+ "s-stock": {"classes": ["S7", "S8"], "operators": ["CIRCLE", "DISTRICT", "HAMMERSMITH-CITY", "METROPOLITAN"], "station": "Baker Street", "group": "London", "label": "Circle, District, Hammersmith and City, Metropolitan", "front": "RED"},
+ "dlr-b92": {"classes": ["B92", "B90", "B2K"], "operators": ["DLR"], "station": "Canary Wharf", "group": "London", "label": "Docklands Light Railway", "front": "INK"},
+ "dlr-b07": {"classes": ["B07"], "operators": ["DLR"], "station": "Canary Wharf", "group": "London", "label": "Docklands Light Railway", "front": "INK"}
+}

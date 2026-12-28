@@ -1,0 +1,73 @@
+from __future__ import annotations
+from dataclasses import dataclass, field
+from datetime import datetime
+
+@dataclass
+class Station:
+    crs: str
+    name: str
+    lat: float
+    lon: float
+    walk_minutes: float
+    walk_estimated: bool = True  # True if from straight-line distance, not a route
+
+@dataclass
+class Departure:
+    station_crs: str
+    destination: str
+    scheduled: datetime
+    expected: datetime | None
+    cancelled: bool
+    operator_code: str      # ATOC code: LO, SN, SE, TL
+    operator: str
+    coaches: int | None
+    train_class: str | None  # "378", "801"...; an estimate. Also "BUS" (replaces a train), "CR4000", "VARIO" (trams)
+    arrives: bool = False    # a tram that ends here; where it goes next is not known
+    possible_class: str | None = None   # only for the picture, if train_class is None: do not show its name or facts
+
+@dataclass
+class SpecialTrain:
+    title: str
+    when: datetime
+    place: str
+    kind: str               # "steam", "pullman", "other"
+    near: bool | None       # None if route not checked
+    source: str
+    end: datetime | None = None     # last day, if it runs on more than one day
+    engine: str = ""        # folder in art/ of the engine; "" if it is not known
+    may_pass: str = ""      # a station near home that it can pass; the time there is not known
+    time_known: bool = False    # True if `when` is the time at a station near home
+
+@dataclass
+class Snapshot:
+    generated: datetime
+    stations: list[Station] = field(default_factory=list)
+    departures: list[Departure] = field(default_factory=list)
+    special: SpecialTrain | None = None     # the next one
+    specials: list[SpecialTrain] = field(default_factory=list)  # all of them
+    buses: list[str] = field(default_factory=list)   # stations where buses replace trains, with no times
+    error: str | None = None
+    demo: bool = False
+    timetable: bool = False     # planned times only (TfL): no delays, no cancellations
+
+@dataclass
+class Settings:
+    postcode: str = "N1 9AL"
+    walk_minutes: int = 15
+    stations: list[str] = field(default_factory=lambda: ["KGX", "STP"])
+    max_stations: int = 3  # the picture never shows more stations than this
+    interval_minutes: int = 15
+    start_hour: int = 6
+    end_hour: int = 21
+    list_mode: str = "window"     # "window" or "count"
+    window_minutes: int = 40
+    per_direction: int = 2
+    show_list: bool = True
+    show_special: bool = True
+    big_picture: str = "next"     # "next" or "rotate"
+    style: str = "orange_side"
+    demo: bool = True
+    ldbws_key: str = ""
+    rtt_token: str = ""
+    timetable_places: str = ""   # no key: TfL timetable times towards the London termini and these stations
+    manual_specials: list[dict] = field(default_factory=list)  # {title, when ISO, place, kind}

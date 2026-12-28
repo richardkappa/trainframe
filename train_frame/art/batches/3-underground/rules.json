@@ -1,0 +1,31 @@
+{
+ "usual": {"PICCADILLY": "1973", "CENTRAL": "1992", "WATERLOO-CITY": "1992", "NORTHERN": "1995", "JUBILEE": "1996", "VICTORIA": "2009", "METROPOLITAN": "S8", "CIRCLE": "S7", "DISTRICT": "S7", "HAMMERSMITH-CITY": "S7"},
+ "rules": [
+  {"operator": "PICCADILLY", "class": "1973", "source": "https://en.wikipedia.org/wiki/London_Underground_1973_Stock"},
+  {"operator": "CENTRAL", "class": "1992", "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock"},
+  {"operator": "WATERLOO-CITY", "class": "1992", "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock"},
+  {"operator": "NORTHERN", "class": "1995", "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock"},
+  {"operator": "JUBILEE", "class": "1996", "source": "https://en.wikipedia.org/wiki/London_Underground_1996_Stock"},
+  {"operator": "VICTORIA", "class": "2009", "source": "https://en.wikipedia.org/wiki/London_Underground_2009_Stock"},
+  {"operator": "METROPOLITAN", "class": "S8", "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"},
+  {"operator": "CIRCLE", "class": "S7", "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"},
+  {"operator": "DISTRICT", "class": "S7", "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"},
+  {"operator": "HAMMERSMITH-CITY", "class": "S7", "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock"},
+  {"operator": "BAKERLOO", "class": "1972", "source": "https://en.wikipedia.org/wiki/London_Underground_1972_Stock"},
+  {"operator": "DLR", "one_of": ["B07", "B92", "B23"], "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"}
+ ],
+ "examples": [
+  {"operator": "PICCADILLY", "at": "WAT", "class": "1973"},
+  {"operator": "CENTRAL", "at": "WAT", "class": "1992"},
+  {"operator": "WATERLOO-CITY", "at": "WAT", "class": "1992"},
+  {"operator": "NORTHERN", "at": "WAT", "class": "1995"},
+  {"operator": "JUBILEE", "at": "WAT", "class": "1996"},
+  {"operator": "VICTORIA", "at": "WAT", "class": "2009"},
+  {"operator": "METROPOLITAN", "at": "WAT", "class": "S8"},
+  {"operator": "CIRCLE", "at": "WAT", "class": "S7"},
+  {"operator": "DISTRICT", "at": "WAT", "class": "S7"},
+  {"operator": "HAMMERSMITH-CITY", "at": "WAT", "class": "S7"},
+  {"operator": "BAKERLOO", "at": "WAT", "class": "1972"},
+  {"operator": "DLR", "at": "SRA", "class": null, "one_of": ["B07", "B92", "B23"]}
+ ]
+}

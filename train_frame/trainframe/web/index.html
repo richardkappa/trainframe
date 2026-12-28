@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train Frame</title>
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#14161c;--soft:#5b6070;--line:#d8d5cb;--go:#c84a0c;--gotext:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14161c;--card:#20232c;--ink:#f3f1ea;--soft:#a9adba;--line:#3a3f4c;--go:#ff7733;--gotext:#14161c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+#parts{display:grid;column-gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start}#parts>section{grid-column:1}#parts>aside{grid-column:2;grid-row:1/span 6}
+@media(max-width:900px){main{padding:12px}#parts{grid-template-columns:minmax(0,1fr)}#parts>aside{grid-column:1;grid-row:auto;position:static}}
+h1{font-size:28px;margin:0;grid-column:1/-1}
+nav{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 24px;font-weight:700}
+nav button[aria-selected=true]{color:var(--go);border-bottom-color:var(--go)}
+#frames{grid-column:1/-1;display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));align-items:start}
+.framecard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mount{width:min(100%,260px);margin:0 auto 14px;background:#fbfbf9;border:10px solid #2a2420;border-radius:4px;padding:22px;box-shadow:0 6px 18px #0004}
+.mount img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#e6e4dc}
+.copy{display:flex;gap:8px}.copy input{flex:1;min-width:0;font-family:ui-monospace,monospace}
+.framecard h2{margin:0}.framecard p{margin:4px 0}[hidden]{display:none!important}h2{font-size:18px;margin:0 0 10px}
+section,aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+aside{position:sticky;top:12px}label{display:block;margin:12px 0 4px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1 1 150px;min-width:0}.row.wide>div{flex-basis:220px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
+input:not([type=checkbox]),select{width:100%}button{cursor:pointer}button.go{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid #2b7de9;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0}.check input{width:20px;height:20px;margin:2px 0;flex:none}
+small,.soft{color:var(--soft)}#shot{width:100%;display:block;border-radius:8px;border:1px solid var(--line);min-height:120px}
+summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-size:16px;margin:22px 0 6px}a{color:inherit}small{display:block;margin-top:4px}.special{border-top:1px solid var(--line);padding:8px 0;margin:0}
+#bar{position:sticky;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bad{color:#d3262b;font-weight:600}@media(prefers-color-scheme:dark){.bad{color:#ff8a8d}}
+</style></head><body><main>
+<h1>Train Frame</h1>
+<nav role="tablist"><button type="button" role="tab" id="tab-frames" aria-selected="true">Frames</button><button type="button" role="tab" id="tab-settings" aria-selected="false">Settings</button></nav>
+<p id="problems" class="bad" style="grid-column:1/-1;margin:0" role="alert" hidden></p>
+<div id="frames"></div>
+<div id="addhelp" style="grid-column:1/-1"><details><summary><strong>+ Add a frame</strong></summary><p>On the web page of the frame, open the schedule and set its source to <strong>URL</strong>. Copy these two values into it.</p>
+<label for="address">Image URL</label><div class="copy"><input id="address" readonly><button type="button" id="copy_address">Copy</button></div><small id="addressnote"></small>
+<label for="token">Access token</label><div class="copy"><input id="token" readonly autocomplete="off" spellcheck="false"><button type="button" id="copy_token">Copy</button></div><small>The token is a password for the pictures. Do not show it to other persons.</small>
+<label class="check"><input type="checkbox" id="require_token"><span>Require the token<small>First put the token in each frame. When this is on, a frame or a computer that does not send the token gets no picture.</small></span></label>
+<p><span id="copied" role="status"></span></p><p class="soft">The frame shows here after it gets its first picture.</p></details>
+<p id="open" class="bad" hidden>The token is not required. All devices on your home network can get the pictures, and the pictures show your stations. To change this, open "Add a frame".</p></div>
+<form id="form" hidden><div id="parts">
+<section><h2>Stations</h2>
+<div class="row"><div><label for="postcode">Your postcode</label><input id="postcode" autocomplete="off" maxlength="9"></div>
+<div><label for="walk_minutes">Walk (minutes)</label><input id="walk_minutes" type="number" min="1" max="90"></div></div>
+<p><button type="button" id="find">Find stations</button></p><div id="stations" role="group" aria-label="Stations"></div>
+<small>Select a maximum of 3 stations. London tram stops are also in the list. If you select no station, the picture uses the nearest ones.</small></section>
+
+<section><h2>Live times</h2>
+<label class="check"><input type="checkbox" id="demo"><span>Show example trains<small>These are not real times. Set this to off to see real times.</small></span></label>
+<div id="ldbws"></div><small>Get the free "Live Departure Board" product at <a href="https://raildata.org.uk" target="_blank" rel="noopener">raildata.org.uk</a>, and copy its key into this box. London Trams need no key.</small>
+<div id="places"><label for="timetable_places">Times with no key: stations that your trains go to</label><input id="timetable_places" autocomplete="off" maxlength="300"><small>For London only, until you have a key. The picture then shows planned times, with no delays. Put a comma between the stations.</small></div>
+<p><button type="button" id="test">Test the live times</button> <span id="testout" role="status"></span></p></section>
+
+<section id="picture"><h2>Picture</h2>
+<label for="layout">Layout</label><select id="layout"><option value="classic">Large train, special train and train list</option><option value="boxes3">Large train and 3 boxes</option><option value="boxes4">Large train and 4 boxes</option></select>
+<label for="big_picture">Large train</label><select id="big_picture"><option value="next">The next train that leaves</option><option value="rotate">Each type of train in turn</option></select><small id="bighelp"></small>
+<div id="boxes"></div>
+<small id="boxhelp">"Next station" is a selected station that no other box shows. If a box has nothing to show, it shows any train.</small>
+<small id="kindshelp">To select the types of train for Train Fact, <a href="#advanced" id="tokinds">open Advanced</a>.</small>
+<label class="check" id="listrow"><input type="checkbox" id="show_list"><span>Show the train list</span></label>
+<div class="row wide"><div><label for="fact_set">Facts</label><select id="fact_set"><option value="turns">Fun and nerdy, in turn</option><option value="fun">Fun only</option><option value="nerdy">Nerdy only</option></select></div>
+<div><label for="background">Background</label><select id="background"></select></div></div>
+<label for="frame_margin">Empty edge (pixels)</label><input id="frame_margin" type="number" min="20" max="180"><small>If the mount of the picture frame hides a part of the picture, use a larger number. The usual value is 100.</small></section>
+
+<aside id="pre"><h2>Preview</h2>
+<img id="shot" alt="Preview of the train picture"><p><span id="pmsg" class="soft" role="status"></span></p>
+<details><summary>Show a different picture</summary><div class="row"><div><label for="kind">Screen</label><select id="kind"><option value="frame">E-ink frame</option></select></div>
+<div><label for="art">Train</label><select id="art"></select></div></div><p><button type="button" id="show">Make the preview again</button></p></details></aside>
+
+<section><h2>When</h2>
+<label for="interval_minutes">New picture every</label><select id="interval_minutes"></select>
+<div class="row"><div><label for="start_hour">First picture</label><select id="start_hour"></select></div>
+<div><label for="end_hour">Last picture</label><select id="end_hour"></select></div></div>
+<small>If you change these times, change the schedule of the frame too.</small>
+<label class="check"><input type="checkbox" id="night_picture"><span>Show a night picture after the last picture<small>It has three trains and no times.</small></span></label>
+<details id="photos"><summary>Show your photos at some times</summary><p class="soft">At these times the frame shows a picture from your photo server. At all other times it shows the trains.</p>
+<label for="photo_url">Picture address of your photo server</label><input id="photo_url" type="url" autocomplete="off" maxlength="500" placeholder="http://…/image">
+<div id="photokey"></div>
+<div id="photo_times"></div><p><button type="button" id="add_photo">Add a photo time</button></p>
+<small>The address is the "Image URL" that the frame has now. If the frame also has an access token for the photo server, write that token here. Then put the two values from "Add a frame" on the frame. If the photo server does not answer, the frame shows the trains. A time can go past midnight.</small></details></section>
+
+<section><h2>Special trains</h2>
+<label class="check" id="specialrow"><input type="checkbox" id="show_special"><span>Show a special train, for example a steam train</span></label>
+<p class="soft" id="specialnote">No box shows a special train now. To see one, go to Picture and set a box to "Special train".</p>
+<div id="specialmore"><label class="check"><input type="checkbox" id="builtin_specials"><span>Use the built-in list<small>Steam trains and other special trains, from public pages of December 2026.</small></span></label>
+<p class="soft">You can add your own trains. Always check the date and the time with the operator.</p><div id="specials"></div><p><button type="button" id="add">Add a special train</button> <button type="button" id="old">Remove old trains</button></p></div></section>
+
+<section><details id="advanced"><summary><h2>Advanced</h2></summary><p class="soft">The usual values are good for most homes.</p>
+<h3>Trains at your stations</h3>
+<div class="row wide"><div><label for="list_mode">Show</label><select id="list_mode"><option value="window">All trains in the next minutes</option><option value="count">A number of trains in each direction</option></select></div>
+<div id="w1"><label for="window_minutes">Minutes</label><input id="window_minutes" type="number" min="5" max="120"></div>
+<div id="w2"><label for="per_direction">Trains in each direction</label><input id="per_direction" type="number" min="1" max="6"></div></div>
+<div id="kindsmore"><h3>Types of train for Train Fact</h3><div id="kinds" role="group" aria-label="Types of train"></div></div>
+<div id="hold"><h3>Special train near your home</h3><p class="soft">This train stays on the picture until it has gone past.</p>
+<label for="special_hold_hours">Show it from this number of hours before</label><input id="special_hold_hours" type="number" min="0" max="168"><small>The usual value is 24. If you set 0, the train does not stay.</small>
+<label for="special_until_hour">If its time is not known, show it until</label><select id="special_until_hour"></select></div>
+<h3>More special trains</h3><div id="rtt"></div><small>This key is not necessary. With it, the app also looks for special trains at Realtime Trains. To get it, make a free account at <a href="https://api-portal.rtt.io" target="_blank" rel="noopener">api-portal.rtt.io</a>, ask for a token for the new API, and copy the token into this box. It is free for personal use.</small>
+<h3>Frame</h3>
+<label for="prepare_minutes">Make each picture early (minutes)</label><input id="prepare_minutes" type="number" min="1" max="7"><small>The picture is then ready when the frame asks for it. The usual value is 3.</small>
+<label class="check"><input type="checkbox" id="push_schedule"><span>Send the picture times to the frame<small>Caution: this removes all the other schedules of the frame. Use it only if the frame shows only trains.</small></span></label>
+</details></section></div>
+<div id="bar"><button class="go" id="save">Save</button><span id="msg" role="status"></span></div>
+</form>
+<p class="soft" style="grid-column:1/-1">Train times: powered by National Rail Enquiries. Walking routes: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">correct the map</a>). Stations: trainline-eu/stations and uk-railway-stations, ODbL 1.0. Trams: powered by TfL Open Data. Postcodes: postcodes.io; contains OS data © Crown copyright and database right, Royal Mail data © Royal Mail copyright and database right, and National Statistics data © Crown copyright and database right.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),base=location.pathname.replace(/\/?$/,"/");
+const NUM=["walk_minutes","interval_minutes","start_hour","end_hour","window_minutes","per_direction","frame_margin","prepare_minutes","special_hold_hours","special_until_hour"],
+ TXT=["timetable_places","postcode","list_mode","big_picture","background","layout","fact_set","photo_url"],BOOL=["push_schedule","show_list","show_special","builtin_specials","night_picture","demo"],
+ KEYS={ldbws_key:"Rail Data Marketplace key",rtt_token:"Realtime Trains key",photo_token:"Access token of the photo server (if it has one)"},
+ KEYBOX={ldbws_key:"ldbws",rtt_token:"rtt",photo_token:"photokey"};
+let S={},C={},stations=[],saved="",changed=false;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const opt=(s,v,t)=>s.append(el("option",{value:v,textContent:t}));
+async function api(path,body){const r=await fetch(base+"api/"+path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-Train-Frame":"1"},body:JSON.stringify(body)});
+ if(!r.ok){let m="The server had an error";try{m=(await r.json()).error||m}catch(e){}throw Error(m)}return r}
+function say(id,t,bad){$(id).textContent=t;$(id).className=bad?"bad":"soft"}
+// Hides a control that has no effect now. Its value stays; a hidden number that is not valid goes back to the saved one.
+function show(id,on){const e=$(id);e.hidden=!on;if(!on)e.querySelectorAll("input[type=number]").forEach(i=>{if(!i.checkValidity())i.value=S[i.id]})}
+function relevant(){const n=C.layouts[$("layout").value]||0,special=n?readBoxes().slice(0,n).includes("special"):$("show_special").checked;
+ show("w1",$("list_mode").value=="window");show("w2",$("list_mode").value!="window");
+ show("listrow",!n);show("specialrow",!n);show("boxhelp",n);show("kindsmore",n);show("kindshelp",n);show("specialnote",n&&!special);show("specialmore",special);show("hold",special);
+ show("places",!$("ldbws_key").value&&(!S.ldbws_key_set||$("clear_ldbws_key").checked));
+ $("bighelp").textContent=$("big_picture").value=="next"?"If the last picture showed the same type of train, this picture shows the next train of a different type.":"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train."}
+// The order of the stations has no effect.
+const state=()=>{const o=read();o.stations.sort();return JSON.stringify([o,...Object.keys(KEYS).map(k=>[$(k).value,$("clear_"+k)?.checked])])};
+function dirty(){const now=state()!=saved;if(now!=changed)say("msg",now?"You have changes that are not saved.":"");changed=now}
+function drawStations(){const kept=$("boxes").children.length?readBoxes():S.boxes;const b=$("stations");b.replaceChildren();
+ for(const s of stations)b.append(el("label",{className:"check"},el("input",{type:"checkbox",value:s.crs,checked:S.stations.includes(s.crs)}),
+  el("span",{textContent:s.name+(s.crs.length==3?` (${s.crs})`:"")+(!s.walk_minutes?"":` – ${s.estimated?"approximately ":""}${s.walk_minutes} minutes`)})));limit();drawBoxes(kept)}
+function limit(){const b=[...$("stations").querySelectorAll("input")],n=b.filter(i=>i.checked).length;b.forEach(i=>i.disabled=!i.checked&&n>=C.max_stations)}
+const checked=()=>[...$("stations").querySelectorAll("input:checked")].map(i=>i.value);
+function readBoxes(){return [...$("boxes").children].map(d=>{const [k,s]=d.querySelectorAll("select");return k.value=="station"&&s.value?"station:"+s.value:k.value})}
+function drawBoxes(list){const n=C.layouts[$("layout").value]||0,codes=checked();
+ $("boxes").replaceChildren(...list.map((v,i)=>{const [kind,code=""]=v.split(":"),k=el("select"),s=el("select"),d=el("div");
+  for(const [a,b] of [["special","Special train"],["station","Station"],["facts","Any train, with a fact"]])opt(k,a,b);k.value=kind;
+  opt(s,"","Next station");codes.forEach(c=>opt(s,c,(stations.find(x=>x.crs==c)||{name:c}).name));s.value=codes.includes(code)?code:"";
+  const w=el("div",{hidden:kind!="station"},el("label",{},`Station in box ${i+1}`,s));d.className="row";d.hidden=i>=n;
+  k.onchange=()=>{w.hidden=k.value!="station"};
+  d.append(el("div",{},el("label",{},`Box ${i+1}`,k)),w);return d}))}
+function photoTime(t={days:"all",from:"09:00",to:"15:00"}){const d=el("div",{className:"row"}),days=el("select");days.dataset.k="days";
+ for(const [a,b] of [["all","Every day"],["weekdays","Monday to Friday"],["weekends","Saturday and Sunday"]])opt(days,a,b);days.value=t.days;
+ d.append(el("div",{},el("label",{},"Days",days)));for(const [k,l] of [["from","From"],["to","To"]]){const i=el("input",{type:"time",value:t[k]});i.dataset.k=k;d.append(el("div",{},el("label",{},l,i)))}
+ d.append(el("div",{},el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()})));$("photo_times").append(d)}
+function special(s={}){const f=(l,k,t,v)=>{const i=el("input",{type:t,value:v||""});i.dataset.k=k;return el("div",{},el("label",{},l,i))};
+ const sel=el("select");sel.dataset.k="kind";for(const [v,t] of [["steam","Steam"],["pullman","Pullman"],["other","Other"]])opt(sel,v,t);sel.value=s.kind||"steam";const near=el("select");near.dataset.k="near";for(const [v,t] of [["","Not known"],["true","Yes"],["false","No"]])opt(near,v,t);near.value=s.near==null?"":String(s.near);
+ const d=el("details",{className:"special",open:!s.title}),sm=el("summary");
+ const head=()=>{const q=k=>d.querySelector(`[data-k=${k}]`).value,w=q("when");sm.textContent=(q("title")||"New special train")+(w?" – "+new Date(w).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"")};
+ d.oninput=head;d.append(sm,el("div",{className:"row"},f("Name","title","text",s.title),f("Date and time","when","datetime-local",(s.when||"").slice(0,16)),f("Place","place","text",s.place),el("div",{},el("label",{},"Type",sel)),el("div",{},el("label",{},"Near home",near))),
+ el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()}));head();$("specials").append(d)}
+function fill(j){S=j.settings;C=j.choices;
+ for(const id of ["interval_minutes","start_hour","end_hour","special_until_hour","background","art"])$(id).replaceChildren();
+ C.intervals.forEach(m=>opt($("interval_minutes"),m,m<60?m+" minutes":m/60+(m==60?" hour":" hours")));
+ for(let h=0;h<24;h++)for(const i of ["start_hour","end_hour","special_until_hour"])opt($(i),h,String(h).padStart(2,"0")+":00");
+ C.backgrounds.forEach(b=>opt($("background"),b,b=="train"?"Colour of the train":b[0].toUpperCase()+b.slice(1)));
+ $("kinds").replaceChildren(...Object.entries(C.categories).map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
+ opt($("art"),"","As now");C.art.forEach(a=>opt($("art"),a,/^\d/.test(a)?"Class "+a:{CR4000:"Tram CR4000",VARIO:"Tram Variobahn",BUS:"Bus"}[a]||a[0].toUpperCase()+a.slice(1)));
+ while($("kind").length>1)$("kind").remove(1);C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
+ [...NUM,...TXT].forEach(k=>$(k).value=S[k]);$("boxes").replaceChildren();BOOL.forEach(k=>$(k).checked=S[k]);
+ if(!stations.length)stations=S.stations.map(c=>({crs:c,name:c}));stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
+ $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
+ $("specials").replaceChildren();S.manual_specials.forEach(special);$("photos").open=!!S.photo_times.length;
+ for(const k in KEYS){const set=S[k+"_set"],box=$(KEYBOX[k]);box.replaceChildren(el("label",{htmlFor:k,textContent:KEYS[k]}),el("input",{id:k,type:"password",autocomplete:"new-password",placeholder:set?"It is saved. Type here to replace it.":"Not set"}));
+  if(set)box.append(el("label",{className:"check"},el("input",{type:"checkbox",id:"clear_"+k}),"Remove the saved "+(k=="photo_token"?"token":"key")))}
+ $("problems").hidden=!j.problems.length;$("problems").textContent=j.problems[0]=="all"?"The saved settings were damaged. The app now uses the usual settings. Set your stations and your keys again, and select Save.":`These saved settings were not valid, and now have their usual values: ${j.problems.join(", ").replaceAll("_"," ")}. The other settings did not change. Check them in Settings, and select Save.`;
+ relevant();saved=state();changed=false}
+function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
+ o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();
+ o.manual_specials=[...$("specials").children].map(d=>{const o=Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value]));o.near=o.near?o.near=="true":null;return o});return o}
+$("stations").onchange=()=>{limit();drawBoxes(readBoxes())};$("layout").onchange=()=>drawBoxes(readBoxes());$("old").onclick=()=>{const now=new Date();[...$("specials").children].forEach(d=>{const w=d.querySelector("[data-k=when]").value;if(w&&new Date(w)<now)d.remove()})};
+$("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
+$("add").onclick=()=>special();$("add_photo").onclick=()=>photoTime();
+$("find").onclick=async()=>{S.stations=read().stations;$("find").disabled=true;
+ try{const j=await(await api("stations",{postcode:$("postcode").value,walk_minutes:Number($("walk_minutes").value)})).json();
+  stations=[...j.stations,...stations.filter(s=>S.stations.includes(s.crs)&&!j.stations.some(x=>x.crs==s.crs))];drawStations();if(!stations.length)$("stations").textContent="There are no stations in this walk. Use a larger number of minutes."}
+ catch(e){say("msg",e.message,1)}$("find").disabled=false};
+$("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=read();o.clear_keys=[];
+ for(const k in KEYS){if($(k).value)o[k]=$(k).value;if($("clear_"+k)?.checked)o.clear_keys.push(k)}
+ try{fill(await(await api("settings",o)).json());say("msg","Saved");preview()}catch(e){say("msg",e.message,1)}$("save").disabled=false};
+$("test").onclick=async()=>{if(changed)return say("testout","First select Save. The test uses the saved settings.",1);say("testout","Please wait");try{const j=await(await api("check",{})).json();
+ say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found`)+(j.special?`. Special: ${j.special}`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
+let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:read(),kind:$("kind").value,art:$("art").value})).blob();
+ if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
+$("show").onclick=preview;
+const sync=()=>{if(C.layouts){relevant();dirty()}};
+$("form").addEventListener("input",sync);
+$("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="postcode"&&!e.target.closest("#photos,#specials")){clearTimeout(wait);wait=setTimeout(preview,600)}});
+$("form").addEventListener("click",()=>setTimeout(sync));
+// The browser cannot show an error in a closed part, so open that part.
+$("form").addEventListener("invalid",e=>{for(let d=e.target.closest("details");d;d=d.parentElement.closest("details"))d.open=true},true);
+let shots=[];
+async function drawFrames(list){list=list||(await(await api("frames")).json()).frames;const box=$("frames");shots.forEach(URL.revokeObjectURL);shots=[];
+ const cards=list.map(f=>{const img=el("img",{alt:"Picture on "+f.name});
+  api("frame-picture?id="+f.id).then(r=>r.blob()).then(b=>shots.push(img.src=URL.createObjectURL(b))).catch(()=>img.alt="No picture yet");
+  const change=async body=>{try{await drawFrames((await(await api("frames",{id:f.id,...body})).json()).frames)}catch(e){alert(e.message)}};
+  const name=el("input",{value:f.name,maxLength:40,ariaLabel:"Name of the frame"});
+  return el("article",{className:"framecard"},el("div",{className:"mount"},img),el("h2",{textContent:f.name}),
+   el("p",{className:"soft",textContent:`Battery: ${f.battery==null?"not known":f.battery+"%"} · ${f.firmware||"firmware not known"}`}),
+   el("p",{className:"soft",textContent:`Last picture: ${f.seen||"not known"}`}),
+   el("p",{className:"soft",textContent:"Access token: "+(f.token?"correct":"not sent, or not correct")}),
+   el("details",{},el("summary",{textContent:"Change"}),el("p",{},name),el("p",{},el("button",{type:"button",textContent:"Save the name",onclick:()=>change({name:name.value})})," ",
+    el("button",{type:"button",textContent:"Remove",onclick:()=>change({remove:true})})),el("p",{className:"soft",textContent:`Address: ${f.address}. Panel: ${f.size||"not known"}.`})))});
+ box.replaceChildren(...(cards.length?cards:[el("p",{className:"soft",textContent:"No frame got a picture yet. A frame shows here at its next update."})]))}
+function tab(t){const fr=t=="frames";$("frames").hidden=$("addhelp").hidden=!fr;$("form").hidden=fr;
+ $("tab-frames").ariaSelected=fr;$("tab-settings").ariaSelected=!fr;if(fr)drawFrames().catch(e=>say("msg",e.message,1))}
+// The picture port is on the same computer as this page. A name from the internet or "localhost" does not operate on a frame.
+const HOST=location.hostname,HOME=/^(10|192\.168|172\.(1[6-9]|2\d|3[01]))(\.\d+)+$/.test(HOST)||/\.(local|lan|home|internal|home\.arpa)$/.test(HOST)||(/^[a-z][a-z0-9-]*$/i.test(HOST)&&HOST!="localhost");
+function showAccess(a){$("address").value=HOME?`http://${HOST}:8765/frame.png`:"http://IP-of-Home-Assistant:8765/frame.png";$("copy_address").disabled=!HOME;
+ $("addressnote").textContent=HOME?(/^\d/.test(HOST)?"":"If the frame cannot find this name, use the IP address of Home Assistant. ")+"If you changed the port of this app in Home Assistant, use that port.":"Replace IP-of-Home-Assistant with the address of Home Assistant on your home network. If you open this page with that address, the full address shows here.";
+ $("token").value=a.token;showRequired(a.required)}
+function showRequired(on){$("require_token").checked=on;$("open").hidden=on}
+async function copy(id){const i=$(id);i.select();let ok=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(i.value);ok=true}}catch(e){}
+ if(!ok)try{ok=document.execCommand("copy")}catch(e){}
+ say("copied",ok?"Copied":"The browser did not copy it. Select the text and copy it.",!ok)}
+$("copy_address").onclick=()=>copy("address");$("copy_token").onclick=()=>copy("token");
+$("require_token").onchange=async()=>{const on=$("require_token").checked;try{
+ if(on){const no=(await(await api("frames")).json()).frames.filter(f=>!f.token).map(f=>f.name);
+  if(no.length&&!confirm(`These frames did not send the correct token at their last update: ${no.join(", ")}. They will get no new picture until you put the token in them. Continue?`))return showRequired(false)}
+ const j=await(await api("settings",{require_token:on})).json();showRequired(j.settings.require_token);say("copied","Saved")}catch(e){showRequired(!on);say("copied",e.message,1)}};
+api("access").then(r=>r.json()).then(showAccess).catch(e=>say("copied",e.message,1));
+$("tab-frames").onclick=()=>tab("frames");$("tab-settings").onclick=()=>tab("settings");tab("frames");
+setInterval(()=>{if(!$("frames").hidden&&!document.hidden&&!$("frames").querySelector("details[open]"))drawFrames().catch(()=>{})},60000);
+api("settings").then(r=>r.json()).then(async j=>{fill(j);await preview();const n=(await(await api("settings")).json()).station_names;S.stations=read().stations;stations.forEach(s=>s.name=n[s.crs]||s.name);drawStations()}).catch(e=>say("msg",e.message,1));
+</script></body></html>

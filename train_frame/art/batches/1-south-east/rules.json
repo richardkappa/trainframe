@@ -1,0 +1,50 @@
+{
+ "groups": {
+  "se-high-speed": ["STP", "SFA", "EBD"],
+  "uckfield-line": ["EBT", "HEV", "CWN", "AHS", "ERI", "COH", "BXD", "UCK"],
+  "marshlink-line": ["TOK", "DLH", "WSE", "RYE", "APD", "HMT", "AFK"],
+  "coastway": ["SOU", "FRM", "HAV", "CCH", "WRH", "HOV", "LWS", "EBN", "SLQ", "HGS", "PMS", "PMH"],
+  "moorgate-line": ["MOG", "OLD", "EXR", "HHY", "DYP"],
+  "weaver": ["LST", "BET", "CBH", "LOF", "HAC", "REC", "SKW", "SMH", "SVS", "BCV", "WHL", "SLV", "EDR", "BHK", "ENF", "SBU", "TUR", "TEO", "CHN", "CPT", "SJS", "WHC", "WST", "HIP", "CHI"],
+  "suffragette": ["UHL", "CRH", "HRY", "STO", "BHO", "WMW", "LEM", "LER", "WNP", "WGR", "BKG", "BGV"],
+  "liberty": ["RMF", "EMP", "UPM"]
+ },
+ "similar": {"379": "387"},
+ "usual": {"GN": "387", "GX": "387"},
+ "rules": [
+  {"operator": "SE", "at": ["se-high-speed"], "class": "395", "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"},
+  {"operator": "SE", "to": ["London St Pancras International", "London St Pancras (Intl)", "St Pancras International"], "class": "395", "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"},
+  {"operator": "SE", "to": ["Maidstone East", "Ashford International", "Canterbury West", "Canterbury East", "Ramsgate", "Dover Priory"], "one_of": ["375", "377"], "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"},
+  {"operator": "SE", "to": ["Dartford", "Gravesend", "Sevenoaks", "Hayes (Kent)", "Hayes"], "coaches": [5, 10], "one_of": ["376", "707"], "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"},
+  {"operator": "SE", "to": ["Dartford", "Gravesend", "Sevenoaks", "Hayes (Kent)", "Hayes"], "one_of": ["376", "465", "707"], "source": "https://en.wikipedia.org/wiki/Southeastern_(train_operating_company)"},
+  {"operator": "SN", "at": ["uckfield-line", "marshlink-line"], "class": "171", "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"},
+  {"operator": "SN", "to": ["Uckfield", "Ashford International"], "class": "171", "source": "https://en.wikipedia.org/wiki/British_Rail_Class_171"},
+  {"operator": "SN", "at": ["coastway"], "one_of": ["377", "387"], "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387"},
+  {"operator": "GN", "at": ["moorgate-line"], "class": "717", "source": "https://en.wikipedia.org/wiki/Northern_City_Line"},
+  {"operator": "GN", "to": ["Moorgate", "London Moorgate"], "class": "717", "source": "https://en.wikipedia.org/wiki/Northern_City_Line"},
+  {"operator": "GN", "coaches": [6], "class": "717", "source": "https://en.wikipedia.org/wiki/British_Rail_Class_717"},
+  {"operator": "GN", "to": ["Welwyn Garden City", "Hertford North", "Gordon Hill"], "one_of": ["717"], "source": "https://en.wikipedia.org/wiki/Northern_City_Line"},
+  {"operator": "GN", "one_of": ["387", "379"], "source": "https://www.railadvent.co.uk/2025/02/first-of-additional-trains-arrive-with-govia-thameslink-railway.html"},
+  {"operator": "LO", "at": ["weaver"], "class": "710", "source": "https://en.wikipedia.org/wiki/Weaver_line"},
+  {"operator": "LO", "at": ["suffragette"], "class": "710", "source": "https://en.wikipedia.org/wiki/Suffragette_line"},
+  {"operator": "LO", "at": ["liberty"], "class": "710", "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"},
+  {"operator": "LO", "at": ["EUS", "GPO", "WFJ", "HRW"], "one_of": ["378", "710"], "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710"}
+ ],
+ "examples": [
+  {"operator": "SE", "at": "STP", "to": "Margate", "coaches": 6, "class": "395"},
+  {"operator": "SE", "at": "AFK", "to": "London St Pancras International", "class": "395"},
+  {"operator": "SE", "at": "STP", "to": "Ramsgate", "class": "395"},
+  {"operator": "SE", "at": "VIC", "to": "Maidstone East", "coaches": 8, "class": null, "one_of": ["375", "377"]},
+  {"operator": "SE", "at": "CST", "to": "Dartford", "coaches": 10, "class": null, "one_of": ["376", "707"]},
+  {"operator": "SN", "at": "LBG", "to": "Uckfield", "class": "171"},
+  {"operator": "SN", "at": "RYE", "to": "Eastbourne", "class": "171"},
+  {"operator": "SN", "at": "WRH", "to": "Brighton", "class": null, "one_of": ["377", "387"]},
+  {"operator": "GN", "at": "MOG", "to": "Hertford North", "class": "717"},
+  {"operator": "GN", "at": "FPK", "to": "Moorgate", "coaches": 6, "class": "717"},
+  {"operator": "GN", "at": "KGX", "to": "Kings Lynn", "coaches": 8, "class": null, "one_of": ["387", "379"]},
+  {"operator": "LO", "at": "LST", "to": "Chingford", "class": "710"},
+  {"operator": "LO", "at": "BKG", "to": "Gospel Oak", "coaches": 4, "class": "710"},
+  {"operator": "LO", "at": "RMF", "to": "Upminster", "class": "710"},
+  {"operator": "LO", "at": "EUS", "to": "Watford Junction", "class": null, "one_of": ["378", "710"]}
+ ]
+}

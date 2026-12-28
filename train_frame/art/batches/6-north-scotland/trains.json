@@ -1,0 +1,21 @@
+{
+ "class43-scotrail": {"classes": ["43"], "operators": ["SR"], "station": "Inverness", "group": "Scotland", "label": "ScotRail", "front": "MIDNIGHT"},
+ "class150-northern": {"classes": ["150"], "operators": ["NT"], "station": "Manchester Piccadilly", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class155-northern": {"classes": ["155"], "operators": ["NT"], "station": "Hull", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class158-northern": {"classes": ["158"], "operators": ["NT"], "station": "Leeds", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class170-northern": {"classes": ["170"], "operators": ["NT"], "station": "York", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class323-northern": {"classes": ["323"], "operators": ["NT"], "station": "Manchester Piccadilly", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class331-northern": {"classes": ["331"], "operators": ["NT"], "station": "Leeds", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class333-northern": {"classes": ["333"], "operators": ["NT"], "station": "Leeds", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class769-northern": {"classes": ["769"], "operators": ["NT"], "station": "Wigan North Western", "group": "North of England", "label": "Northern", "front": "MIDNIGHT"},
+ "class777-merseyrail": {"classes": ["777"], "operators": ["ME"], "station": "Liverpool Central", "group": "North of England", "label": "Merseyrail", "front": "YELLOW"},
+ "class153-scotrail": {"classes": ["153"], "operators": ["SR"], "station": "Glasgow Queen Street", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class156-scotrail": {"classes": ["156"], "operators": ["SR"], "station": "Glasgow Queen Street", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class158-scotrail": {"classes": ["158"], "operators": ["SR"], "station": "Inverness", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class170-scotrail": {"classes": ["170"], "operators": ["SR"], "station": "Perth", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class318-scotrail": {"classes": ["318"], "operators": ["SR"], "station": "Glasgow Central", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class320-scotrail": {"classes": ["320"], "operators": ["SR"], "station": "Glasgow Central", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class334-scotrail": {"classes": ["334"], "operators": ["SR"], "station": "Edinburgh", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class380-scotrail": {"classes": ["380"], "operators": ["SR"], "station": "Glasgow Central", "group": "Scotland", "label": "ScotRail", "front": "NAVY"},
+ "class385-scotrail": {"classes": ["385"], "operators": ["SR"], "station": "Edinburgh", "group": "Scotland", "label": "ScotRail", "front": "NAVY"}
+}
