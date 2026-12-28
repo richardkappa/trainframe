@@ -69,6 +69,12 @@
    {
     "text": "All its cars have an engine. They all help to push and pull.",
     "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
+   },
+   {
+    "text": "It has 3 cars. A scooter for a small child can have 3 wheels.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
+    "sum": "3 cars. Many scooters for small children have 3 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Kick_scooter"
    }
   ]
  },
@@ -145,6 +151,12 @@
     "text": "It is dark blue and silver, with a yellow nose.",
     "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
     "sum": "In the picture: a dark blue and silver side and a yellow nose. We say that these are the colours."
+   },
+   {
+    "text": "It is as old as the book The Highway Rat.",
+    "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
+    "sum": "First passengers: September 2011. First book: 2011.",
+    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
    }
   ]
  },

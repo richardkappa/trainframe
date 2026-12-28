@@ -1,5 +1,7 @@
 # Notes of batch 9-heritage: engines of steam railways
 
+Thomas facts: City of Wells is in the first shape, the same as Rebecca. "Cousin": the 8F comes from the Black Five (Henry), and the S15 is the goods type of the N15 (Merlin). Wikipedia marks the classes of Spencer and Rebecca "citation needed"; other pages agree.
+
 Checked on 27 December 2026. 29 drawings: 11 narrow gauge or very old engines, and 18 standard gauge engines.
 The list of the railways is in `docs/heritage-lines.md`.
 

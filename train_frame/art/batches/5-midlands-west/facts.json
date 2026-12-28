@@ -363,6 +363,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153",
     "sum": "The train: 75 miles per hour. A swift: 69 miles per hour.",
     "compare": "https://en.wikipedia.org/wiki/Common_swift"
+   },
+   {
+    "text": "Daisy in Thomas the Tank Engine is a diesel railcar too.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
    }
   ]
  },
@@ -845,6 +849,10 @@
    {
     "text": "One of these trains had the name Bruce, and one had the name Mum.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175"
+   },
+   {
+    "text": "Riff and Jiff in Thomas are from the same train family: Coradia.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
    }
   ]
  },
@@ -1053,6 +1061,12 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
     "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
     "compare": "https://en.wikipedia.org/wiki/Cheetah"
+   },
+   {
+    "text": "It is as old as the book 10 Cats.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
+    "sum": "First passengers: November 2022. First book: 2022.",
+    "compare": "https://en.wikipedia.org/wiki/Emily_Gravett"
    }
   ]
  },
@@ -1547,6 +1561,10 @@
    {
     "text": "Its first job was to carry letters, like a very fast postman.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_67"
+   },
+   {
+    "text": "In a Richard Scarry book, a family of pigs has a diesel train too.",
+    "source": "https://transportist.org/2011/12/08/deconstructing_busytown_1/"
    }
   ]
  },

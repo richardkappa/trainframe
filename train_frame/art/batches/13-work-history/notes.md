@@ -30,6 +30,7 @@ Photos: https://commons.wikimedia.org (searches for "Travelling Post Office rail
 
 ## Limits of the facts
 
+- The facts about how the machines work were read through a tool that gives a summary. "Rocky" (45-ton crane) and "Winston" (Wickham trolley, with a motor) are from TV Tropes only.
 - The source pages were read. Most facts have one source. The pages of most comparisons were not read again: the values are those in `art/README.md`. The page of the ostrich was read.
 - Mail train: the first article says "from 1830 to 1996" at the top, but its text and two other sources give 2004. Some facts there have "citation needed": we did not use them.
 - Mail Rail: one infobox says 9 stations and the text says 8. We use 8. Four million letters and parcels a day is from a report of 2003.

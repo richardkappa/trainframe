@@ -53,6 +53,7 @@ The fun set also has colours ("like a parrot"), counts (wheels and legs) and age
 
 ## Limits of the facts
 
+- The steps of the tamper and of the ballast cleaner are for these machines in general, not for one type.
 - All pages were read through a tool that gives a summary. Most facts have one source.
 - Class 66: the page gives 480 for Britain and also "more than 500" in all.
 - Class 70: one source gives 37 built, a second one also gives 36.

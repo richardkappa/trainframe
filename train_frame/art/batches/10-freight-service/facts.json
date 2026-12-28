@@ -45,6 +45,10 @@
    {
     "text": "These locomotives also work in many other countries of Europe.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66"
+   },
+   {
+    "text": "The diesel engine turns a generator. This makes electricity for the motors.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ],
   "fun": [
@@ -88,6 +92,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_66",
     "sum": "3,200 horsepower / 460 = 7.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "Its engine makes electricity. The electricity turns the wheels.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ]
  },
@@ -137,6 +145,10 @@
    {
     "text": "In 2019, one pulled a train of 4,624 tonnes.",
     "source": "https://www.railfreight.com/?p=13607"
+   },
+   {
+    "text": "The diesel engine turns a generator. This makes electricity for the motors.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ],
   "fun": [
@@ -187,6 +199,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_70_(diesel)",
     "sum": "3,690 horsepower / 460 = 8.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "Its engine makes electricity. The electricity turns the wheels.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ]
  },
@@ -232,6 +248,10 @@
    {
     "text": "It can pull freight trains and passenger trains.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68"
+   },
+   {
+    "text": "The diesel engine turns a generator. This makes electricity for the motors.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ],
   "fun": [
@@ -276,6 +296,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_68",
     "sum": "3,800 horsepower / 460 = 8.3. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "Its engine makes electricity. The electricity turns the wheels.",
+    "source": "https://en.wikipedia.org/wiki/Diesel_locomotive"
    }
   ]
  },
@@ -545,6 +569,18 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
     "sum": "8,270 horsepower / 460 = 18.0. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+   },
+   {
+    "text": "It came to Britain in the year of the book Bear's Nap: 2025.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
+    "sum": "First two locomotives in Britain: June 2025. First book: 2025.",
+    "compare": "https://en.wikipedia.org/wiki/Emily_Gravett"
+   },
+   {
+    "text": "It has the same number of wheels as 6 bicycles.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_99",
+    "sum": "12 wheels / 2 = 6. We say that a bicycle has 2 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Bicycle"
    }
   ]
  },
@@ -576,20 +612,32 @@
     "source": "https://www.networkrailmediacentre.co.uk/news/leaf-busting-machines-ready-to-tackle-autumn-season-on-the-railway"
    },
    {
-    "text": "In 2019 the leaf trains cleaned 895,217 miles of track.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/leaf-busting-machines-ready-to-tackle-autumn-season-on-the-railway"
+    "text": "About 500 billion leaves fall on the railway each year.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-gears-up-for-autumn-as-ctrl-alt-deleaf-takes-to-the-tracks"
    },
    {
-    "text": "In 2021 Britain had 67 leaf-cleaning trains and vehicles.",
-    "source": "https://www.networkrail.co.uk/stories/leaf-busting-trains-prepare-for-autumn/"
-   },
-   {
-    "text": "The trains are made ready for autumn in York.",
+    "text": "Train wheels press wet leaves into a thin black layer on the rail.",
     "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
    },
    {
-    "text": "About 500 billion leaves fall on the railway each year.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-gears-up-for-autumn-as-ctrl-alt-deleaf-takes-to-the-tracks"
+    "text": "First, strong jets of water clean the rail.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "Then the train puts gel with sand on the rail.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "The sand helps the wheels to grip.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "The bits of steel help the signal system to find the trains.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/seasonal-track-treatment-and-weather-support-fleet/"
+   },
+   {
+    "text": "After each shift it gets more water and gel at its base.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
    }
   ],
   "fun": [
@@ -604,6 +652,10 @@
     "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
+    "text": "Leaves make rails slippery. This train helps the wheels to grip.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
     "text": "People chose a funny name for one leaf cleaner: Ctrl Alt Deleaf.",
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-gears-up-for-autumn-as-ctrl-alt-deleaf-takes-to-the-tracks"
    },
@@ -614,7 +666,15 @@
     "compare": "https://www.networkrail.co.uk/stories/leaf-busting-trains-prepare-for-autumn/"
    },
    {
-    "text": "Leaves make rails slippery. This train helps the wheels to grip.",
+    "text": "Trains squash the wet leaves flat. Then the wheels cannot grip well.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "First it washes the rails. Then it puts sandy gel on them.",
+    "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
+   },
+   {
+    "text": "After its work, it goes home and fills up with water again.",
     "source": "https://www.networkrail.co.uk/stories/our-leaf-busting-operation/"
    }
   ]
@@ -655,18 +715,34 @@
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
    },
    {
-    "text": "It can go up to 1,000 miles in one shift.",
+    "text": "Lasers measure the shape of the rails.",
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
    },
    {
-    "text": "Its power cars were built in Crewe.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)"
+    "text": "Sensors feel how the train moves up and down.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "A computer compares the pictures with a picture of good track.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "Lasers and cameras also check the overhead wires.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
+   },
+   {
+    "text": "If the team finds a bad problem, they can close the line for a repair.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
    }
   ],
   "fun": [
    {
-    "text": "Its nickname is the Flying Banana, because it is so yellow!",
-    "source": "https://www.networkrail.co.uk/stories/flying-banana-train-what-our-new-measurement-train-does-and-how-it-saves-us-millions-of-pounds/"
+    "text": "It looks for problems in the track, so that trains can go safely.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "On misty nights it can make a blue glow.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
    },
    {
     "text": "It has kitchens inside.",
@@ -679,30 +755,28 @@
     "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
-    "text": "On misty nights it can make a blue glow.",
-    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
-   },
-   {
-    "text": "In one year it goes as far as more than 4 times around the Earth.",
-    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/",
-    "sum": "115,000 miles / 24,901 = 4.6. The Earth is 24,901 miles around.",
-    "compare": "https://en.wikipedia.org/wiki/Earth%27s_circumference"
-   },
-   {
-    "text": "It looks for problems in the track, so that trains can go safely.",
+    "text": "It takes pictures of the track while it drives. Click, click, click!",
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
    },
    {
-    "text": "The part with the driver has 8 wheels. A spider has 8 legs!",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
-    "sum": "The power car has 2 bogies with 2 axles: 8 wheels.",
-    "compare": "https://en.wikipedia.org/wiki/Spider"
+    "text": "It looks for clips that are missing from the rails.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
    },
    {
-    "text": "It started in the same year as the film Finding Nemo: 2003.",
-    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train",
-    "sum": "Train: 9 May 2003. Film: first shown on 18 May 2003, in America.",
-    "compare": "https://en.wikipedia.org/wiki/Finding_Nemo"
+    "text": "It feels when the track goes up and down.",
+    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/new-measurement-train-nmt/"
+   },
+   {
+    "text": "It looks up too. It checks the wires above the train.",
+    "source": "https://en.wikipedia.org/wiki/New_Measurement_Train"
+   },
+   {
+    "text": "Pip and Emma in Thomas are the same type as its two end cars.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
+   },
+   {
+    "text": "Its nickname is Flying Banana. Richard Scarry drew a banana car!",
+    "source": "https://www.hagerty.com/media/?p=367180"
    }
   ]
  },
@@ -710,15 +784,7 @@
   "name": "Tamper",
   "facts": [
    {
-    "text": "It pushes stones under the track to make it level.",
-    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
-   },
-   {
     "text": "This type has the name 09-3X. It was first built in 1996.",
-    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html"
-   },
-   {
-    "text": "More than 300 of this type were made for the world.",
     "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html"
    },
    {
@@ -738,19 +804,35 @@
     "source": "https://en.wikipedia.org/wiki/Tamping_machine"
    },
    {
-    "text": "Before there were machines, people did this work by hand.",
-    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
-   },
-   {
-    "text": "About 65 tampers work on the railway in Britain.",
-    "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/track-treatment-fleet/"
-   },
-   {
     "text": "It can move by itself. It does not need a locomotive.",
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines"
    },
    {
     "text": "Its fingers shake about 42 times in one second.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "First, clamps hold the rails and the machine lifts the track.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "It can also push the track to the left or to the right.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "Then metal fingers go down into the stones around the sleeper.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "The fingers shake. This makes the stones loose, so they go in easily.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "The fingers squeeze together and press the stones under the sleeper.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "Then the clamps open. The stones now hold the track in its place.",
     "source": "https://en.wikipedia.org/wiki/Tamping_machine"
    }
   ],
@@ -764,12 +846,6 @@
     "source": "https://en.wikipedia.org/wiki/Tamping_machine"
    },
    {
-    "text": "In one hour it can do about 21 football pitches of track.",
-    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic",
-    "sum": "2,200 metres / 105 = 21. A football pitch is about 105 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
-   },
-   {
     "text": "Trains push the track out of place. The tamper puts it back.",
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rail-awards-gbp-1-1-billion-contract-to-four-suppliers-for-on-track-maintenance-machines"
    },
@@ -779,10 +855,18 @@
     "compare": "https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears"
    },
    {
-    "text": "It has more power than a big lorry.",
-    "source": "https://topstastic.blogspot.com/2019/12/plasser-and-theurer-09-series-tamper.html",
-    "sum": "630 horsepower / 460 = 1.4. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
-    "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
+    "text": "In one hour it can do about 21 football pitches of track.",
+    "source": "https://www.plassertheurer.com/en/machine/track-tamping-machines/plasser-express/09-3x-l-dynamic",
+    "sum": "2,200 metres / 105 = 21. A football pitch is about 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
+   },
+   {
+    "text": "It holds the rails tight and lifts the heavy track.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
+   },
+   {
+    "text": "Lift, shake, squeeze, go! Then it does the next piece of track.",
+    "source": "https://en.wikipedia.org/wiki/Tamping_machine"
    }
   ]
  },
@@ -818,16 +902,24 @@
     "source": "https://www.volkerrail.co.uk/en/news/network-rails-kirow-crane-be-operated-volkerrail"
    },
    {
-    "text": "The company that makes these cranes is in Leipzig, Germany.",
-    "source": "https://colasrail.co.uk/?p=62680"
-   },
-   {
-    "text": "In Newark, two of these cranes lifted 60 tonnes together.",
-    "source": "https://www.volkerrail.co.uk/en/projects/newark-flat-crossing"
-   },
-   {
     "text": "Legs at the sides hold it still when it lifts.",
     "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Its legs can make a base that is 6 metres wide.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Its arm gets longer at 3 to 6 metres in a minute.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "Gears turn the top of the crane. A brake holds it still.",
+    "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf"
+   },
+   {
+    "text": "A heavy counterweight on the top part helps it to lift.",
+    "source": "https://en.wikipedia.org/wiki/Crane_(rail)"
    }
   ],
   "fun": [
@@ -850,14 +942,22 @@
     "source": "https://www.volkerrail.co.uk/en/projects/newark-flat-crossing"
    },
    {
-    "text": "One crane went by boat to Germany to get new parts.",
-    "source": "https://colasrail.co.uk/?p=62680"
+    "text": "It puts out legs, so that it stands safely when it lifts.",
+    "source": "https://en.wikipedia.org/wiki/Crane_(rail)"
    },
    {
-    "text": "It has 16 wheels. That is the same as the legs of two spiders.",
+    "text": "The top turns round, but the wheels stay on the rails.",
+    "source": "https://en.wikipedia.org/wiki/Crane_(rail)"
+   },
+   {
+    "text": "Hold, lift, turn, put down! That is how it works.",
+    "source": "https://en.wikipedia.org/wiki/Crane_(rail)"
+   },
+   {
+    "text": "It has the same number of wheels as 8 bicycles.",
     "source": "https://www.volkerrail.co.uk/sites/vw_uk_rail/files/2024-07/Kirow%201200%20crane.pdf",
-    "sum": "108 tonnes / 13.5 tonnes for each axle = 8 axles = 16 wheels. 2 spiders x 8 legs = 16.",
-    "compare": "https://en.wikipedia.org/wiki/Spider"
+    "sum": "16 wheels / 2 = 8. We say that a bicycle has 2 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Bicycle"
    }
   ]
  },
@@ -873,15 +973,7 @@
     "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
    },
    {
-    "text": "Eight of the ten ploughs are still there.",
-    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough"
-   },
-   {
     "text": "It uses the wheels of old Class 40 and Class 45 locomotives.",
-    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
-   },
-   {
-    "text": "The blade has the name of the German company Beilhack.",
     "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
    },
    {
@@ -897,12 +989,24 @@
     "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
    },
    {
-    "text": "The first tests of these blades were in Scotland, in 1982.",
+    "text": "Without a plough, trains must stop if the snow is deeper than 30 cm.",
+    "source": "https://www.networkrail.co.uk/stories/keeping-trains-moving-in-snow-and-ice/"
+   },
+   {
+    "text": "The V shape of the blade pushes the snow to the left and to the right.",
     "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
    },
    {
-    "text": "Without a plough, trains must stop if the snow is deeper than 30 cm.",
-    "source": "https://www.networkrail.co.uk/stories/keeping-trains-moving-in-snow-and-ice/"
+    "text": "On some, the middle can move out, to throw the snow to one side.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "It has air brakes.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "Snow ploughs are not for avalanches. They can have rocks in them.",
+    "source": "https://www.networkrail.co.uk/stories/five-things-you-didnt-know-about-our-winter-fleet/"
    }
   ],
   "fun": [
@@ -928,15 +1032,22 @@
     "compare": "https://en.wikipedia.org/wiki/Bumblebee"
    },
    {
-    "text": "It has 6 wheels. A bee has 6 legs!",
-    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough",
-    "compare": "https://en.wikipedia.org/wiki/Insect"
+    "text": "It has no engine. Its friends push it through the snow!",
+    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough"
    },
    {
-    "text": "The first ones are as old as Thomas the Tank Engine on television.",
-    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range",
-    "sum": "First ploughs: 1984 to 1985. First Thomas programme: 9 October 1984.",
-    "compare": "https://en.wikipedia.org/wiki/Thomas_%26_Friends"
+    "text": "The box on top is very heavy. It holds the plough down on the rails.",
+    "source": "https://world-of-railways.co.uk/news/zza-beilhack-snow-ploughs-join-the-accurascale-range"
+   },
+   {
+    "text": "Thomas the Tank Engine has a snow plough too, but he does not like it.",
+    "source": "https://tvtropes.org/pmwiki/pmwiki.php/Recap/ThomasTheTankEngineS17E17NoSnowForThomas"
+   },
+   {
+    "text": "It has as many wheels as 2 small scooters with 3 wheels each.",
+    "source": "https://www.hattons.co.uk/directory/vehicledetails/3143052/zza_beilhack_snowplough",
+    "sum": "6 wheels / 3 = 2. Many scooters for small children have 3 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Kick_scooter"
    }
   ]
  },
@@ -956,10 +1067,6 @@
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
    },
    {
-    "text": "The complete train weighs about 3,200 tonnes.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
-   },
-   {
     "text": "It has 44 wagons for old and new stones.",
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner"
    },
@@ -972,38 +1079,44 @@
     "source": "https://networkrail.co.uk/high-output-machines"
    },
    {
-    "text": "Network Rail has five of these trains.",
-    "source": "https://networkrail.co.uk/high-output-machines"
-   },
-   {
     "text": "Locomotives pull it to its work at up to 60 miles per hour.",
     "source": "https://www.railengineer.co.uk/high-outputs-new-ballast-cleaner/"
    },
    {
-    "text": "Ballast cleaning machines started in Britain in the 1950s.",
-    "source": "https://www.networkrail.co.uk/stories/high-output-25-years-of-innovation-in-renewals/"
+    "text": "A cutter bar digs the stones out from below the sleepers.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "The stones shake on a metal mesh. The small dirty bits fall through.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "The clean stones go back to the track, together with new stones.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "Conveyor belts carry the dirt to empty wagons at the front.",
+    "source": "https://www.railengineer.co.uk/high-outputs-new-ballast-cleaner/"
+   },
+   {
+    "text": "A tamper at the back then makes the track level.",
+    "source": "https://www.railengineer.co.uk/high-outputs-new-ballast-cleaner/"
+   },
+   {
+    "text": "The rails and the sleepers stay in place while it works.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
    }
   ],
   "fun": [
-   {
-    "text": "It is as long as about 8 football pitches.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
-    "sum": "800 metres / 105 = 7.6. A football pitch is 105 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
-   },
-   {
-    "text": "It weighs as much as about 6 of the longest Pendolino trains.",
-    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
-    "sum": "3,200 tonnes / 567 = 5.6. A Pendolino with 11 cars weighs 567 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/British_Rail_Class_390"
-   },
    {
     "text": "It takes out dirty stones, shakes them, and puts clean ones back.",
     "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
    },
    {
-    "text": "It is the longest train on the railway in Britain.",
-    "source": "https://networkrail.co.uk/high-output-machines"
+    "text": "It is as long as about 8 football pitches.",
+    "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
+    "sum": "800 metres / 105 = 7.6. A football pitch is 105 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
    },
    {
     "text": "It works at night, when most people are asleep.",
@@ -1013,6 +1126,26 @@
     "text": "It is yellow, like a banana.",
     "source": "https://www.networkrailmediacentre.co.uk/news/network-rails-rock-solid-investment-in-new-ballast-cleaner",
     "compare": "https://en.wikipedia.org/wiki/Banana"
+   },
+   {
+    "text": "It is the longest train on the railway in Britain.",
+    "source": "https://networkrail.co.uk/high-output-machines"
+   },
+   {
+    "text": "It is like a giant sieve for stones.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "The dirty bits fall down. The big clean stones go back to the track.",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "It digs under the track while the rails stay in place!",
+    "source": "https://en.wikipedia.org/wiki/Ballast_cleaner"
+   },
+   {
+    "text": "It brings new stones too, and mixes them with the clean ones.",
+    "source": "https://www.railengineer.co.uk/high-outputs-new-ballast-cleaner/"
    }
   ]
  }

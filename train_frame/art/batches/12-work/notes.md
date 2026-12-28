@@ -28,10 +28,11 @@ Photos: https://www.ontrackplant.com/otp/80217 (stoneblower), https://loram.com/
 
 ## Limits of the facts
 
+- The facts about how the machines work were read through a tool that gives a summary. Rail train: the rollers, clamps, locks and the unloading are from the page about the Dutch train.
 - The source pages were read in full. Most facts have one source. The pages of the usual comparisons (elephant, bus, whale, pitch, cheetah, lorry) were not read again: the values are those in `art/README.md`.
 - Stoneblower: length, weight and speed are those of the first type of 1997. The machine of 1997 did over 350 metres in an hour; 440 is the design value.
 - Rail grinder: the texts are of 2017. One text says 16 stones per rail on each car, and also 32 in all. We use only the totals, 32 and 64: Loram gives the same ones.
-- Rail train: the last two nerdy facts, the rollers and "drives away from under them" are from a page about a Dutch train. The British method was not checked.
+- Rail train: the British method to unload was not checked.
 - Wire train: sources give 35 and 40 million pounds, and three or five parts. The 1.6 kilometres and the 30 masts for each night were plans.
 - Multi-purpose vehicle: one page gives 25 pairs and then 7 more (32 pairs). The 355 horsepower are for the usual pair, with one powered vehicle.
 - Paddington 2: the date (10 November 2017) is from a cinema page in the search results; the page in `compare` was not read.

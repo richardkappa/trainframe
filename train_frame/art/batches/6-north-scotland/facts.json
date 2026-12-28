@@ -79,6 +79,10 @@
    {
     "text": "One like it is so yellow that people call it the Flying Banana.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)"
+   },
+   {
+    "text": "Pip and Emma in Thomas the Tank Engine are this type of train.",
+    "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
    }
   ]
  },
@@ -714,6 +718,12 @@
     "text": "It is yellow and black, like a bee.",
     "source": "https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=Merseyrail+Class+777",
     "sum": "We say that a bee is yellow and black."
+   },
+   {
+    "text": "It is as old as the book 10 Dogs.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_777",
+    "sum": "First passengers: January 2023. First book: 2023.",
+    "compare": "https://en.wikipedia.org/wiki/Emily_Gravett"
    }
   ]
  },
@@ -892,6 +902,12 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_320",
     "sum": "The body is steel. A tower crane is steel.",
     "compare": "https://en.wikipedia.org/wiki/Tower_crane"
+   },
+   {
+    "text": "It has 3 cars. A scooter for a small child can have 3 wheels.",
+    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_320",
+    "sum": "3 cars. Many scooters for small children have 3 wheels.",
+    "compare": "https://en.wikipedia.org/wiki/Kick_scooter"
    }
   ]
  },
@@ -1312,6 +1328,10 @@
    {
     "text": "There are maps on the tables.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_153"
+   },
+   {
+    "text": "There is room for 20 bicycles.",
+    "source": "https://www.highland.gov.uk/directory_record/1875286/bike_carriage_by_rail_-_local_use_of_rail_coaches_that_can_accommodate_bikes"
    }
   ]
  },
