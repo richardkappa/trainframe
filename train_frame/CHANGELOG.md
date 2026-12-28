@@ -1,5 +1,11 @@
 # Changes
 
+## 0.27.1
+
+- Film and TV facts now give the name of the film or show.
+- In the train list layout, the special train is at the bottom of the screen.
+- On the settings page, "Large train" is before "Bottom half of the screen".
+
 ## 0.27.0
 
 - New box selection: each box is one card. Tap the stations inside a box, and add, move or remove boxes (1 to 4).

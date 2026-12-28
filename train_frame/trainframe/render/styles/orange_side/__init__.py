@@ -576,16 +576,17 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
             _box(c, scene, box, m, yy, inner, bh, n)
             yy += bh + BOX_GAP
         y -= 14
-    elif scene.show_list:
-        # A full list gets smaller before the train does (the train keeps 180 pixels if possible).
-        free = y - base - 20 - 134 - 180 - 14 - (222 + 14 if scene.special else 0)
-        lh = max(120.0, min(_list_height(scene), h * .385, max(free, h * .25)))
-        _list(c, scene, m, y - lh, inner, lh)
-        y -= lh + 14
-    if scene.special:
-        sh = 222
-        _special(c, scene.special, m, y - sh, inner, sh)
-        y -= sh + 14
+    else:       # from the bottom: the special train, then the train list above it
+        if scene.special:
+            sh = 222
+            _special(c, scene.special, m, y - sh, inner, sh)
+            y -= sh + 14
+        if scene.show_list:
+            # A full list gets smaller before the train does (the train keeps 180 pixels if possible).
+            free = y - base - 20 - 134 - 180 - 14
+            lh = max(120.0, min(_list_height(scene), h * .385, max(free, h * .25)))
+            _list(c, scene, m, y - lh, inner, lh)
+            y -= lh + 14
     # The train takes all the room that is left.
     room = y - base - 20
     cap = 134 + max(0, min(94, (room - 440) * .3))      # more room: larger text
