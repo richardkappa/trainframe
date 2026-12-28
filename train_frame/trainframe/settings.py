@@ -204,7 +204,7 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             d[k] = _choice(v, tuple(LAYOUTS), "The layout")
         elif k == "boxes":
             if not isinstance(v, list) or len(v) != MAX_BOXES or \
-                    any(not isinstance(b, str) or not re.fullmatch(rf"special|facts|station(:({STATION_CODE}))?", b) for b in v):
+                    any(not isinstance(b, str) or not re.fullmatch(rf"special|facts|stations|station(:({STATION_CODE}))?", b) for b in v):
                 raise SettingsError("The contents of the boxes are not valid")
             d[k] = list(v)
         elif k == "background":

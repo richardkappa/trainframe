@@ -176,18 +176,6 @@
     "source": "https://www.countrylife.co.uk/culture/a-five-minute-guide-to-londons-mail-rail-which-you-can-still-ride-today"
    },
    {
-    "text": "The tunnel is as deep as about 4 giraffes are high.",
-    "source": "https://en.wikipedia.org/wiki/London_Post_Office_Railway",
-    "sum": "21 metres / 5 = 4.2. A giraffe is 5 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Giraffe"
-   },
-   {
-    "text": "It could go almost as fast as an ostrich can run.",
-    "source": "https://en.wikipedia.org/wiki/London_Post_Office_Railway",
-    "sum": "40 miles per hour. An ostrich can run at 43 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
-   },
-   {
     "text": "A worker pressed a button. Then the train went away by itself!",
     "source": "https://www.postalmuseum.org/wp-content/uploads/2026/06/MR_Large_Print_Guide_Online.pdf"
    },
@@ -562,12 +550,6 @@
     "source": "https://www.networkrail.co.uk/our-work/looking-after-the-railway/our-fleet-machines-and-vehicles/high-output/"
    },
    {
-    "text": "The machine is as long as about 12 London buses.",
-    "source": "https://www.railwaygazette.com/news/2004/05/01/full-order-book-at-matisa/",
-    "sum": "138 metres / 11.23 = 12.3. A New Routemaster bus is 11.23 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
     "text": "Old rails out, old sleepers out, new sleepers in, new rails in!",
     "source": "https://www.railtechnologymagazine.com/Rail-Industry-Focus-/the-track-factory-on-rails"
    },
@@ -639,12 +621,6 @@
     "source": "https://en.wikipedia.org/wiki/London_Underground_departmental_stock"
    },
    {
-    "text": "It could hold as much dust as one elephant weighs.",
-    "source": "https://en.wikipedia.org/wiki/London_Underground_departmental_stock",
-    "sum": "6 tons = 6.1 tonnes / 6 = 1.0. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
     "text": "When it cleans, it can go more slowly than you walk.",
     "source": "https://en.wikipedia.org/wiki/London_Underground_departmental_stock",
     "sum": "0.5 miles per hour. We say that a person walks at about 3 miles per hour."
@@ -652,11 +628,6 @@
    {
     "text": "Its two end cars carried people before. Then they got a new job.",
     "source": "https://en.wikipedia.org/wiki/London_Underground_departmental_stock"
-   },
-   {
-    "text": "It is yellow, like a duckling.",
-    "source": "https://www.flickr.com/photos/36844288@N00/51217745997",
-    "sum": "The livery is yellow. We say that a duckling is yellow."
    },
    {
     "text": "Big bags in the train keep the dust, like in a vacuum cleaner.",
@@ -748,11 +719,6 @@
    {
     "text": "It brings its own fresh air for the people in it.",
     "source": "https://www.railwaygazette.com/traction-rolling-stock/2016/02/07/sbb-orders-rescue-trains/"
-   },
-   {
-    "text": "It is red, like a ladybird.",
-    "source": "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=SBB+XTmas+LRZ",
-    "sum": "The livery is red. We say that a ladybird is red."
    },
    {
     "text": "It brings its own water in a giant tank.",

@@ -41,27 +41,9 @@
     "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T"
    },
    {
-    "text": "The engine weighs as much as about 11 elephants.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
-    "sum": "66.2 tonnes / 6 = 11.0. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "It is about as long as a London bus.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
-    "sum": "The engine is 11.82 m long. The bus is 11.23 m long.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
     "text": "The engine has a wheel for each of your fingers.",
     "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
     "sum": "Type 2-6-2: 10 wheels, without the tender. We say that two hands have 10 fingers."
-   },
-   {
-    "text": "It is black, like a blackbird.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Ivatt_Class_2_2-6-2T",
-    "sum": "In the picture: a black engine. A male blackbird is black.",
-    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
    },
    {
     "text": "Arthur in Thomas the Tank Engine is this type of engine.",
@@ -110,18 +92,6 @@
     "text": "It helped heavy trains up the hill in a very long tunnel.",
     "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
     "sum": "The Severn Tunnel: 3.5 miles down and 3.5 miles up. We say that this is very long."
-   },
-   {
-    "text": "The engine weighs as much as about 13 elephants.",
-    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
-    "sum": "79.71 tonnes / 6 = 13.3. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "Its big wheels are about as high as a llama.",
-    "source": "https://en.wikipedia.org/wiki/GWR_5101_Class",
-    "sum": "The wheels are 1.73 metres high. A llama is 1.7 to 1.8 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
    },
    {
     "text": "The engine has a wheel for each of your fingers.",
@@ -177,30 +147,6 @@
     "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
    },
    {
-    "text": "It has more big wheels than a spider has legs.",
-    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
-    "sum": "Type 2-10-0: 10 big wheels. A spider has 8 legs.",
-    "compare": "https://en.wikipedia.org/wiki/Spider"
-   },
-   {
-    "text": "The engine weighs as much as about 15 elephants.",
-    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
-    "sum": "88.1 to 91.6 tonnes / 6 = 14.7 to 15.3. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "An engine of this type went faster than a cheetah can run.",
-    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
-    "sum": "More than 90 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It is black, like a blackbird.",
-    "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F",
-    "sum": "In the picture: a black engine. A male blackbird is black.",
-    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
-   },
-   {
     "text": "Murdoch in Thomas the Tank Engine is this type of engine.",
     "source": "https://en.wikipedia.org/wiki/BR_Standard_Class_9F"
    }
@@ -247,18 +193,6 @@
     "text": "Each engine of this type has a name. Most are names of castles.",
     "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
     "sum": "We say that names such as Caerphilly Castle and Clun Castle are names of castles."
-   },
-   {
-    "text": "An engine of this type went faster than a cheetah can run.",
-    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
-    "sum": "102 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "Its big wheels are higher than a llama.",
-    "source": "https://en.wikipedia.org/wiki/GWR_4073_Class",
-    "sum": "The wheels are 2.04 metres high. A llama is 1.7 to 1.8 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
    },
    {
     "text": "The engine weighs more than 13 elephants.",
@@ -315,24 +249,6 @@
     "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
    },
    {
-    "text": "The engine weighs as much as about 15 elephants.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "92.6 tonnes / 6 = 15.4. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "Its big wheels are higher than a llama.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "The wheels are 1.88 metres high. A llama is 1.7 to 1.8 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
-   },
-   {
-    "text": "It has as many wheels as two ladybirds have legs.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "Type 4-6-2: 12 wheels, without the tender. An insect has 6 legs, 2 x 6 = 12.",
-    "compare": "https://en.wikipedia.org/wiki/Insect"
-   },
-   {
     "text": "Rebecca in Thomas is this type, but in the first shape.",
     "source": "https://hero.fandom.com/wiki/Rebecca_the_Happy_Engine"
    }
@@ -378,24 +294,6 @@
    {
     "text": "In their first shape, these engines had the nickname Spam Cans.",
     "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes"
-   },
-   {
-    "text": "The engine weighs as much as about 15 elephants.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "92.6 tonnes / 6 = 15.4. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "Its big wheels are higher than a llama.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "The wheels are 1.88 metres high. A llama is 1.7 to 1.8 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
-   },
-   {
-    "text": "It has as many wheels as two ladybirds have legs.",
-    "source": "https://en.wikipedia.org/wiki/SR_West_Country_and_Battle_of_Britain_classes",
-    "sum": "Type 4-6-2: 12 wheels, without the tender. An insect has 6 legs, 2 x 6 = 12.",
-    "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
     "text": "Many of its sisters have the name of a place in the west of England.",
@@ -451,32 +349,8 @@
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
    },
    {
-    "text": "It can go faster than a cheetah can run.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
-    "sum": "100 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It has as many wheels as a spider has legs.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
-    "sum": "Type Bo-Bo: 4 axles, 8 wheels. A spider has 8 legs.",
-    "compare": "https://en.wikipedia.org/wiki/Spider"
-   },
-   {
-    "text": "The engine weighs as much as about 14 elephants.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
-    "sum": "82 tonnes / 6 = 13.7. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
     "text": "Some of its sisters went to work in Hungary and Bulgaria.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86"
-   },
-   {
-    "text": "It has the same number of wheels as 4 bicycles.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_86",
-    "sum": "8 wheels / 2 = 4. We say that a bicycle has 2 wheels.",
-    "compare": "https://en.wikipedia.org/wiki/Bicycle"
    }
   ]
  },
@@ -528,24 +402,6 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
     "sum": "3,300 horsepower / 460 = 7.2.",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
-   },
-   {
-    "text": "It is almost as long as two London buses.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
-    "sum": "21.18 m / 11.23 m = 1.9.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "It weighs about as much as a blue whale.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
-    "sum": "The engine: 101 tonnes. A blue whale: 100 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It can go faster than a cheetah can run.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_55",
-    "sum": "100 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
    }
   ]
  }

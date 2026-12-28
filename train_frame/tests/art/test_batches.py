@@ -12,6 +12,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "art")]
 import batch_art  # noqa: E402
 import make_all  # noqa: E402
 import make_poster  # noqa: E402
+from trainframe.categories import category  # noqa: E402
 import trainart  # noqa: E402
 
 from trainframe import artdata  # noqa: E402
@@ -93,6 +94,10 @@ def test_fun_facts_have_small_numbers(batch):
     assert not bad, bad
 
 
+# No comparisons ("as much as 2 blue whales") for these types of train, so they can have few fun facts.
+PLAIN_FACTS = ("international", "work", "steam")
+
+
 @pytest.mark.parametrize("batch", BATCHES)
 def test_facts_file(batch):
     lines, facts = data(batch, "trains"), data(batch, "facts")
@@ -100,13 +105,13 @@ def test_facts_file(batch):
         if line.get("key") != artdata.PLAIN:
             entry = artdata.facts().get(artdata.subject(folder), {})
             assert entry.get("facts"), f"{folder}: no nerdy facts"
-            assert len(entry.get("fun", [])) >= 4, f"{folder}: write 4 fun facts or more"
+            assert len(entry.get("fun", [])) >= (1 if category(folder) in PLAIN_FACTS else 4), f"{folder}: more fun facts"
     for subject, entry in facts.items():
         assert artdata.facts()[subject] == entry, f"{subject} is in two batches"
         assert set(entry) <= {"name", "facts", "fun"}, subject
         extra = "-" in subject and subject.split("-")[0] in artdata.facts()     # "377-SE": more facts for one operator
         assert extra or (entry["name"] and len(entry["facts"]) >= (6 if batch.startswith("0-") else 8)
-                         and len(entry["fun"]) >= 4), subject
+                         and len(entry["fun"]) >= 1), subject
         texts = [f["text"] for kind in ("facts", "fun") for f in entry.get(kind, [])]
         assert len(texts) == len(set(texts)), f"{subject}: a fact is there two times"
         for f in entry.get("fun", []):

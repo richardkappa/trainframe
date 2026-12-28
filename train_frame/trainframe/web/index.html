@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
 main{max-width:1180px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 #parts{display:grid;column-gap:20px;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:start}#parts>section{grid-column:1}#parts>aside{grid-column:2;grid-row:1/span 6}
-@media(max-width:900px){main{padding:12px}#parts{grid-template-columns:minmax(0,1fr)}#parts>aside{grid-column:1;grid-row:auto;position:static}}
+@media(max-width:900px){main{padding:12px}#parts{grid-template-columns:minmax(0,1fr)}#parts>aside{grid-column:1;grid-row:auto}}
 h1{font-size:28px;margin:0;grid-column:1/-1}
 nav{grid-column:1/-1;display:flex;border-bottom:1px solid var(--line)}
 nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 24px;font-weight:700}
@@ -19,7 +19,7 @@ nav button[aria-selected=true]{color:var(--go);border-bottom-color:var(--go)}
 .copy{display:flex;gap:8px}.copy input{flex:1;min-width:0;font-family:ui-monospace,monospace}
 .framecard h2{margin:0}.framecard p{margin:4px 0}[hidden]{display:none!important}h2{font-size:18px;margin:0 0 10px}
 section,aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
-aside{position:sticky;top:12px}label{display:block;margin:12px 0 4px;font-weight:600}
+@media(min-width:901px){aside{position:sticky;top:12px}}label{display:block;margin:12px 0 4px;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1 1 150px;min-width:0}.row.wide>div{flex-basis:220px}
 input,select,button,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;max-width:100%}
 input:not([type=checkbox]),select,textarea{width:100%}#rules{font-family:ui-monospace,monospace;resize:none}button{cursor:pointer}button.go{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}
@@ -64,7 +64,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <label for="layout">Layout</label><select id="layout"><option value="classic">Large train, special train and train list</option><option value="boxes3">Large train and 3 boxes</option><option value="boxes4">Large train and 4 boxes</option></select>
 <label for="big_picture">Large train</label><select id="big_picture"><option value="next">The next train that leaves</option><option value="rotate">Each type of train in turn</option></select><small id="bighelp"></small>
 <div id="boxes"></div>
-<small id="boxhelp">"Next station" is a selected station that no other box shows. If a box has nothing to show, it shows any train.</small>
+<small id="boxhelp">"My stations, in rows" shows all your stations in one box. It does not repeat a station that has its own box. "Next station" is a station that no other box shows. If a box has nothing to show, it shows any train.</small>
 <small id="kindshelp">To select the types of train for Train Fact, <a href="#advanced" id="tokinds">open Advanced</a>.</small>
 <label class="check" id="listrow"><input type="checkbox" id="show_list"><span>Show the train list</span></label>
 <div class="row wide"><div><label for="fact_set">Facts</label><select id="fact_set"><option value="turns">Fun and nerdy, in turn</option><option value="fun">Fun only</option><option value="nerdy">Nerdy only</option></select></div>
@@ -149,7 +149,7 @@ const checked=()=>[...mine];
 function readBoxes(){return [...$("boxes").children].map(d=>{const [k,s]=d.querySelectorAll("select");return k.value=="station"&&s.value?"station:"+s.value:k.value})}
 function drawBoxes(list){const n=C.layouts[$("layout").value]||0,codes=checked();
  $("boxes").replaceChildren(...list.map((v,i)=>{const [kind,code=""]=v.split(":"),k=el("select"),s=el("select"),d=el("div");
-  for(const [a,b] of [["special","Special train"],["station","Station"],["facts","Any train, with a fact"]])opt(k,a,b);k.value=kind;
+  for(const [a,b] of [["special","Special train"],["station","One station"],["stations","My stations, in rows"],["facts","Any train, with a fact"]])opt(k,a,b);k.value=kind;
   opt(s,"","Next station");codes.forEach(c=>opt(s,c,(stations.find(x=>x.crs==c)||{name:c}).name));s.value=codes.includes(code)?code:"";
   const w=el("div",{hidden:kind!="station"},el("label",{},`Station in box ${i+1}`,s));d.className="row";d.hidden=i>=n;
   k.onchange=()=>{w.hidden=k.value!="station"};

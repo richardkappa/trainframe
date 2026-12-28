@@ -1,5 +1,11 @@
 # Changes
 
+## 0.26.0
+
+- New box: "My stations, in rows" shows all your stations in one box.
+- On a phone, the preview no longer covers the settings below it.
+- International, work and special trains have no comparison facts (such as "as much as 2 blue whales").
+
 ## 0.25.0
 
 - New Train Facts: how work trains operate, Thomas the Tank Engine characters, a Studio Ghibli film, children's books, bicycles and scooters.

@@ -105,11 +105,12 @@ class TrainFact:
 
 @dataclass
 class Box:
-    """One box of a box layout. Only one of the three is set. A group with no rows: no trains are due."""
+    """One box of a box layout. Only one of the four is set. A group with no rows: no trains are due."""
     number: int             # 1 is the first
     special: Special | None = None
     group: Group | None = None
     train: TrainFact | None = None
+    groups: list[Group] = field(default_factory=list)      # more than one station, in rows
 
 
 @dataclass
@@ -310,17 +311,21 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
                     box.special = replace(box.special, fact=found[1], fact_key=found[2])
                 titles.append(box.special.title)
                 folders.append(box.special.art)
-        elif kind.startswith("station") and (code := fixed[i] or (free.pop(0) if free else "")):
+        elif kind.partition(":")[0] == "station" and (code := fixed[i] or (free.pop(0) if free else "")):
             box.group = groups[code]
         boxes.append(box)
+    for box, kind in zip(boxes, kinds):
+        if kind == "stations":
+            alone = [b.group.station for b in boxes if b.group]
+            box.groups = [g for g in groups.values() if g.station not in alone]
     big = drawings().get(big_art)
     used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
     for box in boxes:
-        if not box.special and not box.group:
+        if not box.special and not box.group and not box.groups:
             box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
             if box.train:
                 used.add(box.train.subject)
-    return [b for b in boxes if b.special or b.group or b.train]
+    return [b for b in boxes if b.special or b.group or b.groups or b.train]
 
 
 def refresh_slot(settings: Settings, now: datetime) -> str:

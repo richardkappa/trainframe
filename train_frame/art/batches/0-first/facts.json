@@ -662,60 +662,8 @@
   ],
   "fun": [
    {
-    "text": "With its tender, it weighs as much as about 25 elephants.",
-    "source": "https://www.clan-line.org.uk/merchant-navy-class/",
-    "sum": "152.4 tonnes / 6 = 25.4. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "Its big wheels are higher than a llama.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_class",
-    "sum": "1.88 metres. A llama is 1.7 to 1.8 metres high, with its head.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
-   },
-   {
     "text": "In 2018, a prince had a ride behind it. Now he is King Charles.",
     "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_Class_35028_Clan_Line"
-   },
-   {
-    "text": "With its tender, it is as long as about 2 London buses.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_Class_35028_Clan_Line",
-    "sum": "21.9 metres / 11.23 = 2.0. A New Routemaster bus is 11.23 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "In 1961, it went faster than a cheetah can run.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_Class_35028_Clan_Line",
-    "sum": "104 miles per hour / 65 = 1.6. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It is as green as a frog.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_class",
-    "sum": "In the picture: a green engine. We say that a frog is green."
-   },
-   {
-    "text": "The engine has 12 wheels, like a box of 12 eggs.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_class",
-    "sum": "Type 4-6-2: 4 + 6 + 2 = 12, without the tender. We say that a large box has 12 eggs."
-   },
-   {
-    "text": "It is about as old as the first book about Thomas the Tank Engine.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_class",
-    "sum": "Built in 1948. First book about Thomas: 1946.",
-    "compare": "https://en.wikipedia.org/wiki/Thomas_the_Tank_Engine"
-   },
-   {
-    "text": "It is older than Paddington Bear.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_class",
-    "sum": "Built in 1948. First book: 1958.",
-    "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"
-   },
-   {
-    "text": "It is strong enough to pull 20 elephants up a hill.",
-    "source": "https://en.wikipedia.org/wiki/SR_Merchant_Navy_Class_35028_Clan_Line",
-    "sum": "It pulls with up to 149.0 kilonewtons. Elephants 20 x 6 tonnes + wagons 60 tonnes + engine 150 tonnes = 330 tonnes. We say that the hill is 1 in 75 and that rolling needs 0.5% of the weight: 330 x 9.81 x (1/75 + 0.005) = 59 kilonewtons.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
     "text": "Rebecca in Thomas the Tank Engine is a smaller cousin of this engine.",
@@ -793,26 +741,9 @@
     "source": "https://en.wikipedia.org/wiki/Belmond_British_Pullman"
    },
    {
-    "text": "With 14 vehicles, it weighs as much as about 6 blue whales.",
-    "source": "https://www.clan-line.org.uk/news/golden-age-of-travel-31st-october-2026/",
-    "sum": "560.9 tonnes / 100 = 5.6. A blue whale weighs about 100 tonnes (average: 72 to 135).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It is brown and cream, like a chocolate cake with cream.",
-    "source": "https://en.wikipedia.org/wiki/Belmond_British_Pullman",
-    "sum": "In the picture: brown below and cream above. We say that a chocolate cake is brown."
-   },
-   {
     "text": "The carriage Vera has a seat for each of your fingers and toes.",
     "source": "https://en.wikipedia.org/wiki/Belmond_British_Pullman",
     "sum": "20 seats. We say that you have 10 fingers and 10 toes."
-   },
-   {
-    "text": "Its oldest carriage is as old as Winnie-the-Pooh.",
-    "source": "https://en.wikipedia.org/wiki/Belmond_British_Pullman",
-    "sum": "Ibis was built in 1925. First story with his name: December 1925.",
-    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
    },
    {
     "text": "In the carriage Vera, there is a wooden picture of a jumping antelope.",
@@ -1304,24 +1235,6 @@
   ],
   "fun": [
    {
-    "text": "It has as many seats as about 15 London buses.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "902 seats / 62 = 14.5. A New Routemaster bus has 62 seats.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "It is as long as about 16 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "400 metres / 25 = 16.0. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It can go about three times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "200 miles per hour / 65 = 3.1. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
     "text": "The lowest part of its tunnel is about 15 giraffes below the sea.",
     "source": "https://en.wikipedia.org/wiki/Channel_Tunnel",
     "sum": "75 metres below sea level / 5 = 15. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).",
@@ -1330,23 +1243,6 @@
    {
     "text": "When its tunnel was made, a toy Paddington Bear went through first.",
     "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"
-   },
-   {
-    "text": "Its front is as yellow as a banana.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "In the picture: a yellow line round the front window. We say that a banana is yellow."
-   },
-   {
-    "text": "It has as many cars as two spiders have legs.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "16 cars = 2 x 8. A spider has 8 legs.",
-    "compare": "https://en.wikipedia.org/wiki/Spider"
-   },
-   {
-    "text": "It is about as old as Hey Duggee.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_374",
-    "sum": "First passengers: November 2015. First on TV: December 2014.",
-    "compare": "https://en.wikipedia.org/wiki/Hey_Duggee"
    },
    {
     "text": "Its body is made of the same metal as most drinks cans.",
@@ -1420,42 +1316,13 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373"
    },
    {
-    "text": "A long one has as many seats as about 12 London buses.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
-    "sum": "750 seats / 62 = 12.1. A New Routemaster bus has 62 seats.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "The longest ones are as long as about 16 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
-    "sum": "394 metres / 25 = 15.8. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It can go almost three times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
-    "sum": "186 miles per hour / 65 = 2.9. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
     "text": "In 1990, a toy Paddington Bear went through its tunnel.",
     "source": "https://en.wikipedia.org/wiki/Channel_Tunnel"
-   },
-   {
-    "text": "Its front is as yellow as a sunflower.",
-    "source": "https://commons.wikimedia.org/wiki/File:E300_Class_373_Three_Capitals.png",
-    "sum": "In the picture: a yellow front. We say that a sunflower is yellow."
    },
    {
     "text": "The longest ones have a car for each of your fingers and toes.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
     "sum": "20 cars. We say that you have 10 fingers and 10 toes."
-   },
-   {
-    "text": "The first ones are about as old as Shaun the Sheep.",
-    "source": "https://en.wikipedia.org/wiki/British_Rail_Class_373",
-    "sum": "First passengers: 1994. First film: 1995.",
-    "compare": "https://en.wikipedia.org/wiki/Shaun_the_Sheep"
    },
    {
     "text": "It has about the same power as 2 Pendolino trains.",
@@ -2271,38 +2138,9 @@
     "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman"
    },
    {
-    "text": "The engine weighs as much as about 16 elephants.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
-    "sum": "97.79 tonnes / 6 = 16.3. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "Its big wheels are higher than a llama.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
-    "sum": "More than 2 metres. A llama is 1.7 to 1.8 metres high, with its head.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
-   },
-   {
-    "text": "In the picture, it is as green as grass.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
-    "sum": "In the picture: a green engine. It had other colours in the past. We say that grass is green."
-   },
-   {
     "text": "The engine has a wheel for each number on a clock.",
     "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
     "sum": "Type 4-6-2: 4 + 6 + 2 = 12, without the tender. We say that a clock has 12 numbers."
-   },
-   {
-    "text": "It is older than Winnie-the-Pooh.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
-    "sum": "Built in 1923. First story with his name: December 1925.",
-    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
-   },
-   {
-    "text": "In Australia, it pulled a train as heavy as about 7 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Class_A3_4472_Flying_Scotsman",
-    "sum": "735 tons = 747 tonnes / 100 = 7.5. The ton can also be the short one: 667 tonnes = 6.7. A blue whale weighs about 100 tonnes (average: 72 to 135).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    },
    {
     "text": "This real engine is in the Thomas stories. He is Gordon's brother!",
@@ -2372,38 +2210,9 @@
     "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado"
    },
    {
-    "text": "It can carry water that weighs as much as about 5 elephants.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
-    "sum": "27,000 litres = 27 tonnes / 6 = 4.5. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
-    "text": "With its tender, it weighs almost as much as 2 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
-    "sum": "169 tonnes / 100 = 1.7. A blue whale weighs about 100 tonnes (average: 72 to 135).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "In the picture, it is as green as an apple.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
-    "sum": "In the picture: a light green engine. The colour has the name Apple Green. We say that some apples are green."
-   },
-   {
     "text": "The engine has a wheel for each month of the year.",
     "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
     "sum": "Type 4-6-2: 4 + 6 + 2 = 12, without the tender. We say that a year has 12 months."
-   },
-   {
-    "text": "It is as old as the book Stick Man.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
-    "sum": "Ready in 2008. First book: 2008.",
-    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
-   },
-   {
-    "text": "In a test, it pulled as much as about 5 blue whales weigh.",
-    "source": "https://en.wikipedia.org/wiki/LNER_Peppercorn_Class_A1_60163_Tornado",
-    "sum": "518 tons = 526 tonnes / 100 = 5.3. A blue whale weighs about 100 tonnes (average: 72 to 135).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    },
    {
     "text": "It has about the same power as 6 lorries.",
@@ -2467,12 +2276,6 @@
     "source": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct"
    },
    {
-    "text": "The big bridge on its trip is as high as about 6 giraffes.",
-    "source": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct",
-    "sum": "30 metres / 5 = 6. We say that a giraffe is 5 metres high (adults: 4.3 to 5.7).",
-    "compare": "https://en.wikipedia.org/wiki/Giraffe"
-   },
-   {
     "text": "The trip goes to the sea, at Mallaig.",
     "source": "https://en.wikipedia.org/wiki/The_Jacobite_(steam_train)"
    },
@@ -2483,21 +2286,9 @@
     "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
-    "text": "Its engine is black, like a blackbird.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0",
-    "sum": "In the picture: a black engine. A male blackbird is black.",
-    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
-   },
-   {
     "text": "The engine has a wheel for each of your fingers.",
     "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0",
     "sum": "Type 4-6-0: 4 + 6 = 10, without the tender. We say that two hands have 10 fingers."
-   },
-   {
-    "text": "One engine of this train is as old as the film Snow White.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Stanier_Class_5_4-6-0",
-    "sum": "Engine 45407: built in 1937. First shown: 1937.",
-    "compare": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"
    },
    {
     "text": "Henry in Thomas the Tank Engine is this type of engine.",
@@ -2559,43 +2350,8 @@
     "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1_class"
    },
    {
-    "text": "It is shorter than a London bus.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1_class",
-    "sum": "7.94 metres. A New Routemaster bus is 11.23 metres long.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "It weighs as much as about 5 elephants.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1_class",
-    "sum": "28.4 tonnes / 6 = 4.7. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
     "text": "An engine of the same type won a gold medal in Paris.",
     "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1_class"
-   },
-   {
-    "text": "Its sides are as yellow as a lion.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1X_class_55_Stepney",
-    "sum": "In the picture: yellow sides and wheels. We say that a lion is yellow."
-   },
-   {
-    "text": "It has the same number of wheels as a ladybird has legs.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1X_class_55_Stepney",
-    "sum": "Type 0-6-0: 6 wheels. A ladybird is an insect, and an insect has 6 legs.",
-    "compare": "https://en.wikipedia.org/wiki/Insect"
-   },
-   {
-    "text": "It is older than Peter Rabbit.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1X_class_55_Stepney",
-    "sum": "Built in 1875. First book: 1901.",
-    "compare": "https://en.wikipedia.org/wiki/The_Tale_of_Peter_Rabbit"
-   },
-   {
-    "text": "It is strong enough to pull 10 elephants up a hill.",
-    "source": "https://en.wikipedia.org/wiki/LB%26SCR_A1_class",
-    "sum": "It pulls with up to 34.0 kilonewtons. Elephants 10 x 6 tonnes + wagons 30 tonnes + engine 28 tonnes = 118 tonnes. We say that the hill is 1 in 75 and that rolling needs 0.5% of the weight: 118 x 9.81 x (1/75 + 0.005) = 21 kilonewtons.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
     "text": "This real engine is in the Thomas stories. His name is Stepney too.",
@@ -2649,49 +2405,8 @@
   ],
   "fun": [
    {
-    "text": "It can carry water that weighs as much as about 6 hippos.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "8,520 litres = 8.52 tonnes / 1.5 = 5.7. A hippo weighs 1.5 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/Hippopotamus"
-   },
-   {
-    "text": "It weighs as much as about 14 elephants.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "86.1 tonnes / 6 = 14.3. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
-   },
-   {
     "text": "You can go on the train, and then on a boat on the lake.",
     "source": "https://en.wikipedia.org/wiki/Lakeside_and_Haverthwaite_Railway"
-   },
-   {
-    "text": "Its big wheels are about as high as a llama.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "1.75 metres (5 ft 9 in). A llama is 1.7 to 1.8 metres high, with its head.",
-    "compare": "https://en.wikipedia.org/wiki/Llama"
-   },
-   {
-    "text": "It is black, like a blackbird.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "In the picture: a black engine. A male blackbird is black.",
-    "compare": "https://en.wikipedia.org/wiki/Common_blackbird"
-   },
-   {
-    "text": "It has 12 wheels, like a box of 12 eggs.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "Type 2-6-4: 2 + 6 + 4 = 12. We say that a large box has 12 eggs."
-   },
-   {
-    "text": "It is about as old as Noddy.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "Built in 1950. First book: 1949.",
-    "compare": "https://en.wikipedia.org/wiki/Noddy_(character)"
-   },
-   {
-    "text": "It is strong enough to pull 20 elephants up a hill.",
-    "source": "https://en.wikipedia.org/wiki/LMS_Fairburn_2-6-4T",
-    "sum": "It pulls with up to 109.7 kilonewtons. Elephants 20 x 6 tonnes + wagons 60 tonnes + engine 86 tonnes = 266 tonnes. We say that the hill is 1 in 75 and that rolling needs 0.5% of the weight: 266 x 9.81 x (1/75 + 0.005) = 48 kilonewtons.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
     "text": "Belle in Thomas the Tank Engine is a cousin of this engine.",
@@ -2763,20 +2478,9 @@
     "source": "https://en.wikipedia.org/wiki/Ravenglass_and_Eskdale_Railway"
    },
    {
-    "text": "It is as green as a frog.",
-    "source": "https://en.wikipedia.org/wiki/River_Irt_(locomotive)",
-    "sum": "In the picture: a green engine. We say that a frog is green."
-   },
-   {
     "text": "The engine has a wheel for each of your fingers.",
     "source": "https://en.wikipedia.org/wiki/River_Irt_(locomotive)",
     "sum": "Type 0-8-2: 8 + 2 = 10, without the tender. We say that two hands have 10 fingers."
-   },
-   {
-    "text": "It is as old as The Jungle Book, the book with Mowgli and Baloo.",
-    "source": "https://en.wikipedia.org/wiki/River_Irt_(locomotive)",
-    "sum": "Built in 1894. First book: 1894.",
-    "compare": "https://en.wikipedia.org/wiki/The_Jungle_Book"
    },
    {
     "text": "Red squirrels and buzzards live along its railway.",

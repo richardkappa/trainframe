@@ -45,12 +45,6 @@
     "source": "https://en.wikipedia.org/wiki/Shinkansen"
    },
    {
-    "text": "It can go twice as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/0_Series_Shinkansen",
-    "sum": "130 miles per hour / 65 = 2.0. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
     "text": "One of these trains from Japan is in a museum in York.",
     "source": "https://en.wikipedia.org/wiki/National_Railway_Museum"
    },
@@ -127,18 +121,6 @@
     "source": "https://runwaygirlnetwork.com/2020/10/inside-japans-brand-new-n700s-shinkansen/"
    },
    {
-    "text": "It can go almost 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
-    "sum": "300 km/h = 186 miles per hour. 186 / 65 = 2.9. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It is about as old as Bluey the dog.",
-    "source": "https://en.wikipedia.org/wiki/N700S_Series_Shinkansen",
-    "sum": "First passengers: July 2020. First on TV: October 2018.",
-    "compare": "https://en.wikipedia.org/wiki/Bluey_(TV_series)"
-   },
-   {
     "text": "Its older cousin, the 0 Series, is in the Ghibli film Only Yesterday.",
     "source": "https://news.mynavi.jp/article/railmovie-29/"
    }
@@ -190,26 +172,8 @@
     "source": "https://en.wikipedia.org/wiki/Hayabusa_(train)"
    },
    {
-    "text": "Its nose is longer than a London bus.",
-    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained",
-    "sum": "The nose: about 15 metres. The bus: 11.23 metres.",
-    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
-   },
-   {
-    "text": "Its nose is as long as 3 tall giraffes are high.",
-    "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained",
-    "sum": "15 metres / 5 = 3. A tall giraffe is about 5 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Giraffe"
-   },
-   {
     "text": "The long nose helps it to be quiet when it goes into a tunnel.",
     "source": "https://www.jrpass.com/blog/the-e5-series-japan-s-emerald-hayabusa-explained"
-   },
-   {
-    "text": "It can go 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen",
-    "sum": "200 miles per hour / 65 = 3.1. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
     "text": "It is green and white, with a pink line. The pink is named Hayate.",
@@ -218,12 +182,6 @@
    {
     "text": "Kana in Thomas is a cousin of this train. She is an E8 bullet train.",
     "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
-   },
-   {
-    "text": "It is as old as the book The Highway Rat.",
-    "source": "https://en.wikipedia.org/wiki/E5_and_H5_Series_Shinkansen",
-    "sum": "First passengers: March 2011. First book: 2011.",
-    "compare": "https://en.wikipedia.org/wiki/Julia_Donaldson"
    }
   ]
  },
@@ -275,15 +233,6 @@
    {
     "text": "It has no timetable for people. To see it is a surprise.",
     "source": "https://en.wikipedia.org/wiki/Doctor_Yellow"
-   },
-   {
-    "text": "It is the same colour as a banana.",
-    "source": "https://en.wikipedia.org/wiki/Doctor_Yellow",
-    "sum": "The train is yellow. We say that a banana is yellow."
-   },
-   {
-    "text": "It has a flat nose, like the bill of a duck.",
-    "source": "https://en.wikipedia.org/wiki/700_Series_Shinkansen"
    },
    {
     "text": "On its last trip, one train had the words Thank You on it.",
@@ -345,25 +294,8 @@
     "source": "https://en.wikipedia.org/wiki/TGV"
    },
    {
-    "text": "In the picture it is orange, like a carrot.",
-    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
-    "sum": "The first colours were orange, grey and white. We say that a carrot is orange."
-   },
-   {
     "text": "Some yellow TGV trains carried letters and not people.",
     "source": "https://en.wikipedia.org/wiki/TGV"
-   },
-   {
-    "text": "It can go almost 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
-    "sum": "186 miles per hour / 65 = 2.9. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It is as long as 8 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est",
-    "sum": "200 metres / 25 = 8. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    }
   ]
  },
@@ -411,18 +343,6 @@
    {
     "text": "At the front, only a glass wall is between you and the driver.",
     "source": "https://en.wikipedia.org/wiki/ICE_3"
-   },
-   {
-    "text": "It is as long as 8 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/ICE_3",
-    "sum": "200.84 metres / 25 = 8.0. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It can go 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/ICE_3",
-    "sum": "320 km/h = 199 miles per hour. 199 / 65 = 3.1. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
     "text": "LEGO made a toy train that looks like the ICE.",
@@ -482,29 +402,6 @@
    {
     "text": "The first train has the name of a very fast runner: Pietro Mennea.",
     "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000"
-   },
-   {
-    "text": "It is as long as 8 blue whales.",
-    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
-    "sum": "202 metres / 25 = 8.1. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
-   },
-   {
-    "text": "It can go almost 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
-    "sum": "186 miles per hour / 65 = 2.9. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
-   },
-   {
-    "text": "It is red like a tomato.",
-    "source": "https://ledicoferroviaire.mediarail.be/frecciarossa-trenitalia-en/",
-    "sum": "The colours are red, black, grey and silver. We say that a tomato is red."
-   },
-   {
-    "text": "It is about as old as Hey Duggee.",
-    "source": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
-    "sum": "First passengers: June 2015. First on TV: December 2014.",
-    "compare": "https://en.wikipedia.org/wiki/Hey_Duggee"
    }
   ]
  },
@@ -567,10 +464,6 @@
    },
    {
     "text": "On steep hills, a wheel with teeth helps it to climb.",
-    "source": "https://en.wikipedia.org/wiki/Glacier_Express"
-   },
-   {
-    "text": "This train has its own wine glass. It leans, like the hills.",
     "source": "https://en.wikipedia.org/wiki/Glacier_Express"
    }
   ]
@@ -635,11 +528,6 @@
    {
     "text": "It climbs steep hills with no teeth on its wheels.",
     "source": "https://en.wikipedia.org/wiki/Bernina_railway"
-   },
-   {
-    "text": "In the picture it is as red as a strawberry.",
-    "source": "https://en.wikipedia.org/wiki/Bernina_Express",
-    "sum": "In the picture: a red train. We say that a strawberry is red."
    }
   ]
  },
@@ -699,11 +587,6 @@
    {
     "text": "Sheep with black noses live near the line.",
     "source": "https://www.gornergrat.ch/en/stories"
-   },
-   {
-    "text": "It is orange, like a carrot.",
-    "source": "https://transportdesigned.com/?p=9507",
-    "sum": "The page says burnt orange. We say that a carrot is orange."
    },
    {
     "text": "In 2023, a very old engine at the top was painted gold.",
@@ -850,17 +733,6 @@
    {
     "text": "One coach sat in deep snow for 10 days in 1929.",
     "source": "https://www.belmond.com/stories/history-of-the-venice-simplon-orient-express"
-   },
-   {
-    "text": "Its coaches are dark blue, like the sky at night.",
-    "source": "https://www.luxury-trains.co.uk/venice-simplon-orient-express.htm",
-    "sum": "The page says dark blue. We say that the sky at night is dark blue."
-   },
-   {
-    "text": "Some of its coaches are about as old as Winnie-the-Pooh.",
-    "source": "https://www.belmond.com/stories/history-of-the-venice-simplon-orient-express",
-    "sum": "The oldest coaches: 1926. First story with his name: December 1925.",
-    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
    }
   ]
  },
@@ -910,23 +782,8 @@
     "source": "https://en.wikipedia.org/wiki/Transrapid"
    },
    {
-    "text": "It floats as high above the track as your finger is wide.",
-    "source": "https://dewesoft.com/blog/testing-worlds-fastest-train",
-    "sum": "The gap is about 1 centimetre. We say that a finger of a child is about 1 centimetre wide."
-   },
-   {
     "text": "Its line has only 2 stations.",
     "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train"
-   },
-   {
-    "text": "It holds the edges of its track, like a hand on a bar.",
-    "source": "https://en.wikipedia.org/wiki/Transrapid"
-   },
-   {
-    "text": "It can go almost 3 times as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
-    "sum": "300 km/h = 186 miles per hour. 186 / 65 = 2.9. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
    }
   ]
  },
@@ -976,22 +833,12 @@
     "source": "https://en.wikipedia.org/wiki/Acela"
    },
    {
-    "text": "In a curve it can lean, like a person on a bicycle.",
-    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
-   },
-   {
     "text": "It has an engine at each end, so it does not have to turn round.",
     "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)"
    },
    {
     "text": "The people who tested it had a funny name for it: the pig.",
     "source": "https://en.wikipedia.org/wiki/Acela"
-   },
-   {
-    "text": "It can go more than twice as fast as a cheetah.",
-    "source": "https://en.wikipedia.org/wiki/Acela_Express_(trainset)",
-    "sum": "150 miles per hour / 65 = 2.3. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
     "text": "The first ones are grey, with a blue roof and a red line.",
@@ -1057,19 +904,8 @@
     "source": "https://en.wikipedia.org/wiki/Park_series"
    },
    {
-    "text": "It is made of steel with no paint, like a spoon.",
-    "source": "https://en.wikipedia.org/wiki/Park_series",
-    "sum": "The page says stainless steel with no paint. We say that a spoon is made of steel."
-   },
-   {
     "text": "You sleep on the train for 4 nights.",
     "source": "https://en.wikipedia.org/wiki/Canadian_(train)"
-   },
-   {
-    "text": "It is older than Paddington Bear.",
-    "source": "https://en.wikipedia.org/wiki/Canadian_(train)",
-    "sum": "First trip: 1955. The first book: 1958.",
-    "compare": "https://en.wikipedia.org/wiki/Paddington_Bear"
    },
    {
     "text": "In a Richard Scarry book, a family of pigs sleeps on a train too.",
@@ -1119,11 +955,6 @@
   ],
   "fun": [
    {
-    "text": "This car has a top floor and a bottom floor, like a bus.",
-    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)",
-    "sum": "The car has two floors. We say that a red London bus also has two floors."
-   },
-   {
     "text": "The windows go up into the roof, so you can see the hills.",
     "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)"
    },
@@ -1138,12 +969,6 @@
    {
     "text": "It goes along big rivers and over high mountains.",
     "source": "https://en.wikipedia.org/wiki/California_Zephyr"
-   },
-   {
-    "text": "These cars are almost as high as a tall giraffe.",
-    "source": "https://en.wikipedia.org/wiki/Superliner_(railcar)",
-    "sum": "The car is 4.93 metres high. A tall giraffe is about 5 metres high.",
-    "compare": "https://en.wikipedia.org/wiki/Giraffe"
    }
   ]
  },
@@ -1207,12 +1032,6 @@
    {
     "text": "The seats can turn round, so that friends can sit together.",
     "source": "https://www.newswire.ca/news-releases/rocky-mountaineer-expands-capacity-with-new-luxury-rail-cars-844755313.html"
-   },
-   {
-    "text": "One car is as long as a blue whale.",
-    "source": "https://www.railwayage.com/?p=31794",
-    "sum": "89 feet = 27 metres. We say that a blue whale is 25 metres long (most adults: 21 to 27).",
-    "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    }
   ]
  },
@@ -1286,17 +1105,6 @@
     "source": "https://en.wikipedia.org/wiki/DHR_B_Class"
    },
    {
-    "text": "The engine is blue, like the sky.",
-    "source": "https://en.wikipedia.org/wiki/DHR_B_Class",
-    "sum": "The page says Caledonian blue with white lines. We say that the sky is blue."
-   },
-   {
-    "text": "It is older than Winnie-the-Pooh.",
-    "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway",
-    "sum": "The line: 1881. First story with his name: December 1925.",
-    "compare": "https://en.wikipedia.org/wiki/Winnie-the-Pooh"
-   },
-   {
     "text": "Ashima in Thomas is from a mountain railway in India too.",
     "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"
    }
@@ -1356,19 +1164,8 @@
     "source": "https://www.nationalgeographic.com/travel/article/ride-the-ghan"
    },
    {
-    "text": "It is about as long as 7 football pitches.",
-    "source": "https://en.wikipedia.org/wiki/The_Ghan",
-    "sum": "774 metres / 105 = 7.4. A football pitch: 105 metres.",
-    "compare": "https://en.wikipedia.org/wiki/Football_pitch"
-   },
-   {
     "text": "There is a piano on the train.",
     "source": "https://en.wikipedia.org/wiki/The_Ghan"
-   },
-   {
-    "text": "In the picture, the engine is as red as a tomato.",
-    "source": "https://en.wikipedia.org/wiki/The_Ghan",
-    "sum": "The page says red engines. We say that a tomato is red."
    }
   ]
  }

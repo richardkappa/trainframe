@@ -322,3 +322,14 @@ def test_lner_train_has_its_own_drawing_and_facts():
     s = scene(make_snapshot([("KGX", "Edinburgh", "GR", "801", [5])]))
     assert (s.art, s.caption) == ("801", "Class 801 Azuma") and s.fact
     assert art.key_for(None, "GR") == art.key_for("800", "GR") == "801"
+
+
+def test_a_box_with_my_stations_in_rows():
+    st = [("KGX", "London King's Cross"), ("STP", "London St Pancras")]
+    snap = make_snapshot([(c, f"To {c}", "LO", "378", [5]) for c, _ in st], st)
+    s = scene(snap, AppSettings(layout="boxes3", boxes=["stations", "facts", "special", "facts"]))
+    assert [g.station for g in s.boxes[0].groups] == ["London King's Cross", "London St Pancras"]
+    words = {t for *_, t in boxes(orange_side.svg(s, 1200, 1600))}
+    assert {"King's Cross", "St Pancras", "To KGX", "To STP"} <= words
+    s = scene(snap, AppSettings(layout="boxes3", boxes=["station:KGX", "stations", "facts", "facts"]))
+    assert [g.station for g in s.boxes[1].groups] == ["London St Pancras"]      # no station two times

@@ -303,16 +303,28 @@ def _station_height(rows: int) -> int:
     return HEAD + ROW * rows + PAD
 
 
+LINES_GAP = 14      # between two stations in one box
+
+
+def _rows_height(stations: int, lines: int) -> int:
+    return PAD + stations * (ROW * lines + LINES_GAP)
+
+
 def _box_sizes(boxes, room: float, picture: int = 222) -> list[tuple[float, int]]:
     """(height, number of rows) for each box, so that all of them and the gaps fit in `room`.
 
     Rows go first, then the pictures get lower, and then the text gets smaller."""
     room -= BOX_GAP * (len(boxes) - 1)
-    rows = [max(1, len(b.group.rows)) if b.group else 0 for b in boxes]
+    rows = [max(1, len(b.group.rows)) if b.group else
+            max(1, min(2, max(len(g.rows) for g in b.groups))) if b.groups else 0 for b in boxes]
     pic, k = picture, 1.0
 
+    def height(i):
+        b = boxes[i]
+        return _rows_height(len(b.groups), rows[i]) if b.groups else _station_height(rows[i])
+
     def total():
-        return sum(_station_height(n) * k if n else pic for n in rows)
+        return sum(height(i) * k if n else pic for i, n in enumerate(rows))
 
     def drop_rows(least):
         nonlocal k
@@ -322,7 +334,7 @@ def _box_sizes(boxes, room: float, picture: int = 222) -> list[tuple[float, int]
 
     def shrink(least):                      # the text of the station boxes
         nonlocal k
-        text = sum(_station_height(n) for n in rows if n)
+        text = sum(height(i) for i, n in enumerate(rows) if n)
         if text and total() > room:
             k = max(least, min(k, (room - pic * rows.count(0)) / text))
 
@@ -342,7 +354,7 @@ def _box_sizes(boxes, room: float, picture: int = 222) -> list[tuple[float, int]
     drop_rows(1)
     shrink(.7)
     lower(100)
-    return [(_station_height(n) * k if n else pic, n) for n in rows]
+    return [(height(i) * k if n else pic, n) for i, n in enumerate(rows)]
 
 
 def _station(c: Canvas, group, empty_text, x, y, w, h, n):
@@ -365,6 +377,39 @@ def _station(c: Canvas, group, empty_text, x, y, w, h, n):
         yy += ROW * k
     if not group.rows:
         c.text(left, yy + 32 * k, empty_text, 31 * k, "INK", bold=False, max_w=right - left)
+
+
+def _station_rows(c: Canvas, groups, empty_text, x, y, w, h, n):
+    """White box with more than one station: the name at the left, and n destinations at its right."""
+    c.box(x, y, w, h)
+    k = min(1.25, h / _rows_height(len(groups), n), w / 820)
+    left, right = x + 30, x + w - 30
+    name_w = min(270 * k, (right - left) * .3)
+    each = (h - PAD) / len(groups)
+    col = 104 * k
+    for i, g in enumerate(groups):
+        top = y + PAD / 2 + each * i
+        if i:
+            c.rect(left, top - 1.5, right - left, 3, "INK")
+        base = top + (each - ROW * k * n) / 2 + 33 * k
+        name = g.station.removeprefix("London ").replace(" Tram Stop", " (tram)").replace(" International", "")
+        c.text(left, base, name, 33 * k, "INK", max_w=name_w - 10, min_size=18 * k)
+        x0 = left + name_w
+        dest = x0 + 92 * k
+        for r in g.rows[:n]:
+            c.icon(r.art, x0 - ICON_LEFT * .75 * k, base - 11 * k - ICON_H * .75 * k / 2, .75 * k)
+            slots = max(1, min(3, int((right - dest - 190 * k) // col)))
+            times = r.times[:slots]
+            c.text(dest, base, r.destination, 30 * k, "INK", bold=False,
+                   max_w=right - dest - len(times) * col - 10, min_size=21 * k)
+            for j, t in enumerate(times):
+                at = right - (len(times) - 1 - j) * col
+                c.text(at, base, t.text, 30 * k, "RED" if t.late or t.cancelled else "INK", anchor="end")
+                if t.cancelled:
+                    c.rect(at - width(t.text, 30 * k), base - 11 * k, width(t.text, 30 * k), 3, "RED")
+            base += ROW * k
+        if not g.rows:
+            c.text(x0, base, empty_text, 27 * k, "INK", bold=False, max_w=right - x0)
 
 
 def _fact_above(train, w, h, k):
@@ -458,7 +503,9 @@ def _facts(c: Canvas, train, x, y, w, h):
 
 
 def _box(c: Canvas, scene: Scene, box, x, y, w, h, n):
-    if box.group:
+    if box.groups:
+        _station_rows(c, box.groups, scene.empty_text, x, y, w, h, n)
+    elif box.group:
         _station(c, box.group, scene.empty_text, x, y, w, h, n)
     elif box.special:
         _special(c, box.special, x, y, w, h, 20)
