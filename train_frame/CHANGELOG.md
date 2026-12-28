@@ -1,5 +1,9 @@
 # Changes
 
+## 0.22.1
+
+- "My Stations" says that the screen can show a maximum of 3 stations.
+
 ## 0.22.0
 
 - 115 more special trains, from the pages of the operators.

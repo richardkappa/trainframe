@@ -46,7 +46,9 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p id="open" class="bad" hidden>The token is not required. All devices on your home network can get the pictures, and the pictures show your stations. To change this, open "Add a frame".</p></div>
 <form id="form" hidden><div id="parts">
 <section><div class="head"><h2>My Stations</h2><span class="soft" id="count"></span></div>
+<p class="soft">The screen can show a maximum of 3 stations.</p>
 <div id="stations" role="group" aria-label="My Stations"></div>
+<p class="soft" id="full">Your list is full. To add a station, remove one first.</p>
 <p class="soft" id="nostation">No station is selected. The picture uses the nearest ones.</p>
 <div id="addstation"><label for="find_name">Add a station</label><input id="find_name" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="found" class="chips"></div><small id="findnote" role="status"></small></div>
 <p class="soft" id="nearline">Near <span id="nearpc"></span> · <button type="button" class="link" id="changepc">change</button></p>
@@ -134,7 +136,7 @@ const known=c=>stations.find(x=>x.crs==c)||{crs:c,name:c};
 function drawStations(){const kept=$("boxes").children.length?readBoxes():S.boxes;
  $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)})),
   el("button",{type:"button",textContent:"✕",ariaLabel:`Remove ${s.name}`,onclick:()=>choose(mine.filter(x=>x!=c))}))}));
- $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);
+ $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);show("full",mine.length>=C.max_stations);
  $("nearpc").textContent=$("postcode").value;show("nearline",!!$("postcode").value&&$("pcbox").hidden);if(!$("postcode").value)$("pcbox").hidden=false;
  drawFound();drawBoxes(kept)}
 function chip(s){return el("button",{type:"button",textContent:"+ "+s.name+(s.walk_minutes?` · ${s.walk_minutes} min`:""),onclick:()=>{if(!stations.some(x=>x.crs==s.crs))stations.push(s);$("find_name").value="";choose([...mine,s.crs])}})}
