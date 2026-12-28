@@ -6,11 +6,10 @@ Python 3.12, minimal dependencies (Pillow, and rsvg-convert for SVG). Runs as a 
 
 ## Modules and owners
 - trainframe/model.py  (shared, already written: do not change field names)
-- trainframe/data/     (DATA owner) postcode, stations, walk filter, departures, special trains, train-type rules
+- trainframe/data/     (DATA owner) stations, departures, special trains, train-type rules
 - trainframe/render/   (APP owner) layout and styles; trainframe/server.py, settings, web page; addon files; PC scripts
 
 ## Interface
 trainframe.data.get_snapshot(settings: Settings, now: datetime) -> Snapshot
-trainframe.data.nearby_stations(postcode: str, walk_minutes: int) -> list[Station]
 get_snapshot must never raise for network or key problems: it returns a Snapshot with `error` set. With settings.demo it returns sample data with no network.
 Keys (Rail Data Marketplace, Realtime Trains) come from Settings. Never log them, never send them to the browser after saving.

@@ -156,11 +156,6 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             v = _text(v, "A key", 4000)
             if v:                       # an empty box means: keep the saved key
                 d[k] = v
-        elif k == "postcode":
-            v = re.sub(r"\s+", "", _text(v, "The postcode").upper())
-            if not re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}", v):
-                raise SettingsError("The postcode is not a full UK postcode")
-            d[k] = v[:-3] + " " + v[-3:]
         elif k == "stations":
             if not isinstance(v, list) or len(v) > MAX_STATIONS or \
                     any(not isinstance(c, str) or not re.fullmatch(STATION_CODE, c) for c in v):
@@ -168,8 +163,6 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             d[k] = list(dict.fromkeys(v))
         elif k == "timetable_places":
             d[k] = _text(v, "The list of places", 300).strip()
-        elif k == "walk_minutes":
-            d[k] = _int(v, 1, 90, "The walk limit")
         elif k == "max_stations":
             d[k] = _int(v, 1, MAX_STATIONS, "The maximum number of stations")
         elif k == "interval_minutes":

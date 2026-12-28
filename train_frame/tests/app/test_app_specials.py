@@ -163,7 +163,7 @@ def test_engines_that_a_page_names_have_their_own_drawing():
 
 def near(*codes):
     index = geo.station_index()
-    return [s for s in heritage.specials([Station(c, *index[c], 5.0) for c in codes]) if s.near]
+    return [s for s in heritage.specials([Station(c, *index[c]) for c in codes]) if s.near]
 
 
 def test_bundled_list():

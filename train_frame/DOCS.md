@@ -3,7 +3,7 @@
 ## 1. Select your trains
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
-2. Under **My Stations**, select **change** and write your postcode. Add a maximum of 3 stations, from the suggestions or by name.
+2. Under **My Stations**, type the name of a station and select it. Add a maximum of 3 stations.
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 
@@ -47,7 +47,6 @@ If the picture is on its side, change the orientation in **Settings > General** 
 - Do not open port 8765 to the internet, also not with the token. The connection has no encryption.
 - The settings page opens only in Home Assistant.
 - Home Assistant backups contain your keys and the token. Encrypt your backups.
-- To find stations, the app sends your postcode to postcodes.io, and its position to an OpenStreetMap walking-route service.
 
 ## More information
 
@@ -57,4 +56,4 @@ If the picture is on its side, change the orientation in **Settings > General** 
 - [Add a train drawing](https://github.com/richardkappa/trainframe/blob/main/train_frame/art/README.md)
 - [Data sources and terms](https://github.com/richardkappa/trainframe/blob/main/train_frame/docs/DATA.md)
 
-Train times: powered by National Rail Enquiries and TfL Open Data. Walking routes: © OpenStreetMap contributors. Stations: trainline-eu/stations and davwheat/uk-railway-stations, ODbL 1.0. Font: TeX Gyre Heros, GUST Font License.
+Train times: powered by National Rail Enquiries and TfL Open Data. Stations: trainline-eu/stations and davwheat/uk-railway-stations, ODbL 1.0. Font: TeX Gyre Heros, GUST Font License.

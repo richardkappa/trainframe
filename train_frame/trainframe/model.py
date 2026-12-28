@@ -8,8 +8,6 @@ class Station:
     name: str
     lat: float
     lon: float
-    walk_minutes: float
-    walk_estimated: bool = True  # True if from straight-line distance, not a route
 
 @dataclass
 class Departure:
@@ -52,8 +50,6 @@ class Snapshot:
 
 @dataclass
 class Settings:
-    postcode: str = "N1 9AL"
-    walk_minutes: int = 15
     stations: list[str] = field(default_factory=lambda: ["KGX", "STP"])
     max_stations: int = 3  # the picture never shows more stations than this
     interval_minutes: int = 15

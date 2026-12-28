@@ -1,5 +1,10 @@
 # Changes
 
+## 0.23.0
+
+- No postcode is necessary. Under My Stations, type the name of a station. Walking times and station suggestions are removed.
+- Train Fact always shows the line of a train, also for special trains.
+
 ## 0.22.1
 
 - "My Stations" says that the screen can show a maximum of 3 stations.

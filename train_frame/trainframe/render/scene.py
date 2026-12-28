@@ -28,6 +28,10 @@ TUBE = {"BAKERLOO", "CENTRAL", "CIRCLE", "DISTRICT", "JUBILEE", "METROPOLITAN", 
 # names that people use for a train, when its title does not have it
 NICKNAMES = {"freight-class66": "The Shed", "class43-scotrail": "InterCity 125", "class222-emr": "Meridian"}
 
+# Trains that do not belong to one railway, or with no label in trains.json: the line to show in a train card.
+LINES = {**dict.fromkeys(("british-pullman", "clan-line", "clun-castle", "flying-scotsman", "tornado"), "Main line tours"),
+         "deltic-tulyar": "East Coast Main Line", "class86-electric": "West Coast Main Line",
+         "watercress-41312": "Watercress Line"}
 
 def local(t: datetime | None) -> datetime | None:
     """London wall-clock time without a zone. A time without a zone is London time."""
@@ -226,7 +230,8 @@ def _where(folder: str, name: str) -> str:
     """The line or the operator of a drawing, for a train card. Empty if the name says it already."""
     op = artwork.operator(folder)
     tube = op.replace("-", " & ").title() if op in TUBE else ""
-    where = f"{tube} line" if tube else line_for(op, "", "") or artdata.trains().get(folder, {}).get("label", "")
+    where = LINES.get(folder) or (f"{tube} line" if tube else
+                                  line_for(op, "", "") or artdata.trains().get(folder, {}).get("label", ""))
     if op == "LO":
         where = "London Overground"
     known = NICKNAMES.get(folder, "")

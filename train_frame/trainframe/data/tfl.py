@@ -16,7 +16,7 @@ from .timeutil import parse_iso
 
 URL = "https://api.tfl.gov.uk/"
 PREFIX = "940GZZCR"                         # all London tram stops
-AREA = (51.30, 51.46, -0.25, 0.03)          # the tram lines, with space for a walk: do not ask TfL for other homes
+AREA = (51.30, 51.46, -0.25, 0.03)          # the tram lines
 OPERATOR, NAME = "TRAM", "London Trams"
 
 

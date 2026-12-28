@@ -16,4 +16,4 @@ def make_snapshot(rows=None, stations=None, **kw):
             for crs, dest, op, cls, mins in rows for m in mins]
     kw.setdefault("special", SpecialTrain("Steam British Pullman", datetime(2027, 2, 12, 10, 55),
                                           "London Victoria (check time)", "steam", None, "stub"))
-    return Snapshot(NOW, [Station(c, n, 51.4, 0, 10) for c, n in stations], deps, **kw)
+    return Snapshot(NOW, [Station(c, n, 51.4, 0) for c, n in stations], deps, **kw)

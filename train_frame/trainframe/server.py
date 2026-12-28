@@ -233,8 +233,6 @@ class SettingsHandler(Handler):
                 if not done:
                     raise SettingsError("This frame is not in the list")
                 return self.json(200, {"frames": frames.list()})
-            if path == "/api/stations":
-                return self.stations(data)
             if path == "/api/station-search":
                 return self.json(200, {"stations": self.service.search_stations(str(data.get("q", ""))[:40])})
             if path == "/api/preview":
@@ -255,36 +253,17 @@ class SettingsHandler(Handler):
             return self.json(400, {"error": "The request is not valid"})
         self.reply(404, b"Not found\n")
 
-    def stations(self, data):
-        s = merge(self.service.store.get(), {k: data[k] for k in ("postcode", "walk_minutes") if k in data})
-        try:
-            found = self.server.find_stations(s.postcode, s.walk_minutes)
-        except Exception as e:
-            print(f"settings: station look-up: {type(e).__name__}", flush=True)
-            # A DataError has a text that is safe to show; other errors do not.
-            text = redact(str(e), s) if type(e).__name__ == "DataError" else "The station look-up failed"
-            return self.json(502, {"error": text})
-        self.json(200, {"stations": [
-            {"crs": x.crs, "name": x.name, "walk_minutes": round(x.walk_minutes), "estimated": x.walk_estimated}
-            for x in sorted(found, key=lambda x: x.walk_minutes)]})
-
-
-def _find_stations(postcode, walk):
-    from .data import nearby_stations
-    return nearby_stations(postcode, walk)
-
-
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
-    def __init__(self, address, handler, service, label, ingress_only=True, find_stations=_find_stations,
+    def __init__(self, address, handler, service, label, ingress_only=True,
                  limits=None):
         super().__init__(address, handler)
         self.limits = limits            # (connections in total, connections from one address), or None
         self._open: Counter[str] = Counter()
         self._open_lock = threading.Lock()
         self.service, self.label = service, label
-        self.ingress_only, self.find_stations = ingress_only, find_stations
+        self.ingress_only = ingress_only
 
     def process_request(self, request, client_address):
         with self._open_lock:

@@ -373,10 +373,17 @@ def _fact_above(train, w, h, k):
     lines = wrap(train.fact, size, room, False)
     if len(lines) > 1 and width(train.fact, size * .85, False) <= room:         # one line, if the letters stay large
         size, lines = size * min(1, room / width(train.fact, size, False)) * .995, [train.fact]
-    top = 50 * k + size * 1.18 * len(lines) + 10
+    own = bool(train.line) and not _line_in_header(train, w, k)     # the line always shows
+    top = 50 * k + size * 1.18 * len(lines) + 10 + (30 * k if own else 0)
     if h - top < 60:
         return None
     return _fit_train(train.art, w - 16, h - top - 8)[0] * _clear(size), top, size, lines
+
+
+def _line_in_header(train, w, k):
+    """True if the line fits at the right of "TRAIN FACT" and the name."""
+    used = width("TRAIN FACT", 23 * k) + 20 * k + width(train.name, 20 * k) + 24 * k
+    return width(train.line, 19) <= w - 52 - used
 
 
 def _fact_beside(train, w, h, pic):
@@ -384,19 +391,18 @@ def _fact_beside(train, w, h, pic):
     room, k = w - pic - 60, min(1.2, h / 190)
     title, name = fit(train.name, 34 * k, room, 22 * k)
     where, fact = train.line, 27 * k
+    inline = bool(where) and width("TRAIN FACT", 24 * k) + 14 * k + width(where, 17) <= room    # saves a row
     while True:
         lines = wrap(train.fact, fact, room, False)
-        used = 30 * k + name * 1.25 + fact * 1.15 * len(lines) + (fact * 1.2 if where else 0)
-        if used <= h - 24 or fact < 17:
+        used = 30 * k + name * 1.25 + fact * 1.15 * len(lines) + (fact * 1.2 if where and not inline else 0)
+        if used <= h - 24 or fact < 15:
             break
         fact *= .95
-        if fact < 20 and where:             # a long fact: the fact is more important than the line
-            where, fact = "", 27 * k
     s = _fit_train(train.art, pic, h - 16)
     fits = used <= h - 24 and all(width(q, fact, False) <= room for q in lines) and title == train.name \
         and width(where, 16) <= room
     high = .6 + .4 * s[3] / (h - 16)        # not much empty room above the train
-    return s[0] * high * _clear(fact) * (1 if fits else .3), used, title, name, fact, lines, where
+    return s[0] * high * _clear(fact) * (1 if fits else .3), used, title, name, fact, lines, ("" if inline else where)
 
 
 def _clear(size):
@@ -422,16 +428,23 @@ def _facts(c: Canvas, train, x, y, w, h):
         name, big = fit(train.name, 34 * k, right - at, 20 * k)
         c.text(at, y + 37 * k, name, big, "INK")
         at += width(name, big) + 24 * k
-        if train.line and width(train.line, 19) <= right - at:
+        drop = 0
+        if train.line and _line_in_header(train, w, k):
             c.text(right, y + 37 * k, train.line, 25 * k, "RED", anchor="end", max_w=right - at, min_size=19)
+        elif train.line:
+            c.text(left, y + 67 * k, train.line, 23 * k, "RED", max_w=w - 52, min_size=15)
+            drop = 30 * k
         for i, line in enumerate(lines):
-            c.text(left, y + 50 * k + size * (.8 + 1.18 * i), line, size, "INK", bold=False, max_w=w - 52)
+            c.text(left, y + drop + 50 * k + size * (.8 + 1.18 * i), line, size, "INK", bold=False, max_w=w - 52)
         _picture(c, train.art, x + 8, y + round(top), w - 16, h - round(top) - 8, back)
         return
     _, used, title, name, fact, lines, where = beside
     left, room, k = x + 30, w - pic - 60, min(1.2, h / 190)
     yy = y + max(12, (h - used) / 2)
     c.text(left, yy + 20 * k, "TRAIN FACT", 24 * k, "RED", max_w=room)
+    if train.line and not where:        # the line is on the same row
+        at = left + width("TRAIN FACT", 24 * k) + 14 * k
+        c.text(at, yy + 20 * k, train.line, 22 * k, "INK", max_w=left + room - at, min_size=15)
     yy += 30 * k
     c.text(left, yy + name * .8, title, name, "INK")
     yy += name * 1.25

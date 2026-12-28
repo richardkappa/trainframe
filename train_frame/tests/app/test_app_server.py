@@ -28,12 +28,10 @@ class App:
             self.calls += 1
             return self.snap
 
-        def find(postcode, walk):
-            return [Station("STP", "London St Pancras", 0, 0, 7.4), Station("KGX", "London King's Cross", 0, 0, 10.6)]
         self.store = Store(tmp_path)
         self.service = Service(self.store, provider, lambda: NOW)
         self.pictures = server.Server(("127.0.0.1", 0), server.PictureHandler, self.service, "pictures")
-        self.settings = server.Server(("127.0.0.1", 0), server.SettingsHandler, self.service, "settings", False, find)
+        self.settings = server.Server(("127.0.0.1", 0), server.SettingsHandler, self.service, "settings", False)
         for s in (self.pictures, self.settings):
             threading.Thread(target=s.serve_forever, daemon=True).start()
 
@@ -110,7 +108,7 @@ def test_picture_is_made_when_the_data_fails(tmp_path, capsys):
 
 
 def test_keys_go_in_but_never_come_out(app, capsys):
-    status, _, body = app.post("/api/settings", {"ldbws_key": SECRET, "walk_minutes": 20})
+    status, _, body = app.post("/api/settings", {"ldbws_key": SECRET, "window_minutes": 20})
     assert status == 200 and SECRET.encode() not in body
     assert json.loads(body)["settings"]["ldbws_key_set"] is True and "ldbws_key" not in json.loads(body)["settings"]
     assert SECRET.encode() not in app.ask(app.settings, "GET", "/api/settings")[2]
@@ -133,8 +131,8 @@ def test_settings_only_through_ingress(app):
     assert app.ask(app.settings, "GET", "/")[0] == 403
     fake = {"X-Forwarded-For": server.INGRESS_PROXY, "X-Ingress-Path": "/x"}
     assert app.ask(app.settings, "GET", "/api/settings", headers=fake)[0] == 403
-    assert app.post("/api/settings", {"walk_minutes": 5})[0] == 403
-    assert app.store.get().walk_minutes == 15
+    assert app.post("/api/settings", {"window_minutes": 5})[0] == 403
+    assert app.store.get().window_minutes == AppSettings().window_minutes
 
 
 def test_ingress_proxy_address_is_accepted(app, monkeypatch):
@@ -145,13 +143,10 @@ def test_ingress_proxy_address_is_accepted(app, monkeypatch):
 
 def test_local_mode_refuses_other_host_names_and_other_sites(app):
     assert app.ask(app.settings, "GET", "/api/settings", headers={"Host": "evil.example"})[0] == 403
-    assert app.ask(app.settings, "POST", "/api/settings", {"walk_minutes": 5})[0] == 403      # no X-Train-Frame
+    assert app.ask(app.settings, "POST", "/api/settings", {"window_minutes": 5})[0] == 403      # no X-Train-Frame
 
 
-def test_station_look_up_and_preview(app):
-    j = json.loads(app.post("/api/stations", {"postcode": "n1 9al", "walk_minutes": 15})[2])
-    assert [s["crs"] for s in j["stations"]] == ["STP", "KGX"]
-    assert app.post("/api/stations", {"postcode": "nonsense"})[0] == 400
+def test_preview(app):
     status, h, body = app.post("/api/preview", {"kind": "1920x1080", "art": "steam", "settings": {"background": "blue"}})
     assert status == 200 and body[:4] == b"\x89PNG" and app.store.get().background == "train"
     assert app.post("/api/preview", {"kind": "9x9"})[0] == 400
@@ -170,12 +165,12 @@ def test_more_than_three_stations_are_refused_by_the_server(app):
 
 
 @pytest.mark.parametrize("bad", [
-    {"postcode": "XX"}, {"walk_minutes": 0}, {"walk_minutes": "x"}, {"walk_minutes": True}, {"interval_minutes": 7},
+    {"postcode": "N1 9AL"}, {"walk_minutes": 15}, {"window_minutes": True}, {"interval_minutes": 7},
     {"start_hour": 23, "end_hour": 6}, {"stations": ["../x"]}, {"stations": "KGX"}, {"max_stations": 4},
     {"list_mode": "x"}, {"style": "../../x"}, {"background": "pink"}, {"demo": 1}, {"nope": 1},
     {"manual_specials": [{"title": "", "when": "2027-01-01T10:00"}]}, {"manual_specials": [{"title": "x", "when": "soon"}]},
     {"manual_specials": [{"title": "x", "when": "2027-01-01T10:00", "near": "yes"}]},
-    {"clear_keys": ["postcode"]}, {"walk_minutes": float("inf")}])
+    {"clear_keys": ["stations"]}, {"window_minutes": float("inf")}])
 def test_bad_settings_are_refused(bad):
     with pytest.raises(SettingsError):
         merge(AppSettings(), bad)
@@ -185,10 +180,10 @@ def test_settings_defaults_and_specials(tmp_path):
     d = AppSettings()
     assert d.stations == ["KGX", "STP"] and d.max_stations == 3 and d.rtt_token == ""
     assert d.manual_specials == [] and d.builtin_specials and d.interval_minutes == 15
-    s = merge(d, {"postcode": "n19al", "manual_specials": [
+    s = merge(d, {"manual_specials": [
         {"title": "B", "when": "2027-03-01T10:15", "place": "Victoria", "kind": "steam", "near": None},
         {"title": "A", "when": "2027-01-01T10:15", "near": True}]})
-    assert s.postcode == "N1 9AL" and [x["title"] for x in s.manual_specials] == ["A", "B"]
+    assert [x["title"] for x in s.manual_specials] == ["A", "B"]
     assert s.manual_specials[0]["near"] is True and "near" not in s.manual_specials[1]
     assert not any(k in public(s) for k in ("ldbws_key", "rtt_token"))
     (tmp_path / "settings.json").write_text("{broken")
@@ -351,15 +346,15 @@ def test_one_address_cannot_use_all_the_connections(app):
 
 def test_one_bad_setting_does_not_reset_the_others(tmp_path):
     good = {"title": "A", "when": "2027-01-01T10:15", "place": "", "kind": "steam"}
-    saved = {"ldbws_key": SECRET, "stations": ["EUS"], "start_hour": 22, "end_hour": 23, "walk_minutes": 999, "layout": "gone",
+    saved = {"ldbws_key": SECRET, "stations": ["EUS"], "start_hour": 22, "end_hour": 23, "window_minutes": 999, "layout": "gone",
              "manual_specials": [good, {"title": ""}], "from_a_later_version": 1}
     file = tmp_path / "settings.json"
     file.write_text(json.dumps(saved))
     store = Store(tmp_path)
     s = store.get()
     assert (s.ldbws_key, s.stations, s.start_hour, s.end_hour) == (SECRET, ["EUS"], 22, 23)
-    assert s.walk_minutes == AppSettings().walk_minutes and s.layout == "classic" and s.manual_specials == [good]
-    assert sorted(store.problems) == ["layout", "manual_specials", "walk_minutes"]
+    assert s.window_minutes == AppSettings().window_minutes and s.layout == "classic" and s.manual_specials == [good]
+    assert sorted(store.problems) == ["layout", "manual_specials", "window_minutes"]
     assert json.loads((tmp_path / "settings.bad").read_text()) == saved
     assert stat.S_IMODE((tmp_path / "settings.bad").stat().st_mode) == 0o600
     assert Store(tmp_path).get() == s                       # a second start gives the same settings

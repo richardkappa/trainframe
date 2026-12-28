@@ -29,9 +29,7 @@ class FakeNet:
 def net(monkeypatch, tmp_path):
     monkeypatch.setenv("TRAINFRAME_CACHE_DIR", str(tmp_path))
     monkeypatch.delenv("TRAINFRAME_LDBWS_URL", raising=False)
-    monkeypatch.delenv("TRAINFRAME_ROUTING", raising=False)
     monkeypatch.setattr(geo, "_memory", None)
-    monkeypatch.setattr(geo, "_routing_retry_at", 0.0)
     monkeypatch.setattr(ldbws, "_good_base", None)
     rtt._tokens.clear()
     rtt._results.clear()

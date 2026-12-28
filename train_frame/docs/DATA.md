@@ -2,13 +2,10 @@
 
 ## Public functions
 - `get_snapshot(settings, now)`: never raises. `error` can be set while departures are also present (for example if only the special trains fail). `error` never contains a key.
-- `nearby_stations(postcode, walk_minutes)`: nearest first. Raises `trainframe.data.DataError`; its text is safe to show.
 - Times are London time. They are naive if `now` is naive, and aware if `now` is aware. A naive `now` is read as London time, so a server that runs in UTC must send an aware `now`.
 - The `zoneinfo` module needs time-zone data. In a small container or on Windows, install the `tzdata` package.
 
 ## Behaviour
-- `settings.stations` is used as it is, also if a station is farther than `walk_minutes`. If the list is empty, all stations in walking distance are used (maximum 8).
-- `walk_minutes` is 0.0 if the postcode could not be found. Read this as "not known".
 - `expected` is `None` for a cancelled train and for "Delayed" with no time.
 - `list_mode="window"`: trains that leave in the next `window_minutes` (maximum 120).
 - `list_mode="count"`: the first `per_direction` trains for each station and direction, in the next 120 minutes. "Direction" is an estimate: does the train end nearer to central London than the station is?
@@ -21,24 +18,19 @@
 ## Environment variables
 | Name | Use |
 |---|---|
-| `TRAINFRAME_CACHE_DIR` | Folder for `geo.json` (postcode location and walking times). Default `~/.cache/trainframe`. Set it to `/data` in the add-on. |
+| `TRAINFRAME_CACHE_DIR` | Folder for `geo.json` (tram stops and line data). Default `~/.cache/trainframe`. Set it to `/data` in the add-on. |
 | `TRAINFRAME_ROUTING=off` | Do not send the home position to the routing service. Use the estimate. |
 | `TRAINFRAME_LDBWS_URL` | Replace the departure address, up to and including `/api/20220120`. |
 
 ## Sources
 | Data | Source | Terms |
 |---|---|---|
-| Postcode | [postcodes.io](https://postcodes.io), no key | Code MIT; data OS OpenData, Royal Mail, National Statistics. Show their attribution. |
 | Stations | `stations_gb.csv` from [davwheat/uk-railway-stations](https://github.com/davwheat/uk-railway-stations) commit `c7e9e73`, from [trainline-eu/stations](https://github.com/trainline-eu/stations) | ODbL 1.0. See `stations_gb.LICENCE.txt`. |
-| Walking time | [routing.openstreetmap.de](https://routing.openstreetmap.de/about.html) foot profile, no key | Maximum 1 request each second, valid user agent, no heavy use. Show "© OpenStreetMap contributors" and a link to openstreetmap.org/fixthemap. |
 | Departures | [Rail Data Marketplace, Live Departure Board](https://raildata.org.uk/dataProduct/P-d81d6eaf-8060-4467-a339-1c833e50cbbe/overview) | Free, with a key. |
 | Special trains | [Realtime Trains API](https://github.com/realtimetrains/api-specification) | Free for personal, non-commercial use. The token must stay on the server. A public page must credit Realtime Trains with a link. |
 
-The full FOSSGIS routing terms could not be read (the site blocked the request). The limits above are from its "about" page. One request is sent for each postcode and set of stations, then the result is kept for 30 days.
 
-The postcode goes to postcodes.io, and the position of the postcode goes to the routing service. Nothing else about the home is sent.
 
-The walking speed is 4.5 km/h. The station point is one coordinate, not the nearest entrance.
 
 ## Departures (LDBWS)
 - `GET https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepartureBoard/{CRS}?numRows=50&timeWindow=…`, header `x-apikey: <consumer key>`.
@@ -47,7 +39,7 @@ The walking speed is 4.5 km/h. The station point is one coordinate, not the near
 - Fields are from the official [OpenAPI file](https://realtime.nationalrail.co.uk/LDBWS/static/ldbws.json). `length` 0 means "not known", then the code counts `formation.coaches`.
 
 ## London Trams (TfL Unified API, no key)
-- `Line/tram/StopPoints`: the tram stops, kept for 30 days. The app asks for them only if a tram stop is selected or the postcode is near the tram lines.
+- `Line/tram/StopPoints`: the tram stops, kept for 30 days. The app asks for them only if a tram stop is selected.
 - `StopPoint/{stop}/Arrivals`: the next trams, usually for 30 minutes. Times are UTC.
 - At the last stop of a line, TfL gives only the trams that arrive. The app shows "Trams that arrive here", because the next destination is not known.
 - The shapes were read on the live pages. The program itself has not called TfL (the build machine blocks it).

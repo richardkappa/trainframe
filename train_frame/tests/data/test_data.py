@@ -18,59 +18,16 @@ NOW = datetime(2026, 12, 28, 8, 0)
 
 
 
-def table(net):
-    """Answer a routing request in the order of the stations in the URL."""
-    def answer(params):
-        points = net.calls[-1][0].rsplit("/", 1)[1].split(";")[1:]
-        where = {f"{lon:.6f},{lat:.6f}": c for c, (_, lat, lon) in geo.station_index().items()}
-        return {"code": "Ok", "durations": [[0] + [fx.SECONDS.get(where[p]) for p in points]]}
-    net.answers["routed-foot"] = answer
-
-
 def live(**more):
     return Settings(demo=False, ldbws_key="SECRET-KEY", **more)
 
 
-# --- stations and walking ---
+# --- stations ---
 
 def test_station_file():
     index = geo.station_index()
     assert len(index) > 2500
     assert index["STP"][0] == "London St Pancras International" and index["KGX"][0] == "London King's Cross"
-
-
-def test_routed_walk_drops_the_far_station(net):
-    net.answers["postcodes.io"] = fx.POSTCODE
-    table(net)
-    found = data.nearby_stations("n1 9al", 15)
-    assert [(s.crs, s.walk_minutes, s.walk_estimated) for s in found] == [
-        ("KGX", 4.0, False), ("STP", 6.5, False)]
-    assert [s.crs for s in data.nearby_stations("N1 9AL", 20)][:3] == ["KGX", "STP", "EUS"]
-
-
-def test_walk_estimate_and_cache(net):
-    net.answers["postcodes.io"] = fx.POSTCODE
-    found = data.nearby_stations("N1 9AL", 15)   # routing fails
-    assert [s.crs for s in found] == ["KGX", "STP", "EUS"] and all(s.walk_estimated for s in found)
-    count = len(net.calls)
-    data.nearby_stations("N1 9AL", 15)
-    assert len(net.calls) == count   # postcode cached, routing not repeated at once
-
-
-def test_disk_cache(net, monkeypatch):
-    net.answers["postcodes.io"] = fx.POSTCODE
-    table(net)
-    data.nearby_stations("N1 9AL", 15)
-    net.answers.clear()
-    monkeypatch.setattr(geo, "_memory", None)
-    assert not data.nearby_stations("N1 9AL", 15)[0].walk_estimated
-
-
-def test_bad_postcode(net):
-    for bad in ("", "../x", "N1"):
-        with pytest.raises(data.DataError):
-            data.nearby_stations(bad, 15)
-    assert net.calls == []
 
 
 # --- departures ---
@@ -119,8 +76,6 @@ def test_fetch_falls_back_to_detailed_board(net):
 # --- snapshot ---
 
 def ready(net):
-    net.answers["postcodes.io"] = fx.POSTCODE
-    table(net)
     net.answers["raildata"] = fx.BOARD
 
 
@@ -138,10 +93,10 @@ def test_snapshot_count(net):
     assert [d.destination for d in snap.departures] == ["London Kings Cross", "Edinburgh"]
 
 
-def test_snapshot_keeps_listed_station_out_of_range(net):
+def test_snapshot_keeps_the_order_of_the_stations(net):
     ready(net)
     snap = data.get_snapshot(live(stations=["STP", "KGX", "EUS"]), NOW)
-    assert [(s.crs, s.walk_minutes) for s in snap.stations] == [("KGX", 4.0), ("STP", 6.5), ("EUS", 18.0)]
+    assert [s.crs for s in snap.stations] == ["STP", "KGX", "EUS"]
 
 
 def test_snapshot_never_raises(net):

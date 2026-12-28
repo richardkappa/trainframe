@@ -44,7 +44,7 @@ HACS and the Marketplace of Home Assistant cannot install this app, because they
 ## 2. Select your trains
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
-2. Write your postcode, select **Find stations**, and select a maximum of 3 stations.
+2. Under **My Stations**, type the name of a station and select it. Add a maximum of 3 stations.
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 
@@ -97,7 +97,6 @@ The app was made for the 13.3-inch panel in portrait. The pictures for the other
 - Do not open port 8765 to the internet, also not with the token. The connection has no encryption.
 - The settings page opens only in Home Assistant.
 - Home Assistant backups contain your keys and the token. Encrypt your backups.
-- To find stations, the app sends your postcode to postcodes.io, and its position to an OpenStreetMap walking-route service.
 
 ## More information
 
@@ -107,4 +106,4 @@ The app was made for the 13.3-inch panel in portrait. The pictures for the other
 - [Add a train drawing](train_frame/art/README.md)
 - [Data sources and terms](train_frame/docs/DATA.md)
 
-Train times: powered by National Rail Enquiries and TfL Open Data. Walking routes: © OpenStreetMap contributors. Stations: trainline-eu/stations and davwheat/uk-railway-stations, ODbL 1.0. Font: TeX Gyre Heros, GUST Font License.
+Train times: powered by National Rail Enquiries and TfL Open Data. Stations: trainline-eu/stations and davwheat/uk-railway-stations, ODbL 1.0. Font: TeX Gyre Heros, GUST Font License.

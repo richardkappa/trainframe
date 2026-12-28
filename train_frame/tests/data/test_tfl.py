@@ -30,7 +30,7 @@ def live(*stations, **more):
 
 @pytest.fixture
 def trams(net):
-    net.answers.update({"Line/tram/StopPoints": STOPS, "postcodes.io": {"result": {"latitude": 51.4214, "longitude": -0.206}},
+    net.answers.update({"Line/tram/StopPoints": STOPS,
                         f"{CST}/Arrivals": [tram("2546", 12, "x", "Elmers End"), tram("2559", 5, WMB, "Wimbledon"),
                                             tram("2559", 5, WMB, "Wimbledon"), tram("9", 20, "x", "New Addington"), None],
                         f"{WMB}/Arrivals": [tram("2560", 7, WMB, "Wimbledon")]})
@@ -48,14 +48,6 @@ def test_trams_need_no_key(trams):
 def test_end_of_the_line(trams):
     d, = data.get_snapshot(live(WMB), NOW).departures
     assert d.arrives and d.destination == "Trams that arrive here"      # do not invent where it goes next
-
-
-def test_tram_stops_are_found_by_postcode_only_near_the_lines(trams):
-    assert WMB in [s.crs for s in data.nearby_stations("SW19 7NL", 15)]
-    trams.calls.clear()
-    trams.answers["postcodes.io"] = {"result": {"latitude": 53.96, "longitude": -1.09}}
-    data.nearby_stations("YO24 1AB", 15)
-    assert not any("tfl" in c[0] for c in trams.calls)
 
 
 @pytest.mark.parametrize("severity,reason,bus", [(8, "", True), (3, "Replacement buses are running", True), (10, None, False)])

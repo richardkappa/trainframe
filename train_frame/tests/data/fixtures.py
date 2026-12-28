@@ -5,7 +5,6 @@ RTT:   github.com/realtimetrains/api-specification
 OSRM durations: invented.
 """
 HOME = (51.5309, -0.1233)
-POSTCODE = {"status": 200, "result": {"postcode": "N1 9AL", "latitude": HOME[0], "longitude": HOME[1]}}
 SECONDS = {"STP": 390, "KGX": 240, "EUS": 1080}
 
 

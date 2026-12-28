@@ -1,4 +1,4 @@
-"""Data for the train pictures. Public: get_snapshot, nearby_stations, DataError."""
+"""Data for the train pictures. Public: get_snapshot, DataError."""
 from __future__ import annotations
 
 import logging
@@ -8,11 +8,10 @@ from datetime import datetime, timedelta
 
 from ..model import Departure, Settings, Snapshot, SpecialTrain, Station
 from . import demo, geo, heritage, ldbws, rtt, tfl, tfl_rail
-from .geo import nearby_stations
 from .http import DataError
 from .timeutil import like, parse_iso, to_london
 
-__all__ = ["DataError", "get_snapshot", "nearby_stations"]
+__all__ = ["DataError", "get_snapshot"]
 
 _log = logging.getLogger(__name__)
 _CENTRE = (51.5074, -0.1278)  # Charing Cross
@@ -20,6 +19,7 @@ MAX_STATIONS = 8
 AHEAD = 10      # minutes: the board starts at the real time, and `now` can be the coming refresh
 NEAR_FIRST = timedelta(days=7)
 
+EXAMPLE_STATIONS = ["KGX", "STP"]
 
 def _towards_london(row: ldbws.BoardRow) -> bool:
     """Direction: does the train end nearer to central London than this station?"""
@@ -85,7 +85,7 @@ def _all_specials(settings: Settings, stations: list[Station], errors: list[str]
 
 
 def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:
-    """The stations in settings, or all in walking distance if that list is empty."""
+    """The stations in settings, or the example stations if that list is empty."""
     wanted = list(dict.fromkeys(str(c).strip().upper() for c in settings.stations or []))
     try:
         index = geo.places(wanted)
@@ -96,20 +96,13 @@ def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:
     if len(codes) < len(wanted):
         errors.append("Some station codes are not known" if len(wanted) <= MAX_STATIONS
                       else f"Only {MAX_STATIONS} stations are used")
-    if not codes:
-        return nearby_stations(settings.postcode, settings.walk_minutes)[:MAX_STATIONS]
-    try:
-        home = geo.locate_postcode(settings.postcode)
-    except DataError as exc:
-        errors.append(str(exc))
-        home = None
-    return geo.make_stations(home, codes)
+    return geo.make_stations(codes or EXAMPLE_STATIONS)
 
 
 def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) -> None:
     snap.stations = _resolve_stations(settings, errors)
     if not snap.stations:
-        errors.append("No station is in walking distance")
+        errors.append("No station is selected")
     minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
 
     has_key = bool(str(settings.ldbws_key or "").strip())

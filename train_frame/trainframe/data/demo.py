@@ -8,7 +8,6 @@ from . import geo, tfl
 from .classes import CHATHAM_METRO, WINDRUSH, estimate_class
 from .ldbws import BoardRow
 
-WALKS = {"KGX": 4.0, "STP": 7.0}       # minutes, for the default postcode
 
 NAMES = {"LO": "London Overground", "SN": "Southern", "SE": "Southeastern", "TL": "Thameslink", "GR": "LNER", "TRAM": tfl.NAME}
 
@@ -43,8 +42,8 @@ def stations(settings: Settings) -> list[Station]:
              **geo.station_index(), **tfl.stops(network=False)}
     codes = [c for c in dict.fromkeys(str(c).strip().upper() for c in settings.stations) if c in index]
     codes = codes or ["KGX", "STP"]
-    result = [Station(c, *index[c], WALKS.get(c, 10.0), True) for c in codes]
-    return sorted(result, key=lambda s: s.walk_minutes)
+    result = [Station(c, *index[c][:3]) for c in codes]
+    return result
 
 
 def rows(chosen: list[Station], now: datetime, minutes: int) -> list[BoardRow]:
