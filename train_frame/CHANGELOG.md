@@ -1,5 +1,9 @@
 # Changes
 
+## 0.27.3
+
+- When the type of the large train is not known, its fact is about the line.
+
 ## 0.27.2
 
 - The large train does not state a type when the type is not known.

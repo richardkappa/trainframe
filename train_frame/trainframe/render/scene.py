@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from ..categories import category
+from .. import lines
 from ..lines import heading, line_for
 from ..model import Departure, Settings, Snapshot
 from ..schedule import slot_number, slot_start
@@ -412,6 +413,11 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     if big and not force_art:
         track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
         sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _only_class(big))
+        place = track if track in lines.FACTS else big.operator_code
+        if not fact and not big.train_class and place in lines.FACTS:
+            fact_key = f"line|{place}"
+            pool = [t for t in lines.FACTS[place] if t != avoid_fact(fact_key)] or lines.FACTS[place]
+            fact = random.Random(f"{fact_key}|{refresh_slot(settings, now)}").choice(pool)
 
     by_station: dict[str, Group] = {}
     for crs in order:

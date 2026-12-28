@@ -59,7 +59,7 @@ def test_a_possible_class_gives_only_the_picture():
     snap = make_snapshot([("KGX", "Leeds", "GR", None, [5])])
     snap.departures[0].operator_code, snap.departures[0].possible_class = "NT", "156"
     s = render.build_scene(snap, AppSettings(), NOW)
-    assert s.art == "156" and "156" not in s.caption and s.fact == ""
+    assert s.art == "156" and "156" not in s.caption and s.fact == "These trains take people around the north of England."
 
 
 def test_facts_are_for_the_class_and_the_operator():
