@@ -433,8 +433,17 @@ def test_off_schedule(interval, hour, minute, off):
 
 
 def test_the_page_says_what_is_not_correct_on_the_frame(app):
+    kept, keep = threading.Event(), app.service.keep_picture
+
+    def keep_and_tell(*args):               # the server keeps the report after it sends the picture
+        keep(*args)
+        kept.set()
+    app.service.keep_picture = keep_and_tell
+
     def advice(**headers):
+        kept.clear()
         app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, **{k.replace("_", "-"): v for k, v in headers.items()}})
+        assert kept.wait(20)
         return json.loads(app.ask(app.settings, "GET", "/api/frames")[2])["frames"][0]["advice"]
     at(app, 15, 10)
     assert advice(X_Rotation_Trigger="rotate_button") == []
