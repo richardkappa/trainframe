@@ -29,6 +29,9 @@ small,.soft{color:var(--soft)}#shot{width:100%;display:block;border-radius:8px;b
 summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-size:16px;margin:22px 0 6px}a{color:inherit}small{display:block;margin-top:4px}.special{border-top:1px solid var(--line);padding:8px 0;margin:0}
 #bar{position:sticky;bottom:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .bad{color:#d3262b;font-weight:600}@media(prefers-color-scheme:dark){.bad{color:#ff8a8d}}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.mine{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.mine>div{flex:1}.mine small{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.link{background:none;border:0;padding:0;text-decoration:underline;color:inherit;font:inherit}
 </style></head><body><main>
 <h1>Train Frame</h1>
 <nav role="tablist"><button type="button" role="tab" id="tab-frames" aria-selected="true">Frames</button><button type="button" role="tab" id="tab-settings" aria-selected="false">Settings</button></nav>
@@ -42,11 +45,12 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p><span id="copied" role="status"></span></p><p class="soft">The frame shows here after it gets its first picture.</p></details>
 <p id="open" class="bad" hidden>The token is not required. All devices on your home network can get the pictures, and the pictures show your stations. To change this, open "Add a frame".</p></div>
 <form id="form" hidden><div id="parts">
-<section><h2>Stations</h2>
-<div class="row"><div><label for="postcode">Your postcode</label><input id="postcode" autocomplete="off" maxlength="9"></div>
-<div><label for="walk_minutes">Walk (minutes)</label><input id="walk_minutes" type="number" min="1" max="90"></div></div>
-<p><button type="button" id="find">Find stations</button></p><div id="stations" role="group" aria-label="Stations"></div>
-<small>Select a maximum of 3 stations. London tram stops are also in the list. If you select no station, the picture uses the nearest ones.</small></section>
+<section><div class="head"><h2>My Stations</h2><span class="soft" id="count"></span></div>
+<div id="stations" role="group" aria-label="My Stations"></div>
+<p class="soft" id="nostation">No station is selected. The picture uses the nearest ones.</p>
+<div id="addstation"><label for="find_name">Add a station</label><input id="find_name" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="found" class="chips"></div><small id="findnote" role="status"></small></div>
+<p class="soft" id="nearline">Near <span id="nearpc"></span> · <button type="button" class="link" id="changepc">change</button></p>
+<div id="pcbox" hidden><label for="postcode">Your postcode</label><div class="copy"><input id="postcode" autocomplete="off" maxlength="9"><button type="button" id="find">Use</button></div></div></section>
 
 <section><h2>Live times</h2>
 <label class="check"><input type="checkbox" id="demo"><span>Show example trains<small>These are not real times. Set this to off to see real times.</small></span></label>
@@ -85,6 +89,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 
 <section><details id="advanced"><summary><h2>Advanced</h2></summary><p class="soft">The usual values are good for most homes.</p>
 <h3>Trains at your stations</h3>
+<label for="walk_minutes">Longest walk to a station (minutes)</label><input id="walk_minutes" type="number" min="1" max="90">
 <div class="row wide"><div><label for="list_mode">Show</label><select id="list_mode"><option value="window">All trains in the next minutes</option><option value="count">A number of trains in each direction</option></select></div>
 <div id="w1"><label for="window_minutes">Minutes</label><input id="window_minutes" type="number" min="5" max="120"></div>
 <div id="w2"><label for="per_direction">Trains in each direction</label><input id="per_direction" type="number" min="1" max="6"></div></div>
@@ -123,11 +128,31 @@ function relevant(){const n=C.layouts[$("layout").value]||0,special=n?readBoxes(
 // The order of the stations has no effect.
 const state=()=>{const o=read();o.stations.sort();return JSON.stringify([o,...Object.keys(KEYS).map(k=>[$(k).value,$("clear_"+k)?.checked])])};
 function dirty(){const now=state()!=saved;if(now!=changed)say("msg",now?"You have changes that are not saved.":"");changed=now}
-function drawStations(){const kept=$("boxes").children.length?readBoxes():S.boxes;const b=$("stations");b.replaceChildren();
- for(const s of stations)b.append(el("label",{className:"check"},el("input",{type:"checkbox",value:s.crs,checked:S.stations.includes(s.crs)}),
-  el("span",{textContent:s.name+(s.crs.length==3?` (${s.crs})`:"")+(!s.walk_minutes?"":` – ${s.estimated?"approximately ":""}${s.walk_minutes} minutes`)})));limit();drawBoxes(kept)}
-function limit(){const b=[...$("stations").querySelectorAll("input")],n=b.filter(i=>i.checked).length;b.forEach(i=>i.disabled=!i.checked&&n>=C.max_stations)}
-const checked=()=>[...$("stations").querySelectorAll("input:checked")].map(i=>i.value);
+let mine=[],near=[],nearFor=null;
+const meta=s=>(s.crs.length==3?"Train":"Tram")+(s.walk_minutes?` · ${s.estimated?"approximately ":""}${s.walk_minutes} minutes`:"");
+const known=c=>stations.find(x=>x.crs==c)||{crs:c,name:c};
+function drawStations(){const kept=$("boxes").children.length?readBoxes():S.boxes;
+ $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)})),
+  el("button",{type:"button",textContent:"✕",ariaLabel:`Remove ${s.name}`,onclick:()=>choose(mine.filter(x=>x!=c))}))}));
+ $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);
+ $("nearpc").textContent=$("postcode").value;show("nearline",!!$("postcode").value&&$("pcbox").hidden);if(!$("postcode").value)$("pcbox").hidden=false;
+ drawFound();drawBoxes(kept)}
+function chip(s){return el("button",{type:"button",textContent:"+ "+s.name+(s.walk_minutes?` · ${s.walk_minutes} min`:""),onclick:()=>{if(!stations.some(x=>x.crs==s.crs))stations.push(s);$("find_name").value="";choose([...mine,s.crs])}})}
+let typed=[];
+function drawFound(){const q=$("find_name").value.trim();$("found").replaceChildren(...(q.length>1?typed:near).filter(s=>!mine.includes(s.crs)).slice(0,6).map(chip))}
+function choose(list){mine=list;drawStations();$("stations").dispatchEvent(new Event("change",{bubbles:true}));if(mine.length<C.max_stations)nearby()}
+// Stations near the postcode, for the suggestions and the walking times.
+async function nearby(){const pc=$("postcode").value.trim(),walk=Number($("walk_minutes").value),key=pc+" "+walk;if(!pc||key==nearFor)return;nearFor=key;
+ try{const j=await(await api("stations",{postcode:pc,walk_minutes:walk})).json();near=j.stations;
+  stations=[...near,...stations.filter(s=>!near.some(x=>x.crs==s.crs))];$("findnote").textContent=near.length?"":"There are no stations in this walk. Type a name.";drawStations()}
+ catch(e){nearFor=null;$("findnote").textContent=e.message}}
+let finding;
+$("find_name").oninput=()=>{const q=$("find_name").value.trim();clearTimeout(finding);$("findnote").textContent="";typed=[];drawFound();
+ if(q.length>1)finding=setTimeout(async()=>{try{const j=await(await api("station-search",{q})).json();if($("find_name").value.trim()!=q)return;typed=j.stations;$("findnote").textContent=typed.length?"":"No station has this name.";drawFound()}catch(e){$("findnote").textContent=e.message}},250)};
+$("find_name").onkeydown=e=>{if(e.key=="Enter")e.preventDefault()};
+$("changepc").onclick=()=>{$("pcbox").hidden=false;show("nearline",false);$("postcode").focus()};
+$("postcode").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();$("find").click()}};
+const checked=()=>[...mine];
 function readBoxes(){return [...$("boxes").children].map(d=>{const [k,s]=d.querySelectorAll("select");return k.value=="station"&&s.value?"station:"+s.value:k.value})}
 function drawBoxes(list){const n=C.layouts[$("layout").value]||0,codes=checked();
  $("boxes").replaceChildren(...list.map((v,i)=>{const [kind,code=""]=v.split(":"),k=el("select"),s=el("select"),d=el("div");
@@ -149,7 +174,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  opt($("art"),"","As now");C.art.forEach(a=>opt($("art"),a,/^\d/.test(a)?"Class "+a:{CR4000:"Tram CR4000",VARIO:"Tram Variobahn",BUS:"Bus"}[a]||a[0].toUpperCase()+a.slice(1)));
  while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);$("boxes").replaceChildren();BOOL.forEach(k=>$(k).checked=S[k]);
- if(!stations.length)stations=S.stations.map(c=>({crs:c,name:c}));stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
+ mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);drawStations();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
  $("photos").open=!!S.photo_times.length;
  for(const k in KEYS){const set=S[k+"_set"],box=$(KEYBOX[k]);box.replaceChildren(el("label",{htmlFor:k,textContent:KEYS[k]}),el("input",{id:k,type:"password",autocomplete:"new-password",placeholder:set?"It is saved. Type here to replace it.":"Not set"}));
@@ -158,13 +183,10 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  relevant();saved=state();changed=false}
 function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
  o.stations=checked();o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes(); return o}
-$("stations").onchange=()=>{limit();drawBoxes(readBoxes())};$("layout").onchange=()=>drawBoxes(readBoxes());
+$("stations").onchange=()=>drawBoxes(readBoxes());$("layout").onchange=()=>drawBoxes(readBoxes());
 $("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
 $("add_photo").onclick=()=>photoTime();
-$("find").onclick=async()=>{S.stations=read().stations;$("find").disabled=true;
- try{const j=await(await api("stations",{postcode:$("postcode").value,walk_minutes:Number($("walk_minutes").value)})).json();
-  stations=[...j.stations,...stations.filter(s=>S.stations.includes(s.crs)&&!j.stations.some(x=>x.crs==s.crs))];drawStations();if(!stations.length)$("stations").textContent="There are no stations in this walk. Use a larger number of minutes."}
- catch(e){say("msg",e.message,1)}$("find").disabled=false};
+$("find").onclick=async()=>{$("pcbox").hidden=true;drawStations();await nearby();dirty()};
 $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=read();o.clear_keys=[];
  for(const k in KEYS){if($(k).value)o[k]=$(k).value;if($("clear_"+k)?.checked)o.clear_keys.push(k)}
  try{fill(await(await api("settings",o)).json());say("msg","Saved");preview()}catch(e){say("msg",e.message,1)}$("save").disabled=false};
@@ -175,7 +197,7 @@ let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The a
 $("show").onclick=preview;
 const sync=()=>{if(C.layouts){relevant();dirty()}};
 $("form").addEventListener("input",sync);
-$("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="postcode"&&!e.target.closest("#photos")){clearTimeout(wait);wait=setTimeout(preview,600)}});
+$("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="postcode"&&e.target.id!="find_name"&&!e.target.closest("#photos")){clearTimeout(wait);wait=setTimeout(preview,600)}});
 $("form").addEventListener("click",()=>setTimeout(sync));
 // The browser cannot show an error in a closed part, so open that part.
 $("form").addEventListener("invalid",e=>{for(let d=e.target.closest("details");d;d=d.parentElement.closest("details"))d.open=true},true);
@@ -213,5 +235,5 @@ $("require_token").onchange=async()=>{const on=$("require_token").checked;try{
 api("access").then(r=>r.json()).then(showAccess).catch(e=>say("copied",e.message,1));
 $("tab-frames").onclick=()=>tab("frames");$("tab-settings").onclick=()=>tab("settings");tab("frames");
 setInterval(()=>{if(!$("frames").hidden&&!document.hidden&&!$("frames").querySelector("details[open]"))drawFrames().catch(()=>{})},60000);
-api("settings").then(r=>r.json()).then(async j=>{fill(j);await preview();const n=(await(await api("settings")).json()).station_names;S.stations=read().stations;stations.forEach(s=>s.name=n[s.crs]||s.name);drawStations()}).catch(e=>say("msg",e.message,1));
+api("settings").then(r=>r.json()).then(async j=>{fill(j);await preview();const n=(await(await api("settings")).json()).station_names;stations.forEach(s=>s.name=n[s.crs]||s.name);drawStations();if(mine.length<C.max_stations)nearby()}).catch(e=>say("msg",e.message,1));
 </script></body></html>

@@ -3,7 +3,7 @@
 ## 1. Select your trains
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
-2. Write your postcode, select **Find stations**, and select a maximum of 3 stations.
+2. Under **My Stations**, select **change** and write your postcode. Add a maximum of 3 stations, from the suggestions or by name.
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 

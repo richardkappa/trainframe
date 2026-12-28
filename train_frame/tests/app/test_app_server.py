@@ -157,6 +157,13 @@ def test_station_look_up_and_preview(app):
     assert app.post("/api/preview", {"kind": "9x9"})[0] == 400
 
 
+def test_a_station_can_be_found_by_its_name(app):
+    def find(q):
+        return [s["crs"] for s in json.loads(app.post("/api/station-search", {"q": q})[2])["stations"]]
+    assert find("king's cross")[0] == "KGX" and "STP" in find("St Pancras")
+    assert find("k") == [] and find("zzzzzz") == [] and len(find("london")) == 6
+
+
 def test_more_than_three_stations_are_refused_by_the_server(app):
     status, _, body = app.post("/api/settings", {"stations": ["KGX", "STP", "EUS", "VIC"]})
     assert status == 400 and b"maximum of 3" in body and app.store.get().stations == ["KGX", "STP"]

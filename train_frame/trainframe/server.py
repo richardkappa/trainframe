@@ -235,6 +235,8 @@ class SettingsHandler(Handler):
                 return self.json(200, {"frames": frames.list()})
             if path == "/api/stations":
                 return self.stations(data)
+            if path == "/api/station-search":
+                return self.json(200, {"stations": self.service.search_stations(str(data.get("q", ""))[:40])})
             if path == "/api/preview":
                 s = merge(store.get(), data.get("settings") or {})
                 kind, art = data.get("kind", "frame"), data.get("art") or None

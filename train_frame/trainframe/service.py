@@ -117,6 +117,23 @@ class Service:
             return {**{c: index[c][0] for c in codes if c in index},
                     **{s.crs: s.name for _, snap in self._snaps.values() for s in snap.stations}}
 
+    def search_stations(self, text: str, limit: int = 6) -> list[dict]:
+        """Stations and London tram stops whose name (or code) contains `text`; names that start with it first."""
+        def plain(s):
+            return "".join(c for c in s.casefold() if c.isalnum())
+        want = plain(text)
+        if len(want) < 2:
+            return []
+        index = dict(geo.station_index())
+        try:
+            from .data import tfl
+            index.update(tfl.stops())
+        except Exception as e:      # no tram stops now: the rail stations are still there
+            print(f"station search: {type(e).__name__}", flush=True)
+        found = [(code.casefold() != want, not plain(v[0]).startswith(want), v[0], code)
+                 for code, v in index.items() if want in plain(v[0]) or code.casefold() == want]
+        return [{"crs": code, "name": name} for *_, name, code in sorted(found)[:limit]]
+
     def scene(self, settings, battery=None, art=None, keep=True, at=None):
         at = at or picture_time(settings, self.clock())
         if art is None and (evening := night_of(settings, at)):

@@ -1,5 +1,10 @@
 # Changes
 
+## 0.21.0
+
+- New "My Stations" card: your stations with a remove button, suggestions near your postcode, and a search by name.
+- The longest walk to a station is now in Advanced.
+
 ## 0.20.1
 
 - The Special trains card is removed from the settings. The built-in list is always in use.
