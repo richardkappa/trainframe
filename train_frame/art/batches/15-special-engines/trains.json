@@ -1,0 +1,16 @@
+{
+ "middleton-sir-berkeley": {
+  "station": "Moor Road",
+  "group": "Special Trains",
+  "label": "Middleton Railway",
+  "front": "GREEN"
+ },
+ "britannia": {
+  "station": "Crewe",
+  "group": "Special Trains",
+  "names": [
+   "70000"
+  ],
+  "front": "GREEN"
+ }
+}

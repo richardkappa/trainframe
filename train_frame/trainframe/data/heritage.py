@@ -3,6 +3,7 @@
 date, end   first and last day          time    departure time; absent if the page does not give it
 engine      folder in art/, or null if the page does not name the engine.
             Then `trainframe/specials.py` selects a drawing: an engine of that railway, or a usual steam train
+about       words below the picture: which engine, and how sure that is
 line        a line in LINES that the train can use
 
 A train is near home if it starts at a station of the user, or if its line has a station near one of them.
@@ -76,5 +77,5 @@ def specials(stations: list[Station]) -> list[SpecialTrain]:
             e["title"], parse_iso(f"{e['date']}T{e.get('time', '00:00')}"), e["place"], e["kind"],
             True if may_pass or starts_here else None, e["source"],
             parse_iso(e["end"]) if e.get("end") else None, e.get("engine") or "",
-            "" if starts_here else may_pass, sure))
+            "" if starts_here else may_pass, sure, e.get("about", "")))
     return result

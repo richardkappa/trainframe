@@ -113,9 +113,9 @@ def picture(s: SpecialTrain) -> str:
 
 def about_picture(s: SpecialTrain) -> str:
     """Words for a picture of an engine that is possibly not on this train, or ""."""
-    if named(s):
-        return ""
+    if s.about or named(s):
+        return s.about
     if folder := of_railway(s):
         name = artdata.facts().get(folder, {}).get("name", "").replace(": ", ", ")
         return f"In the picture: {name.replace('Engine', 'engine')}." if name else ""
-    return "In the picture: a steam engine of the type Black Five."
+    return "The engine is not announced. The picture is an example."

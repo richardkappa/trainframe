@@ -31,11 +31,10 @@
    {"text": "The line goes 13 miles from the sea to the mountains.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"}
   ],
   "fun": [
-   {"text": "Is it going or coming? The two ends look the same.", "source": "https://www.festipedia.org.uk/wiki/Double_Fairlie"},
-   {"text": "It has two chimneys. Can you find them?", "source": "https://en.wikipedia.org/wiki/Fairlie_locomotive", "sum": "In the picture: two chimneys. The boiler has a smokebox at each end. We say that each one has a chimney."},
+   {"text": "It is as red as a postbox.", "source": "https://www.festipedia.org.uk/wiki/David_Lloyd_George"},
    {"text": "The driver stands on one side, and the fireman on the other side.", "source": "https://en.wikipedia.org/wiki/Fairlie_locomotive"},
    {"text": "Long ago, horses pulled wagons up the hill, and then rode down again.", "source": "https://en.wikipedia.org/wiki/Ffestiniog_Railway"},
-   {"text": "Mighty Mac in Thomas is this type of engine, with two faces!", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"}
+   {"text": "Mighty Mac in Thomas is this type of engine!", "source": "https://en.wikipedia.org/wiki/List_of_Thomas_%26_Friends_characters"}
   ]
  },
  "welsh-highland-garratt": {"name": "Garratt No. 143",

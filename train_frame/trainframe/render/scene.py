@@ -30,7 +30,7 @@ TUBE = {"BAKERLOO", "CENTRAL", "CIRCLE", "DISTRICT", "JUBILEE", "METROPOLITAN", 
 NICKNAMES = {"freight-class66": "The Shed", "class43-scotrail": "InterCity 125", "class222-emr": "Meridian"}
 
 # Trains that do not belong to one railway, or with no label in trains.json: the line to show in a train card.
-LINES = {**dict.fromkeys(("british-pullman", "clan-line", "clun-castle", "flying-scotsman", "tornado"), "Main line tours"),
+LINES = {**dict.fromkeys(("britannia", "british-pullman", "clan-line", "clun-castle", "flying-scotsman", "tornado"), "Main line tours"),
          "deltic-tulyar": "East Coast Main Line", "class86-electric": "West Coast Main Line",
          "watercress-41312": "Watercress Line"}
 
@@ -414,9 +414,10 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
         sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _only_class(big))
         place = track if track in lines.FACTS else big.operator_code
-        if not fact and not big.train_class and place in lines.FACTS:
+        right = lines.facts(place, big.destination)     # no facts of places that this train does not reach
+        if not fact and not big.train_class and right:
             fact_key = f"line|{place}"
-            pool = [t for t in lines.FACTS[place] if t != avoid_fact(fact_key)] or lines.FACTS[place]
+            pool = [t for t in right if t != avoid_fact(fact_key)] or right
             fact = random.Random(f"{fact_key}|{refresh_slot(settings, now)}").choice(pool)
 
     by_station: dict[str, Group] = {}

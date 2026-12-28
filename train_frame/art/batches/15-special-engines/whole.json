@@ -1,0 +1,26 @@
+{
+ "middleton-sir-berkeley": {
+  "front": [
+   -8,
+   742
+  ],
+  "car": [
+   742,
+   1796
+  ],
+  "half": true,
+  "top": 0
+ },
+ "britannia": {
+  "front": [
+   -8,
+   2092
+  ],
+  "car": [
+   2092,
+   3120
+  ],
+  "half": true,
+  "top": -34
+ }
+}

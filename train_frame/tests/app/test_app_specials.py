@@ -131,8 +131,7 @@ def test_bundled_trains_have_a_correct_picture():
         if s.kind == "steam" and town in homes and not named(s):       # a diesel can start a trip there
             assert artdata.trains()[picture(s)]["label"] == homes[town], s
     no_drawing = {s.place.split(",")[0] for s in items if picture(s) == GENERIC and named(s) == "" and "," in s.place}
-    assert no_drawing == {"Toddington", "Tenterden", "Buckfastleigh", "Rowsley", "Llangollen", "Chinnor", "Cranmore", "Shackerstone",
-                          "Blunsdon", "Ludborough", "Moor Road", "Aylsham", "Wansford", "Ongar"}
+    assert no_drawing == set()      # each entry of the list has an engine
 
 
 def box(special, minutes=0):
@@ -147,7 +146,7 @@ def test_the_box_does_not_say_that_the_engine_runs():
     assert all(b.line.startswith("In the picture: Hagley Hall.") and len(b.line) <= 80 for b in lines)
     assert any(b.fact for b in lines) and all(b.fact_key or not b.fact for b in lines)
     usual = [box(replace(at("Trip", "London"), when=when), 15 * i) for i in range(5)]
-    assert {b.line for b in usual} == {"In the picture: a steam engine of the type Black Five."}   # not a fact of The Jacobite
+    assert {b.line for b in usual} == {"The engine is not announced. The picture is an example."}   # not a fact of The Jacobite
     known = box(replace(at("Tornado trip", "York"), when=when))
     assert known.about == "" and known.line == known.fact != ""
 
@@ -344,3 +343,15 @@ def test_trains_start_at_the_time_on_the_picture():
         snap.generated = NOW + timedelta(minutes=minutes)
         scene = render.build_scene(snap, AppSettings(), NOW)
         assert scene.subtitle == f"Next train {first}"
+
+
+def test_line_fact_agrees_with_the_destination():
+    from trainframe import lines
+
+    short = lines.facts("Chatham Main Line", "Sevenoaks")
+    assert short and not any("Chatham" in t or "Medway" in t for t in short)
+    assert any("Chatham" in t for t in lines.facts("Chatham Main Line", "Dover Priory"))
+    assert not any("tunnel" in t for t in lines.facts("South Eastern Main Line", "Sevenoaks"))
+    assert all(lines.facts(place, "Nowhere") for place in lines.FACTS)
+    assert any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "London Victoria"))
+    assert not any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "Manchester Victoria"))

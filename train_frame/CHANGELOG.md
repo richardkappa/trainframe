@@ -1,5 +1,13 @@
 # Changes
 
+## 0.27.4
+
+- 66 special trains now show a picture of the correct engine or engine type, with a label that says what is sure.
+- A special train with no announced engine says that its picture is an example.
+- New pictures: Britannia and Sir Berkeley.
+- David Lloyd George and Goliath are drawn again.
+- A fact about a line now agrees with where the train goes.
+
 ## 0.27.3
 
 - When the type of the large train is not known, its fact is about the line.

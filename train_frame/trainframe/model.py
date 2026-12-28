@@ -35,6 +35,7 @@ class SpecialTrain:
     engine: str = ""        # folder in art/ of the engine; "" if it is not known
     may_pass: str = ""      # a station near home that it can pass; the time there is not known
     time_known: bool = False    # True if `when` is the time at a station near home
+    about: str = ""         # words below the picture: which engine, and how sure that is
 
 @dataclass
 class Snapshot:
