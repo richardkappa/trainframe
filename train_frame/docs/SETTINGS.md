@@ -7,6 +7,7 @@ The settings page explains each setting. This page has only the details that are
 - **Layout.** In the layouts with boxes, the train stays large. A station with many destinations shows only the first ones, and "+2 more" shows how many others there are.
 - **Large train.** "The next train that leaves" shows a different type than the last picture. If all the trains are the same type, it shows the next train. "Each type of train in turn" can show a later train.
 - **Facts.** A nerdy fact is, for example, the top speed of the train. A fun fact compares the train with a thing that you know. The fact changes at each refresh.
+- **Train Fact** is the box "Any train, with a fact". It shows a train of the types that you select in **Advanced**. It does not show a train that the picture already shows in another place.
 - **Red times** are late. A line through a time means that the train is cancelled. A red bus replaces a train.
 - **The train class** ("Class 378") is an estimate from the operator and the line. It can be incorrect.
 - The page shows only the settings that have an effect in the selected layout. A hidden setting keeps its value.

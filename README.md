@@ -8,9 +8,11 @@ Train Frame is an app for Home Assistant. It makes pictures of the next trains a
 
 ## Features
 
-- A large drawing of the next train, with one fun or nerdy fact.
+- A large drawing of the next train: where it goes, its time, its line and type, and one fact.
 - The next trains from a maximum of 3 stations in Great Britain. London Trams can be one of them.
-- More than 170 drawings: local, high speed, Underground, tram, sleeper, freight, work and steam trains.
+- A layout that you select: 3 or 4 boxes below the large train, or a train list. Each box shows a station, a special train or a Train Fact.
+- **Train Fact:** a train from anywhere, shown from front to back, with a fun or nerdy fact. You select the types of train.
+- More than 200 drawings: local, high speed, Underground, tram, sleeper, freight and steam trains, famous trains of the world, and work trains old and new.
 - Special trains, for example steam trains, from a built-in list or from your own list.
 - A night picture with three trains and no times.
 - Your own photos at the times that you select.
@@ -35,7 +37,7 @@ Select the button, or do these steps:
 
 If you do not see the app, refresh the page. Then look in **Settings > System > Logs > Supervisor**.
 
-**To update:** Home Assistant shows when there is a new version. Open the app and select **Update**. Your settings stay.
+**To update:** Home Assistant shows when there is a new version. Open the app and select **Update**. Your settings stay. To look for a new version immediately, go to **Settings > Apps > Install app**, open the menu with three dots, and select **Check for updates**.
 
 HACS and the Marketplace of Home Assistant cannot install this app, because they do not install apps.
 
@@ -46,7 +48,10 @@ HACS and the Marketplace of Home Assistant cannot install this app, because they
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 
-All the other settings are optional.
+All the other settings are optional. For example:
+
+- Below **Picture**, select the layout and what each box shows.
+- Below **Advanced**, select the types of train for Train Fact.
 
 ## 3. Link your frame
 

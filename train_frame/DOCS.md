@@ -7,7 +7,10 @@
 3. Below **Live times**, write your key. Set **Show example trains** to off.
 4. Select **Save**. Then select **Test the live times**.
 
-All the other settings are optional.
+All the other settings are optional. For example:
+
+- Below **Picture**, select the layout and what each box shows.
+- Below **Advanced**, select the types of train for Train Fact.
 
 ## 2. Link your frame
 
