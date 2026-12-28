@@ -1,5 +1,9 @@
 # Changes
 
+## 0.25.0
+
+- New Train Facts: how work trains operate, Thomas the Tank Engine characters, a Studio Ghibli film, children's books, bicycles and scooters.
+
 ## 0.24.0
 
 - My Stations: up to 6 stations (4 is a good number). The page says what the stations control.
