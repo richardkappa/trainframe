@@ -1,5 +1,11 @@
 # Changes
 
+## 0.20.0
+
+- Pictures for all the panels of esp32-photoframe: 13.3, 10.3, 7.5, 7.3, 4.7 and 4.26 inch; colour, grays, and black and white.
+- The app follows the orientation setting of the frame. Check that a 13.3-inch frame that hangs upright is set to portrait.
+- The panels other than 13.3-inch portrait were not yet tested on a real frame.
+
 ## 0.19.0
 
 - Special trains checked against the pages of the operators: dates, times, places and engines corrected.
