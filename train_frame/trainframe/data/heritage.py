@@ -3,7 +3,7 @@
 date, end   first and last day          time    departure time; absent if the page does not give it
 engine      folder in art/, or null if the page does not name the engine.
             Then `trainframe/specials.py` selects a drawing: an engine of that railway, or a usual steam train
-line        a line in LINES that the train can use; no page gives the full route
+line        a line in LINES that the train can use
 
 A train is near home if it starts at a station of the user, or if its line has a station near one of them.
 """
@@ -20,13 +20,22 @@ from .timeutil import parse_iso
 FILE = Path(__file__).with_name("specials.json")
 
 
-# Stations on the usual line between the places that the source names.
+# Stations on the line of each train. Routes of 2027 are not published in full, except where the page of the operator
+# names the places. The other parts are from logs of the same trains in 2024 to 2026: see docs/SPECIALS.md, "Routes".
+_OUT_WEST = "CLJ BNS BNI KWB BFD HOU FEL SNS VIR CHY ASN BFN WOK WNF BSK"
 LINES = {
-    "london-dover": ("BRX HNH WDU SYH PNE KTH BKJ SRT BMS BKL PET SAY FNR LGF MEP SOR RTR CTM GLM RAI NGT SIT TEY FAV "
-                     "SEG CBE DVP").split(),
-    "london-hastings": "ECR EBN HGS TBW TON SEV SAY BKL BMS SRT BKJ KTH PNE SYH WDU HNH BRX".split(),    # out and back
-    "london-york": "KGX FPK SVG HIT SDY HUN PBO GRA NNG RET DON YRK".split(),
-    "london-woking": "SNS WOK".split(),
+    # out by Denmark Hill and Chatham, back by Folkestone, Tonbridge and Herne Hill; some trains use Herne Hill both ways
+    "london-dover": ("BRX DMK NHD CTF BGM RVB SRT BMS BKL SMY SAY FNR LGF MEP SOR RTR CTM GLM RAI NGT SIT TEY FAV SEG CBE "
+                     "DVP FKC AFK HCN PDW TON SEV ORP PET BKJ KTH PNE SYH WDU HNH").split(),
+    # out by Crystal Palace and Lewes, back by Tunbridge Wells, Catford and Denmark Hill
+    "london-hastings": ("BRX HNH TUH WNW GIP CYP NWD ECR PUR RDH GTW TBD HHE WVF CBR LWS PLG EBN PEV BEX HGS CWU BAT RBR "
+                        "WAD TBW TON SEV BBL OTF SAY SMY BKL BMS SRT RVB BGM CTF NHD DMK").split(),
+    "london-york": "KGX FPK SVG HIT SDY HUN PBO SPA SLR LCN DON YRK".split(),       # not by Grantham
+    "london-woking": _OUT_WEST.split(),                                             # and the same way back
+    "london-weymouth": f"{_OUT_WEST} WEY WAL SUR WIM".split(),                      # back to Waterloo
+    "london-exeter": "CLJ WIM SUR WEY WOK BSK SAL TMC AXM HON EXD TAU BRI BTH WSB".split(),
+    "london-minehead": "EAL SLO MAI RDG NBY PEW WSB TAU".split(),
+    "tonbridge-kensington": "TON SEV ORP BMS KPA".split(),                          # only the stops
 }
 NEAR_METRES = 1500
 

@@ -190,7 +190,7 @@ def snowdon():
     for x in (300, 540): p.circ(x, 346, 12, "SHINE", 5)
     p.path("M150,262 V104 Q154,80 190,78 H300 V262Z", "INK", 6)                                    # smokebox
     p.path("M222,82 L214,-36 H266 L262,82Z", "INK", 6); p.rect(204, -52, 276, -34, "INK", 6, 6)       # chimney
-    p.path("M296,100 L670,66 V130 H296Z", f, 8); dome(p, 470, 92, 58, 56, f, "YELLOW")             # top of the boiler
+    p.path("M296,100 L670,66 V130 H296Z", "BAND", 8); dome(p, 470, 92, 90, 62, "BAND", "YELLOW")     # top of the boiler, not painted green
     p.path("M290,266 V120 H670 V266Z", f, 9); _frame(p, 310, 140, 650, 246, ln, 5, 10); plate(p, 385, 168, 575, 216, "WYDDFA", "RED", "YELLOW", 32)
     p.path("M670,266 V-6 H980 V266Z", f, 9); p.path("M646,4 Q825,-46 1010,4 V20 H646Z", "INK", 6)
     p.glass(700, 40, 786, 118, 8, 6); p.path("M820,190 V60 Q822,36 850,36 H950 V190Z", "INK", 6)

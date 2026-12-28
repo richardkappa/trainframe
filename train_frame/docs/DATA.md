@@ -14,8 +14,8 @@
 - `list_mode="count"`: the first `per_direction` trains for each station and direction, in the next 120 minutes. "Direction" is an estimate: does the train end nearer to central London than the station is?
 - `specials`: all the special trains (Realtime Trains, `manual_specials`, and `specials.json` if `builtin_specials` is on). `special` is only the next one, for the check on the settings page.
 - `trainframe/specials.py` selects the train for the picture. A train with `near=True` stays from `special_hold_hours` before its time until it has gone past: 15 minutes after its time if `time_known`, else at `special_until_hour` on that day. At other times, each refresh shows a different train at random. Past trains are not shown.
-- `specials.json` comes from `docs/SPECIALS.md`. A train is near you if it starts at one of your stations, or if its `line` has a station less than 1.5 km from one of them. The route is not published, so the picture then says "MAY PASS".
-- Not in `specials.json`: displays, trains with no exact date, and The Whistling Ghost (its page does not give the year).
+- `specials.json` comes from `docs/SPECIALS.md`. A train is near you if it starts at one of your stations, or if its `line` has a station less than 1.5 km from one of them. The full route is not published before the day, so the picture then says "MAY PASS".
+- Not in `specials.json`: displays, and trains with no exact date.
 - `manual_specials` can also contain `near: true/false`. If it is absent, `near` is true when `place` is one of the stations.
 
 ## Environment variables
