@@ -64,6 +64,7 @@ class AppSettings(Settings):
     photo_token: str = ""           # the access token of the photo server
     photo_times: list[dict] = field(default_factory=list)   # {"days": "all", "from": "09:00", "to": "15:00"}
     # The types of train that the random box can show.
+    fact_about: str = "picture"     # train facts: "picture" (the train that shows), "general" (any picture) or "mix"
     random_kinds: list[str] = field(default_factory=lambda: [c for c in CATEGORIES if c != "bus"])
     push_schedule: bool = False     # let the server change the wake times of the frame
     require_token: bool = False     # the picture port answers only a request that has the access token
@@ -198,6 +199,8 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             if not isinstance(v, list) or not v or any(c not in CATEGORIES for c in v):
                 raise SettingsError("Select one type of train or more for the random train")
             d[k] = [c for c in CATEGORIES if c in v]
+        elif k == "fact_about":
+            d[k] = _choice(v, ("picture", "general", "mix"), "The subject of the train fact")
         elif k == "fact_set":
             d[k] = _choice(v, FACT_SETS, "The type of facts")
         elif k == "layout":

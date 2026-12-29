@@ -122,6 +122,10 @@ def _slats(p, x0, y0, x1, y1, f):
 def _grey_coach(p, x):
     if T.FOLLOW: coach(p, x, "RED", "IVORY")
 
+def _blue_coach(p, x):
+    """The coaches of the blue electric years."""
+    if T.FOLLOW: coach(p, x, "BLUE", "PALE")
+
 def class86():
     """A blue electric engine with a white cab top, a yellow panel on the nose and one arm on the roof."""
     p = Pen(); p.rail(-30, 5200); end = 1783
@@ -145,7 +149,7 @@ def class86():
     H.plate(p, 660, 170, 830, 204, None, "RED", "WHITE", edge=None); p.line(684, 187, 806, 187, 6, "WHITE")
     p.line(60, 286, end-60, 286, 6); p.path(f"M560,18 L574,4 H1180 L1194,18Z", "STEEL", 6); _panto(p, 720, 4)
     for x in (930, 990, 1050, 1110): p.rect(x, -14, x+22, 6, "PALE", 4, 4)
-    _grey_coach(p, end+70); return "".join(p.o)
+    _blue_coach(p, end+70); return "".join(p.o)
 
 def deltic():
     """A big diesel engine with a long nose at each end, in two greens."""

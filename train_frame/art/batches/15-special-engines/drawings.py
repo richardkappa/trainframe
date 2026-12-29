@@ -6,7 +6,7 @@ import importlib.util, os
 
 import more_trains as M
 import trains as T
-from more_trains import _curve, _frame, chimney, coach, rod, wheel
+from more_trains import _curve, _frame, chimney, coach, old_coach, rod, wheel
 from trainart import Pen
 
 def _parts(batch):
@@ -41,7 +41,7 @@ def sir_berkeley():
     p.rect(52, 214, 106, 260, f, 4, 7); _frame(p, 62, 224, 96, 250, ln, 4, 4)                             # sand box
     p.rect(30, 256, 684, 274, "RED", 3, 6); H.steps(p, 572, 274, 34)
     H.buffer(p, 286); H.rear(p, 676, 286)
-    if T.FOLLOW: coach(p, 766, "RED", "RED")
+    if T.FOLLOW: old_coach(p, 766, "RED")
     return "".join(p.o)
 
 

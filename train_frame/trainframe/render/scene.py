@@ -1,6 +1,8 @@
 """What a picture must show, without any drawing. Styles turn a Scene into SVG."""
 from __future__ import annotations
 
+from functools import lru_cache
+from pathlib import Path
 import hashlib
 import json
 import random
@@ -14,7 +16,7 @@ from ..lines import heading, line_for
 from ..model import Departure, Settings, Snapshot
 from ..schedule import slot_number, slot_start
 from ..settings import LAYOUTS
-from ..specials import GENERIC, about_picture, choose, picture
+from ..specials import choose, picture, place_facts
 from .. import artdata
 from ..data import classes
 from . import art as artwork
@@ -57,6 +59,9 @@ def art_for(d: Departure) -> str:
     return key_for(class_key(d.train_class or d.possible_class), d.operator_code)
 
 
+EXAMPLE_NOTE = "EXAMPLE TIMES ONLY - not for travel"
+
+
 @dataclass
 class Time:
     text: str
@@ -84,14 +89,14 @@ class Special:
     art: str
     near: bool
     label: str = "SPECIAL TRAIN"
-    fact: str = ""          # box layouts only
+    place: str = ""         # as in the list of special trains
+    fact: str = ""          # about the line where the train runs; box layouts only
     fact_key: str = ""      # as in Scene
-    about: str = ""         # the name of the engine in the picture, if it is possibly not the engine of the train
 
     @property
     def line(self) -> str:
         """The text at the bottom of the box."""
-        return " ".join(t for t in (self.about, self.fact) if t)
+        return self.fact
 
 
 @dataclass
@@ -238,7 +243,6 @@ def _where(folder: str, name: str) -> str:
     return "" if where.lower() in name.lower() else where
 
 
-MAX_LINE = 80       # letters in the last line of a special box, as the longest fact
 
 
 def _special(snap: Snapshot, settings: Settings, now: datetime, avoid: str | None, used=()) -> Special | None:
@@ -268,7 +272,25 @@ def _special(snap: Snapshot, settings: Settings, now: datetime, avoid: str | Non
     elif s.near:
         label += " · NEAR HOME"
     return Special(s.title, f"{date} · {s.place}" if s.place else date, picture(s), bool(s.near), label,
-                   about=about_picture(s))
+                   place=s.place)
+
+
+@lru_cache(maxsize=1)
+def general_facts() -> tuple[str, ...]:
+    """Facts about trains in general, with their sources in data/general_facts.json."""
+    path = Path(__file__).parent.parent / "data" / "general_facts.json"
+    return tuple(e["text"] for e in json.loads(path.read_text("utf-8")))
+
+
+def _general_fact(slot: str, number: int, used: set[str], avoid, kinds_wanted=None) -> TrainFact | None:
+    """A fact about trains in general, beside a picture of any train. The picture has no name."""
+    picture = _train_fact(slot, number, used, avoid, lambda *a: ("", "", ""), kinds_wanted)
+    if not picture:
+        return None
+    last = {avoid(f"general{i}") for i in range(1, max(LAYOUTS.values()) + 1)}
+    free = [t for t in general_facts() if t not in used]
+    text = random.Random(f"general{number}|{slot}").choice([t for t in free if t not in last] or free)
+    return TrainFact("", text, picture.art, picture.subject, f"general{number}")
 
 
 def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wanted=None) -> TrainFact | None:
@@ -287,7 +309,7 @@ def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wante
 
 
 def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_art: str, avoid, fact,
-           kinds_wanted=None) -> list[Box]:
+           kinds_wanted=None, general=lambda number: False) -> list[Box]:
     """Fill the boxes. A box that has nothing to show gets a train fact.
 
     groups: {station code: group}, in the order of the stations. specials(avoid, used) gives a special train.
@@ -300,12 +322,11 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
         if kind == "special":
             box.special = specials(avoid(f"special{len(titles) or ''}"), titles)
             if box.special:
-                subject = artdata.subject(box.special.art)
-                about = box.special.about
-                typical = about and box.special.art == GENERIC      # its facts are for a different trip
-                if not typical and (found := fact(subject, box.number, artwork.operator(box.special.art))) \
-                        and (not about or len(f"{about} {found[1]}") <= MAX_LINE):
-                    box.special = replace(box.special, fact=found[1], fact_key=found[2])
+                key = f"place{box.number}"
+                if found := place_facts(box.special.title, box.special.place):
+                    last = avoid(key)
+                    text = random.Random(f"{key}|{slot}").choice([t for t in found if t != last] or found)
+                    box.special = replace(box.special, fact=text, fact_key=key)
                 titles.append(box.special.title)
                 folders.append(box.special.art)
         elif kind.partition(":")[0] == "station" and (code := fixed[i] or (free.pop(0) if free else "")):
@@ -324,15 +345,24 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
     used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
     for box in boxes:
         if not box.special and not box.group and not box.groups:
-            box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
+            if general(box.number):
+                box.train = _general_fact(slot, box.number, used, avoid, kinds_wanted)
+            else:
+                box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
             if box.train:
-                used.add(box.train.subject)
+                used |= {box.train.subject, box.train.fact}
     return [b for b in boxes if b.special or b.group or b.groups or b.train]
 
 
 def refresh_slot(settings: Settings, now: datetime) -> str:
     """Name of the time between two refreshes. In this time, the fact and the special train do not change."""
     return f"{slot_start(settings, local(now)):%Y-%m-%d %H:%M}"
+
+
+def _general(settings: Settings, now: datetime):
+    """general(box number) -> True if this box shows a fact about trains in general. "mix": each picture in turn."""
+    wanted = getattr(settings, "fact_about", "picture")
+    return lambda number: wanted == "general" or wanted == "mix" and (slot_number(settings, now) + number) % 2 == 0
 
 
 def _fact_finder(settings: Settings, now: datetime, avoid):
@@ -439,11 +469,12 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     boxes = []
     if n := LAYOUTS.get(getattr(settings, "layout", ""), 0):
         boxes = _boxes(settings.boxes[:n], by_station, special, refresh_slot(settings, now), art, avoid_fact, find_fact,
-                       getattr(settings, "random_kinds", None))
+                       getattr(settings, "random_kinds", None), _general(settings, now))
         groups = []
 
     # Only fixed text goes on the picture: an error message could hold private data.
-    note = "" if snap.demo else "Planned times, no delays" if snap.timetable and departures else "Live times are not available" if snap.error and not departures \
+    example = snap.demo or snap.timetable          # not live times: the picture must say so
+    note = EXAMPLE_NOTE if example else "Live times are not available" if snap.error and not departures \
         else "Powered by National Rail Enquiries and TfL Open Data" if any(d.operator_code == "TRAM" for d in departures) or buses \
         else "Powered by National Rail Enquiries"
     low = battery is not None and 0 < battery < 20
@@ -453,5 +484,5 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
                  "Live train times are not available now" if snap.error
                  else f"No trains in the next {settings.window_minutes} minutes" if settings.list_mode == "window"
                  else "No trains are due now",
-                 note, f"Train times as at {local(snap.generated):%H:%M}", battery, low,
+                 note, f"{'Made' if example else 'Train times as'} at {local(snap.generated):%H:%M}", battery, low,
                  getattr(settings, "background", "orange"), getattr(settings, "frame_margin", 100), boxes, line, sentence)

@@ -439,7 +439,7 @@ def _fact_beside(train, w, h, pic):
     inline = bool(where) and width("TRAIN FACT", 24 * k) + 14 * k + width(where, 17) <= room    # saves a row
     while True:
         lines = wrap(train.fact, fact, room, False)
-        used = 30 * k + name * 1.25 + fact * 1.15 * len(lines) + (fact * 1.2 if where and not inline else 0)
+        used = 30 * k + (name * 1.25 if train.name else 0) + fact * 1.15 * len(lines) + (fact * 1.2 if where and not inline else 0)
         if used <= h - 24 or fact < 15:
             break
         fact *= .95
@@ -491,8 +491,10 @@ def _facts(c: Canvas, train, x, y, w, h):
         at = left + width("TRAIN FACT", 24 * k) + 14 * k
         c.text(at, yy + 20 * k, train.line, 22 * k, "INK", max_w=left + room - at, min_size=15)
     yy += 30 * k
-    c.text(left, yy + name * .8, title, name, "INK")
-    yy += name * 1.25
+    name_shown = bool(title)
+    if name_shown:
+        c.text(left, yy + name * .8, title, name, "INK")
+    yy += name * 1.25 if name_shown else 0
     if where:
         c.text(left, yy + fact * .7, where, fact * .9, "RED", max_w=room, min_size=15)
         yy += fact * 1.2

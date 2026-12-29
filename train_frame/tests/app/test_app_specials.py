@@ -13,7 +13,7 @@ from trainframe.render import art
 from trainframe.schedule import cron_rules, picture_time, slot_start, to_prepare
 from trainframe.service import Service
 from trainframe.settings import AppSettings, Store
-from trainframe.specials import GENERIC, about_picture, choose, gone_at, named, names, picture
+from trainframe.specials import GENERIC, choose, gone_at, named, names, picture, place_facts
 
 T = datetime(2027, 2, 12, 10, 55)
 
@@ -93,7 +93,7 @@ HERITAGE = [f for f, t in artdata.trains().items() if t["batch"].startswith("9-"
 @pytest.mark.parametrize("folder", HERITAGE)
 def test_the_name_of_each_steam_engine_gives_its_drawing(folder):
     s = at(f"{artdata.facts()[folder]['name']} to York", "London", "other")
-    assert picture(s) == named(s) == folder and about_picture(s) == ""
+    assert picture(s) == named(s) == folder
 
 
 def test_all_the_special_drawings_have_a_name():
@@ -116,9 +116,8 @@ def test_an_engine_of_the_same_railway():
     assert picture(at("Gala", "Keighley", "other")) == GENERIC              # possibly a main line train
     assert picture(at("Trip", "London Victoria")) == picture(at("Trip", "York")) == GENERIC     # not a heritage railway
     s = at("Gala", "Kidderminster")
-    assert picture(s) == "severn-hagley-hall" and named(s) == "" and about_picture(s) == "In the picture: Hagley Hall."
+    assert picture(s) == "severn-hagley-hall" and named(s) == ""
     assert picture(at("Tornado visit", "Kidderminster")) == "tornado"
-    assert "engine 506" in about_picture(at("Gala", "Alresford"))
 
 
 def test_bundled_trains_have_a_correct_picture():
@@ -140,15 +139,18 @@ def box(special, minutes=0):
     return next(b.special for b in render.build_scene(make_snapshot(special=special), s, now).boxes if b.special)
 
 
-def test_the_box_does_not_say_that_the_engine_runs():
+def test_the_box_has_a_fact_about_the_line_and_not_about_the_train():
     when = NOW + timedelta(days=5)
-    lines = [box(replace(at("Gala", "Kidderminster"), when=when), 15 * i) for i in range(20)]
-    assert all(b.line.startswith("In the picture: Hagley Hall.") and len(b.line) <= 80 for b in lines)
-    assert any(b.fact for b in lines) and all(b.fact_key or not b.fact for b in lines)
-    usual = [box(replace(at("Trip", "London"), when=when), 15 * i) for i in range(5)]
-    assert {b.line for b in usual} == {"The engine is not announced. The picture is an example."}   # not a fact of The Jacobite
-    known = box(replace(at("Tornado trip", "York"), when=when))
-    assert known.about == "" and known.line == known.fact != ""
+    found = [box(replace(at("Gala", "Kidderminster"), when=when), 15 * i) for i in range(20)]
+    wanted = set(place_facts("Gala", "Kidderminster"))
+    assert {b.line for b in found} <= wanted and len({b.line for b in found}) > 1
+    assert all(b.fact_key and len(b.line) <= 70 for b in found)
+
+
+def test_each_special_train_has_facts_about_its_line():
+    for s in heritage.specials([]):
+        found = place_facts(s.title, s.place)
+        assert found and all(len(t) <= 70 and "example" not in t.lower() for t in found), s
 
 
 def test_engines_that_a_page_names_have_their_own_drawing():
@@ -362,3 +364,15 @@ def test_page_shows_the_version():
 
     assert server.app_version() != "unknown"
     assert f"Version {server.app_version()}".encode() in server.PAGE
+
+
+def test_a_general_fact_has_a_picture_with_no_name():
+    s = AppSettings(layout="boxes4", boxes=["facts"] * 4, fact_about="general")
+    found = [b.train for b in render.build_scene(make_snapshot(), s, NOW).boxes]
+    assert all(t.name == "" and t.art for t in found) and len({t.fact for t in found}) == 4
+
+
+def test_times_that_are_not_live_say_that_they_are_examples():
+    snap = make_snapshot()
+    snap.timetable = True
+    assert render.build_scene(snap, AppSettings(), NOW).note.startswith("EXAMPLE TIMES ONLY")

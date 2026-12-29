@@ -14,8 +14,8 @@ TEXTS = {kind: {f["text"] for v in artdata.facts().values() for f in v.get(key, 
 
 
 def kinds(scene):
-    """The set of each fact on the picture: large train, box 1, ..."""
-    facts = [scene.fact, *((b.train or b.special).fact for b in scene.boxes if b.train or b.special)]
+    """The set of each train fact on the picture: large train, then the fact boxes."""
+    facts = [scene.fact, *(b.train.fact for b in scene.boxes if b.train)]
     assert all(facts)
     return ["fun" if f in TEXTS["fun"] else "nerdy" for f in facts]
 
@@ -35,7 +35,7 @@ def test_the_two_sets_have_no_fact_in_common():
 @pytest.mark.parametrize("wanted", ["fun", "nerdy"])
 def test_one_set_only(wanted):
     for i in range(12):
-        assert kinds(scene(NOW + timedelta(minutes=15 * i), fact_set=wanted)) == [wanted] * 5
+        assert kinds(scene(NOW + timedelta(minutes=15 * i), fact_set=wanted)) == [wanted] * 4
 
 
 def test_the_sets_take_turns_in_each_place():
@@ -72,7 +72,7 @@ def test_a_fact_of_a_train_does_not_repeat_and_is_kept_in_a_refresh(tmp_path, wa
 def test_a_train_with_one_set_uses_that_set(monkeypatch):
     nerdy_only = {k: {a: b for a, b in v.items() if a != "fun"} for k, v in artdata.facts().items()}
     monkeypatch.setattr(render.art._trainart(), "load_facts", lambda: nerdy_only)
-    assert kinds(scene(fact_set="fun")) == ["nerdy"] * 5
+    assert kinds(scene(fact_set="fun")) == ["nerdy"] * 4
 
 
 def test_setting(tmp_path):

@@ -278,6 +278,20 @@ def coach(p, x, low, up, roof="ROOF"):
     for a in range(x+70, 3300, 190): p.glass(a, 92, a+150, 174, 8, 6)
     p.line(x, 46, 3400, 46, 5); p.path(b, w=9); p.rect(x-24, 50, x, 270, "STEEL", 2, 6)
 
+def old_coach(p, x, low, roof="ROOF"):
+    """A short six-wheel coach with compartment doors, for an engine built before 1920."""
+    p.path(f"M{x+24},286 H{x+676} V312 H{x+24}Z", "INK", 6); p.rect(x-24, 276, x, 294, "STEEL", 2, 5)
+    for c in (x+125, x+350, x+575):
+        p.circ(c, 342, 42, "INK"); p.circ(c, 342, 28, "SHINE"); p.circ(c, 342, 12, "INK"); p.line(c-34, 308, c+34, 308, 8)
+    p.rect(x, 82, x+700, 290, low, 16, 10)
+    p.path(f"M{x-8},92 Q{x+2},56 {x+80},48 H{x+620} Q{x+698},56 {x+708},92Z", roof, 8)
+    for a in (x+130, x+305, x+480, x+655): p.rect(a-70, 36, a-40, 52, "INK", 6)
+    for a in (x+10, x+180, x+350, x+520):
+        p.rect(a+52, 100, a+118, 282, low, 8, 5); p.glass(a+60, 112, a+110, 180, 14, 5)
+        for q in (a+10, a+128): p.glass(q, 112, q+34, 180, 14, 5)
+        p.rect(a+101, 196, a+111, 214, "YELLOW", 2, 3)
+    p.line(x+8, 194, x+692, 194, 4, "YELLOW")
+
 def tender8(p, x0, x1, f, line, text=None):
     """Eight-wheel tender of the East Coast engines."""
     p.path(f"M{x0-10},268 H{x1+10} V314 H{x0-10}Z", "INK", 6)

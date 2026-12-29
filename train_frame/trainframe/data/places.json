@@ -1,0 +1,1762 @@
+[
+ {
+  "places": [
+   "Crewe",
+   "Hull",
+   "Liverpool",
+   "Manchester",
+   "York"
+  ],
+  "title_has": "settle and carlisle",
+  "facts": [
+   {
+    "text": "Ribblehead Viaduct is a very tall bridge with 24 arches.",
+    "source": "https://en.wikipedia.org/wiki/Settle%E2%80%93Carlisle_line"
+   },
+   {
+    "text": "The Settle to Carlisle line has 14 tunnels.",
+    "source": "https://en.wikipedia.org/wiki/Settle%E2%80%93Carlisle_line"
+   },
+   {
+    "text": "Dent is the highest railway station in England.",
+    "source": "https://en.wikipedia.org/wiki/Settle%E2%80%93Carlisle_line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Crewe",
+   "London Euston",
+   "Manchester Victoria"
+  ],
+  "title_has": "cumbrian mountain",
+  "facts": [
+   {
+    "text": "The line climbs a big hill called Shap.",
+    "source": "https://www.railwaytouring.net/cme-20-03-27"
+   },
+   {
+    "text": "Ribblehead Viaduct is a very tall bridge with 24 arches.",
+    "source": "https://en.wikipedia.org/wiki/Settle%E2%80%93Carlisle_line"
+   },
+   {
+    "text": "The line goes through the Eden Valley.",
+    "source": "https://www.railwaytouring.net/cme-20-03-27"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Birmingham New Street"
+  ],
+  "title_has": "shap",
+  "facts": [
+   {
+    "text": "The line goes up and over a big hill called Shap.",
+    "source": "https://vintagetrains.co.uk/event/the-shap-mountaineer/vintage-trains/"
+   },
+   {
+    "text": "The hill at Shap is in the mountains of Cumbria.",
+    "source": "https://en.wikipedia.org/wiki/West_Coast_Main_Line"
+   },
+   {
+    "text": "Ribblehead Viaduct is a very tall bridge with 24 arches.",
+    "source": "https://en.wikipedia.org/wiki/Settle%E2%80%93Carlisle_line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Crewe",
+   "London Euston"
+  ],
+  "title_has": "cumbrian coast",
+  "facts": [
+   {
+    "text": "Part of the Cumbrian Coast line runs between cliffs and the sea.",
+    "source": "https://en.wikipedia.org/wiki/Cumbrian_Coast_line"
+   },
+   {
+    "text": "You can see the hills of the Lake District from the line.",
+    "source": "https://www.railwaytouring.net/cce-03-04-27"
+   },
+   {
+    "text": "The line goes through a tunnel at Whitehaven.",
+    "source": "https://en.wikipedia.org/wiki/Cumbrian_Coast_line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Birmingham New Street",
+   "Liverpool Lime Street"
+  ],
+  "title_has": "north wales coast",
+  "facts": [
+   {
+    "text": "The line in North Wales runs beside the Irish Sea.",
+    "source": "https://en.wikipedia.org/wiki/North_Wales_Coast_Line"
+   },
+   {
+    "text": "At Conwy, the railway bridge is next to a castle.",
+    "source": "https://en.wikipedia.org/wiki/Conwy_Railway_Bridge"
+   },
+   {
+    "text": "A big bridge takes the line over the sea to the Isle of Anglesey.",
+    "source": "https://en.wikipedia.org/wiki/North_Wales_Coast_Line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bedford",
+   "Crewe",
+   "High Wycombe",
+   "Northampton",
+   "Poole",
+   "Shrewsbury",
+   "Three Bridges",
+   "Woking",
+   "Wolverhampton"
+  ],
+  "title_has": "english riviera",
+  "facts": [
+   {
+    "text": "At Dawlish in Devon, the line runs right beside the sea.",
+    "source": "https://en.wikipedia.org/wiki/Riviera_Line"
+   },
+   {
+    "text": "The line in Devon goes past Powderham Castle.",
+    "source": "https://en.wikipedia.org/wiki/Riviera_Line"
+   },
+   {
+    "text": "You can see sea birds at the sand dunes at Dawlish Warren.",
+    "source": "https://en.wikipedia.org/wiki/Riviera_Line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Paignton",
+   "Poole"
+  ],
+  "title_has": "shakespeare",
+  "facts": [
+   {
+    "text": "Stratford-upon-Avon is beside the River Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   },
+   {
+    "text": "Colourful narrowboats stop at the canal in Stratford-upon-Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   },
+   {
+    "text": "There is a butterfly farm in Stratford-upon-Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Cleethorpes"
+  ],
+  "title_has": "stratford",
+  "facts": [
+   {
+    "text": "Stratford-upon-Avon is beside the River Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   },
+   {
+    "text": "Colourful narrowboats stop at the canal in Stratford-upon-Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   },
+   {
+    "text": "There is a butterfly farm in Stratford-upon-Avon.",
+    "source": "https://en.wikipedia.org/wiki/Stratford-upon-Avon"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bury St Edmunds",
+   "Epsom"
+  ],
+  "title_has": "bath",
+  "facts": [
+   {
+    "text": "In Bath, warm water comes up out of the ground.",
+    "source": "https://en.wikipedia.org/wiki/Bath,_Somerset"
+   },
+   {
+    "text": "Bath has a bridge with shops on it.",
+    "source": "https://en.wikipedia.org/wiki/Bath,_Somerset"
+   },
+   {
+    "text": "The Romans built big baths in the city of Bath.",
+    "source": "https://en.wikipedia.org/wiki/Bath,_Somerset"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Banbury",
+   "Tonbridge"
+  ],
+  "title_has": "chester",
+  "facts": [
+   {
+    "text": "You can walk along the top of the old city walls in Chester.",
+    "source": "https://en.wikipedia.org/wiki/Chester"
+   },
+   {
+    "text": "The River Dee flows past the city of Chester.",
+    "source": "https://en.wikipedia.org/wiki/Chester"
+   },
+   {
+    "text": "Chester has a big zoo with lots of animals.",
+    "source": "https://en.wikipedia.org/wiki/Chester"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Carnforth"
+  ],
+  "title_has": "buxton",
+  "facts": [
+   {
+    "text": "There is a big cave to visit in Buxton.",
+    "source": "https://en.wikipedia.org/wiki/Buxton"
+   },
+   {
+    "text": "Warm spring water comes out of the ground in Buxton.",
+    "source": "https://en.wikipedia.org/wiki/Buxton"
+   },
+   {
+    "text": "Buxton has a park with gardens and ponds.",
+    "source": "https://en.wikipedia.org/wiki/Buxton"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Shoeburyness"
+  ],
+  "title_has": "portsmouth",
+  "facts": [
+   {
+    "text": "Most of the city of Portsmouth is on an island.",
+    "source": "https://en.wikipedia.org/wiki/Portsmouth"
+   },
+   {
+    "text": "Portsmouth Harbour station is on a pier.",
+    "source": "https://en.wikipedia.org/wiki/Portsmouth"
+   },
+   {
+    "text": "You can see big old ships in Portsmouth.",
+    "source": "https://en.wikipedia.org/wiki/Portsmouth"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Victoria"
+  ],
+  "title_has": "swanage",
+  "facts": [
+   {
+    "text": "You can see the ruins of Corfe Castle from the line.",
+    "source": "https://www.railwaytouring.net/sb-19-05-27"
+   },
+   {
+    "text": "The line ends in Swanage, a town by the sea.",
+    "source": "https://en.wikipedia.org/wiki/Swanage_Railway"
+   },
+   {
+    "text": "Swanage has a sandy white beach.",
+    "source": "https://en.wikipedia.org/wiki/Swanage"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Victoria"
+  ],
+  "title_has": "dorset coast",
+  "facts": [
+   {
+    "text": "Weymouth has a sandy beach by the sea.",
+    "source": "https://en.wikipedia.org/wiki/Weymouth,_Dorset"
+   },
+   {
+    "text": "Weymouth has a bridge that lifts up to let boats pass.",
+    "source": "https://en.wikipedia.org/wiki/Weymouth,_Dorset"
+   },
+   {
+    "text": "Weymouth has a colourful clock by the sea.",
+    "source": "https://en.wikipedia.org/wiki/Weymouth,_Dorset"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross"
+  ],
+  "title_has": "whitby",
+  "facts": [
+   {
+    "text": "Whitby has a bridge that swings open to let boats pass.",
+    "source": "https://en.wikipedia.org/wiki/Whitby"
+   },
+   {
+    "text": "The River Esk meets the sea at Whitby.",
+    "source": "https://en.wikipedia.org/wiki/Whitby"
+   },
+   {
+    "text": "Whitby has an arch made of whale bones.",
+    "source": "https://en.wikipedia.org/wiki/Whitby"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross"
+  ],
+  "title_has": "weardale",
+  "facts": [
+   {
+    "text": "The Weardale line goes along a river valley.",
+    "source": "https://en.wikipedia.org/wiki/Weardale_Railway"
+   },
+   {
+    "text": "The Weardale line is 18 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Weardale_Railway"
+   },
+   {
+    "text": "The River Wear starts in the hills and flows to the sea.",
+    "source": "https://en.wikipedia.org/wiki/River_Wear"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross"
+  ],
+  "title_has": "northumberland",
+  "facts": [
+   {
+    "text": "You can see the Angel of the North on the way.",
+    "source": "https://steamdreams.co.uk/journey/the-northumberland-coast-and-castles/"
+   },
+   {
+    "text": "You can see Durham Cathedral on the way north.",
+    "source": "https://steamdreams.co.uk/journey/the-northumberland-coast-and-castles/"
+   },
+   {
+    "text": "There is a castle at Alnwick in Northumberland.",
+    "source": "https://steamdreams.co.uk/journey/the-northumberland-coast-and-castles/"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross"
+  ],
+  "title_has": "yorkshire coast",
+  "facts": [
+   {
+    "text": "Scarborough is a town by the sea.",
+    "source": "https://en.wikipedia.org/wiki/Scarborough_railway_station"
+   },
+   {
+    "text": "Scarborough station has a very, very long bench.",
+    "source": "https://en.wikipedia.org/wiki/Scarborough_railway_station"
+   },
+   {
+    "text": "The line on the Yorkshire coast goes through Filey.",
+    "source": "https://www.railwaytouring.net/yce-31-07-27"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Paddington"
+  ],
+  "title_has": "west somerset",
+  "facts": [
+   {
+    "text": "Part of the line runs along the edge of the beach.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   },
+   {
+    "text": "The line climbs up the side of the Quantock Hills.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   },
+   {
+    "text": "The line ends in Minehead, a town by the sea.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross",
+   "York",
+   "Stafford"
+  ],
+  "title_has": "edinburgh",
+  "facts": [
+   {
+    "text": "Edinburgh Waverley station has 20 platforms.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Waverley_railway_station"
+   },
+   {
+    "text": "The station in Edinburgh is in a deep, narrow valley.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Waverley_railway_station"
+   },
+   {
+    "text": "Next to the station is a big garden below Edinburgh Castle.",
+    "source": "https://en.wikipedia.org/wiki/Princes_Street_Gardens"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Edinburgh Waverley"
+  ],
+  "title_has": "forth bridge",
+  "facts": [
+   {
+    "text": "The Forth Bridge is made of steel.",
+    "source": "https://en.wikipedia.org/wiki/Forth_Bridge"
+   },
+   {
+    "text": "The Forth Bridge has three very big towers.",
+    "source": "https://en.wikipedia.org/wiki/Forth_Bridge"
+   },
+   {
+    "text": "Nobody lives on the little island by the Forth Bridge.",
+    "source": "https://en.wikipedia.org/wiki/Forth_Bridge"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Aberystwyth, Wales"
+  ],
+  "facts": [
+   {
+    "text": "The line crosses the River Rheidol on a wooden bridge.",
+    "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"
+   },
+   {
+    "text": "The line climbs up through the woods.",
+    "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"
+   },
+   {
+    "text": "The line ends at a place called Devil's Bridge.",
+    "source": "https://en.wikipedia.org/wiki/Vale_of_Rheidol_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Alresford, Hampshire"
+  ],
+  "facts": [
+   {
+    "text": "The line is 10 miles long and has four stations.",
+    "source": "https://en.wikipedia.org/wiki/Watercress_Line"
+   },
+   {
+    "text": "The line is named after a green salad plant called watercress.",
+    "source": "https://en.wikipedia.org/wiki/Watercress_Line"
+   },
+   {
+    "text": "The steep, hilly part of the line is called the Alps.",
+    "source": "https://en.wikipedia.org/wiki/Watercress_Line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Aviemore, Scotland"
+  ],
+  "facts": [
+   {
+    "text": "You can see Cairngorm Mountain from the line.",
+    "source": "https://en.wikipedia.org/wiki/Strathspey_Railway_(preserved)"
+   },
+   {
+    "text": "The line follows the River Spey.",
+    "source": "https://en.wikipedia.org/wiki/Strathspey_Railway_(preserved)"
+   },
+   {
+    "text": "One station has a funny name: Boat of Garten.",
+    "source": "https://en.wikipedia.org/wiki/Strathspey_Railway_(preserved)"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Aylsham, Norfolk"
+  ],
+  "facts": [
+   {
+    "text": "The line is 9 miles long and has 17 bridges.",
+    "source": "https://en.wikipedia.org/wiki/Bure_Valley_Railway"
+   },
+   {
+    "text": "A bridge takes the line over the River Bure.",
+    "source": "https://en.wikipedia.org/wiki/Bure_Valley_Railway"
+   },
+   {
+    "text": "The line goes through a tunnel under a big road.",
+    "source": "https://en.wikipedia.org/wiki/Bure_Valley_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Banbury"
+  ],
+  "facts": [
+   {
+    "text": "Banbury station has four platforms.",
+    "source": "https://en.wikipedia.org/wiki/Banbury_railway_station"
+   },
+   {
+    "text": "Banbury has a statue of a fine lady on a white horse.",
+    "source": "https://en.wikipedia.org/wiki/Banbury"
+   },
+   {
+    "text": "The River Cherwell flows through Banbury.",
+    "source": "https://en.wikipedia.org/wiki/Banbury"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bedford"
+  ],
+  "facts": [
+   {
+    "text": "Bedford station has five platforms.",
+    "source": "https://en.wikipedia.org/wiki/Bedford_railway_station"
+   },
+   {
+    "text": "The River Great Ouse runs through the middle of Bedford.",
+    "source": "https://en.wikipedia.org/wiki/Bedford"
+   },
+   {
+    "text": "People have seen seals in the river at Bedford.",
+    "source": "https://en.wikipedia.org/wiki/Bedford"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Birmingham New Street"
+  ],
+  "facts": [
+   {
+    "text": "A big metal bull called Ozzy lives at this station.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_New_Street_railway_station"
+   },
+   {
+    "text": "The platforms at this station are under the ground.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_New_Street_railway_station"
+   },
+   {
+    "text": "Trains go through tunnels to get to this station.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_New_Street_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Birmingham Snow Hill"
+  ],
+  "facts": [
+   {
+    "text": "Trains from the south come here through Snow Hill Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_Snow_Hill_railway_station"
+   },
+   {
+    "text": "There is a car park on top of this station.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_Snow_Hill_railway_station"
+   },
+   {
+    "text": "Trams stop just outside this station.",
+    "source": "https://en.wikipedia.org/wiki/Birmingham_Snow_Hill_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bluebell Railway",
+   "Sheffield Park"
+  ],
+  "facts": [
+   {
+    "text": "The line is 11 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Bluebell_Railway"
+   },
+   {
+    "text": "The line goes through a long tunnel called Sharpthorne.",
+    "source": "https://en.wikipedia.org/wiki/Bluebell_Railway"
+   },
+   {
+    "text": "The line goes over a brick bridge with ten arches.",
+    "source": "https://en.wikipedia.org/wiki/Imberhorne_Viaduct"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Blunsdon, Wiltshire"
+  ],
+  "facts": [
+   {
+    "text": "The line is just over two miles long.",
+    "source": "https://en.wikipedia.org/wiki/Swindon_and_Cricklade_Railway"
+   },
+   {
+    "text": "One of the little stations is called Hayes Knoll.",
+    "source": "https://en.wikipedia.org/wiki/Swindon_and_Cricklade_Railway"
+   },
+   {
+    "text": "A park by the line has a hill and a hidden lake.",
+    "source": "https://en.wikipedia.org/wiki/Mouldon_Hill_Country_Park"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bo'ness, Scotland"
+  ],
+  "facts": [
+   {
+    "text": "The line runs along the shore of the River Forth.",
+    "source": "https://www.undiscoveredscotland.co.uk/boness/railway/index.html"
+   },
+   {
+    "text": "The line is about five miles long.",
+    "source": "https://www.undiscoveredscotland.co.uk/boness/railway/index.html"
+   },
+   {
+    "text": "There is an old clay mine near Birkhill station.",
+    "source": "https://www.undiscoveredscotland.co.uk/boness/railway/index.html"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bristol Temple Meads"
+  ],
+  "facts": [
+   {
+    "text": "This station has a clock tower.",
+    "source": "https://en.wikipedia.org/wiki/Bristol_Temple_Meads_railway_station"
+   },
+   {
+    "text": "The River Avon is near this station.",
+    "source": "https://en.wikipedia.org/wiki/Bristol_Temple_Meads_railway_station"
+   },
+   {
+    "text": "Meads is an old word for meadows, which are grassy fields.",
+    "source": "https://en.wikipedia.org/wiki/Bristol_Temple_Meads_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Buckfastleigh, Devon"
+  ],
+  "facts": [
+   {
+    "text": "The line runs beside the River Dart.",
+    "source": "https://en.wikipedia.org/wiki/South_Devon_Railway_(heritage_railway)"
+   },
+   {
+    "text": "The line is nearly 7 miles long.",
+    "source": "https://en.wikipedia.org/wiki/South_Devon_Railway_(heritage_railway)"
+   },
+   {
+    "text": "There is an animal farm next to Totnes Riverside station.",
+    "source": "https://en.wikipedia.org/wiki/Totnes_(Riverside)_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bury St Edmunds"
+  ],
+  "facts": [
+   {
+    "text": "This station has two towers, one on each side of the line.",
+    "source": "https://en.wikipedia.org/wiki/Bury_St_Edmunds_railway_station"
+   },
+   {
+    "text": "This station is made of red bricks.",
+    "source": "https://en.wikipedia.org/wiki/Bury_St_Edmunds_railway_station"
+   },
+   {
+    "text": "The town has gardens around a very old abbey.",
+    "source": "https://en.wikipedia.org/wiki/Bury_St_Edmunds"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Bury, Lancashire"
+  ],
+  "facts": [
+   {
+    "text": "The line is about 12 miles long.",
+    "source": "https://en.wikipedia.org/wiki/East_Lancashire_Railway"
+   },
+   {
+    "text": "The line has a steep bump called the Ski Jump.",
+    "source": "https://en.wikipedia.org/wiki/East_Lancashire_Railway"
+   },
+   {
+    "text": "The line goes through Nuttall Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/East_Lancashire_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Carnforth"
+  ],
+  "facts": [
+   {
+    "text": "The clock at this station was in a film.",
+    "source": "https://en.wikipedia.org/wiki/Carnforth_railway_station"
+   },
+   {
+    "text": "This station has two platforms and a tea room.",
+    "source": "https://en.wikipedia.org/wiki/Carnforth_railway_station"
+   },
+   {
+    "text": "This station has its own little railway museum.",
+    "source": "https://en.wikipedia.org/wiki/Carnforth_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Chinnor, Oxfordshire"
+  ],
+  "facts": [
+   {
+    "text": "The line runs along the bottom of the Chiltern Hills.",
+    "source": "https://en.wikipedia.org/wiki/Chinnor_and_Princes_Risborough_Railway"
+   },
+   {
+    "text": "The line is four miles long.",
+    "source": "https://en.wikipedia.org/wiki/Chinnor_and_Princes_Risborough_Railway"
+   },
+   {
+    "text": "The line crosses a road that people call Donkey Lane.",
+    "source": "https://www.chinnorrailway.co.uk/article.php/67/journey-guide-chinnor-to-princes-risborough"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Cleethorpes"
+  ],
+  "facts": [
+   {
+    "text": "Sand from the beach blows onto the line at this station.",
+    "source": "https://en.wikipedia.org/wiki/Cleethorpes_railway_station"
+   },
+   {
+    "text": "Ducks, swans and geese live on the lake in Cleethorpes.",
+    "source": "https://en.wikipedia.org/wiki/Cleethorpes"
+   },
+   {
+    "text": "You can watch big ships from the sea front here.",
+    "source": "https://en.wikipedia.org/wiki/Cleethorpes"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Cranmore, Somerset",
+   "East Somerset Railway"
+  ],
+  "facts": [
+   {
+    "text": "The line is nearly two miles long.",
+    "source": "https://en.wikipedia.org/wiki/East_Somerset_Railway"
+   },
+   {
+    "text": "The line ends at a stop called Mendip Vale.",
+    "source": "https://en.wikipedia.org/wiki/East_Somerset_Railway"
+   },
+   {
+    "text": "Cranmore station has a little museum in an old building.",
+    "source": "https://en.wikipedia.org/wiki/Cranmore_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Crewe"
+  ],
+  "facts": [
+   {
+    "text": "Crewe station has 12 platforms.",
+    "source": "https://en.wikipedia.org/wiki/Crewe_railway_station"
+   },
+   {
+    "text": "Lots of railway lines meet at Crewe.",
+    "source": "https://en.wikipedia.org/wiki/Crewe_railway_station"
+   },
+   {
+    "text": "Crewe has a park with a boating lake.",
+    "source": "https://en.wikipedia.org/wiki/Crewe"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Didcot, Oxfordshire"
+  ],
+  "facts": [
+   {
+    "text": "This place has railway lines all the way around it.",
+    "source": "https://en.wikipedia.org/wiki/Didcot_Railway_Centre"
+   },
+   {
+    "text": "There is a big railway turntable here.",
+    "source": "https://en.wikipedia.org/wiki/Didcot_Railway_Centre"
+   },
+   {
+    "text": "There are three short railway lines here.",
+    "source": "https://en.wikipedia.org/wiki/Didcot_Railway_Centre"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Edinburgh Waverley"
+  ],
+  "facts": [
+   {
+    "text": "This station has 20 platforms.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Waverley_railway_station"
+   },
+   {
+    "text": "This station is in a deep, narrow valley.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Waverley_railway_station"
+   },
+   {
+    "text": "The station is named after some story books.",
+    "source": "https://en.wikipedia.org/wiki/Edinburgh_Waverley_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Epsom"
+  ],
+  "facts": [
+   {
+    "text": "Epsom station has four platforms.",
+    "source": "https://en.wikipedia.org/wiki/Epsom_railway_station"
+   },
+   {
+    "text": "Horses race on the hills at Epsom.",
+    "source": "https://en.wikipedia.org/wiki/Epsom"
+   },
+   {
+    "text": "Birds called skylarks live on Epsom Downs.",
+    "source": "https://en.wikipedia.org/wiki/Epsom"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Fort William"
+  ],
+  "facts": [
+   {
+    "text": "The line goes over Glenfinnan Viaduct, which has 21 arches.",
+    "source": "https://en.wikipedia.org/wiki/Glenfinnan_Viaduct"
+   },
+   {
+    "text": "The line goes past the white sands of Morar.",
+    "source": "https://en.wikipedia.org/wiki/West_Highland_Line"
+   },
+   {
+    "text": "You can see islands called Rum, Eigg and Muck from the line.",
+    "source": "https://en.wikipedia.org/wiki/West_Highland_Line"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Haverthwaite"
+  ],
+  "facts": [
+   {
+    "text": "The line ends beside a big lake called Windermere.",
+    "source": "https://en.wikipedia.org/wiki/Lakeside_and_Haverthwaite_Railway"
+   },
+   {
+    "text": "You can get off at Lakeside and go on a boat.",
+    "source": "https://en.wikipedia.org/wiki/Lakeside_and_Haverthwaite_Railway"
+   },
+   {
+    "text": "The line is about three miles long.",
+    "source": "https://en.wikipedia.org/wiki/Lakeside_and_Haverthwaite_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "High Wycombe"
+  ],
+  "facts": [
+   {
+    "text": "This station has three platforms.",
+    "source": "https://en.wikipedia.org/wiki/High_Wycombe_railway_station"
+   },
+   {
+    "text": "People in this town used to make lots of chairs.",
+    "source": "https://en.wikipedia.org/wiki/High_Wycombe"
+   },
+   {
+    "text": "The Chiltern Hills are all around this town.",
+    "source": "https://en.wikipedia.org/wiki/High_Wycombe"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Hull"
+  ],
+  "facts": [
+   {
+    "text": "Hull station has seven platforms.",
+    "source": "https://en.wikipedia.org/wiki/Hull_Paragon_Interchange"
+   },
+   {
+    "text": "Trains and buses share the station in Hull.",
+    "source": "https://en.wikipedia.org/wiki/Hull_Paragon_Interchange"
+   },
+   {
+    "text": "There is a statue of a poet in Hull station.",
+    "source": "https://en.wikipedia.org/wiki/Hull_Paragon_Interchange"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Keighley, Yorkshire"
+  ],
+  "facts": [
+   {
+    "text": "The line is five miles long and has six stations.",
+    "source": "https://en.wikipedia.org/wiki/Keighley_and_Worth_Valley_Railway"
+   },
+   {
+    "text": "The line goes through Mytholmes Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Keighley_and_Worth_Valley_Railway"
+   },
+   {
+    "text": "A film called The Railway Children was made on this line.",
+    "source": "https://en.wikipedia.org/wiki/Keighley_and_Worth_Valley_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Kidderminster"
+  ],
+  "facts": [
+   {
+    "text": "The line runs beside the River Severn.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"
+   },
+   {
+    "text": "The line crosses the river on Victoria Bridge.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"
+   },
+   {
+    "text": "The line is 16 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Valley_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Liverpool",
+   "Liverpool Lime Street"
+  ],
+  "facts": [
+   {
+    "text": "Lime Street station has a big roof of iron and glass.",
+    "source": "https://en.wikipedia.org/wiki/Liverpool_Lime_Street_railway_station"
+   },
+   {
+    "text": "Lime Street has one platform under the ground.",
+    "source": "https://en.wikipedia.org/wiki/Liverpool_Lime_Street_railway_station"
+   },
+   {
+    "text": "Lime Street has a statue of a comedian called Ken Dodd.",
+    "source": "https://en.wikipedia.org/wiki/Liverpool_Lime_Street_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Llanberis, Wales"
+  ],
+  "facts": [
+   {
+    "text": "The line climbs almost to the top of a mountain.",
+    "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"
+   },
+   {
+    "text": "There is a big waterfall close to the line.",
+    "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"
+   },
+   {
+    "text": "In the middle of the track is a rail with teeth.",
+    "source": "https://en.wikipedia.org/wiki/Snowdon_Mountain_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Llangollen, Wales"
+  ],
+  "facts": [
+   {
+    "text": "Llangollen station is right by the River Dee.",
+    "source": "https://en.wikipedia.org/wiki/Llangollen_Railway"
+   },
+   {
+    "text": "The line is 10 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Llangollen_Railway"
+   },
+   {
+    "text": "The line goes through a long tunnel under the mountains.",
+    "source": "https://en.wikipedia.org/wiki/Llangollen_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Euston"
+  ],
+  "facts": [
+   {
+    "text": "Euston station has 16 platforms.",
+    "source": "https://en.wikipedia.org/wiki/Euston_railway_station"
+   },
+   {
+    "text": "Trains from Euston go all the way to Scotland.",
+    "source": "https://en.wikipedia.org/wiki/Euston_railway_station"
+   },
+   {
+    "text": "Euston is named after a big house called Euston Hall.",
+    "source": "https://en.wikipedia.org/wiki/Euston_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London King's Cross"
+  ],
+  "facts": [
+   {
+    "text": "King's Cross has a platform called platform 0.",
+    "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station"
+   },
+   {
+    "text": "In the Harry Potter books, King's Cross has a secret platform.",
+    "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station"
+   },
+   {
+    "text": "A canal goes over the top of the railway tunnel here.",
+    "source": "https://en.wikipedia.org/wiki/London_King%27s_Cross_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Paddington"
+  ],
+  "facts": [
+   {
+    "text": "Paddington Bear is named after this station.",
+    "source": "https://en.wikipedia.org/wiki/London_Paddington_station"
+   },
+   {
+    "text": "There is a statue of Paddington Bear under the clock.",
+    "source": "https://en.wikipedia.org/wiki/London_Paddington_station"
+   },
+   {
+    "text": "There is a canal beside this station.",
+    "source": "https://en.wikipedia.org/wiki/London_Paddington_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Victoria",
+   "London Victoria (check time)"
+  ],
+  "facts": [
+   {
+    "text": "Victoria station has 19 platforms.",
+    "source": "https://en.wikipedia.org/wiki/London_Victoria_station"
+   },
+   {
+    "text": "Trains from Victoria cross the River Thames on a long bridge.",
+    "source": "https://en.wikipedia.org/wiki/London_Victoria_station"
+   },
+   {
+    "text": "Victoria was once two stations, side by side.",
+    "source": "https://en.wikipedia.org/wiki/London_Victoria_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "London Waterloo"
+  ],
+  "facts": [
+   {
+    "text": "Waterloo station has 24 platforms.",
+    "source": "https://en.wikipedia.org/wiki/London_Waterloo_station"
+   },
+   {
+    "text": "A big clock with four faces hangs in Waterloo station.",
+    "source": "https://en.wikipedia.org/wiki/London_Waterloo_station"
+   },
+   {
+    "text": "Waterloo station is near the River Thames.",
+    "source": "https://en.wikipedia.org/wiki/London_Waterloo_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Loughborough"
+  ],
+  "facts": [
+   {
+    "text": "The line is 8 miles long and has four stations.",
+    "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)"
+   },
+   {
+    "text": "The line crosses a lake where lots of birds live.",
+    "source": "https://en.wikipedia.org/wiki/Swithland_Reservoir"
+   },
+   {
+    "text": "The line goes over a canal.",
+    "source": "https://en.wikipedia.org/wiki/Great_Central_Railway_(heritage_railway)"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Ludborough, Lincolnshire"
+  ],
+  "facts": [
+   {
+    "text": "The line is less than two miles long.",
+    "source": "https://lincolnshirewoldsrailway.co.uk/"
+   },
+   {
+    "text": "The line goes from Ludborough to North Thoresby.",
+    "source": "https://lincolnshirewoldsrailway.co.uk/"
+   },
+   {
+    "text": "Ludborough station has a level crossing and a signal box.",
+    "source": "https://en.wikipedia.org/wiki/Ludborough_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Manchester",
+   "Manchester Victoria"
+  ],
+  "facts": [
+   {
+    "text": "Victoria station in Manchester has a big map made of tiles.",
+    "source": "https://en.wikipedia.org/wiki/Manchester_Victoria_station"
+   },
+   {
+    "text": "Trams and trains both stop at Manchester Victoria.",
+    "source": "https://en.wikipedia.org/wiki/Manchester_Victoria_station"
+   },
+   {
+    "text": "The cafe at Victoria station has a glass dome.",
+    "source": "https://en.wikipedia.org/wiki/Manchester_Victoria_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Milton Keynes Central"
+  ],
+  "facts": [
+   {
+    "text": "This station has seven platforms.",
+    "source": "https://en.wikipedia.org/wiki/Milton_Keynes_Central_railway_station"
+   },
+   {
+    "text": "This station was in a Superman film.",
+    "source": "https://en.wikipedia.org/wiki/Milton_Keynes_Central_railway_station"
+   },
+   {
+    "text": "People ride skateboards in the square by this station.",
+    "source": "https://en.wikipedia.org/wiki/Milton_Keynes_Central_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Minehead, Somerset",
+   "West Somerset Railway"
+  ],
+  "facts": [
+   {
+    "text": "Part of the line runs along the edge of the beach.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   },
+   {
+    "text": "Dunster Castle is on a hill near the line.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   },
+   {
+    "text": "At Watchet station you can walk to the harbour.",
+    "source": "https://en.wikipedia.org/wiki/West_Somerset_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Moor Road, Leeds"
+  ],
+  "facts": [
+   {
+    "text": "The line goes through a tunnel under a motorway.",
+    "source": "https://en.wikipedia.org/wiki/Middleton_Railway"
+   },
+   {
+    "text": "The line is about one mile long.",
+    "source": "https://en.wikipedia.org/wiki/Middleton_Railway"
+   },
+   {
+    "text": "The line ends at the edge of Middleton Park.",
+    "source": "https://en.wikipedia.org/wiki/Middleton_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Nene Valley Railway",
+   "Wansford, Cambridgeshire"
+  ],
+  "facts": [
+   {
+    "text": "The line crosses a river at Wansford.",
+    "source": "https://en.wikipedia.org/wiki/Nene_Valley_Railway"
+   },
+   {
+    "text": "The line goes through Yarwell Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Nene_Valley_Railway"
+   },
+   {
+    "text": "One station is by a country park called Ferry Meadows.",
+    "source": "https://en.wikipedia.org/wiki/Nene_Valley_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Northampton"
+  ],
+  "facts": [
+   {
+    "text": "This station is where a castle used to be.",
+    "source": "https://en.wikipedia.org/wiki/Northampton_railway_station"
+   },
+   {
+    "text": "The River Nene is near this station.",
+    "source": "https://en.wikipedia.org/wiki/Northampton_railway_station"
+   },
+   {
+    "text": "This station is made of glass and steel.",
+    "source": "https://en.wikipedia.org/wiki/Northampton_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Ongar, Essex"
+  ],
+  "facts": [
+   {
+    "text": "The line goes past the trees of Epping Forest.",
+    "source": "https://www.eorailway.co.uk/the-railway/along-the-branch/"
+   },
+   {
+    "text": "The line crosses a brook on a bridge with five arches.",
+    "source": "https://www.eorailway.co.uk/the-railway/along-the-branch/"
+   },
+   {
+    "text": "You can see farms and fields from the line.",
+    "source": "https://www.eorailway.co.uk/the-railway/along-the-branch/"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Paignton"
+  ],
+  "facts": [
+   {
+    "text": "Paignton station has a level crossing at each end.",
+    "source": "https://en.wikipedia.org/wiki/Paignton_railway_station"
+   },
+   {
+    "text": "Paignton has a sandy beach and a long pier.",
+    "source": "https://en.wikipedia.org/wiki/Paignton"
+   },
+   {
+    "text": "Boats go from Paignton Harbour to Torquay.",
+    "source": "https://en.wikipedia.org/wiki/Paignton"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Peak Rail, Derbyshire",
+   "Rowsley, Derbyshire"
+  ],
+  "facts": [
+   {
+    "text": "The line is about four miles long.",
+    "source": "https://eastmidlandsrailway.co.uk/routes-destinations/heritage-railways/peak-rail"
+   },
+   {
+    "text": "The line runs through the Derwent Valley.",
+    "source": "https://eastmidlandsrailway.co.uk/routes-destinations/heritage-railways/peak-rail"
+   },
+   {
+    "text": "Darley Dale station has a small museum.",
+    "source": "https://eastmidlandsrailway.co.uk/routes-destinations/heritage-railways/peak-rail"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Pickering, Yorkshire"
+  ],
+  "facts": [
+   {
+    "text": "The line goes across the North York Moors.",
+    "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"
+   },
+   {
+    "text": "The line goes through a tunnel at Grosmont.",
+    "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"
+   },
+   {
+    "text": "Goathland station was in the Harry Potter films.",
+    "source": "https://en.wikipedia.org/wiki/North_Yorkshire_Moors_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Poole"
+  ],
+  "facts": [
+   {
+    "text": "Poole station has two platforms.",
+    "source": "https://en.wikipedia.org/wiki/Poole_railway_station"
+   },
+   {
+    "text": "Red squirrels live on islands in Poole Harbour.",
+    "source": "https://en.wikipedia.org/wiki/Poole_Harbour"
+   },
+   {
+    "text": "Four rivers flow into Poole Harbour.",
+    "source": "https://en.wikipedia.org/wiki/Poole_Harbour"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Ravenglass"
+  ],
+  "facts": [
+   {
+    "text": "You can sometimes see red squirrels from the line.",
+    "source": "https://ravenglass-railway.co.uk/plan-your-visit/things-to-do/wildlife-and-nature"
+   },
+   {
+    "text": "The line crosses a marsh where you can see birds.",
+    "source": "https://ravenglass-railway.co.uk/plan-your-visit/things-to-do/wildlife-and-nature"
+   },
+   {
+    "text": "The line is seven miles long.",
+    "source": "https://en.wikipedia.org/wiki/Ravenglass_and_Eskdale_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Romney, Hythe and Dymchurch Railway"
+  ],
+  "facts": [
+   {
+    "text": "One end of the line is near a lighthouse.",
+    "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"
+   },
+   {
+    "text": "Part of the line is built on pebbles.",
+    "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"
+   },
+   {
+    "text": "The line is about 13 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Romney,_Hythe_and_Dymchurch_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Severn Tunnel Junction"
+  ],
+  "facts": [
+   {
+    "text": "This station is in Wales.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Tunnel_Junction_railway_station"
+   },
+   {
+    "text": "Near here, a long tunnel goes under the River Severn.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Tunnel"
+   },
+   {
+    "text": "Big pumps take water out of the Severn Tunnel every day.",
+    "source": "https://en.wikipedia.org/wiki/Severn_Tunnel"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Shackerstone, Leicestershire"
+  ],
+  "facts": [
+   {
+    "text": "The line goes past farms and fields.",
+    "source": "https://en.wikipedia.org/wiki/Battlefield_Line_Railway"
+   },
+   {
+    "text": "The line goes past a bridge that carries a canal.",
+    "source": "https://en.wikipedia.org/wiki/Battlefield_Line_Railway"
+   },
+   {
+    "text": "The line is about five miles long.",
+    "source": "https://en.wikipedia.org/wiki/Battlefield_Line_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Sheringham, Norfolk"
+  ],
+  "facts": [
+   {
+    "text": "The line follows the coast from Sheringham.",
+    "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway"
+   },
+   {
+    "text": "The line is about five miles long and has four stations.",
+    "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway"
+   },
+   {
+    "text": "The line crosses Kelling Heath.",
+    "source": "https://en.wikipedia.org/wiki/North_Norfolk_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Shoeburyness"
+  ],
+  "facts": [
+   {
+    "text": "This station is at the end of the line.",
+    "source": "https://en.wikipedia.org/wiki/Shoeburyness_railway_station"
+   },
+   {
+    "text": "Shoeburyness has two beaches.",
+    "source": "https://en.wikipedia.org/wiki/Shoeburyness"
+   },
+   {
+    "text": "There are lots of beach huts at Shoeburyness.",
+    "source": "https://en.wikipedia.org/wiki/Shoeburyness"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Shrewsbury"
+  ],
+  "facts": [
+   {
+    "text": "Part of this station is on top of the River Severn.",
+    "source": "https://en.wikipedia.org/wiki/Shrewsbury_railway_station"
+   },
+   {
+    "text": "This station has carved heads around its windows.",
+    "source": "https://en.wikipedia.org/wiki/Shrewsbury_railway_station"
+   },
+   {
+    "text": "This town has a red stone castle.",
+    "source": "https://en.wikipedia.org/wiki/Shrewsbury"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Stafford"
+  ],
+  "facts": [
+   {
+    "text": "There is a castle on a hill near Stafford.",
+    "source": "https://en.wikipedia.org/wiki/Stafford"
+   },
+   {
+    "text": "The River Sow flows by Stafford.",
+    "source": "https://en.wikipedia.org/wiki/Stafford"
+   },
+   {
+    "text": "Stafford has a park by the river with bird cages.",
+    "source": "https://en.wikipedia.org/wiki/Stafford"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Swanage, Dorset"
+  ],
+  "facts": [
+   {
+    "text": "The line goes past the ruins of Corfe Castle.",
+    "source": "https://en.wikipedia.org/wiki/Swanage_Railway"
+   },
+   {
+    "text": "The line is about 9 miles long.",
+    "source": "https://en.wikipedia.org/wiki/Swanage_Railway"
+   },
+   {
+    "text": "Swanage has a sandy white beach.",
+    "source": "https://en.wikipedia.org/wiki/Swanage"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Tenterden, Kent"
+  ],
+  "facts": [
+   {
+    "text": "You can see Bodiam Castle from Bodiam station.",
+    "source": "https://en.wikipedia.org/wiki/Kent_and_East_Sussex_Railway"
+   },
+   {
+    "text": "The line goes through the valley of the River Rother.",
+    "source": "https://en.wikipedia.org/wiki/Kent_and_East_Sussex_Railway"
+   },
+   {
+    "text": "The line has five stations.",
+    "source": "https://en.wikipedia.org/wiki/Kent_and_East_Sussex_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Three Bridges"
+  ],
+  "facts": [
+   {
+    "text": "Three Bridges is named after three old bridges over streams.",
+    "source": "https://en.wikipedia.org/wiki/Three_Bridges,_West_Sussex"
+   },
+   {
+    "text": "This station has five platforms.",
+    "source": "https://en.wikipedia.org/wiki/Three_Bridges_railway_station"
+   },
+   {
+    "text": "Two railway lines split apart at this station.",
+    "source": "https://en.wikipedia.org/wiki/Three_Bridges_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Toddington, Gloucestershire"
+  ],
+  "facts": [
+   {
+    "text": "The line crosses Stanway Viaduct, which has 15 arches.",
+    "source": "https://en.wikipedia.org/wiki/Stanway_Viaduct"
+   },
+   {
+    "text": "The line goes through a long tunnel called Greet Tunnel.",
+    "source": "https://en.wikipedia.org/wiki/Gloucestershire_Warwickshire_Railway"
+   },
+   {
+    "text": "One end of the line is by a horse racecourse.",
+    "source": "https://en.wikipedia.org/wiki/Gloucestershire_Warwickshire_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Tonbridge"
+  ],
+  "facts": [
+   {
+    "text": "Tonbridge station has four platforms.",
+    "source": "https://en.wikipedia.org/wiki/Tonbridge_railway_station"
+   },
+   {
+    "text": "Three railway lines meet at Tonbridge.",
+    "source": "https://en.wikipedia.org/wiki/Tonbridge_railway_station"
+   },
+   {
+    "text": "Tonbridge has a castle and a river.",
+    "source": "https://en.wikipedia.org/wiki/Tonbridge"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Tunbridge Wells"
+  ],
+  "facts": [
+   {
+    "text": "The line is about five miles long.",
+    "source": "https://www.visitkent.co.uk/attractions/spa-valley-railway-2516"
+   },
+   {
+    "text": "There are big sandstone rocks near High Rocks station.",
+    "source": "https://www.visitkent.co.uk/attractions/spa-valley-railway-2516"
+   },
+   {
+    "text": "The line runs through countryside called the High Weald.",
+    "source": "https://www.visitkent.co.uk/attractions/spa-valley-railway-2516"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Tywyn, Wales"
+  ],
+  "facts": [
+   {
+    "text": "The line crosses a deep valley on Dolgoch Viaduct.",
+    "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"
+   },
+   {
+    "text": "There are waterfalls near Dolgoch station.",
+    "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"
+   },
+   {
+    "text": "The line is about seven miles long and goes through woods.",
+    "source": "https://en.wikipedia.org/wiki/Talyllyn_Railway"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Woking"
+  ],
+  "facts": [
+   {
+    "text": "Woking station has six platforms.",
+    "source": "https://en.wikipedia.org/wiki/Woking_railway_station"
+   },
+   {
+    "text": "Woking has a tall statue of a Martian machine from a story.",
+    "source": "https://en.wikipedia.org/wiki/Woking"
+   },
+   {
+    "text": "There is a canal in Woking.",
+    "source": "https://en.wikipedia.org/wiki/Woking"
+   }
+  ]
+ },
+ {
+  "places": [
+   "Wolverhampton"
+  ],
+  "facts": [
+   {
+    "text": "This station is black and gold on the outside.",
+    "source": "https://en.wikipedia.org/wiki/Wolverhampton_railway_station"
+   },
+   {
+    "text": "There are 12 horse sculptures along the line to Birmingham.",
+    "source": "https://en.wikipedia.org/wiki/Wolverhampton_railway_station"
+   },
+   {
+    "text": "Trams stop just outside this station.",
+    "source": "https://en.wikipedia.org/wiki/Wolverhampton_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "York"
+  ],
+  "facts": [
+   {
+    "text": "York station has a big curved roof of glass and iron.",
+    "source": "https://en.wikipedia.org/wiki/York_railway_station"
+   },
+   {
+    "text": "York station has 11 platforms.",
+    "source": "https://en.wikipedia.org/wiki/York_railway_station"
+   },
+   {
+    "text": "A long footbridge goes from the station to a railway museum.",
+    "source": "https://en.wikipedia.org/wiki/York_railway_station"
+   }
+  ]
+ },
+ {
+  "places": [
+   "York and Skipton"
+  ],
+  "facts": [
+   {
+    "text": "York station has a big curved roof of glass and iron.",
+    "source": "https://en.wikipedia.org/wiki/York_railway_station"
+   },
+   {
+    "text": "York station has 11 platforms.",
+    "source": "https://en.wikipedia.org/wiki/York_railway_station"
+   },
+   {
+    "text": "Skipton station has four platforms.",
+    "source": "https://en.wikipedia.org/wiki/Skipton_railway_station"
+   }
+  ]
+ }
+]

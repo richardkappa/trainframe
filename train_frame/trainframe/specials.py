@@ -8,10 +8,12 @@ And which drawing it gets: `picture`.
 """
 from __future__ import annotations
 
+import json
 import random
 import re
 from datetime import datetime, time, timedelta
 from functools import lru_cache
+from pathlib import Path
 
 from . import artdata
 from .categories import category
@@ -111,11 +113,15 @@ def picture(s: SpecialTrain) -> str:
     return named(s) or of_railway(s) or GENERIC
 
 
-def about_picture(s: SpecialTrain) -> str:
-    """Words for a picture of an engine that is possibly not on this train, or ""."""
-    if s.about or named(s):
-        return s.about
-    if folder := of_railway(s):
-        name = artdata.facts().get(folder, {}).get("name", "").replace(": ", ", ")
-        return f"In the picture: {name.replace('Engine', 'engine')}." if name else ""
-    return "The engine is not announced. The picture is an example."
+@lru_cache(maxsize=1)
+def _places() -> list[dict]:
+    """Facts about the lines and places of the special trains, with their sources."""
+    return json.loads((Path(__file__).parent / "data" / "places.json").read_text("utf-8"))
+
+
+def place_facts(title: str, place: str) -> list[str]:
+    """Facts about where the train runs. A route in the title is better than the start station."""
+    here = [e for e in _places() if place in e["places"]]
+    found = [e for e in here if e.get("title_has") and e["title_has"] in title.lower()] \
+        or [e for e in here if not e.get("title_has")]
+    return [f["text"] for e in found[:1] for f in e["facts"]]

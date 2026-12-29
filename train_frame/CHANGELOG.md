@@ -1,5 +1,15 @@
 # Changes
 
+## 0.28.0
+
+- New setting "Train fact and picture": the fact can be about the train in the picture, or a general train fact with any train picture, or both in turn.
+- The special train box shows a fact about the line where the train runs.
+- Special trains no longer say that a picture is an example.
+- Old engines pull old coaches. The blue electric engine pulls blue coaches.
+- Times that are not live times say EXAMPLE TIMES ONLY.
+- Freight engines have new facts about what the boxes can carry and where they were.
+- One fact is removed, and the fact about the red light in the mail tunnels is clearer.
+
 ## 0.27.5
 
 - The settings page shows the version of the app.

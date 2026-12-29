@@ -11,7 +11,7 @@ Train Frame is an app for Home Assistant. It makes pictures of the next trains a
 - A large drawing of the next train: where it goes, its time, its line and type, and one fact.
 - The next trains from a maximum of 6 stations in Great Britain. London Trams can be one of them.
 - A layout that you select: 1 to 4 boxes below the large train, or a train list. Each box shows one or more stations, a special train or a Train Fact.
-- **Train Fact:** a train from anywhere, shown from front to back, with a fun or nerdy fact. You select the types of train.
+- **Train Fact:** a train from anywhere, shown from front to back, with a fun or nerdy fact. You select the types of train. Or show a general train fact with any train picture.
 - More than 200 drawings: local, high speed, Underground, tram, sleeper, freight and steam trains, famous trains of the world, and work trains old and new.
 - Special trains, for example steam trains, from a built-in list.
 - A night picture with three trains and no times.
@@ -21,7 +21,7 @@ Train Frame is an app for Home Assistant. It makes pictures of the next trains a
 
 - **Home Assistant** with apps (Home Assistant OS), on a 64-bit computer (`amd64` or `aarch64`).
 - **An e-ink frame** with the [esp32-photoframe](https://github.com/aitjcize/esp32-photoframe) firmware, on the same home network. The app operates with all its panels, and the frame can hang in portrait or landscape. See [Panels](#panels).
-- **A free key for live train times** from the [Rail Data Marketplace](https://raildata.org.uk) (product "Live Departure Board"). You can install the app without a key: it then shows example trains. London Trams need no key.
+- **A free key for live train times** from the [Rail Data Marketplace](https://raildata.org.uk) (product "Live Departure Board"). You can install the app without a key: it then shows example trains. All times that are not live say EXAMPLE TIMES ONLY. London Trams need no key.
 
 ## 1. Install the app
 

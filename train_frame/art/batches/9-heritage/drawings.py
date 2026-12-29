@@ -5,7 +5,7 @@ photos (see notes.md). Narrow gauge engines are drawn about two times larger tha
 """
 import more_trains as M
 import trains as T
-from more_trains import _curve, _frame, chimney, coach, rod, wheel, weight
+from more_trains import _curve, _frame, chimney, coach, old_coach, rod, wheel, weight
 from trainart import Pen
 
 # ---- parts ------------------------------------------------------------------------
@@ -335,7 +335,7 @@ def m7():
     tank_cab(p, 560, 760, 2, 240, f, ln, arch=16, over=16, door=(640, 710), win=False); p.glass(578, 48, 628, 112, 6, 6)
     p.path("M730,240 V84 H1000 V240Z", f, 9); _frame(p, 750, 104, 982, 224, ln, 5, 10); p.text(866, 184, "30053", 62, "WHITE"); coal(p, 760, 980, 82, 30)
     buffer(p); lamp(p, 204); rear(p, 1010); steps(p, 652)
-    if T.FOLLOW: coach(p, 1100, "GREEN", "GREEN")
+    if T.FOLLOW: old_coach(p, 1100, "GREEN")
     return "".join(p.o)
 
 def calbourne():
@@ -350,7 +350,7 @@ def calbourne():
     footplate(p, 34, 900, 238); tank_cab(p, 510, 680, 8, 240, f, ln, roof="ROOF", arch=16, over=16, door=(580, 640), win=False); p.circ(545, 74, 22, "GLASS", 6)
     p.path("M656,240 V72 H890 V240Z", f, 9); _frame(p, 674, 92, 872, 224, ln, 4, 10); p.text(773, 188, "24", 82, "YELLOW"); coal(p, 676, 880, 70, 32)
     buffer(p); lamp(p, 206); rear(p, 900)
-    if T.FOLLOW: coach(p, 990, "GREEN", "GREEN")
+    if T.FOLLOW: old_coach(p, 990, "GREEN")
     return "".join(p.o)
 
 def bluebell():
@@ -363,7 +363,7 @@ def bluebell():
     p.rect(522, 84, 580, 250, "INK", 6, 6); _frame(p, 458, 160, 512, 238, ln, 4, 6)
     p.path("M596,252 V142 H692 V252Z", f, 9); _frame(p, 610, 158, 678, 238, ln, 4, 8); p.text(644, 212, "323", 34, "YELLOW"); coal(p, 610, 684, 140, 22)
     buffer(p, 286); lamp(p, 226); rear(p, 692, 286); p.line(530, 274, 530, 336, 6); p.line(574, 274, 574, 336, 6); p.line(522, 336, 582, 336, 9)
-    if T.FOLLOW: coach(p, 780, "RED", "RED")
+    if T.FOLLOW: old_coach(p, 780, "RED")
     return "".join(p.o)
 
 def pannier():
@@ -419,7 +419,7 @@ def caley_tank():
     footplate(p, 34, 1040, 236, "UMBER"); tank_cab(p, 580, 780, -2, 238, f, ln, roof="WHITE", arch=16, over=16, door=(660, 730), win=False); p.glass(598, 44, 648, 108, 6, 6)
     p.path("M752,238 V84 H1030 V238Z", f, 9); _frame(p, 772, 104, 1010, 222, ln, 5, 10); p.circ(891, 164, 45, "RED", 5); p.text(891, 178, "419", 42, "YELLOW"); coal(p, 780, 1010, 82, 30)
     buffer(p); lamp(p, 200); rear(p, 1040); steps(p, 674)
-    if T.FOLLOW: coach(p, 1130, "RED", "RED")
+    if T.FOLLOW: old_coach(p, 1130, "RED")
     return "".join(p.o)
 
 # ---- standard gauge: engines with a tender ---------------------------------------------------
@@ -619,7 +619,7 @@ def caley_goods():
     drivers(p, W, r, f, 12); splash(p, W, r, 236, f, ln); footplate(p, 34, 930, 234, "UMBER"); coupling(p, W, r); buffer(p); lamp(p, 200)
     cab(p, 770, 926, 2, 238, f, ln, None, roof="WHITE", wins="round", arch=16, open_=True); p.circ(812, 178, 40, "RED", 5); p.text(812, 191, "828", 38, "YELLOW"); steps(p, 884)
     tender(p, 974, 1560, f, ln, f, "C  R", "YELLOW", 62, size=84, top=66, frame="RED")
-    if T.FOLLOW: coach(p, 1630, "RED", "RED")
+    if T.FOLLOW: old_coach(p, 1630, "RED")
     return "".join(p.o)
 
 def slieve_gullion():
@@ -631,7 +631,7 @@ def slieve_gullion():
     drivers(p, drv, r, f, 15); splash(p, drv, r, 224, f, ln); footplate(p, 34, 1040, 222, "BAND"); coupling(p, drv, r, 11); arc_name(p, 540, r)
     buffer(p); lamp(p, 194); cab(p, 900, 1040, -4, 236, f, ln, "171", "YELLOW", 52, wins="one", arch=12, open_=False); steps(p, 996)
     tender(p, 1090, 1720, f, ln, f, "G  N", "YELLOW", 62, size=90, frame="RED")
-    if T.FOLLOW: coach(p, 1790, "UMBER", "UMBER")
+    if T.FOLLOW: old_coach(p, 1790, "UMBER")
     return "".join(p.o)
 
 def small(fn, top):

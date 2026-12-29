@@ -17,15 +17,15 @@
  "worth-valley-bahamas": {"front": [-8, 2002], "car": [2002, 3030], "half": true, "top": -30},
  "east-lancs-city-of-wells": {"front": [-8, 2122], "car": [2122, 3150], "half": true, "top": -41},
  "dartmouth-goliath": {"front": [-8, 1302], "car": [1302, 2330], "half": true, "top": -32},
- "swanage-m7": {"front": [-8, 1072], "car": [1072, 2100], "half": true, "top": -28},
- "wight-calbourne": {"front": [-8, 962], "car": [962, 1990], "half": true, "top": -26},
- "bluebell-323": {"front": [-8, 752], "car": [752, 1780], "half": true, "top": 2},
+ "swanage-m7": {"front": [-8, 1072], "car": [1072, 1812], "top": -28},
+ "wight-calbourne": {"front": [-8, 962], "car": [962, 1702], "top": -26},
+ "bluebell-323": {"front": [-8, 752], "car": [752, 1492], "top": 2},
  "watercress-506": {"front": [-8, 2062], "car": [2062, 3090], "half": true, "top": -36},
  "great-central-48305": {"front": [-8, 1957], "car": [1957, 2487], "top": -28},
  "north-norfolk-b12": {"front": [-8, 1872], "car": [1872, 2900], "half": true, "top": -30},
  "didcot-fire-fly": {"front": [-7, 1362], "car": [1362, 2225], "top": -30},
  "beamish-steam-elephant": {"front": [39, 740], "car": [740, 1138], "top": -30},
- "strathspey-828": {"front": [-8, 1602], "car": [1602, 2630], "half": true, "top": -30},
- "boness-419": {"front": [-8, 1102], "car": [1102, 2130], "half": true, "top": -30},
- "slieve-gullion": {"front": [-8, 1762], "car": [1762, 2790], "half": true, "top": -30}
+ "strathspey-828": {"front": [-8, 1602], "car": [1602, 2342], "top": -30},
+ "boness-419": {"front": [-8, 1102], "car": [1102, 1842], "top": -30},
+ "slieve-gullion": {"front": [-8, 1762], "car": [1762, 2502], "top": -30}
 }
