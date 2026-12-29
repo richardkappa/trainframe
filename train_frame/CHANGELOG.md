@@ -1,5 +1,11 @@
 # Changes
 
+## 0.29.1
+
+- The settings page tells you more about the free Realtime Trains key: what it does, and what the app shows without it.
+- The Realtime Trains key now also operates when "Show example trains" is on.
+- "Test the live times" now says if the Realtime Trains key operates, and how many trains it read.
+
 ## 0.29.0
 
 - The fact below the large train is now a general train fact. There are many more of them. The "Facts" setting (fun or nerdy) also applies to them.

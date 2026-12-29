@@ -256,10 +256,12 @@ class SettingsHandler(Handler):
                     raise SettingsError("This preview is not available")
                 return self.reply(200, self.service.preview(s, kind, art), "image/png", {"Cache-Control": "no-store"})
             if path == "/api/check":
+                from .data import rtt_report
                 s = store.get()
                 snap = self.service.snapshot(s, self.service.clock())
                 return self.json(200, {"error": redact(snap.error, s) if snap.error else None, "demo": snap.demo,
-                                       "departures": len(snap.departures), "special": snap.special and snap.special.title})
+                                       "departures": len(snap.departures), "special": snap.special and snap.special.title,
+                                       "rtt": rtt_report(s, snap.stations) if s.show_special or "special" in s.boxes else None})
         except SettingsError as e:
             return self.json(400, {"error": str(e)})
         except ValueError:

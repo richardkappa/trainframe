@@ -102,7 +102,17 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <div id="hold"><h3>Special train near your home</h3><p class="soft">This train stays on the picture until it has gone past.</p>
 <label for="special_hold_hours">Show it from this number of hours before</label><input id="special_hold_hours" type="number" min="0" max="168"><small>The usual value is 24. If you set 0, the train does not stay.</small>
 <label for="special_until_hour">If its time is not known, show it until</label><select id="special_until_hour"></select></div>
-<h3>More special trains</h3><div id="rtt"></div><small>This key is not necessary. With it, the app also looks for special trains at Realtime Trains. To get it, make a free account at <a href="https://api-portal.rtt.io" target="_blank" rel="noopener">api-portal.rtt.io</a>, ask for a token for the new API, and copy the token into this box. It is free for personal use.</small>
+<h3>Realtime Trains key (for special trains)</h3>
+<p class="soft">This free key helps the app find special trains, for example steam tours and Pullman trains, that run in the next 24 hours.</p>
+<ul class="soft">
+<li><b>With the key:</b> the app looks for special trains at Realtime Trains, at up to 4 of your stations and at London Victoria and London Bridge. It shows them in the Special Trains box. A train near your home can also go on the large picture.</li>
+<li><b>Without the key:</b> the app shows only the special trains in its own list.</li>
+<li><b>It is not for the normal train times.</b> Those use the Rail Data Marketplace key.</li>
+<li>The key cannot always tell the app that a train uses steam.</li>
+<li>To check the key, save and then select "Test the live times" in My Stations. The key also operates with example trains.</li>
+</ul>
+<div id="rtt"></div>
+<small>To get the key: make a free account at <a href="https://api-portal.rtt.io" target="_blank" rel="noopener">api-portal.rtt.io</a>, ask for a token for the new API, copy the token into this box, then select Save. The free key is for personal, non-commercial use only.</small>
 <h3>Frame</h3>
 <label for="prepare_minutes">Make each picture early (minutes)</label><input id="prepare_minutes" type="number" min="1" max="7"><small>The picture is then ready when the frame asks for it. The usual value is 3.</small>
 <label class="check"><input type="checkbox" id="push_schedule"><span>Send the picture times to the frame<small>Caution: this removes all the other schedules of the frame. Use it only if the frame shows only trains.</small></span></label>
@@ -203,7 +213,7 @@ $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=
  for(const k in KEYS){if($(k).value)o[k]=$(k).value;if($("clear_"+k)?.checked)o.clear_keys.push(k)}
  try{fill(await(await api("settings",o)).json());say("msg","Saved");preview()}catch(e){say("msg",e.message,1)}$("save").disabled=false};
 $("test").onclick=async()=>{if(changed)return say("testout","First select Save. The test uses the saved settings.",1);say("testout","Please wait");try{const j=await(await api("check",{})).json();
- say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found`)+(j.special?`. Special: ${j.special}`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
+ say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found`)+(j.special?`. Special: ${j.special}`:"")+(j.rtt?`. Realtime Trains: the key operates. It read ${j.rtt.trains} trains, and ${j.rtt.special} are special trains`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
 let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:read(),kind:$("kind").value,art:$("art").value})).blob();
  if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
 $("show").onclick=preview;

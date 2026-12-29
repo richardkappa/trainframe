@@ -11,7 +11,7 @@ from . import demo, geo, heritage, ldbws, rtt, tfl, tfl_rail
 from .http import DataError
 from .timeutil import like, parse_iso, to_london
 
-__all__ = ["DataError", "get_snapshot"]
+__all__ = ["DataError", "get_snapshot", "rtt_report"]
 
 _log = logging.getLogger(__name__)
 _CENTRE = (51.5074, -0.1278)  # Charing Cross
@@ -84,6 +84,27 @@ def _all_specials(settings: Settings, stations: list[Station], errors: list[str]
     return items
 
 
+def _rtt_stations(stations: list[Station]) -> list[Station]:
+    return [s for s in stations if not tfl.is_tram(s.crs)]
+
+
+def _rtt_specials(settings: Settings, stations: list[Station], now: datetime, errors: list[str]) -> list[SpecialTrain]:
+    """Specials of Realtime Trains. They are real, also when the train times are examples."""
+    if not settings.rtt_token.strip():
+        return []
+    try:
+        return rtt.find_specials(settings.rtt_token, _rtt_stations(stations), now)
+    except DataError as exc:
+        errors.append(str(exc))
+        return []
+
+
+def rtt_report(settings: Settings, stations: list[Station]) -> dict | None:
+    if not settings.rtt_token.strip():
+        return None
+    return rtt.report(settings.rtt_token, _rtt_stations(stations))
+
+
 def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:
     """The stations in settings, or the example stations if that list is empty."""
     wanted = list(dict.fromkeys(str(c).strip().upper() for c in settings.stations or []))
@@ -141,11 +162,7 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
 
     if settings.show_special:
         specials = _all_specials(settings, snap.stations, errors)
-        if settings.rtt_token.strip():
-            try:
-                specials += rtt.find_specials(settings.rtt_token, [s for s in snap.stations if not tfl.is_tram(s.crs)], now)
-            except DataError as exc:
-                errors.append(str(exc))
+        specials += _rtt_specials(settings, snap.stations, now, errors)
         snap.specials, snap.special = specials, _pick_special(specials, now)
 
 
@@ -161,6 +178,7 @@ def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
             snap.departures = _choose(demo.rows(snap.stations, local_now, minutes), settings, local_now)
             if settings.show_special:
                 snap.specials = _all_specials(settings, snap.stations, errors)
+                snap.specials += _rtt_specials(settings, snap.stations, local_now, errors)
                 snap.special = _pick_special(snap.specials, local_now)
                 if snap.special is None:
                     snap.special = demo.special(local_now, snap.stations[0].name)

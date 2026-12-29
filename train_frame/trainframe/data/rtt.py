@@ -27,6 +27,7 @@ SE SJ SN SR SW TL TP TW VT XC XR""".split())
 _lock = threading.Lock()
 _tokens: dict[str, tuple[str, float, frozenset]] = {}
 _results: dict[tuple, tuple[float, object]] = {}
+_reports: dict[tuple, dict] = {}     # what the last good search read, for the test on the settings page
 
 
 @dataclass
@@ -145,7 +146,7 @@ def parse_route(payload, local: dict[str, str], detailed: bool) -> tuple[bool | 
 
 # --- search ------------------------------------------------------------------
 
-def _search(token: str, stations: list[Station], now: datetime) -> list[SpecialTrain]:
+def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[SpecialTrain], dict]:
     bearer, entitlements = access(token)
     detailed = "allowDetailed" in entitlements
     extra = {"detailed": "true"} if detailed else {}
@@ -155,6 +156,7 @@ def _search(token: str, stations: list[Station], now: datetime) -> list[SpecialT
     found: list[Found] = []
     error: DataError | None = None
     answered = False
+    read = 0        # all the services in the answers, normal trains too
     for code, name, near in ([(c, n, True) for c, n in local.items()]
                              + [(c, n, None) for c, n in HUBS.items() if c not in local]):
         try:
@@ -166,6 +168,8 @@ def _search(token: str, stations: list[Station], now: datetime) -> list[SpecialT
                 window.pop("timeTo")  # the token may not allow a long time window
                 payload = _get("/gb-nr/location", {"code": code, **window, **extra}, bearer)
             found += parse_location(payload, name, near)
+            if isinstance(payload, dict):
+                read += len(payload.get("services") or [])
             answered = True
         except DataError as exc:
             error = exc
@@ -188,12 +192,21 @@ def _search(token: str, stations: list[Station], now: datetime) -> list[SpecialT
         item.special.near = near
         if near:
             item.special.place, item.special.when = place, when
-    return result
+    return result, {"trains": read, "special": len(result)}
+
+
+def _key(token: str, stations: list[Station]) -> tuple:
+    return hashlib.sha256(token.strip().encode()).hexdigest(), tuple(s.crs for s in stations[:MAX_LOCAL])
+
+
+def report(token: str, stations: list[Station]) -> dict | None:
+    """{trains, special} of the last good search for this token and these stations."""
+    return _reports.get(_key(token, stations))
 
 
 def find_specials(token: str, stations: list[Station], now: datetime) -> list[SpecialTrain]:
     """Specials in the next 24 hours. Asks the service at most once each 3 hours."""
-    key = (hashlib.sha256(token.encode()).hexdigest(), tuple(s.crs for s in stations[:MAX_LOCAL]))
+    key = _key(token, stations)
     with _lock:
         saved = _results.get(key)
         if saved and saved[0] > time.time():
@@ -201,9 +214,11 @@ def find_specials(token: str, stations: list[Station], now: datetime) -> list[Sp
                 raise saved[1]
             return list(saved[1])
         try:
-            value: object = _search(token, stations, now)
+            value: object
+            value, _reports[key] = _search(token, stations, now)
             _results[key] = (time.time() + CACHE_SECONDS, value)
         except DataError as exc:
             _results[key] = (time.time() + FAIL_SECONDS, exc)
+            _reports.pop(key, None)
             raise
         return list(value)
