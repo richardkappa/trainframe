@@ -45,8 +45,8 @@ HACS and the Marketplace of Home Assistant cannot install this app, because they
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
 2. Under **My Stations**, type the name of a station and select it. Add your stations: 4 is a good number, and 6 is the maximum.
-3. Below **Live times**, write your key. Set **Show example trains** to off.
-4. Select **Save**. Then select **Test the live times**.
+3. In **Data sources**, write your key. Set **Show example trains** to off.
+4. Select **Save**. Then select **Test the data sources**.
 
 All the other settings are optional. For example:
 

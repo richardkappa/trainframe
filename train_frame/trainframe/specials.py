@@ -2,6 +2,7 @@
 
 - A train that is near home, or can pass near home, stays from `special_hold_hours` before its time
   until it has gone past.
+- Else a train at a watched station in the next 24 hours goes first.
 - At other times, each refresh shows a different train, selected at random.
 
 And which drawing it gets: `picture`.
@@ -21,6 +22,7 @@ from .model import SpecialTrain
 
 PASSED = timedelta(minutes=15)      # a train can be late
 AHEAD = timedelta(days=14)          # show only trains in the next two weeks
+WATCH_AHEAD = timedelta(hours=24)   # a train at a watched station goes before other trains for this long
 
 
 def gone_at(s: SpecialTrain, until_hour: int = 20) -> datetime:
@@ -42,7 +44,8 @@ def choose(items: list[SpecialTrain], now: datetime, slot: str, avoid: str | Non
     held = [s for s in coming if s.near and hold_hours and s.when - now <= timedelta(hours=hold_hours)]
     if held:                        # the same train can be in two lists: the one with a known time is better
         return min(held, key=lambda s: (s.when.date(), not s.time_known, s.when))
-    coming = [s for s in coming if s.when - now <= AHEAD] or coming[:1]     # none soon: show the next one
+    watched = [s for s in coming if s.watched and s.when - now <= WATCH_AHEAD]
+    coming = watched or [s for s in coming if s.when - now <= AHEAD] or coming[:1]   # none soon: show the next one
     titles = list(dict.fromkeys(s.title for s in coming))
     if not titles:
         return None

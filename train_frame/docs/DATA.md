@@ -50,7 +50,7 @@
 
 ## Special trains (Realtime Trains)
 - `GET /api/get_access_token` with the refresh token gives a short token. A long-life access token also works.
-- `GET /gb-nr/location` for the first 4 stations, London Victoria and London Bridge, for the next 24 hours. Then `/gb-nr/service` for a maximum of 2 trains, to see if they use a local station. This is at most 9 requests (one more if the time window is refused), kept for 3 hours. The free limit since October 2026 is 10 a minute, 100 an hour, 1000 a day.
+- `GET /gb-nr/location` for the first 4 stations and for up to 3 stations that the user watches for special trains, for the next 24 hours. Then `/gb-nr/service` for a maximum of 2 trains, to see if they use a local station. This is at most 9 requests (one more if the time window is refused), kept for 3 hours. The free limit since October 2026 is 10 a minute, 100 an hour, 1000 a day.
 - A train is "special" if it carries passengers and its operator is not a normal timetable operator. This is our rule. The API has no "charter" or "steam" field.
 - **Free tier.** The specification says that tokens have no extra entitlements by default. The plans page says that free covers "all mainline passenger services" in simple mode. Neither page says if charters or passing times are included. Specials that start at Victoria can possibly be seen; a train that only *passes* your station can possibly be missing. Detailed mode (Hobbyist, £4 a month) shows internal times and is the more probable way to get passing times. The code uses detailed mode automatically if the token allows it. Test the free token first.
 - `near` stays `None` if a simple-mode answer does not show a local station.

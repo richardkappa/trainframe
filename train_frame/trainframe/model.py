@@ -36,6 +36,7 @@ class SpecialTrain:
     may_pass: str = ""      # a station near home that it can pass; the time there is not known
     time_known: bool = False    # True if `when` is the time at a station near home
     about: str = ""         # words below the picture: which engine, and how sure that is
+    watched: bool = False   # it uses a station that the user watches for special trains only
 
 @dataclass
 class Snapshot:
@@ -66,4 +67,5 @@ class Settings:
     ldbws_key: str = ""
     rtt_token: str = ""
     timetable_places: str = ""   # no key: TfL timetable times towards the London termini and these stations
+    special_stations: list[str] = field(default_factory=lambda: ["VIC", "LBG"])      # watched for special trains only
     manual_specials: list[dict] = field(default_factory=list)  # {title, when ISO, place, kind}

@@ -74,14 +74,28 @@ def _pick_special(items: list[SpecialTrain], now: datetime) -> SpecialTrain | No
     """A train on a nearby line in the next 7 days wins; else the next one."""
     future = [s for s in items if s.when >= now]
     return min(future, default=None,
-               key=lambda s: (not (s.near is True and s.when <= now + NEAR_FIRST), s.when))
+               key=lambda s: (not (s.near is True and s.when <= now + NEAR_FIRST),
+                              not (s.watched and s.when <= now + NEAR_FIRST), s.when))
 
 
 def _all_specials(settings: Settings, stations: list[Station], errors: list[str]) -> list[SpecialTrain]:
     items = _manual(settings.manual_specials, stations, errors)
     if getattr(settings, "builtin_specials", False):
         items += heritage.specials(stations)
+    watch = _watch_stations(settings)
+    if watch:
+        names = {s.name for s in watch}
+        seen = {(s.title, s.when) for s in heritage.specials(watch) if s.near} \
+            if getattr(settings, "builtin_specials", False) else set()
+        for s in items:
+            s.watched = s.place.split(" (")[0] in names or (s.title, s.when) in seen
     return items
+
+
+def _watch_stations(settings: Settings) -> list[Station]:
+    """The stations that the user watches for special trains only."""
+    index = geo.station_index()
+    return geo.make_stations([c for c in settings.special_stations if c in index])
 
 
 def _rtt_stations(stations: list[Station]) -> list[Station]:
@@ -93,7 +107,7 @@ def _rtt_specials(settings: Settings, stations: list[Station], now: datetime, er
     if not settings.rtt_token.strip():
         return []
     try:
-        return rtt.find_specials(settings.rtt_token, _rtt_stations(stations), now)
+        return rtt.find_specials(settings.rtt_token, _rtt_stations(stations), now, _watch_stations(settings))
     except DataError as exc:
         errors.append(str(exc))
         return []
@@ -102,7 +116,7 @@ def _rtt_specials(settings: Settings, stations: list[Station], now: datetime, er
 def rtt_report(settings: Settings, stations: list[Station]) -> dict | None:
     if not settings.rtt_token.strip():
         return None
-    return rtt.report(settings.rtt_token, _rtt_stations(stations))
+    return rtt.report(settings.rtt_token, _rtt_stations(stations), _watch_stations(settings))
 
 
 def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:

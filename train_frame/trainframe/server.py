@@ -25,7 +25,7 @@ from .categories import CATEGORIES
 from .render.styles.orange_side.inks import BACKGROUNDS
 from .service import Service
 from .schedule import cron_rules
-from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, SettingsError, Store, merge, public, redact
+from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, MAX_WATCH, SettingsError, Store, merge, public, redact
 
 INGRESS_PROXY = "172.30.32.2"      # the only address that Home Assistant ingress uses
 
@@ -207,7 +207,7 @@ class SettingsHandler(Handler):
                 "backgrounds": list(BACKGROUNDS), "intervals": INTERVALS,
                 "screens": [f"{w}x{h}" for w, h in render.SCREENS],
                 "panels": {k: p.label for k, p in panels.PANELS.items()},
-                "art": list(render.art.drawings()), "max_stations": MAX_STATIONS, "layouts": LAYOUTS, "categories": CATEGORIES,
+                "art": list(render.art.drawings()), "max_stations": MAX_STATIONS, "max_watch": MAX_WATCH, "layouts": LAYOUTS, "categories": CATEGORIES,
             },
             "frame": self.service.frame_status,
             "station_names": self.service.station_names(),

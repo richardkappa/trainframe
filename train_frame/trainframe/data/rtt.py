@@ -14,8 +14,8 @@ from .timeutil import parse_iso
 
 BASE = "https://data.rtt.io"
 SOURCE = "Realtime Trains"
-HUBS = {"VIC": "London Victoria", "LBG": "London Bridge"}  # where London specials often start
-MAX_LOCAL = 4  # 1 token + 4 + 2 hubs + 2 routes = 9 requests; the free limit is 10 a minute
+MAX_LOCAL = 4
+MAX_REQUESTS = 9    # 1 token + the stations + a maximum of 2 routes; the free limit is 10 a minute
 CACHE_SECONDS = 3 * 3600
 FAIL_SECONDS = 15 * 60
 
@@ -146,11 +146,12 @@ def parse_route(payload, local: dict[str, str], detailed: bool) -> tuple[bool | 
 
 # --- search ------------------------------------------------------------------
 
-def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[SpecialTrain], dict]:
+def _search(token: str, stations: list[Station], watch: list[Station], now: datetime) -> tuple[list[SpecialTrain], dict]:
     bearer, entitlements = access(token)
     detailed = "allowDetailed" in entitlements
     extra = {"detailed": "true"} if detailed else {}
     local = {s.crs: s.name for s in stations[:MAX_LOCAL]}
+    extra_places = {s.crs: s.name for s in watch if s.crs not in local}
     window = {"timeFrom": now.isoformat(timespec="seconds"),
               "timeTo": (now + timedelta(hours=23, minutes=58)).isoformat(timespec="seconds")}
     found: list[Found] = []
@@ -158,7 +159,7 @@ def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[Sp
     answered = False
     read = 0        # all the services in the answers, normal trains too
     for code, name, near in ([(c, n, True) for c, n in local.items()]
-                             + [(c, n, None) for c, n in HUBS.items() if c not in local]):
+                             + [(c, n, None) for c, n in extra_places.items()]):
         try:
             try:
                 payload = _get("/gb-nr/location", {"code": code, **window, **extra}, bearer)
@@ -167,7 +168,10 @@ def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[Sp
                     raise
                 window.pop("timeTo")  # the token may not allow a long time window
                 payload = _get("/gb-nr/location", {"code": code, **window, **extra}, bearer)
-            found += parse_location(payload, name, near)
+            here = parse_location(payload, name, near)
+            for item in here:
+                item.special.watched = near is None
+            found += here
             if isinstance(payload, dict):
                 read += len(payload.get("services") or [])
             answered = True
@@ -178,11 +182,17 @@ def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[Sp
     if error and not answered:
         raise error
     seen_local = {f.identity for f in found if f.special.near}
-    result = [f.special for f in found if f.special.near or f.identity not in seen_local]
+    result, taken = [], set()      # one train one time, also if it uses two watched stations
+    for f in found:
+        if f.special.near or f.identity not in seen_local | taken:
+            result.append(f.special)
+            if f.identity and not f.special.near:
+                taken.add(f.identity)
     # Check the route of the first two that start further away.
-    hubs = sorted((f for f in found if f.special.near is None and f.identity
+    away = sorted((f for f in found if f.special in result and f.special.near is None and f.identity
                    and f.identity not in seen_local), key=lambda f: f.special.when)
-    for item in hubs[:2]:
+    routes = max(0, min(2, MAX_REQUESTS - 1 - len(local) - len(extra_places)))
+    for item in away[:routes]:
         try:
             identity = item.identity.removeprefix("gb-nr:")
             near, place, when = parse_route(
@@ -195,18 +205,19 @@ def _search(token: str, stations: list[Station], now: datetime) -> tuple[list[Sp
     return result, {"trains": read, "special": len(result)}
 
 
-def _key(token: str, stations: list[Station]) -> tuple:
-    return hashlib.sha256(token.strip().encode()).hexdigest(), tuple(s.crs for s in stations[:MAX_LOCAL])
+def _key(token: str, stations: list[Station], watch: list[Station]) -> tuple:
+    return (hashlib.sha256(token.strip().encode()).hexdigest(), tuple(s.crs for s in stations[:MAX_LOCAL]),
+            tuple(s.crs for s in watch))
 
 
-def report(token: str, stations: list[Station]) -> dict | None:
+def report(token: str, stations: list[Station], watch: list[Station] = []) -> dict | None:
     """{trains, special} of the last good search for this token and these stations."""
-    return _reports.get(_key(token, stations))
+    return _reports.get(_key(token, stations, watch))
 
 
-def find_specials(token: str, stations: list[Station], now: datetime) -> list[SpecialTrain]:
+def find_specials(token: str, stations: list[Station], now: datetime, watch: list[Station] = []) -> list[SpecialTrain]:
     """Specials in the next 24 hours. Asks the service at most once each 3 hours."""
-    key = _key(token, stations)
+    key = _key(token, stations, watch)
     with _lock:
         saved = _results.get(key)
         if saved and saved[0] > time.time():
@@ -215,7 +226,7 @@ def find_specials(token: str, stations: list[Station], now: datetime) -> list[Sp
             return list(saved[1])
         try:
             value: object
-            value, _reports[key] = _search(token, stations, now)
+            value, _reports[key] = _search(token, stations, watch, now)
             _results[key] = (time.time() + CACHE_SECONDS, value)
         except DataError as exc:
             _results[key] = (time.time() + FAIL_SECONDS, exc)

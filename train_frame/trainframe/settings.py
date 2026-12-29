@@ -18,6 +18,7 @@ INTERVALS = (15, 20, 30, 60, 120, 180)
 
 
 MAX_STATIONS = 6
+MAX_WATCH = 3       # stations for special trains only; more would pass the limit of Realtime Trains
 
 LAYOUTS = {"classic": 0, "boxes1": 1, "boxes2": 2, "boxes3": 3, "boxes4": 4}      # name -> number of boxes below (or beside) the large train
 MAX_BOXES = max(LAYOUTS.values())
@@ -161,6 +162,11 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             if not isinstance(v, list) or len(v) > MAX_STATIONS or \
                     any(not isinstance(c, str) or not re.fullmatch(STATION_CODE, c) for c in v):
                 raise SettingsError(f"Select a maximum of {MAX_STATIONS} stations")
+            d[k] = list(dict.fromkeys(v))
+        elif k == "special_stations":
+            if not isinstance(v, list) or len(v) > MAX_WATCH or \
+                    any(not isinstance(c, str) or not re.fullmatch(r"[A-Z]{3}", c) for c in v):
+                raise SettingsError(f"Select a maximum of {MAX_WATCH} stations for special trains")
             d[k] = list(dict.fromkeys(v))
         elif k == "timetable_places":
             d[k] = _text(v, "The list of places", 300).strip()

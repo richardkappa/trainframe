@@ -1,5 +1,10 @@
 # Changes
 
+## 0.30.0
+
+- The settings page has a new "Data sources" section at the top, with both keys.
+- New "Stations for special trains": the app watches up to 3 more stations for special trains only. The usual ones are London Victoria and London Bridge.
+
 ## 0.29.1
 
 - The settings page tells you more about the free Realtime Trains key: what it does, and what the app shows without it.
