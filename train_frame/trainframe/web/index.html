@@ -50,23 +50,22 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p id="open" class="bad" hidden>The token is not required. All devices on your home network can get the pictures, and the pictures show your stations. To change this, open "Add a frame".</p></div>
 <form id="form" hidden><div id="parts">
 <section id="sources"><h2>Data sources</h2>
-<p class="soft">The app gets its information from these free services. Each one needs its own key.</p>
-<h3>Train times: Rail Data Marketplace key</h3>
-<label class="check"><input type="checkbox" id="demo"><span>Show example trains<small>These are not real times. Set this to off to see real times.</small></span></label>
-<div id="ldbws"></div><small>Get the free "Live Departure Board" product at <a href="https://raildata.org.uk" target="_blank" rel="noopener">raildata.org.uk</a>, and copy its key into this box. London Trams need no key.</small>
-<div id="places"><label for="timetable_places">Times with no key: stations that your trains go to</label><input id="timetable_places" autocomplete="off" maxlength="300"><small>For London only, until you have a key. The picture then shows planned times as examples only, and says so. Put a comma between the stations.</small></div>
-<h3>Realtime Trains key (for special trains)</h3>
-<p class="soft">This free key helps the app find special trains, for example steam tours and Pullman trains, that run in the next 24 hours.</p>
-<ul class="soft">
-<li><b>With the key:</b> the app looks for special trains at Realtime Trains, at up to 4 of your stations and at your stations for special trains. It shows them in the Special Trains box. A train near your home can also go on the large picture.</li>
-<li><b>Without the key:</b> the app shows only the special trains in its own list.</li>
-<li><b>It is not for the normal train times.</b> Those use the Rail Data Marketplace key.</li>
-<li>The key cannot always tell the app that a train uses steam.</li>
-<li>To check the key, save and then select "Test the data sources". The key also operates with example trains.</li>
-</ul>
+<div id="ldbws"></div>
 <div id="rtt"></div>
-<small>To get the key: make a free account at <a href="https://api-portal.rtt.io" target="_blank" rel="noopener">api-portal.rtt.io</a>, ask for a token for the new API, copy the token into this box, then select Save. The free key is for personal, non-commercial use only.</small>
-<p><button type="button" id="test">Test the data sources</button> <span id="testout" role="status"></span></p></section>
+<label class="check"><input type="checkbox" id="demo"><span>Show example trains (not real times)</span></label>
+<div id="places"><label for="timetable_places">Example trains: stations that your trains go to</label><input id="timetable_places" autocomplete="off" maxlength="300" placeholder="Put a comma between the stations"></div>
+<p><button type="button" id="test">Test the data sources</button> <span id="testout" role="status"></span></p>
+<details id="sourcehelp"><summary>What are these?</summary>
+<h3>Rail Data Marketplace key</h3>
+<p class="soft">Gives the train times of your stations. It is free. Get the "Live Departure Board" product at <a href="https://raildata.org.uk" target="_blank" rel="noopener">raildata.org.uk</a>, and copy its key into the box. London Trams need no key.</p>
+<h3>Realtime Trains key</h3>
+<p class="soft">Finds special trains, for example steam tours and Pullman trains, at up to 4 of your stations and at your stations for special trains. If you have no Rail Data Marketplace key, it also gives the train times. If you have both keys, it is the backup for the times.</p>
+<p class="soft">Get it free at <a href="https://api-portal.rtt.io" target="_blank" rel="noopener">api-portal.rtt.io</a>: make an account, ask for a token for the new API, and copy the token into the box. It is for personal, non-commercial use only. It cannot always tell the app that a train uses steam. Without it, the app shows only the special trains in its own list.</p>
+<h3>Show example trains</h3>
+<p class="soft">Shows invented trains and times. The picture says that they are examples. Set it to off to see real times.</p>
+<h3>Example trains: stations that your trains go to</h3>
+<p class="soft">The example trains go to these stations. With no key and example trains off, the app can use them to show planned London times as examples.</p>
+<p class="soft">Save before you select "Test the data sources".</p></details></section>
 
 <section><div class="head"><h2>My Stations</h2><span class="soft" id="count"></span></div>
 <p class="soft">These stations control two things:</p>
@@ -126,7 +125,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 </details></section></div>
 <div id="bar"><button class="go" id="save">Save</button><span id="msg" role="status"></span></div>
 </form>
-<p class="soft" style="grid-column:1/-1">Train times: powered by National Rail Enquiries. Stations: trainline-eu/stations and uk-railway-stations, ODbL 1.0. Trams: powered by TfL Open Data.</p>
+<p class="soft" style="grid-column:1/-1">Train times: powered by National Rail Enquiries and <a href="https://www.realtimetrains.co.uk" target="_blank" rel="noopener">Realtime Trains</a>. Stations: trainline-eu/stations and uk-railway-stations, ODbL 1.0. Trams: powered by TfL Open Data.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id),base=location.pathname.replace(/\/?$/,"/");
@@ -145,7 +144,7 @@ function show(id,on){const e=$(id);e.hidden=!on;if(!on)e.querySelectorAll("input
 function relevant(){const n=$("bottom").value=="boxes"?boxes.length:0,special=n?boxes.some(x=>x.kind=="special"):true;
  show("w1",$("list_mode").value=="window");show("w2",$("list_mode").value!="window");
  show("listrow",!n);show("boxarea",n);show("kindsmore",n);show("kindshelp",n);show("hold",special);
- show("places",!$("ldbws_key").value&&(!S.ldbws_key_set||$("clear_ldbws_key").checked));
+ show("places",$("demo").checked||["ldbws_key","rtt_token"].every(k=>!$(k).value&&(!S[k+"_set"]||$("clear_"+k).checked)));
  $("bighelp").textContent=$("big_picture").value=="next"?"If the last picture showed the same type of train, this picture shows the next train of a different type.":"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train."}
 // The order of the stations has no effect.
 const state=()=>{const o=read();o.stations.sort();o.special_stations.sort();return JSON.stringify([o,...Object.keys(KEYS).map(k=>[$(k).value,$("clear_"+k)?.checked])])};
@@ -233,7 +232,7 @@ $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=
  for(const k in KEYS){if($(k).value)o[k]=$(k).value;if($("clear_"+k)?.checked)o.clear_keys.push(k)}
  try{fill(await(await api("settings",o)).json());say("msg","Saved");preview()}catch(e){say("msg",e.message,1)}$("save").disabled=false};
 $("test").onclick=async()=>{if(changed)return say("testout","First select Save. The test uses the saved settings.",1);say("testout","Please wait");try{const j=await(await api("check",{})).json();
- say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found`)+(j.special?`. Special: ${j.special}`:"")+(j.rtt?`. Realtime Trains: the key operates. It read ${j.rtt.trains} trains, and ${j.rtt.special} are special trains`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
+ say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found${j.source=="rtt"?" at Realtime Trains":""}`)+(j.special?`. Special: ${j.special}`:"")+(j.rtt?`. Realtime Trains: the key operates. It read ${j.rtt.trains} trains, and ${j.rtt.special} are special trains`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
 let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:read(),kind:$("kind").value,art:$("art").value})).blob();
  if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
 $("show").onclick=preview;

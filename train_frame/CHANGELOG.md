@@ -1,5 +1,12 @@
 # Changes
 
+## 0.31.0
+
+- The Realtime Trains key now also gives the train times of your stations. With no Rail Data Marketplace key, you get real times. With both keys, Realtime Trains is the backup.
+- The Data sources section is shorter. The explanations are in a part that you can open.
+- The example trains now go to the stations that you write in the box below "Show example trains".
+- The app counts its requests, so that it stays below the limit of each minute.
+
 ## 0.30.0
 
 - The settings page has a new "Data sources" section at the top, with both keys.

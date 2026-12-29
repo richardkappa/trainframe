@@ -1,16 +1,18 @@
-"""Special trains from the Realtime Trains API (https://data.rtt.io)."""
+"""Special trains and departure boards from the Realtime Trains API (https://data.rtt.io)."""
 from __future__ import annotations
 
 import hashlib
 import threading
 import time
-from dataclasses import dataclass
+from collections import deque
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
-from ..model import SpecialTrain, Station
-from . import http
+from ..model import Departure, SpecialTrain, Station
+from . import classes, http
 from .http import DataError
-from .timeutil import parse_iso
+from .ldbws import BoardRow
+from .timeutil import parse_iso, to_london
 
 BASE = "https://data.rtt.io"
 SOURCE = "Realtime Trains"
@@ -18,6 +20,10 @@ MAX_LOCAL = 4
 MAX_REQUESTS = 9    # 1 token + the stations + a maximum of 2 routes; the free limit is 10 a minute
 CACHE_SECONDS = 3 * 3600
 FAIL_SECONDS = 15 * 60
+PART_SECONDS = 2 * 60       # a search that the request limit cut short
+BOARD_SECONDS = 3 * 60
+BOARD_FAIL_SECONDS = 60
+NO_DEPARTURE = ("OPERATIONAL_ONLY", "ADVERTISED_SET_DOWN")      # passengers cannot get on
 
 # Operators that run normal timetable trains. Any other passenger train is "special".
 # From github.com/realtimetrains/nr-reference-data operators.csv (CC-BY 4.0).
@@ -34,6 +40,23 @@ _reports: dict[tuple, dict] = {}     # what the last good search read, for the t
 class Found:
     special: SpecialTrain
     identity: str
+
+
+_sent: deque[float] = deque()           # times of the requests of the last minute
+_sent_lock = threading.Lock()
+_boards: dict[tuple, tuple[float, object]] = {}
+
+
+def _request(name: str, url: str, params: dict | None, bearer: str):
+    """One request. All requests pass here, so that the app stays below the limit of each minute."""
+    with _sent_lock:
+        now = time.monotonic()
+        while _sent and now - _sent[0] >= 60:
+            _sent.popleft()
+        if len(_sent) >= MAX_REQUESTS:
+            raise DataError(f"{name}: too many requests in one minute; try again soon", 429)
+        _sent.append(now)
+    return http.get_json(name, url, params, {"Authorization": "Bearer " + bearer})
 
 
 # --- access ------------------------------------------------------------------
@@ -57,9 +80,7 @@ def access(token: str) -> tuple[str, frozenset]:
     if saved and saved[1] - 60 > time.time():
         return saved[0], saved[2]
     try:
-        result = parse_access_token(http.get_json(
-            "Special trains", BASE + "/api/get_access_token",
-            headers={"Authorization": "Bearer " + token}))
+        result = parse_access_token(_request("Realtime Trains", BASE + "/api/get_access_token", None, token))
     except DataError as exc:
         if exc.status not in (400, 401, 403, 404):
             raise
@@ -69,8 +90,7 @@ def access(token: str) -> tuple[str, frozenset]:
 
 
 def _get(path: str, params: dict, bearer: str):
-    return http.get_json("Special trains", BASE + path, params,
-                         {"Authorization": "Bearer " + bearer})
+    return _request("Special trains", BASE + path, params, bearer)
 
 
 # --- parsing -----------------------------------------------------------------
@@ -144,6 +164,78 @@ def parse_route(payload, local: dict[str, str], detailed: bool) -> tuple[bool | 
     return (False if detailed else None), "", None
 
 
+# --- departure board -----------------------------------------------------------
+
+def _clock(text) -> datetime | None:
+    value = parse_iso(text)
+    return to_london(value) if value else None
+
+
+def parse_departures(payload, station_crs: str) -> list[BoardRow]:
+    """Departure rows from a /gb-nr/location answer."""
+    if payload is None:
+        return []
+    if not isinstance(payload, dict) or not ({"services", "query", "systemStatus"} & payload.keys()):
+        raise DataError("Departures: the answer of Realtime Trains was not understood")
+    rows = []
+    for service in payload.get("services") or []:
+        try:
+            meta = service["scheduleMetadata"]
+            mode = meta.get("modeType", "TRAIN")
+            if meta.get("inPassengerService") is False or mode not in ("TRAIN", "BUS", "REPLACEMENT_BUS"):
+                continue
+            temporal = service.get("temporalData") or {}
+            leave = temporal.get("departure") or {}
+            scheduled = _clock(leave.get("scheduleAdvertised"))
+            ends = service.get("destination") or []
+            if scheduled is None or not ends or temporal.get("scheduledCallType") in NO_DEPARTURE:
+                continue        # it passes, or it ends here
+            cancelled = bool(leave.get("isCancelled")) or temporal.get("displayAs") in ("CANCELLED", "DIVERTED")
+            expected = None if cancelled else next(
+                (t for f in ("realtimeActual", "realtimeForecast", "realtimeEstimate")
+                 if (t := _clock(leave.get(f)))), scheduled)
+            operator = meta.get("operator") or {}
+            code = str(operator.get("code") or "").upper()
+            coaches = (service.get("locationMetadata") or {}).get("numberOfVehicles")
+            coaches = coaches if isinstance(coaches, int) and coaches > 0 else None
+            destination = " & ".join(str(e["location"]["description"]) for e in ends)
+            sure, possible = ("BUS", None) if mode != "TRAIN" else classes.find(
+                code, station_crs, coaches, destination, f"{scheduled:%H:%M}")
+            codes = ends[0]["location"].get("shortCodes") or [""]
+            rows.append(BoardRow(Departure(
+                station_crs=station_crs, destination=destination, scheduled=scheduled, expected=expected,
+                cancelled=cancelled, operator_code=code, operator=str(operator.get("name") or ""),
+                coaches=coaches, train_class=sure, possible_class=possible,
+            ), str(codes[0])))
+        except (AttributeError, KeyError, TypeError, IndexError):
+            continue  # one bad row must not lose the board
+    return rows
+
+
+def fetch_board(token: str, station_crs: str, now: datetime, minutes: int) -> list[BoardRow]:
+    """Trains that leave in the next `minutes`. Keeps each answer for a short time."""
+    key = (hashlib.sha256(token.strip().encode()).hexdigest(), station_crs, minutes)
+    saved = _boards.get(key)
+    if saved and saved[0] > time.time() and saved[1][0] == now.date():
+        value = saved[1][1]
+    else:
+        try:
+            bearer, _ = access(token)
+            payload = _request("Departures", BASE + "/gb-nr/location", {
+                "code": station_crs, "timeFrom": now.isoformat(timespec="seconds"),
+                "timeTo": (now + timedelta(minutes=minutes)).isoformat(timespec="seconds")}, bearer)
+            value = parse_departures(payload, station_crs)
+            _boards[key] = (time.time() + BOARD_SECONDS, (now.date(), value))
+        except DataError as exc:
+            value = exc
+            _boards[key] = (time.time() + BOARD_FAIL_SECONDS, (now.date(), value))
+        while len(_boards) > 40:
+            _boards.pop(next(iter(_boards)))
+    if isinstance(value, DataError):
+        raise value
+    return [BoardRow(replace(row.departure), row.destination_crs) for row in value]
+
+
 # --- search ------------------------------------------------------------------
 
 def _search(token: str, stations: list[Station], watch: list[Station], now: datetime) -> tuple[list[SpecialTrain], dict]:
@@ -202,7 +294,7 @@ def _search(token: str, stations: list[Station], watch: list[Station], now: date
         item.special.near = near
         if near:
             item.special.place, item.special.when = place, when
-    return result, {"trains": read, "special": len(result)}
+    return result, {"trains": read, "special": len(result), "part": bool(error and error.status == 429)}
 
 
 def _key(token: str, stations: list[Station], watch: list[Station]) -> tuple:
@@ -227,7 +319,7 @@ def find_specials(token: str, stations: list[Station], now: datetime, watch: lis
         try:
             value: object
             value, _reports[key] = _search(token, stations, watch, now)
-            _results[key] = (time.time() + CACHE_SECONDS, value)
+            _results[key] = (time.time() + (PART_SECONDS if _reports[key]["part"] else CACHE_SECONDS), value)
         except DataError as exc:
             _results[key] = (time.time() + FAIL_SECONDS, exc)
             _reports.pop(key, None)

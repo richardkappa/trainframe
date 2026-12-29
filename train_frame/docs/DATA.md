@@ -48,6 +48,10 @@
 - National Rail: each entry in `busServices`, or with `serviceType` "bus". The board does not say if a bus replaces a train or is a normal bus.
 - Trams: if a stop has no trams, the app reads `Line/tram/Status`. "Bus Service" (8), or "replacement bus" in the reason, shows "Buses replace trams". TfL gives no times for these buses.
 
+## Departures (Realtime Trains)
+
+Used when there is no Rail Data Marketplace key, or when that board fails. `GET /gb-nr/location` for each station, from now to the end of the time window. The app keeps each answer for 3 minutes and sends a maximum of 9 requests in one minute. The picture credits Realtime Trains.
+
 ## Special trains (Realtime Trains)
 - `GET /api/get_access_token` with the refresh token gives a short token. A long-life access token also works.
 - `GET /gb-nr/location` for the first 4 stations and for up to 3 stations that the user watches for special trains, for the next 24 hours. Then `/gb-nr/service` for a maximum of 2 trains, to see if they use a local station. This is at most 9 requests (one more if the time window is refused), kept for 3 hours. The free limit since October 2026 is 10 a minute, 100 an hour, 1000 a day.

@@ -466,6 +466,8 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     # Only fixed text goes on the picture: an error message could hold private data.
     example = snap.demo or snap.timetable          # not live times: the picture must say so
     note = EXAMPLE_NOTE if example else "Live times are not available" if snap.error and not departures \
+        else "Powered by Realtime Trains and TfL Open Data" if snap.source == "rtt" and (buses or any(d.operator_code == "TRAM" for d in departures)) \
+        else "Powered by Realtime Trains" if snap.source == "rtt" \
         else "Powered by National Rail Enquiries and TfL Open Data" if any(d.operator_code == "TRAM" for d in departures) or buses \
         else "Powered by National Rail Enquiries"
     low = battery is not None and 0 < battery < 20

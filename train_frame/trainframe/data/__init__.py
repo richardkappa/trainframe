@@ -141,6 +141,8 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
     minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
 
     has_key = bool(str(settings.ldbws_key or "").strip())
+    has_rtt = bool(str(settings.rtt_token or "").strip())
+    used_rtt: list[str] = []        # stations that got their times from Realtime Trains
 
     def board(station: Station):
         try:
@@ -152,16 +154,25 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
                     except DataError:
                         pass
                 return trams, buses
+            if has_key:
+                try:
+                    return ldbws.fetch_board(settings.ldbws_key, station.crs, now, minutes + AHEAD), False
+                except DataError:
+                    if not has_rtt:
+                        raise
+            if has_rtt:         # the only source, or the second one if the departure board fails
+                rows = rtt.fetch_board(settings.rtt_token, station.crs, now, minutes + AHEAD)
+                used_rtt.append(station.crs)
+                return rows, False
             if not has_key:
-                also = tuple(p.strip() for p in settings.timetable_places.split(",") if p.strip())[:8]
+                also = _places(settings)
                 return tfl_rail.fetch(station, now, also), False
-            return ldbws.fetch_board(settings.ldbws_key, station.crs, now, minutes + AHEAD), False
         except DataError as exc:
             return exc
 
-    timetable = not has_key and bool(settings.timetable_places.strip())
-    stations = [s for s in snap.stations if has_key or timetable or tfl.is_tram(s.crs)]
-    if len(stations) < len(snap.stations) or not has_key and not stations:
+    timetable = not has_key and not has_rtt and bool(settings.timetable_places.strip())
+    stations = [s for s in snap.stations if has_key or has_rtt or timetable or tfl.is_tram(s.crs)]
+    if len(stations) < len(snap.stations) or not (has_key or has_rtt) and not stations:
         errors.append("No Live Departure Board key is set")
     rows: list[ldbws.BoardRow] = []
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -172,12 +183,17 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
                 rows += answer[0]
                 snap.buses += [station.crs] if answer[1] else []
     snap.departures = _choose(rows, settings, now)
+    snap.source = "rtt" if used_rtt else ""
     snap.timetable = timetable
 
     if settings.show_special:
         specials = _all_specials(settings, snap.stations, errors)
         specials += _rtt_specials(settings, snap.stations, now, errors)
         snap.specials, snap.special = specials, _pick_special(specials, now)
+
+
+def _places(settings: Settings) -> tuple[str, ...]:
+    return tuple(p.strip() for p in str(settings.timetable_places or "").split(",") if p.strip())[:8]
 
 
 def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
@@ -189,7 +205,7 @@ def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
         if settings.demo:
             snap.stations = demo.stations(settings)
             minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
-            snap.departures = _choose(demo.rows(snap.stations, local_now, minutes), settings, local_now)
+            snap.departures = _choose(demo.rows(snap.stations, local_now, minutes, _places(settings)), settings, local_now)
             if settings.show_special:
                 snap.specials = _all_specials(settings, snap.stations, errors)
                 snap.specials += _rtt_specials(settings, snap.stations, local_now, errors)

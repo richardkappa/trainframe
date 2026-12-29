@@ -12,6 +12,12 @@ The settings page explains each setting. This page has only the details that are
 - **The train class** ("Class 378") is an estimate from the operator and the line. It can be incorrect.
 - The page shows only the settings that have an effect in the selected layout. A hidden setting keeps its value.
 
+## Data sources
+
+- With a Rail Data Marketplace key, the train times come from there. A Realtime Trains key is then the backup.
+- With only a Realtime Trains key, the train times come from Realtime Trains.
+- The example trains go to the stations that you write below "Show example trains". The picture says that they are examples.
+
 ## Special trains
 
 - Each picture shows a different special train, selected at random.

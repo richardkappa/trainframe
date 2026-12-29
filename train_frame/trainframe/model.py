@@ -49,6 +49,7 @@ class Snapshot:
     error: str | None = None
     demo: bool = False
     timetable: bool = False     # planned times only (TfL): no delays, no cancellations
+    source: str = ""            # where the train times come from: "rtt" = Realtime Trains
 
 @dataclass
 class Settings:

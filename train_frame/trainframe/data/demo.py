@@ -46,11 +46,14 @@ def stations(settings: Settings) -> list[Station]:
     return result
 
 
-def rows(chosen: list[Station], now: datetime, minutes: int) -> list[BoardRow]:
+def rows(chosen: list[Station], now: datetime, minutes: int, places: tuple[str, ...] = ()) -> list[BoardRow]:
+    """`places`: if given, the example trains (not the trams) go to these stations."""
     start = now.replace(second=0, microsecond=0)
     result = []
     for station in chosen:
-        for first, repeat, code, name, crs, coaches, late in pattern(station.crs):
+        for number, (first, repeat, code, name, crs, coaches, late) in enumerate(pattern(station.crs)):
+            if places and code != "TRAM":
+                name, crs = places[number % len(places)], ""
             for offset in range(first, minutes + 1, repeat):
                 scheduled = start + timedelta(minutes=offset)
                 result.append(BoardRow(Departure(
