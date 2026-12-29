@@ -73,7 +73,6 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <label class="check" id="listrow"><input type="checkbox" id="show_list"><span>Show the train list</span></label>
 <div class="row wide"><div><label for="fact_set">Facts</label><select id="fact_set"><option value="turns">Fun and nerdy, in turn</option><option value="fun">Fun only</option><option value="nerdy">Nerdy only</option></select></div>
 <div><label for="background">Background</label><select id="background"></select></div></div>
-<label for="fact_about">Train fact and picture</label><select id="fact_about"><option value="picture">The fact is about the train in the picture</option><option value="general">A general train fact, with any train picture</option><option value="mix">Both, in turn</option></select>
 <label for="frame_margin">Empty edge (pixels)</label><input id="frame_margin" type="number" min="20" max="180"><small>If the mount of the picture frame hides a part of the picture, use a larger number. The usual value is 100. A small panel has a smaller edge.</small></section>
 
 <aside id="pre"><h2>Preview</h2>
@@ -115,7 +114,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <script>
 const $=id=>document.getElementById(id),base=location.pathname.replace(/\/?$/,"/");
 const NUM=["interval_minutes","start_hour","end_hour","window_minutes","per_direction","frame_margin","prepare_minutes","special_hold_hours","special_until_hour"],
- TXT=["timetable_places","list_mode","big_picture","background","fact_set","fact_about","photo_url"],BOOL=["push_schedule","show_list","night_picture","demo"],
+ TXT=["timetable_places","list_mode","big_picture","background","fact_set","photo_url"],BOOL=["push_schedule","show_list","night_picture","demo"],
  KEYS={ldbws_key:"Rail Data Marketplace key",rtt_token:"Realtime Trains key",photo_token:"Access token of the photo server (if it has one)"},
  KEYBOX={ldbws_key:"ldbws",rtt_token:"rtt",photo_token:"photokey"};
 let S={},C={},stations=[],saved="",changed=false;

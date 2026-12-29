@@ -135,6 +135,7 @@ def test_text_fits_and_does_not_overlap(size, layout, kinds, case, margin, monke
                                           special=SpecialTrain(LONG * 2, NOW + timedelta(days=9), LONG, "steam", True, "s"))}[case]()
     s = build(layout, kinds, snap, frame_margin=margin)
     longest = max((f["text"] for v in artdata.facts().values() for k in ("facts", "fun") for f in v.get(k, [])), key=len)
+    longest = max([longest, *(t for t, _ in render.scene.general_facts())], key=len)
     s.fact = longest
     for b in s.boxes:
         if b.train:

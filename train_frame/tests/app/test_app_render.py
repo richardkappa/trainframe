@@ -188,11 +188,11 @@ def test_times_with_a_zone_are_shown_in_london_time():
 def test_fact_is_for_the_real_class_only():
     facts = art._trainart().load_facts()
     s = scene(make_snapshot([("STP", "A", "SE", "465", [5])]))
-    assert s.caption == "Class 465 Networker" and s.fact in [f["text"] for k in ("facts", "fun") for f in facts["465"][k]]
+    assert s.caption == "Class 465 Networker" and s.fact_key == "general"
     s = scene(make_snapshot([("STP", "A", "SE", "466", [5])]))      # it uses the drawing of the 465
-    assert (s.art, s.caption, s.fact) == ("465", "Class 466", "")
+    assert (s.art, s.caption) == ("465", "Class 466")
     s = scene(make_snapshot([("STP", "A", "SE", "707", [5])]))      # it has its own drawing
-    assert s.art == "707" and s.caption.startswith("Class 707") and s.fact
+    assert s.art == "707" and s.caption.startswith("Class 707")
 
 
 def test_fact_is_stable_in_a_refresh_slot_and_then_changes():
@@ -211,7 +211,7 @@ def test_facts_file_is_absent_or_bad(tmp_path, monkeypatch, content):
         return json.loads(content)
     monkeypatch.setattr(ta, "load_facts", load)
     s = scene()
-    assert s.caption == "Class 700" and s.fact == ""
+    assert s.caption == "Class 700"
     assert "Class 700" in orange_side.svg(s, 1200, 1600)
 
 

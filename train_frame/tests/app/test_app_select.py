@@ -48,9 +48,9 @@ def test_order_of_the_choice(two_158s, operator, train_class, key):
 
 def test_plain_train_shows_the_operator_and_no_class():
     s = show(("KGX", "Oban", "ZZ", None, [5]))
-    assert (s.art, s.caption, s.fact) == ("plain", "ZZ", "")          # the sample operator name is its code
+    assert (s.art, s.caption) == ("plain", "ZZ")          # the sample operator name is its code
     s = show(("KGX", "Oban", "ZZ", "999", [5]))
-    assert s.art == "plain" and "Class" not in s.caption and s.fact == ""
+    assert s.art == "plain" and "Class" not in s.caption
     assert "Class" not in orange_side.svg(s, 1200, 1600)
     assert art.icon("plain") and "plain-train" not in art.all_trains()
 
@@ -59,7 +59,7 @@ def test_a_possible_class_gives_only_the_picture():
     snap = make_snapshot([("KGX", "Leeds", "GR", None, [5])])
     snap.departures[0].operator_code, snap.departures[0].possible_class = "NT", "156"
     s = render.build_scene(snap, AppSettings(), NOW)
-    assert s.art == "156" and "156" not in s.caption and s.fact == "These trains take people around the north of England."
+    assert s.art == "156" and "156" not in s.caption
 
 
 def test_facts_are_for_the_class_and_the_operator():

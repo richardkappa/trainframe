@@ -10,11 +10,14 @@ from trainframe.service import Service
 from trainframe.settings import AppSettings, SettingsError, Store, merge
 
 SETS = {"nerdy": "facts", "fun": "fun"}
+GENERAL = {t for t, _ in render.scene.general_facts()}
 TEXTS = {kind: {f["text"] for v in artdata.facts().values() for f in v.get(key, [])} for kind, key in SETS.items()}
+for _text, _kind in render.scene.general_facts():
+    TEXTS[_kind].add(_text)
 
 
 def kinds(scene):
-    """The set of each train fact on the picture: large train, then the fact boxes."""
+    """The set of each fact on the picture: below the large train, then the fact boxes."""
     facts = [scene.fact, *(b.train.fact for b in scene.boxes if b.train)]
     assert all(facts)
     return ["fun" if f in TEXTS["fun"] else "nerdy" for f in facts]
@@ -64,7 +67,7 @@ def test_a_fact_of_a_train_does_not_repeat_and_is_kept_in_a_refresh(tmp_path, wa
         clock[0] += timedelta(minutes=3)
         assert service.scene(store.get()).fact == s.fact
         key = s.fact_key
-        assert key.startswith("378|") and s.fact != last.get(key) and s.fact not in list(last.values())[-1:]
+        assert key == "general" and s.fact in GENERAL and s.fact != last.get(key) and s.fact not in list(last.values())[-1:]
         last.pop(key, None)
         last[key] = s.fact
 
@@ -72,7 +75,7 @@ def test_a_fact_of_a_train_does_not_repeat_and_is_kept_in_a_refresh(tmp_path, wa
 def test_a_train_with_one_set_uses_that_set(monkeypatch):
     nerdy_only = {k: {a: b for a, b in v.items() if a != "fun"} for k, v in artdata.facts().items()}
     monkeypatch.setattr(render.art._trainart(), "load_facts", lambda: nerdy_only)
-    assert kinds(scene(fact_set="fun")) == ["nerdy"] * 4
+    assert kinds(scene(fact_set="fun")) == ["fun", "nerdy", "nerdy", "nerdy"]
 
 
 def test_setting(tmp_path):
@@ -81,3 +84,19 @@ def test_setting(tmp_path):
     assert Store(tmp_path).get().fact_set == "fun"
     with pytest.raises(SettingsError):
         merge(AppSettings(), {"fact_set": "silly"})
+
+
+def test_the_fact_below_the_large_train_comes_again_only_after_the_others():
+    s = AppSettings(fact_set="fun", start_hour=0, end_hour=23)
+    total = sum(k == "fun" for _, k in render.scene.general_facts())
+    seen = [render.scene.general_fact(s, NOW.replace(hour=1, minute=0) + timedelta(minutes=15 * i)) for i in range(80)]
+    assert total >= 80 and len(set(seen)) == len(seen)
+
+
+def test_every_general_fact_is_short_has_a_source_and_a_set():
+    import json
+    from pathlib import Path
+
+    rows = json.loads((Path(render.__file__).parent.parent / "data" / "general_facts.json").read_text("utf-8"))
+    assert len({r["text"] for r in rows}) == len(rows) >= 200
+    assert all(len(r["text"]) <= 90 and r["source"].startswith("http") and r["kind"] in ("fun", "nerdy") for r in rows)

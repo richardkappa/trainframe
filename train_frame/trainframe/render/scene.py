@@ -276,21 +276,23 @@ def _special(snap: Snapshot, settings: Settings, now: datetime, avoid: str | Non
 
 
 @lru_cache(maxsize=1)
-def general_facts() -> tuple[str, ...]:
-    """Facts about trains in general, with their sources in data/general_facts.json."""
+def general_facts() -> tuple[tuple[str, str], ...]:
+    """(fact, "fun" or "nerdy") about trains in general. The sources are in data/general_facts.json."""
     path = Path(__file__).parent.parent / "data" / "general_facts.json"
-    return tuple(e["text"] for e in json.loads(path.read_text("utf-8")))
+    return tuple((e["text"], e.get("kind", "fun")) for e in json.loads(path.read_text("utf-8")))
 
 
-def _general_fact(slot: str, number: int, used: set[str], avoid, kinds_wanted=None) -> TrainFact | None:
-    """A fact about trains in general, beside a picture of any train. The picture has no name."""
-    picture = _train_fact(slot, number, used, avoid, lambda *a: ("", "", ""), kinds_wanted)
-    if not picture:
-        return None
-    last = {avoid(f"general{i}") for i in range(1, max(LAYOUTS.values()) + 1)}
-    free = [t for t in general_facts() if t not in used]
-    text = random.Random(f"general{number}|{slot}").choice([t for t in free if t not in last] or free)
-    return TrainFact("", text, picture.art, picture.subject, f"general{number}")
+def general_fact(settings: Settings, now: datetime, avoid: str | None = None) -> str:
+    """The fact below the large train: the next one in a mixed order at each refresh, so that a fact comes
+    again only after all the others of its set."""
+    number, wanted = slot_number(settings, now), getattr(settings, "fact_set", "turns")
+    kind = wanted if wanted != "turns" else ("fun", "nerdy")[number % 2]
+    if wanted == "turns":
+        number //= 2
+    pool = [t for t, k in general_facts() if k == kind] or [t for t, _ in general_facts()]
+    random.Random(f"general|{kind}").shuffle(pool)
+    text = pool[number % len(pool)]
+    return pool[(number + 1) % len(pool)] if text == avoid else text
 
 
 def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wanted=None) -> TrainFact | None:
@@ -309,7 +311,7 @@ def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wante
 
 
 def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_art: str, avoid, fact,
-           kinds_wanted=None, general=lambda number: False) -> list[Box]:
+           kinds_wanted=None) -> list[Box]:
     """Fill the boxes. A box that has nothing to show gets a train fact.
 
     groups: {station code: group}, in the order of the stations. specials(avoid, used) gives a special train.
@@ -345,10 +347,7 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
     used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
     for box in boxes:
         if not box.special and not box.group and not box.groups:
-            if general(box.number):
-                box.train = _general_fact(slot, box.number, used, avoid, kinds_wanted)
-            else:
-                box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
+            box.train = _train_fact(slot, box.number, used, avoid, fact, kinds_wanted)
             if box.train:
                 used |= {box.train.subject, box.train.fact}
     return [b for b in boxes if b.special or b.group or b.groups or b.train]
@@ -357,12 +356,6 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
 def refresh_slot(settings: Settings, now: datetime) -> str:
     """Name of the time between two refreshes. In this time, the fact and the special train do not change."""
     return f"{slot_start(settings, local(now)):%Y-%m-%d %H:%M}"
-
-
-def _general(settings: Settings, now: datetime):
-    """general(box number) -> True if this box shows a fact about trains in general. "mix": each picture in turn."""
-    wanted = getattr(settings, "fact_about", "picture")
-    return lambda number: wanted == "general" or wanted == "mix" and (slot_number(settings, now) + number) % 2 == 0
 
 
 def _fact_finder(settings: Settings, now: datetime, avoid):
@@ -437,18 +430,16 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
             caption = {"steam": "Steam train", "pullman": "Pullman train", PLAIN: "Train"}.get(art) or class_name(key)
     # A fact is for the real class only, not for a similar train that uses the same drawing.
     find_fact = _fact_finder(settings, now, avoid_fact)
-    caption, fact, fact_key = find_fact(key, 0, operator) or (caption, "", "")
+    if found := find_fact(key, 0, operator):
+        caption = found[0]
+    # The fact below the large train is about trains in general. The boxes have the facts about the pictures.
+    fact_key = "general"
+    fact = general_fact(settings, now, avoid_fact(fact_key))
     if line == caption:             # a train with no class name: the operator is its name
         line = ""
     if big and not force_art:
         track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
         sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _only_class(big))
-        place = track if track in lines.FACTS else big.operator_code
-        right = lines.facts(place, big.destination)     # no facts of places that this train does not reach
-        if not fact and not big.train_class and right:
-            fact_key = f"line|{place}"
-            pool = [t for t in right if t != avoid_fact(fact_key)] or right
-            fact = random.Random(f"{fact_key}|{refresh_slot(settings, now)}").choice(pool)
 
     by_station: dict[str, Group] = {}
     for crs in order:
@@ -469,7 +460,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     boxes = []
     if n := LAYOUTS.get(getattr(settings, "layout", ""), 0):
         boxes = _boxes(settings.boxes[:n], by_station, special, refresh_slot(settings, now), art, avoid_fact, find_fact,
-                       getattr(settings, "random_kinds", None), _general(settings, now))
+                       getattr(settings, "random_kinds", None))
         groups = []
 
     # Only fixed text goes on the picture: an error message could hold private data.

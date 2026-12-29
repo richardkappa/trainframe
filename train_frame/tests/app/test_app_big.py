@@ -8,7 +8,6 @@ import pytest
 from PIL import Image
 from stub import NOW, make_snapshot
 
-from trainframe import lines
 from trainframe import render
 from trainframe.model import Departure
 from trainframe.render import art, palette
@@ -75,7 +74,7 @@ def test_trams():
     s = show([("KGX", "Wimbledon", "TRAM", "VARIO", [5])])
     assert (s.caption, s.subtitle, s.note) == ("London Tram Variobahn", "Next tram 15:05 to Wimbledon",
                                                "Powered by National Rail Enquiries and TfL Open Data")
-    assert art.key_for(None, "TRAM") == "CR4000" and show([("KGX", "X", "TRAM", None, [5])]).fact in lines.FACTS["London Trams"]
+    assert art.key_for(None, "TRAM") == "CR4000" and show([("KGX", "X", "TRAM", None, [5])]).fact in {t for t, _ in render.scene.general_facts()}
 
 
 # ---- night ----------------------------------------------------------------------
@@ -160,4 +159,4 @@ def test_a_train_with_no_known_class_states_no_class():
     s = show([("ZZZ", "Sevenoaks", "SE", "", [5])])
     assert "Class" not in s.sentence and s.art in ("376", "707")      # 5 coaches
     assert " - " not in s.sentence and s.sentence.startswith("Next stop: Sevenoaks!")
-    assert s.fact == "These trains take people around London and Kent." and s.shown()["line|SE"] == s.fact
+    assert s.shown()["general"] == s.fact and s.fact

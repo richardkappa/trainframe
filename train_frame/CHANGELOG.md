@@ -1,5 +1,11 @@
 # Changes
 
+## 0.29.0
+
+- The fact below the large train is now a general train fact. There are many more of them. The "Facts" setting (fun or nerdy) also applies to them.
+- A Train Fact box always has a fact about the train in its picture.
+- The setting "Train fact and picture" is removed.
+
 ## 0.28.0
 
 - New setting "Train fact and picture": the fact can be about the train in the picture, or a general train fact with any train picture, or both in turn.

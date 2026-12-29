@@ -347,18 +347,6 @@ def test_trains_start_at_the_time_on_the_picture():
         assert scene.subtitle == f"Next train {first}"
 
 
-def test_line_fact_agrees_with_the_destination():
-    from trainframe import lines
-
-    short = lines.facts("Chatham Main Line", "Sevenoaks")
-    assert short and not any("Chatham" in t or "Medway" in t for t in short)
-    assert any("Chatham" in t for t in lines.facts("Chatham Main Line", "Dover Priory"))
-    assert not any("tunnel" in t for t in lines.facts("South Eastern Main Line", "Sevenoaks"))
-    assert all(lines.facts(place, "Nowhere") for place in lines.FACTS)
-    assert any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "London Victoria"))
-    assert not any("Queen Victoria" in t for t in lines.facts("Chatham Main Line", "Manchester Victoria"))
-
-
 def test_page_shows_the_version():
     from trainframe import server
 
@@ -366,11 +354,16 @@ def test_page_shows_the_version():
     assert f"Version {server.app_version()}".encode() in server.PAGE
 
 
-def test_a_general_fact_has_a_picture_with_no_name():
-    s = AppSettings(layout="boxes4", boxes=["facts"] * 4, fact_about="general")
+def test_a_box_fact_is_about_the_train_in_its_picture():
+    s = AppSettings(layout="boxes4", boxes=["facts"] * 4)
     found = [b.train for b in render.build_scene(make_snapshot(), s, NOW).boxes]
-    assert all(t.name == "" and t.art for t in found) and len({t.fact for t in found}) == 4
+    assert all(t.name and t.art and t.fact_key.startswith(artdata.subject(t.art) + "|") for t in found)
 
+
+def test_saved_settings_with_the_old_fact_option_still_load(tmp_path):
+    (tmp_path / "settings.json").write_text('{"fact_about": "general", "frame_margin": 90}')
+    store = Store(tmp_path)
+    assert store.get().frame_margin == 90 and not store.problems
 
 def test_times_that_are_not_live_say_that_they_are_examples():
     snap = make_snapshot()

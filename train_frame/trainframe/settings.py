@@ -38,6 +38,7 @@ def _is_old_default(s) -> bool:
 def _upgrade(raw: dict) -> dict:
     """Settings that version 0.2 saved. They do not have the names that version 0.3 added."""
     raw = dict(raw)
+    raw.pop("fact_about", None)         # version 0.28 had this option; a box fact is now always about its picture
     if isinstance(raw.get("manual_specials"), list) and "builtin_specials" not in raw:
         raw["manual_specials"] = [s for s in raw["manual_specials"] if not _is_old_default(s)]
     if raw.get("interval_minutes") == 30 and "prepare_minutes" not in raw:
@@ -64,7 +65,6 @@ class AppSettings(Settings):
     photo_token: str = ""           # the access token of the photo server
     photo_times: list[dict] = field(default_factory=list)   # {"days": "all", "from": "09:00", "to": "15:00"}
     # The types of train that the random box can show.
-    fact_about: str = "picture"     # train facts: "picture" (the train that shows), "general" (any picture) or "mix"
     random_kinds: list[str] = field(default_factory=lambda: [c for c in CATEGORIES if c != "bus"])
     push_schedule: bool = False     # let the server change the wake times of the frame
     require_token: bool = False     # the picture port answers only a request that has the access token
@@ -199,8 +199,6 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             if not isinstance(v, list) or not v or any(c not in CATEGORIES for c in v):
                 raise SettingsError("Select one type of train or more for the random train")
             d[k] = [c for c in CATEGORIES if c in v]
-        elif k == "fact_about":
-            d[k] = _choice(v, ("picture", "general", "mix"), "The subject of the train fact")
         elif k == "fact_set":
             d[k] = _choice(v, FACT_SETS, "The type of facts")
         elif k == "layout":
