@@ -201,6 +201,7 @@ def pullman_shapes(p, x):
     for a in (250, 1516):
         p.bogie(X(a), X(a+244), 46)
     for a in (-22, 2010): p.rect(X(a), 40, X(a+22), 270, "STEEL", 2, 6)
+    for a in (-52, 2010-30): p.rect(X(a), 284, X(a+82), 298, "INK", 3)          # the coupling
     body = f"M{X(0)},276 V44 C{X(10)},18 {X(50)},2 {X(120)},0 H{X(1890)} C{X(1960)},2 {X(2000)},18 {X(2010)},44 V276Z"
     p.path(body, "UMBER", 12); p.clip(body)
     p.rect(X(-5), -5, X(2015), 42, "ROOF"); p.rect(X(-5), 74, X(2015), 184, "IVORY"); p.unclip()

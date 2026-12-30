@@ -336,6 +336,7 @@ def sleeping_car(p, x, dining=False):
     p.box(X(900), X(1080), 334, "panels", 290); p.box(X(1270), X(1450), 334, "panels", 290)
     for a in (230, 1830): p.bogie(X(a), X(a+290), 48)
     for a in (-22, n): p.rect(X(a), 40, X(a+22), 270, "STEEL", 2, 6)
+    for a in (-52, n-30): p.rect(X(a), 284, X(a+82), 298, "INK", 3)          # the coupling
     b = f"M{X(0)},278 V46 C{X(10)},18 {X(50)},2 {X(120)},0 H{X(n-120)} C{X(n-50)},2 {X(n-10)},18 {X(n)},46 V278Z"
     p.path(b, "MIDNIGHT", 12); p.clip(b); p.rect(X(-5), -5, X(n+5), 42, "WHITE")
     if dining: p.rect(X(-5), 76, X(n+5), 190, "IVORY")
@@ -538,6 +539,78 @@ def ghan():
             p.rect(x+40, 54, x+128, 284, "ROOF", 5, 6); p.glass(x+62, 86, x+106, 170, 6, 5); row(p, range(x+190, x+2100, 190), 146, 92, 180, 12)
     return "".join(p.o)
 
+# ---- a funicular and a hanging monorail ---------------------------------------------------------
+def funicular():
+    """The cliff railway at Lynton: a level car on a frame like a wedge, with a water tank, on a steep track."""
+    p = Pen(); rise = lambda x: 384-(x-40)*.18
+    p.path(f"M40,384 L1200,{rise(1200):.0f} V384Z", "STEEL", 6)                                    # the cliff
+    for x in range(120, 1180, 90): p.line(x, rise(x), x+26, rise(x+26), 14)
+    p.path("M110,170 H1130 L110,330Z", "ROOF", 9)                                                   # the frame
+    p.path("M170,184 H600 L170,262Z", "BLUE", 7)                                                    # the water tank
+    for x in (230, 860):
+        y = rise(x)-36; p.circ(x, y, 36, "INK"); p.circ(x, y, 22, "STEEL"); p.circ(x, y, 8, "INK")
+    p.rect(120, 148, 1140, 176, "INK", 4)
+    p.rect(200, -6, 1060, 148, "FOREST", 16, 10); p.rect(200, 84, 1060, 148, "YELLOW", 4, 6)
+    for x in range(240, 1000, 134): p.glass(x, 12, x+108, 78, 10, 6)
+    p.path("M176,4 Q190,-34 240,-38 H1020 Q1070,-34 1084,4Z", "PALE", 8)
+    for x in (130, 1100):                                                                           # the open ends
+        p.line(x, 148, x, 66, 9); p.line(x+30, 148, x+30, 66, 6)
+    p.line(130, 66, 200, 66, 9); p.line(1060, 66, 1130, 66, 9)
+    return "".join(p.o)
+
+def schwebebahn():
+    """The hanging railway of Wuppertal: the wheels are on top of the rail and the car hangs below."""
+    p = Pen()
+    p.path("M0,384 V356 Q60,340 120,356 T240,356 T360,356 T480,356 T600,356 T720,356 T840,356 T960,356 T1080,356 T1200,356 T1320,356 T1440,356 V384Z", "BLUE", 5)
+    for x in (26, 1394):
+        p.path(f"M{x},10 H{x+40} L{x+70},360 H{x+30} L{x+20},60 L{x+10},360 H{x-30}Z", "GREEN", 8)
+    p.rect(0, -12, 1460, 18, "GREEN", 4, 8)
+    for x in range(40, 1420, 70): p.line(x, -10, x+35, 16, 5); p.line(x+35, 16, x+70, -10, 5)
+    for x in (330, 1100):
+        for a in (x-44, x+44): p.circ(a, -34, 24, "INK"); p.circ(a, -34, 9, "STEEL")
+        p.path(f"M{x-70},-34 H{x+70} L{x+30},-6 V70 H{x-30} V-6Z", "STEEL", 8)
+    p.path("M150,68 H1280 Q1330,74 1336,130 V262 Q1332,296 1290,298 H140 Q98,296 94,262 V130 Q100,74 150,68Z", "PALE", 11)
+    p.rect(100, 232, 1330, 270, "BLUE", 4)
+    p.path("M110,108 H190 V196 H104 V128Z", "GLASS", 7); p.path("M1240,108 H1318 L1326,140 V196 H1240Z", "GLASS", 7)
+    for x in (220, 560, 900):
+        p.rect(x, 96, x+110, 290, "BLUE", 6, 7); p.glass(x+14, 110, x+50, 196, 6, 5); p.glass(x+60, 110, x+96, 196, 6, 5)
+        for a in (x+136, x+236): 
+            if a < 1200: p.glass(a, 108, a+80, 196, 10, 6)
+    p.rect(150, 58, 1280, 72, "ROOF", 6, 6)
+    return "".join(p.o)
+
+def siklo():
+    """The Castle Hill funicular of Budapest: a wooden car made of three boxes, set like three steps."""
+    p = Pen(); rise = lambda x: 384-(x-40)*.3
+    p.path(f"M40,384 L1100,{rise(1100):.0f} V384Z", "STEEL", 6)
+    for x in range(120, 1080, 90): p.line(x, rise(x), x+26, rise(x+26), 14)
+    for x in (260, 800):
+        y = rise(x)-32; p.circ(x, y, 32, "INK"); p.circ(x, y, 19, "STEEL"); p.circ(x, y, 7, "INK")
+    p.path(f"M120,{rise(120)-44:.0f} L1020,{rise(1020)-44:.0f} V{rise(1020)-74:.0f} H750 V{rise(750)-74:.0f} H480 V{rise(480)-74:.0f} H180Z", "INK", 6)
+    for x in (180, 470, 760):
+        top = rise(x+135)-278; floor = rise(x+135)-56
+        p.rect(x, top, x+270, floor, "YELLOW", 10, 10)
+        p.rect(x+4, floor-78, x+266, floor-4, "RED", 6, 6)
+        for a in (x+20, x+106, x+192): p.glass(a, top+28, a+60, floor-96, 8, 6)
+        p.path(f"M{x-10},{top+6} Q{x+10},{top-30} {x+60},{top-32} H{x+210} Q{x+260},{top-30} {x+280},{top+6}Z", "RED", 8)
+    return "".join(p.o)
+
+def disney_monorail():
+    """The monorail of Walt Disney World: a long white train that sits astride a concrete beam."""
+    p = Pen()
+    for x in (250, 1150):
+        p.path(f"M{x-34},312 H{x+34} L{x+22},384 H{x-22}Z", "STEEL", 6)
+    p.rect(0, 268, 1460, 316, "ROOF", 8, 8)
+    p.path("M40,296 V190 Q42,96 190,82 H1270 Q1418,96 1420,190 V296 H1290 V268 H170 V296Z", "PALE", 11)
+    p.rect(46, 214, 1414, 244, "RED", 3)
+    p.path("M58,186 Q66,108 176,100 V186Z", "GLASS", 7); p.path("M1402,186 Q1394,108 1284,100 V186Z", "GLASS", 7)
+    for x in (206, 418, 630, 842, 1054):
+        p.line(x-8, 84, x-8, 268, 7)
+        p.glass(x+6, 112, x+62, 188, 12, 5); p.glass(x+132, 112, x+192, 188, 12, 5)
+        p.rect(x+72, 108, x+122, 262, "ROOF", 8, 6); p.glass(x+80, 118, x+114, 186, 6, 4)
+    p.line(1262, 84, 1262, 268, 7)
+    return "".join(p.o)
+
 # folder: (function, title, background ink, title ink, portrait (scale, x), landscape (scale, x), cut-out x0, x1)
 P = (1.28, 62)
 DOME = 342                       # the Train Fact box cuts off higher parts, and the glass roof must be visible
@@ -560,6 +633,10 @@ TRAINS = {
     "california-zephyr":  cut(zephyr, -118, "Zephyr", "BLUE", "WHITE", (1.16, 62), (0.98, 88), 20, 2668, DOME),
     "rocky-mountaineer":  cut(rocky, -158, "Rockies", "PASTEL", "INK", (1.16, 62), (0.98, 88), 20, 2768, DOME),
     "darjeeling":         cut(darjeeling, -74, "Darjeeling", "IVORY", "INK", (1.20, 72), (0.96, 88), 10, 1174),
+    "lynton-cliff-railway": (funicular, "Lynton", "IVORY", "INK", (1.20, 72), (0.96, 88), 0, 1210),
+    "budapest-funicular": (siklo, "Budapest", "CREAM", "INK", (1.20, 70), (0.98, 88), 0, 1110),
+    "disney-monorail":    (disney_monorail, "Florida", "SKY", "INK", (1.20, 62), (0.98, 88), 0, 1480),
+    "wuppertal-monorail": (schwebebahn, "Wuppertal", "CREAM", "INK", (1.20, 62), (0.98, 88), 0, 1480),
     "the-ghan":           (ghan, "The Ghan", "IVORY", "INK", (1.28, 62), (0.74, 88), 0, 2202),
 }
 TOYS = {}                        # these trains are never in the departure list, so they have no toy train

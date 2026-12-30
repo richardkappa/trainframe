@@ -17,7 +17,7 @@ from ..model import Departure, Settings, Snapshot
 from ..schedule import slot_number, slot_start
 from ..settings import LAYOUTS
 from ..specials import choose, picture, place_facts
-from .. import artdata
+from .. import artdata, focus
 from ..data import classes
 from . import art as artwork
 from .art import drawing, PLAIN, drawings, fact_kind, key_for, known_classes, name_and_fact
@@ -167,7 +167,9 @@ def _when(d: Departure) -> datetime:
     return local(d.expected) or local(d.scheduled)
 
 
-def _listed(deps: list[Departure], settings: Settings, now: datetime) -> list[Departure]:
+def _listed(deps: list[Departure], settings: Settings, now: datetime, made: datetime) -> list[Departure]:
+    """`made`: the time of the data; a focus time applies from this time, as when the data were read."""
+    focused = set(focus.active(settings, made))
     coming = sorted((d for d in deps if _when(d) >= now), key=_when)
     if settings.list_mode == "count":
         seen: dict[tuple, int] = {}
@@ -175,11 +177,12 @@ def _listed(deps: list[Departure], settings: Settings, now: datetime) -> list[De
         for d in coming:
             k = (d.station_crs, d.destination)
             seen[k] = seen.get(k, 0) + 1
-            if seen[k] <= settings.per_direction:
+            if seen[k] <= (focus.PER_PLACE if d.station_crs in focused else settings.per_direction):
                 out.append(d)
         return out
     end = now + timedelta(minutes=settings.window_minutes)
-    return [d for d in coming if _when(d) <= end]
+    far = now + timedelta(minutes=max(settings.window_minutes, focus.MINUTES))
+    return [d for d in coming if _when(d) <= (far if d.station_crs in focused else end)]
 
 
 def _pick_big(coming: list[Departure], settings: Settings, now: datetime, last: str) -> Departure | None:
@@ -388,7 +391,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     # The picture says "as at" the time of the data: a train that left before that minute is not shown.
     # Data from before the refresh (a picture made early) does not change the start.
     start = max(now, local(snap.generated).replace(second=0, microsecond=0))
-    listed = _listed(departures, settings, start)
+    listed = _listed(departures, settings, start, local(snap.generated))
     running = sorted((d for d in departures if not d.cancelled and _when(d) >= start), key=_when)
     in_list = [d for d in listed if not d.cancelled]
     last = avoid_fact("big") or ""

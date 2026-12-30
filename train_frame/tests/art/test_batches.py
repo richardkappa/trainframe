@@ -174,9 +174,9 @@ def test_each_operator_and_class_has_one_drawing():
 
 def test_complete_trains():
     for folder, line in artdata.whole().items():
-        assert folder in artdata.trains() and set(line) <= {"front", "car", "half", "back", "most", "top", "view"}, folder
+        assert folder in artdata.trains() and set(line) <= {"front", "car", "half", "back", "most", "top", "view", "coach"}, folder
         front, car = line["front"], line.get("car")
-        assert front[0] < front[1] and -350 < line["top"] < 200 and (not car or front[1] <= car[0] + 5 < car[1]), folder
+        assert front[0] < front[1] and -350 < line["top"] < 200 and (not car or (car[0] < front[1] if line.get("coach") else front[1] <= car[0] + 5) and car[0] < car[1]), folder
         assert car or not ({"half", "most"} & set(line)), folder
     for folder, line in artdata.trains().items():       # without an entry, a blank next car is part of the picture
         assert not line.get("classes") or folder in artdata.whole(), folder

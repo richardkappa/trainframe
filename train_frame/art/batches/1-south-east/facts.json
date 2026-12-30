@@ -57,10 +57,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395"
    },
    {
-    "text": "It can go about two times as fast as a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_395",
-    "sum": "140 miles per hour / 65 = 2.2. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 140 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "It weighs almost as much as 3 blue whales.",
@@ -167,10 +167,10 @@
     "compare": "https://en.wikipedia.org/wiki/Blue_whale"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_707",
-    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "If it stood on its end, it would be higher than Big Ben.",
@@ -418,10 +418,10 @@
   ],
   "fun": [
    {
-    "text": "It can go much faster than a cheetah.",
+    "text": "It can go faster than cars on a motorway.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_387",
-    "sum": "110 miles per hour / 65 = 1.7. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 110 miles per hour. The motorway limit for a car is 70 miles per hour.",
+    "compare": "https://www.gov.uk/speed-limits"
    },
    {
     "text": "It is as long as about 7 London buses.",
@@ -582,10 +582,10 @@
     "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_379",
-    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "In 2015, one of these trains used batteries, like a toy train.",
@@ -800,10 +800,10 @@
     "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_710",
-    "sum": "75 miles per hour / 65 = 1.2. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 75 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "Its orange doors and black and white sides are like a tiger.",

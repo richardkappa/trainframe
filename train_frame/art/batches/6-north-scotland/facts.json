@@ -53,10 +53,10 @@
     "source": "https://en.wikipedia.org/wiki/InterCity_125"
    },
    {
-    "text": "It can go almost two times as fast as a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
-    "sum": "125 miles per hour / 65 = 1.9. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 125 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "The part with the driver has about the same power as 5 lorries.",
@@ -71,7 +71,7 @@
     "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
    },
    {
-    "text": "The first ones are as old as Paddington Bear on television.",
+    "text": "The first ones are as old as the first Paddington Bear TV show.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_43_(HST)",
     "sum": "First passengers: 1976. First programme: January 1976.",
     "compare": "https://en.wikipedia.org/wiki/Paddington_(TV_series)"
@@ -272,10 +272,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_323",
-    "sum": "90 miles per hour / 65 = 1.4. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "It is as long as about 6 London buses.",
@@ -372,10 +372,10 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_331"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than an ostrich can run.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_331",
-    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. An ostrich runs at up to 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
    },
    {
     "text": "It has about the same power as 5 lorries.",
@@ -597,10 +597,10 @@
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_769",
-    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "It is made of the same thing as a building crane: steel.",
@@ -803,10 +803,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_318",
-    "sum": "90 miles per hour / 65 = 1.4. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "It is made of the same thing as a building crane: steel.",
@@ -892,10 +892,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than an ostrich can run.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_320",
-    "sum": "90 miles per hour / 65 = 1.4. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. An ostrich runs at up to 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
    },
    {
     "text": "It is made of the same thing as a building crane: steel.",
@@ -981,10 +981,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than cars on a motorway.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_334",
-    "sum": "90 miles per hour / 65 = 1.4. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. The motorway limit for a car is 70 miles per hour.",
+    "compare": "https://www.gov.uk/speed-limits"
    },
    {
     "text": "It is made of the same thing as a building crane: steel.",
@@ -1157,10 +1157,10 @@
     "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_385",
-    "sum": "100 miles per hour / 65 = 1.5. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    }
   ]
  },

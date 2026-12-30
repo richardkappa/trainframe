@@ -74,3 +74,11 @@ The address of each source is with its fact in `facts.json`. Sources of the colo
 - N700S: https://runwaygirlnetwork.com/2020/10/inside-japans-brand-new-n700s-shinkansen/
 - Coaches of the Glacier Express: https://stadlerrail.com/api/docs/x/a09db4186b/wgex0123e-datasheet.pdf
 - Allegra: https://stadlerrail.com/api/docs/x/e252f0e4a0/tmrhbbe0123e.pdf
+
+## Lynton cliff railway and the Wuppertal hanging railway
+
+Drawn from the usual look of the real ones; the colours and details are simple. Sources of the facts: https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway and https://structurae.net/en/structures/wuppertal-suspension-railway
+
+## Budapest funicular and Walt Disney World monorail
+
+Simple drawings, with no logos. Sources of the facts: https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular, https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System and https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad

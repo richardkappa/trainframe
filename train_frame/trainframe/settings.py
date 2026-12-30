@@ -65,6 +65,8 @@ class AppSettings(Settings):
     photo_url: str = ""             # the picture address of the photo server
     photo_token: str = ""           # the access token of the photo server
     photo_times: list[dict] = field(default_factory=list)   # {"days": "all", "from": "09:00", "to": "15:00"}
+    # {"days": "weekdays", "from": "07:15", "to": "08:30", "stations": {"KGX": ["Leeds"]}}: see focus.py
+    focus_times: list[dict] = field(default_factory=list)
     # The types of train that the random box can show.
     random_kinds: list[str] = field(default_factory=lambda: [c for c in CATEGORIES if c != "bus"])
     push_schedule: bool = False     # let the server change the wake times of the frame
@@ -141,6 +143,29 @@ def _photo_times(v):
     return out
 
 
+def _focus_times(v):
+    if not isinstance(v, list) or len(v) > 6:
+        raise SettingsError("The focus times are not valid (maximum 6)")
+    out = []
+    for r in v:
+        if not isinstance(r, dict) or any(not isinstance(r.get(k), str) or not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", r[k])
+                                          for k in ("from", "to")):
+            raise SettingsError("Give a start and an end for each focus time")
+        if r["from"] == r["to"]:
+            raise SettingsError("The start and the end of a focus time must be different")
+        stations = r.get("stations")
+        if not isinstance(stations, dict) or len(stations) > MAX_STATIONS or any(
+                not re.fullmatch(STATION_CODE, str(c)) or not isinstance(p, list) or len(p) > 30 for c, p in stations.items()):
+            raise SettingsError("The stations of a focus time are not valid")
+        chosen = {c: list(dict.fromkeys(_text(x, "A destination", 80) for x in p if x)) for c, p in stations.items()}
+        chosen = {c: p for c, p in chosen.items() if p}
+        if not chosen:
+            raise SettingsError("Select one destination or more for each focus time")
+        out.append({"days": _choice(r.get("days"), ("all", "weekdays", "weekends"), "The days"), "from": r["from"],
+                    "to": r["to"], "stations": chosen})
+    return out
+
+
 def merge(old: AppSettings, change: dict) -> AppSettings:
     """Return new settings: old ones plus the checked change. Unknown names are refused."""
     from .render import STYLES
@@ -201,6 +226,8 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
                 raise SettingsError("The address of the photo server must start with http:// or https://")
         elif k == "photo_times":
             d[k] = _photo_times(v)
+        elif k == "focus_times":
+            d[k] = _focus_times(v)
         elif k == "random_kinds":
             if not isinstance(v, list) or not v or any(c not in CATEGORIES for c in v):
                 raise SettingsError("Select one type of train or more for the random train")

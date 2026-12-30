@@ -1,0 +1,45 @@
+"""Focus times."""
+from datetime import datetime
+
+import pytest
+
+from trainframe import focus
+from trainframe.data import get_snapshot
+from trainframe.render import build_scene
+from trainframe.settings import AppSettings, SettingsError, merge
+
+MONDAY = datetime(2027, 2, 1, 7, 30)
+RULE = {"days": "weekdays", "from": "07:15", "to": "08:30", "stations": {"KGX": ["Leeds"]}}
+
+
+def settings(**more):
+    return AppSettings(layout="boxes4", boxes=["station:KGX", "station:STP", "facts", "special"], **more)
+
+
+def test_the_time_and_the_days():
+    s = settings(focus_times=[RULE])
+    assert focus.active(s, MONDAY) == {"KGX": {"leeds"}}
+    assert not focus.active(s, MONDAY.replace(hour=8, minute=30))
+    assert not focus.active(s, datetime(2027, 2, 6, 7, 30))        # a Saturday
+
+
+def test_a_station_shows_only_the_places_with_more_times():
+    plain = get_snapshot(settings(), MONDAY)
+    snap = get_snapshot(settings(focus_times=[RULE]), MONDAY)
+    of = lambda x, crs: [d.destination for d in x.departures if d.station_crs == crs]
+    assert set(of(snap, "KGX")) == {"Leeds"} and len(of(snap, "KGX")) > of(plain, "KGX").count("Leeds")
+    assert set(of(snap, "STP")) == set(of(plain, "STP"))
+    scene = build_scene(snap, settings(focus_times=[RULE]), MONDAY, 80)
+    assert scene.title != "Edinburgh"
+
+
+def test_no_train_agrees():
+    s = settings(focus_times=[{**RULE, "stations": {"KGX": ["Nowhere"]}}])
+    assert len(get_snapshot(s, MONDAY).departures) == len(get_snapshot(settings(), MONDAY).departures)
+
+
+def test_the_check_of_the_settings():
+    assert merge(AppSettings(), {"focus_times": [RULE]}).focus_times == [RULE]
+    for bad in ({**RULE, "to": "07:15"}, {**RULE, "stations": {}}, {**RULE, "stations": {"x": ["Leeds"]}}):
+        with pytest.raises(SettingsError):
+            merge(AppSettings(), {"focus_times": [bad]})

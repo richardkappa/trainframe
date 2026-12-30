@@ -478,10 +478,10 @@
     "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_158",
-    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "Two cars together have more power than one big lorry.",
@@ -835,10 +835,10 @@
     "compare": "https://en.wikipedia.org/wiki/Bob_the_Builder"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than an ostrich can run.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_175",
-    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. An ostrich runs at up to 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
    },
    {
     "text": "With 2 cars, it is as long as about 4 London buses.",
@@ -947,10 +947,10 @@
     "compare": "https://en.wikipedia.org/wiki/Spider"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than cars on a motorway.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_196",
-    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. The motorway limit for a car is 70 miles per hour.",
+    "compare": "https://www.gov.uk/speed-limits"
    },
    {
     "text": "The first ones are as old as the book The Smeds and the Smoos.",
@@ -1057,10 +1057,10 @@
     "compare": "https://en.wikipedia.org/wiki/Spider"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_197",
-    "sum": "The train: 100 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 100 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "It is as old as the book 10 Cats.",
@@ -1286,10 +1286,10 @@
     "compare": "https://en.wikipedia.org/wiki/Aluminium_foil"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_231",
-    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "Its engines are in a tiny car of their own, in the middle.",
@@ -1649,10 +1649,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah.",
+    "text": "It can go faster than cars on a motorway.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_730",
-    "sum": "The train: 90 miles per hour. A cheetah: 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. The motorway limit for a car is 70 miles per hour.",
+    "compare": "https://www.gov.uk/speed-limits"
    },
    {
     "text": "The floor is warm in winter, like a cosy bed.",

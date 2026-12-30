@@ -172,6 +172,7 @@ class Whole:
     most: int = 0                       # largest number of cars
     top: int = -34                      # y of the highest part
     view: int = 0                       # width that the large picture shows, if the front is long (engine and coach)
+    coach: bool = False  # `car` is the rear half of a carriage (a high-speed train: one engine, then carriages)
 
     def length(self, cars: int) -> int:
         a, b = self.car or (0, 0)
@@ -208,7 +209,7 @@ def whole(folder: str) -> Whole | None:
     line = artdata.whole().get(folder)
     try:
         front, car = tuple(line["front"]), tuple(line.get("car") or ()) or None
-        return Whole(front, car, bool(line.get("half")), bool(line.get("back")), int(line.get("most", 9)) if car else 0, int(line["top"]), int(line.get("view", 0)))
+        return Whole(front, car, bool(line.get("half")), bool(line.get("back")), int(line.get("most", 9)) if car else 0, int(line["top"]), int(line.get("view", 0)), bool(line.get("coach")))
     except (KeyError, TypeError, ValueError):
         return _measure(folder)
 
@@ -236,8 +237,10 @@ def side_view(folder: str, cars: int, small: bool = True) -> str:
         return x + part[1] - part[0]
     x = put("f", t.front, 0)
     for _ in range(cars):
+        if t.coach:             # the car is the rear half of a carriage: first its mirror image, for the front half
+            x = put("c", t.car, x, True)
         x = put("c", t.car, x)
-        if t.half:
+        if t.half and not t.coach:
             x = put("c", t.car, x, True)
     if t.back:
         put("f", t.front, x, True)

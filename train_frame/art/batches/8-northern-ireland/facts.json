@@ -41,10 +41,10 @@
     "source": "https://en.wikipedia.org/wiki/NIR_Class_3000"
    },
    {
-    "text": "It can go faster than a cheetah can run.",
+    "text": "It can go faster than an ostrich can run.",
     "source": "https://en.wikipedia.org/wiki/NIR_Class_3000",
-    "sum": "90 miles per hour, and 65 for a cheetah.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. An ostrich runs at up to 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
    },
    {
     "text": "It has 3 cars: one for each of the Three Bears!",
@@ -132,10 +132,10 @@
     "compare": "https://en.wikipedia.org/wiki/Insect"
    },
    {
-    "text": "It can go faster than a cheetah can run.",
+    "text": "It can go faster than cars on a motorway.",
     "source": "https://en.wikipedia.org/wiki/NIR_Class_4000",
-    "sum": "90 miles per hour, and 65 for a cheetah.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 90 miles per hour. The motorway limit for a car is 70 miles per hour.",
+    "compare": "https://www.gov.uk/speed-limits"
    },
    {
     "text": "It goes to Larne. Most of this line is next to the sea.",

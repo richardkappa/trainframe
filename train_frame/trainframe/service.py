@@ -58,6 +58,11 @@ class Service:
         self._pictures: OrderedDict[str, bytes] = OrderedDict()
         self.frame_status: dict = {}
         self.access = Access(store.path.parent)
+        self._places_file = store.path.parent / "destinations.json"      # station -> destinations that were seen
+        try:
+            self._places = {str(c): [str(p) for p in v] for c, v in json.loads(self._places_file.read_text()).items()}
+        except (OSError, ValueError, TypeError, AttributeError):
+            self._places = {}
         self._facts_file = store.path.with_name("facts-shown.json")
         try:                    # {"377|fun": [[slot, fact], ...], "special": [[slot, name], ...], "big": [[slot, drawing], ...],
                                 # "facts1": [[slot, folder], ...]}, the newest last
@@ -146,6 +151,7 @@ class Service:
 
         if keep and art is None:
             self._remember(snap)
+            self._keep_places(snap)
         with self._fact_lock:
             scene = render.build_scene(snap, settings, at, battery, art, avoid)
             shown = scene.shown()
@@ -158,6 +164,30 @@ class Service:
                 except OSError as e:
                     print(f"cannot save facts-shown.json: {type(e).__name__}", flush=True)
         return scene
+
+    def destinations(self, codes: list[str]) -> dict[str, list[str]]:
+        """For the focus times: the destinations of each station, from now and from before."""
+        settings = replace(self.store.get(), stations=codes, focus_times=[], show_special=False)
+        snap = self.snapshot(settings, self.clock())
+        self._keep_places(snap)
+        now = {(c, p) for c, p in snap.places}
+        with self._fact_lock:
+            return {c: sorted({*self._places.get(c, []), *(p for code, p in now if code == c)}) for c in codes}
+
+    def _keep_places(self, snap):
+        if snap.demo:                   # the examples are not real destinations
+            return
+        with self._fact_lock:
+            new = {c: list(v) for c, v in self._places.items()}
+            for crs, place in snap.places:
+                if place not in new.setdefault(crs, []) and len(new[crs]) < 60:
+                    new[crs] = sorted([*new[crs], place])
+            if new != self._places:
+                self._places = new
+                try:
+                    write_safe(self._places_file, json.dumps(new))
+                except OSError as e:
+                    print(f"cannot save destinations.json: {type(e).__name__}", flush=True)
 
     def _remember(self, snap):
         """Which trains call near home, for the station names of the night picture."""

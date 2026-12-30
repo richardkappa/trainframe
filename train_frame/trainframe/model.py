@@ -50,6 +50,7 @@ class Snapshot:
     demo: bool = False
     timetable: bool = False     # planned times only (TfL): no delays, no cancellations
     source: str = ""            # where the train times come from: "rtt" = Realtime Trains
+    places: list[tuple[str, str]] = field(default_factory=list)   # (station code, destination) of all the rows that were read
 
 @dataclass
 class Settings:

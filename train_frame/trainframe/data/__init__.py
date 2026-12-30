@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from datetime import datetime, timedelta
 
+from .. import focus
 from ..model import Departure, Settings, Snapshot, SpecialTrain, Station
 from . import demo, geo, heritage, ldbws, rtt, tfl, tfl_rail
 from .http import DataError
@@ -34,7 +35,9 @@ def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> li
     """Apply list_mode, soonest first."""
     count_mode = settings.list_mode == "count"
     minutes = 120 if count_mode else int(settings.window_minutes)
-    rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, minutes)),
+    rows, focused = focus.narrow(rows, settings, to_london(now))
+    rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, max(minutes, focus.MINUTES)
+                                                      if r.departure.station_crs in focused else minutes)),
                   key=lambda r: r.departure.expected or r.departure.scheduled)
     if not count_mode:
         return [r.departure for r in rows]
@@ -44,7 +47,7 @@ def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> li
         group = (row.departure.station_crs, row.departure.destination if tfl.is_tram(row.departure.station_crs)
                  else _towards_london(row))
         used[group] = used.get(group, 0) + 1
-        if used[group] <= int(settings.per_direction):
+        if used[group] <= (focus.PER_PLACE if group[0] in focused else int(settings.per_direction)):
             result.append(row.departure)
     return result
 
@@ -139,6 +142,8 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
     if not snap.stations:
         errors.append("No station is selected")
     minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
+    if focus.active(settings, to_london(now)):
+        minutes = max(minutes, focus.MINUTES)
 
     has_key = bool(str(settings.ldbws_key or "").strip())
     has_rtt = bool(str(settings.rtt_token or "").strip())
@@ -182,6 +187,7 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
             else:
                 rows += answer[0]
                 snap.buses += [station.crs] if answer[1] else []
+    snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows if r.departure.destination})
     snap.departures = _choose(rows, settings, now)
     snap.source = "rtt" if used_rtt else ""
     snap.timetable = timetable
@@ -205,7 +211,11 @@ def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
         if settings.demo:
             snap.stations = demo.stations(settings)
             minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
-            snap.departures = _choose(demo.rows(snap.stations, local_now, minutes, _places(settings)), settings, local_now)
+            if focus.active(settings, local_now):
+                minutes = max(minutes, focus.MINUTES)
+            rows = demo.rows(snap.stations, local_now, minutes, _places(settings))
+            snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows})
+            snap.departures = _choose(rows, settings, local_now)
             if settings.show_special:
                 snap.specials = _all_specials(settings, snap.stations, errors)
                 snap.specials += _rtt_specials(settings, snap.stations, local_now, errors)

@@ -276,7 +276,7 @@ def coach(p, x, low, up, roof="ROOF"):
     b = f"M{x},278 V50 Q{x+6},10 {x+60},6 H3400 V278Z"; p.path(b, low, 12); p.clip(b)
     p.rect(x-5, 0, 3400, 46, roof); p.rect(x-5, 80, 3400, 186, up); p.unclip()
     for a in range(x+70, 3300, 190): p.glass(a, 92, a+150, 174, 8, 6)
-    p.line(x, 46, 3400, 46, 5); p.path(b, w=9); p.rect(x-24, 50, x, 270, "STEEL", 2, 6)
+    p.line(x, 46, 3400, 46, 5); p.path(b, w=9); p.rect(x-24, 50, x, 270, "STEEL", 2, 6); p.rect(x-52, 284, x+52, 298, "INK", 3)       # the last part is the coupling
 
 def old_coach(p, x, low, roof="ROOF"):
     """A short six-wheel coach with compartment doors, for an engine built before 1920."""

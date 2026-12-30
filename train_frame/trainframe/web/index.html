@@ -115,6 +115,8 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <div class="row wide"><div><label for="list_mode">Show</label><select id="list_mode"><option value="window">All trains in the next minutes</option><option value="count">A number of trains in each direction</option></select></div>
 <div id="w1"><label for="window_minutes">Minutes</label><input id="window_minutes" type="number" min="5" max="120"></div>
 <div id="w2"><label for="per_direction">Trains in each direction</label><input id="per_direction" type="number" min="1" max="6"></div></div>
+<h3>Focus times</h3><p class="soft">At these times, a station shows only the trains to the places that you select, with more times for each place. A station with no selection does not change. If no train agrees, the station shows all its trains.</p>
+<div id="focus"></div><p><button type="button" id="add_focus">Add a focus time</button></p>
 <div id="kindsmore"><h3>Types of train for Train Fact</h3><div id="kinds" role="group" aria-label="Types of train"></div></div>
 <div id="hold"><h3>Special train near your home</h3><p class="soft">This train stays on the picture until it has gone past.</p>
 <label for="special_hold_hours">Show it from this number of hours before</label><input id="special_hold_hours" type="number" min="0" max="168"><small>The usual value is 24. If you set 0, the train does not stay.</small>
@@ -168,7 +170,7 @@ function drawStations(){
  $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)})),
   el("button",{type:"button",textContent:"✕",ariaLabel:`Remove ${s.name}`,onclick:()=>choose(mine.filter(x=>x!=c))}))}));
  $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);show("full",mine.length>=C.max_stations);
- drawFound();drawBoxes()}
+ drawFound();drawBoxes();drawFocus()}
 function chip(s){return el("button",{type:"button",textContent:"+ "+s.name,onclick:()=>{if(!stations.some(x=>x.crs==s.crs))stations.push(s);$("find_name").value="";choose([...mine,s.crs])}})}
 let typed=[];
 function drawFound(){const q=$("find_name").value.trim();$("found").replaceChildren(...(q.length>1?typed:[]).filter(s=>!mine.includes(s.crs)).slice(0,6).map(chip))}
@@ -207,6 +209,28 @@ function photoTime(t={days:"all",from:"09:00",to:"15:00"}){const d=el("div",{cla
  for(const [a,b] of [["all","Every day"],["weekdays","Monday to Friday"],["weekends","Saturday and Sunday"]])opt(days,a,b);days.value=t.days;
  d.append(el("div",{},el("label",{},"Days",days)));for(const [k,l] of [["from","From"],["to","To"]]){const i=el("input",{type:"time",value:t[k]});i.dataset.k=k;d.append(el("div",{},el("label",{},l,i)))}
  d.append(el("div",{},el("button",{type:"button",textContent:"Remove",onclick:()=>d.remove()})));$("photo_times").append(d)}
+// Focus times. A rule is {days, from, to, stations: {code: [destinations]}}.
+let focus=[],places={},placesFor="";
+const focusChanged=()=>{drawFocus();$("focus").dispatchEvent(new Event("change",{bubbles:true}))};
+async function loadPlaces(){const key=[...mine].sort().join();if(!focus.length||!mine.length||key==placesFor)return;placesFor=key;
+ try{places=(await(await api("destinations",{stations:mine})).json()).destinations}catch(e){placesFor=""}drawFocus()}
+function drawFocus(){$("focus").replaceChildren(...focus.map((r,i)=>{const d=el("div",{className:"box"}),days=el("select",{onchange:()=>{r.days=days.value}});
+  for(const [a,b] of [["weekdays","Monday to Friday"],["weekends","Saturday and Sunday"],["all","Every day"]])opt(days,a,b);days.value=r.days;
+  const time=(k,l)=>el("div",{},el("label",{},l,el("input",{type:"time",value:r[k],required:true,onchange:e=>{r[k]=e.target.value}})));
+  d.append(el("div",{className:"head"},el("strong",{textContent:`Focus time ${i+1}`}),el("button",{type:"button",textContent:"\u2715",ariaLabel:`Remove focus time ${i+1}`,onclick:()=>{focus.splice(i,1);focusChanged()}})),
+   el("div",{className:"row"},el("div",{},el("label",{},"Days",days)),time("from","From"),time("to","To")));
+  for(const c of mine){const on=r.stations[c]||[],list=[...new Set([...(places[c]||[]),...on])].sort();
+   const set=next=>{if(next.length)r.stations[c]=next;else delete r.stations[c];focusChanged()};
+   const other=el("input",{placeholder:"Another destination",maxLength:80,ariaLabel:`Another destination from ${nameOf(c)}`});
+   const add=()=>{const v=other.value.trim();if(v&&!on.includes(v))set([...on,v])};other.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();add()}};
+   d.append(el("p",{},el("strong",{textContent:nameOf(c)}),el("small",{className:"soft",textContent:on.length?` ${on.length} selected`:" All trains"})),
+    el("div",{className:"chips",role:"group",ariaLabel:`Destinations from ${nameOf(c)}`},...list.map(p=>el("button",{type:"button",textContent:(on.includes(p)?"\u2713 ":"")+p,ariaPressed:String(on.includes(p)),onclick:()=>set(on.includes(p)?on.filter(x=>x!=p):[...on,p])}))),
+    el("div",{className:"row"},el("div",{},other),el("div",{},el("button",{type:"button",textContent:"Add",onclick:add}))))}
+  if(!mine.length)d.append(el("small",{textContent:"Add a station to My Stations first."}));
+  return d}));
+ $("add_focus").hidden=focus.length>=6;loadPlaces()}
+const readFocus=()=>focus.map(r=>({...r,stations:Object.fromEntries(Object.entries(r.stations).filter(([c])=>mine.includes(c)))}));
+$("add_focus").onclick=()=>{focus.push({days:"weekdays",from:"07:15",to:"08:30",stations:{}});focusChanged()};
 function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$("rules").rows=j.rules.length;
  for(const id of ["interval_minutes","start_hour","end_hour","special_until_hour","background","art"])$(id).replaceChildren();
  C.intervals.forEach(m=>opt($("interval_minutes"),m,m<60?m+" minutes":m/60+(m==60?" hour":" hours")));
@@ -219,13 +243,14 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);boxes=loadBoxes(S.boxes.slice(0,C.layouts[S.layout]||4));drawStations();
  watch=[...S.special_stations];watch.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:j.station_names[c]||c})});drawWatch();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
+ focus=JSON.parse(JSON.stringify(S.focus_times));placesFor="";drawFocus();
  $("photos").open=!!S.photo_times.length;
  for(const k in KEYS){const set=S[k+"_set"],box=$(KEYBOX[k]);box.replaceChildren(el("label",{htmlFor:k,textContent:KEYS[k]}),el("input",{id:k,type:"password",autocomplete:"new-password",placeholder:set?"It is saved. Type here to replace it.":"Not set"}));
   if(set)box.append(el("label",{className:"check"},el("input",{type:"checkbox",id:"clear_"+k}),"Remove the saved "+(k=="photo_token"?"token":"key")))}
  $("problems").hidden=!j.problems.length;$("problems").textContent=j.problems[0]=="all"?"The saved settings were damaged. The app now uses the usual settings. Set your stations and your keys again, and select Save.":`These saved settings were not valid, and now have their usual values: ${j.problems.join(", ").replaceAll("_"," ")}. The other settings did not change. Check them in Settings, and select Save.`;
  relevant();saved=state();changed=false}
 function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
- o.stations=checked();o.special_stations=[...watch];o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();o.layout=$("bottom").value=="classic"?"classic":"boxes"+boxes.length; return o}
+ o.stations=checked();o.special_stations=[...watch];o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();o.focus_times=readFocus();o.layout=$("bottom").value=="classic"?"classic":"boxes"+boxes.length; return o}
 $("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
 $("add_photo").onclick=()=>photoTime();
 $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=read();o.clear_keys=[];
@@ -233,7 +258,7 @@ $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=
  try{fill(await(await api("settings",o)).json());say("msg","Saved");preview()}catch(e){say("msg",e.message,1)}$("save").disabled=false};
 $("test").onclick=async()=>{if(changed)return say("testout","First select Save. The test uses the saved settings.",1);say("testout","Please wait");try{const j=await(await api("check",{})).json();
  say("testout",j.error||(j.demo?"The example trains are in use. Set them to off to test the live times":`${j.departures} trains found${j.source=="rtt"?" at Realtime Trains":""}`)+(j.special?`. Special: ${j.special}`:"")+(j.rtt?`. Realtime Trains: the key operates. It read ${j.rtt.trains} trains, and ${j.rtt.special} are special trains`:""),!!j.error)}catch(e){say("testout",e.message,1)}};
-let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:read(),kind:$("kind").value,art:$("art").value})).blob();
+let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:(o=>({...o,focus_times:o.focus_times.filter(r=>Object.keys(r.stations).length)}))(read()),kind:$("kind").value,art:$("art").value})).blob();
  if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
 $("show").onclick=preview;
 const sync=()=>{if(C.layouts){relevant();dirty()}};

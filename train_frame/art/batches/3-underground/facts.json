@@ -141,10 +141,10 @@
     "compare": "https://en.wikipedia.org/wiki/Tyrannosaurus"
    },
    {
-    "text": "It can go about as fast as a cheetah.",
+    "text": "It can go faster than an ostrich can run.",
     "source": "https://en.wikipedia.org/wiki/London_Underground_1992_Stock",
-    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 62 miles per hour. An ostrich runs at up to 43 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Common_ostrich"
    },
    {
     "text": "It is as high as about 3 emperor penguins.",
@@ -323,10 +323,10 @@
     "sum": "248 seats / 6 cars / 2 = 20.7. We say that one llama needs two seats."
    },
    {
-    "text": "It can go about as fast as a cheetah.",
+    "text": "It can go faster than a puffin can fly.",
     "source": "https://en.wikipedia.org/wiki/London_Underground_1995_Stock",
-    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 62 miles per hour. A puffin flies at up to 55 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Atlantic_puffin"
    },
    {
     "text": "A puffin needs about 21 minutes to fly as far as its longest tunnel.",
@@ -600,10 +600,10 @@
     "compare": "https://en.wikipedia.org/wiki/Football_pitch"
    },
    {
-    "text": "It can go about as fast as a cheetah.",
+    "text": "It can go faster than a racehorse can gallop.",
     "source": "https://en.wikipedia.org/wiki/London_Underground_S7_and_S8_Stock",
-    "sum": "62 miles per hour / 65 = 1.0. The best sure speed of a cheetah is 65 miles per hour.",
-    "compare": "https://en.wikipedia.org/wiki/Cheetah"
+    "sum": "The train: 62 miles per hour. A racehorse gallops at up to 44 miles per hour.",
+    "compare": "https://en.wikipedia.org/wiki/Horse_gait"
    },
    {
     "text": "If it stood on its end, it would be higher than Big Ben.",

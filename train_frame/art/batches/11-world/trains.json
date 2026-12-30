@@ -1,21 +1,163 @@
 {
- "shinkansen-0": {"category": "international", "station": "Tokyo", "group": "Around the world", "label": "Japan", "front": "WHITE"},
- "shinkansen-n700s": {"category": "international", "station": "Kyoto", "group": "Around the world", "label": "Japan", "front": "WHITE"},
- "shinkansen-e5": {"category": "international", "station": "Sendai", "group": "Around the world", "label": "Japan", "front": "GREEN"},
- "doctor-yellow": {"category": "international", "station": "Tokyo", "group": "Around the world", "label": "Japan", "front": "YELLOW"},
- "tgv-sud-est": {"category": "international", "station": "Lyon", "group": "Around the world", "label": "France", "front": "ORANGE"},
- "ice3": {"category": "international", "station": "Cologne", "group": "Around the world", "label": "Germany", "front": "PALE"},
- "frecciarossa-1000": {"category": "international", "station": "Milan", "group": "Around the world", "label": "Italy", "front": "RED"},
- "glacier-express": {"category": "international", "station": "Zermatt", "group": "Around the world", "label": "Switzerland", "front": "RED"},
- "bernina-express": {"category": "international", "station": "Tirano", "group": "Around the world", "label": "Switzerland and Italy", "front": "RED"},
- "gornergrat-polaris": {"category": "international", "station": "Zermatt", "group": "Around the world", "label": "Switzerland", "front": "ORANGE"},
- "jungfrau": {"category": "international", "station": "Jungfraujoch", "group": "Around the world", "label": "Switzerland", "front": "RED"},
- "orient-express": {"category": "international", "station": "Venice", "group": "Around the world", "label": "From Paris to Venice", "front": "MIDNIGHT"},
- "shanghai-maglev": {"category": "international", "station": "Shanghai", "group": "Around the world", "label": "China", "front": "WHITE"},
- "acela": {"category": "international", "station": "Boston", "group": "Around the world", "label": "USA", "front": "ROOF"},
- "canadian": {"category": "international", "station": "Vancouver", "group": "Around the world", "label": "Canada", "front": "ROOF"},
- "california-zephyr": {"category": "international", "station": "Chicago", "group": "Around the world", "label": "USA", "front": "ROOF"},
- "rocky-mountaineer": {"category": "international", "station": "Vancouver", "group": "Around the world", "label": "Canada", "front": "MIDNIGHT"},
- "darjeeling": {"category": "international", "station": "Darjeeling", "group": "Around the world", "label": "India", "front": "SKY"},
- "the-ghan": {"category": "international", "station": "Alice Springs", "group": "Around the world", "label": "Australia", "front": "RED"}
+ "shinkansen-0": {
+  "category": "international",
+  "station": "Tokyo",
+  "group": "Around the world",
+  "label": "Japan",
+  "front": "WHITE"
+ },
+ "shinkansen-n700s": {
+  "category": "international",
+  "station": "Kyoto",
+  "group": "Around the world",
+  "label": "Japan",
+  "front": "WHITE"
+ },
+ "shinkansen-e5": {
+  "category": "international",
+  "station": "Sendai",
+  "group": "Around the world",
+  "label": "Japan",
+  "front": "GREEN"
+ },
+ "doctor-yellow": {
+  "category": "international",
+  "station": "Tokyo",
+  "group": "Around the world",
+  "label": "Japan",
+  "front": "YELLOW"
+ },
+ "tgv-sud-est": {
+  "category": "international",
+  "station": "Lyon",
+  "group": "Around the world",
+  "label": "France",
+  "front": "ORANGE"
+ },
+ "ice3": {
+  "category": "international",
+  "station": "Cologne",
+  "group": "Around the world",
+  "label": "Germany",
+  "front": "PALE"
+ },
+ "frecciarossa-1000": {
+  "category": "international",
+  "station": "Milan",
+  "group": "Around the world",
+  "label": "Italy",
+  "front": "RED"
+ },
+ "glacier-express": {
+  "category": "international",
+  "station": "Zermatt",
+  "group": "Around the world",
+  "label": "Switzerland",
+  "front": "RED"
+ },
+ "bernina-express": {
+  "category": "international",
+  "station": "Tirano",
+  "group": "Around the world",
+  "label": "Switzerland and Italy",
+  "front": "RED"
+ },
+ "gornergrat-polaris": {
+  "category": "international",
+  "station": "Zermatt",
+  "group": "Around the world",
+  "label": "Switzerland",
+  "front": "ORANGE"
+ },
+ "jungfrau": {
+  "category": "international",
+  "station": "Jungfraujoch",
+  "group": "Around the world",
+  "label": "Switzerland",
+  "front": "RED"
+ },
+ "orient-express": {
+  "category": "international",
+  "station": "Venice",
+  "group": "Around the world",
+  "label": "From Paris to Venice",
+  "front": "MIDNIGHT"
+ },
+ "shanghai-maglev": {
+  "category": "international",
+  "station": "Shanghai",
+  "group": "Around the world",
+  "label": "China",
+  "front": "WHITE"
+ },
+ "acela": {
+  "category": "international",
+  "station": "Boston",
+  "group": "Around the world",
+  "label": "USA",
+  "front": "ROOF"
+ },
+ "canadian": {
+  "category": "international",
+  "station": "Vancouver",
+  "group": "Around the world",
+  "label": "Canada",
+  "front": "ROOF"
+ },
+ "california-zephyr": {
+  "category": "international",
+  "station": "Chicago",
+  "group": "Around the world",
+  "label": "USA",
+  "front": "ROOF"
+ },
+ "rocky-mountaineer": {
+  "category": "international",
+  "station": "Vancouver",
+  "group": "Around the world",
+  "label": "Canada",
+  "front": "MIDNIGHT"
+ },
+ "darjeeling": {
+  "category": "international",
+  "station": "Darjeeling",
+  "group": "Around the world",
+  "label": "India",
+  "front": "SKY"
+ },
+ "the-ghan": {
+  "category": "international",
+  "station": "Alice Springs",
+  "group": "Around the world",
+  "label": "Australia",
+  "front": "RED"
+ },
+ "lynton-cliff-railway": {
+  "category": "international",
+  "station": "Lynton",
+  "group": "Around the world",
+  "label": "England",
+  "front": "INK"
+ },
+ "wuppertal-monorail": {
+  "category": "international",
+  "station": "Wuppertal",
+  "group": "Around the world",
+  "label": "Germany",
+  "front": "INK"
+ },
+ "budapest-funicular": {
+  "category": "international",
+  "station": "Budapest",
+  "group": "Around the world",
+  "label": "Hungary",
+  "front": "INK"
+ },
+ "disney-monorail": {
+  "category": "international",
+  "station": "Florida",
+  "group": "Around the world",
+  "label": "USA",
+  "front": "INK"
+ }
 }

@@ -129,8 +129,12 @@ class Pen:
         s.path("M180,13 V34 Q180,41 187,41 H232 Q239,41 239,34 V13", f, 3.5)
         for y in (21, 30): s.line(191, y, 228, y, 3)
     def bellows(s, x, w=60, y0=56, y1=278):
-        s.rect(x, y0, x+w, y1, "STEEL", 0, 6)
-        for q in range(int(x)+10, int(x+w)-3, 10): s.line(q, y0+2, q, y1-2, 4)
+        # The end of a gangway as seen from the side: dark rubber, set in from the roof and the floor, and the
+        # coupling below it. It is the same from both ends, so that a mirrored half agrees.
+        m = x+w/2
+        s.rect(x-3, y0+20, x+w+3, y1-6, "STEEL", 3, 6)
+        for q in (m-w/6, m+w/6): s.line(q, y0+24, q, y1-10, 3)
+        s.rect(x-8, y1+12, x+w+8, y1+26, "STEEL", 3, 5); s.rect(m-9, y1+7, m+9, y1+31, "INK", 4)
 
 # ---- output -------------------------------------------------------------------
 def _bg(ink, w, h): return f'<rect width="{w}" height="{h}" fill="{C[ink]}"/>' if ink else ''

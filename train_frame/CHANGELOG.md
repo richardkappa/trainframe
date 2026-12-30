@@ -4,6 +4,13 @@
 
 - The British Pullman picture now has its steam engine, Clan Line, at the front.
 - A new tool makes a sheet of 20 frame pictures, to check a new version before you install it.
+- New: focus times. For some hours, a station can show only the trains to the places that you select (Advanced > Focus times).
+- High-speed trains now show one engine with carriages behind it, not an engine at each end.
+- New facts about themed trains in Japan and Hong Kong.
+- New drawings: the funiculars of Lynton and Budapest, and the monorails of Wuppertal and Walt Disney World, with facts.
+- The joints and couplings between carriages are drawn again.
+- Fewer facts compare a train with a cheetah. Clearer facts about Paddington Bear and Darjeeling.
+- The Titfield Thunderbolt fact is gone.
 
 ## 0.31.5
 

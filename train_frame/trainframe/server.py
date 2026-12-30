@@ -25,7 +25,7 @@ from .categories import CATEGORIES, examples
 from .render.styles.orange_side.inks import BACKGROUNDS
 from .service import Service
 from .schedule import cron_rules
-from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, MAX_WATCH, SettingsError, Store, merge, public, redact
+from .settings import INTERVALS, LAYOUTS, MAX_STATIONS, MAX_WATCH, STATION_CODE, SettingsError, Store, merge, public, redact
 
 INGRESS_PROXY = "172.30.32.2"      # the only address that Home Assistant ingress uses
 
@@ -248,6 +248,9 @@ class SettingsHandler(Handler):
                 return self.json(200, {"frames": frames.list()})
             if path == "/api/station-search":
                 return self.json(200, {"stations": self.service.search_stations(str(data.get("q", ""))[:40])})
+            if path == "/api/destinations":
+                codes = [c for c in data.get("stations") or [] if isinstance(c, str) and re.fullmatch(STATION_CODE, c)]
+                return self.json(200, {"destinations": self.service.destinations(codes[:MAX_STATIONS]) if codes else {}})
             if path == "/api/preview":
                 s = merge(store.get(), data.get("settings") or {})
                 kind, art = data.get("kind", "frame"), data.get("art") or None

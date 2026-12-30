@@ -24,6 +24,7 @@ def wheels2(p, m, h, r=55):
 def buffers(p, x, back=False, y=290, ink="ROOF"):
     """Side buffer. The head is at x."""
     s = -1 if back else 1
+    p.rect(min(x-12*s, x+12*s), y+10, max(x-12*s, x+12*s), y+20, "INK", 3)      # the coupling: it meets the next one
     p.rect(min(x+8*s, x+44*s), y-8, max(x+8*s, x+44*s), y+8, "STEEL", 2, 5); p.rect(min(x, x+10*s), y-22, max(x, x+10*s), y+22, ink, 4, 6)
 
 def slats(p, x0, y0, x1, y1, f="STEEL", step=13, w=4, r=3):

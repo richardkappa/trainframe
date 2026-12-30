@@ -1081,7 +1081,7 @@
   ],
   "fun": [
    {
-    "text": "People call it the toy train, because it is so small.",
+    "text": "It runs in north-east India, in the hills where Darjeeling tea grows.",
     "source": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway"
    },
    {
@@ -1166,6 +1166,302 @@
    {
     "text": "There is a piano on the train.",
     "source": "https://en.wikipedia.org/wiki/The_Ghan"
+   }
+  ]
+ },
+ "lynton-cliff-railway": {
+  "name": "Lynton Cliff Railway",
+  "facts": [
+   {
+    "text": "It opened on Easter Monday in 1890, in Devon.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "The track is 263 metres long.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "It climbs 152 metres up the cliff.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "It is the steepest water-powered cliff railway that still runs.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "A cable joins the two cars over a wheel at the top and the bottom.",
+    "source": "https://en.wikipedia.org/wiki/Lynmouth_Bay_railway_station"
+   },
+   {
+    "text": "Each car can carry 40 people.",
+    "source": "https://www.funimag.com/funimag19/Lynton05.htm"
+   },
+   {
+    "text": "The water tank of a car holds about 3,150 litres.",
+    "source": "https://www.funimag.com/funimag19/Lynton05.htm"
+   },
+   {
+    "text": "It needs no electricity and no fuel to move.",
+    "source": "https://www.cliffrailwaylynton.co.uk/about/how-it-works/"
+   },
+   {
+    "text": "Its brakes operate with water.",
+    "source": "https://www.cliffrailwaylynton.co.uk/about/how-it-works/"
+   }
+  ],
+  "fun": [
+   {
+    "text": "This is a funicular: a railway that goes up a very steep hill.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "Water makes it move! The heavy car goes down and pulls the other up.",
+    "source": "https://www.cliffrailwaylynton.co.uk/about/how-it-works/"
+   },
+   {
+    "text": "The floor stays flat, so you do not slide down.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "It goes up a cliff by the sea in Devon, England.",
+    "source": "https://en.wikipedia.org/wiki/Lynton_and_Lynmouth_Cliff_Railway"
+   },
+   {
+    "text": "It makes no smoke at all.",
+    "source": "https://www.cliffrailwaylynton.co.uk/about/how-it-works/"
+   }
+  ]
+ },
+ "wuppertal-monorail": {
+  "name": "Wuppertal Suspension Railway",
+  "facts": [
+   {
+    "text": "It opened on 1 March 1901, in Germany.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "The line is 13.3 km long.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "It has 20 stations.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "Its top speed is 60 km per hour.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "Its builders started work in 1898.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "Most of the line is about 12 metres above the River Wupper.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "It is the oldest hanging railway in the world.",
+    "source": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/"
+   },
+   {
+    "text": "It carries more than 80,000 people each day.",
+    "source": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/"
+   },
+   {
+    "text": "Eugen Langen designed it.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   }
+  ],
+  "fun": [
+   {
+    "text": "This train hangs under its rail, like it is flying!",
+    "source": "https://www.smithsonianmag.com/travel/when-germany-built-a-flying-train-125-years-ago-a-city-coalesced-beneath-it-it-has-moved-royalty-commuters-and-touristsand-one-elephantever-since-180989072/"
+   },
+   {
+    "text": "It is a monorail: it has only one rail.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "It travels over a river in the city of Wuppertal.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   },
+   {
+    "text": "In 1950 a circus animal with a trunk rode on it. She jumped out!",
+    "source": "https://www.goethe.de/ins/in/en/m/kul/soc/det/27237122/27237122.html"
+   },
+   {
+    "text": "She was called Tuffi. She fell in the river and was not badly hurt.",
+    "source": "https://structurae.net/en/structures/wuppertal-suspension-railway"
+   }
+  ]
+ },
+ "budapest-funicular": {
+  "name": "Budapest Castle Hill Funicular",
+  "facts": [
+   {
+    "text": "It opened on 2 March 1870, in Hungary.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "The track is 95 metres long.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "It climbs 51 metres, up to Buda Castle.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "Each car can carry 24 people.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "A steam engine at the bottom pulled it when it was new.",
+    "source": "https://dailynewshungary.com/?p=15278"
+   },
+   {
+    "text": "Bombs destroyed it in the Second World War.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "It opened again in 1986, with electric power.",
+    "source": "https://static.bkv.hu/files/articles/5578_616.pdf"
+   },
+   {
+    "text": "Its highest speed is 5.4 km per hour.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "Each car has three parts, set like three steps.",
+    "source": "https://dailynewshungary.com/?p=15278"
+   },
+   {
+    "text": "It takes you from the Chain Bridge, by the river, up to Buda Castle.",
+    "source": "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "Two footbridges cross above the track.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "The footbridges went in 1900 and came back in 1983.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "A wire joins the cars round a turning wheel at the top.",
+    "source": "https://budavar.btk.mta.hu/en/streets-squares-buildings/furnicular-of-buda.html"
+   },
+   {
+    "text": "The weight of one car helps to pull the other up.",
+    "source": "https://assets.atlasobscura.com/places/budapest-castle-hill-funicular"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Its two cars have names: Margit and Gellért.",
+    "source": "https://welovebudapest.com/en/article/2020/8/19/budapest-s-unique-funicular-150-years-of-smooth-service-up-to-buda-castle"
+   },
+   {
+    "text": "It goes up a hill to a castle!",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "It is a funicular: one car goes up as the other goes down.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "The cars look like three little rooms on stairs.",
+    "source": "https://dailynewshungary.com/?p=15278"
+   },
+   {
+    "text": "From the car you can see a big river, the Danube.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "It takes you up to a castle at the top of the hill.",
+    "source": "https://en.wikipedia.org/wiki/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "At the top you can see the river Danube and lots of the city.",
+    "source": "https://atlasobscura.com/places/budapest-castle-hill-funicular"
+   },
+   {
+    "text": "You ride under two little bridges on the way up.",
+    "source": "https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular"
+   },
+   {
+    "text": "A strong wire joins the cars: one goes down, one comes up!",
+    "source": "https://budavar.btk.mta.hu/en/streets-squares-buildings/furnicular-of-buda.html"
+   }
+  ]
+ },
+ "disney-monorail": {
+  "name": "Walt Disney World Monorail",
+  "facts": [
+   {
+    "text": "It opened on 1 October 1971, in Florida, USA.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "The system is 23.7 km long.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "Each train is 62 metres long, with six cars.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "Each train can carry 360 people.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "It has 3 lines.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "Its top speed is 64 km per hour.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "Bombardier, a company from Canada, built the trains.",
+    "source": "https://flaglerlive.com/disney-monorail-primer/"
+   },
+   {
+    "text": "The trains use 600 volts of electricity.",
+    "source": "https://flaglerlive.com/disney-monorail-primer/"
+   },
+   {
+    "text": "Steam trains also run at this park, built from 1916 to 1928.",
+    "source": "https://trainchasers.com/wdwrailroad.html"
+   },
+   {
+    "text": "The park's four steam engines came from Mexico.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad"
+   },
+   {
+    "text": "Baldwin, in Philadelphia, built the park's steam engines.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad"
+   }
+  ],
+  "fun": [
+   {
+    "text": "Each monorail has a stripe of its own colour.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "It rides on top of one big beam.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System"
+   },
+   {
+    "text": "The park also has real steam trains that go choo choo!",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad"
+   },
+   {
+    "text": "One steam engine is named Lilly Belle, after Walt Disney's wife.",
+    "source": "https://d23.com/a-to-z/walt-disney-world-railroad/"
+   },
+   {
+    "text": "Before the park, the steam engines worked in Mexico.",
+    "source": "https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad"
    }
   ]
  }
