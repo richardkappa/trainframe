@@ -259,7 +259,7 @@
     "compare": "https://en.wikipedia.org/wiki/Peppa_Pig"
    },
    {
-    "text": "With 5 cars, it has about the same power as 8 lorries.",
+    "text": "With 5 cars, it has about the same power as 8 big lorries.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_222",
     "sum": "5 engines x 750 horsepower = 3,750 / 460 = 8.2. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
@@ -984,7 +984,7 @@
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_220"
    },
    {
-    "text": "It has about the same power as 7 lorries.",
+    "text": "It has about the same power as 7 big lorries.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_220",
     "sum": "4 engines x 750 horsepower = 3,000 / 460 = 6.5. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
@@ -1061,7 +1061,7 @@
     "compare": "https://en.wikipedia.org/wiki/Cheetah"
    },
    {
-    "text": "With 5 cars, it has about the same power as 8 lorries.",
+    "text": "With 5 cars, it has about the same power as 8 big lorries.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_221",
     "sum": "5 engines x 750 horsepower = 3,750 / 460 = 8.2. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"
@@ -1172,7 +1172,7 @@
     "compare": "https://en.wikipedia.org/wiki/Tiger"
    },
    {
-    "text": "It has about the same power as 8 lorries.",
+    "text": "It has about the same power as 8 big lorries.",
     "source": "https://en.wikipedia.org/wiki/British_Rail_Class_180",
     "sum": "5 engines x 750 horsepower = 3,750 / 460 = 8.2. A big lorry has 460 horsepower (Volvo FH460, 44 tonnes).",
     "compare": "https://truckingmag.co.uk/road-tests/road-test-volvo-fh460-globetrotter/"

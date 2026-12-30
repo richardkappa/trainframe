@@ -1,5 +1,12 @@
 # Changes
 
+## 0.31.5
+
+- Containers now have the colours of large shipping companies.
+- Freight trains have new facts about what they carry, such as cars, stone, steel and coal.
+- More facts about London Victoria and Pullman trains.
+- Facts about station animals and pianos now give the station and the country.
+
 ## 0.31.4
 
 - Container trains now have one container on each wagon, as most UK trains do.
