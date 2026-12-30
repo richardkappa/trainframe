@@ -171,6 +171,7 @@ class Whole:
     back: bool = False                  # the front comes again at the end, as a mirror image
     most: int = 0                       # largest number of cars
     top: int = -34                      # y of the highest part
+    view: int = 0                       # width that the large picture shows, if the front is long (engine and coach)
 
     def length(self, cars: int) -> int:
         a, b = self.car or (0, 0)
@@ -207,7 +208,7 @@ def whole(folder: str) -> Whole | None:
     line = artdata.whole().get(folder)
     try:
         front, car = tuple(line["front"]), tuple(line.get("car") or ()) or None
-        return Whole(front, car, bool(line.get("half")), bool(line.get("back")), int(line.get("most", 9)) if car else 0, int(line["top"]))
+        return Whole(front, car, bool(line.get("half")), bool(line.get("back")), int(line.get("most", 9)) if car else 0, int(line["top"]), int(line.get("view", 0)))
     except (KeyError, TypeError, ValueError):
         return _measure(folder)
 

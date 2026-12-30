@@ -224,9 +224,16 @@ def pullman_shapes(p, x):
     for a in (560, 1450): p.line(X(a-60), 222, X(a+60), 222, 4, "YELLOW"); p.line(X(a-34), 236, X(a+34), 236, 3, "YELLOW")
     p.path(body, w=9)
 
+PULLMAN_AT = 2249            # the first Pullman coach starts where the tender of its engine ends
+
 def pullman():
-    p = Pen(); p.rail(-60, 5200); pullman_shapes(p, 40)
-    if FOLLOW: pullman_shapes(p, 40+2064)
+    """Clan Line (it pulls this train on its steam trips) and the coaches."""
+    global FOLLOW
+    follow, FOLLOW = FOLLOW, False
+    engine = clan_line(); FOLLOW = follow
+    p = Pen(); p.rail(-30, 7600); p.o.append(engine[engine.index("/>")+2:])       # without the rail of the engine
+    pullman_shapes(p, PULLMAN_AT)
+    if FOLLOW: pullman_shapes(p, PULLMAN_AT+2064)
     return "".join(p.o)
 
 def clan_line():
@@ -485,7 +492,7 @@ TRAINS = {
     "class376-southeastern":(class376,  "Greenwich", "PASTEL", "INK",   (1.45, 64),  (1.27, 88), 0, 2117),
     "class700-thameslink":  (class700,  "Bedford",   "ROSE",   "WHITE", (1.45, 64),  (1.16, 90), 0, 2128),
     "clan-line":            (clan_line, "Clan Line",  "IVORY",  "INK",   (1.36, 84),  (0.80, 70), -14, 2184),
-    "british-pullman":      (pullman,   "Pullman",    "YELLOW", "INK",   (1.40, 80),  (0.86, 70), 10, 2080),
+    "british-pullman":      (pullman,   "Pullman",    "YELLOW", "INK",   (0.252, 66), (0.40, 92), -14, 4290),
 }
 
 # More trains.

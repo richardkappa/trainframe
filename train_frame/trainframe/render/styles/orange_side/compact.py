@@ -56,10 +56,10 @@ def _train(c: Canvas, key, side, top, room, least=0) -> float:
         _ground(c, top + 396 * s)
         c.large(key, side, top + 396 * s, s)
         return top + 396 * s
-    first = t.front[1] - t.front[0]
+    first = t.view or t.front[1] - t.front[0]
     alone = not (t.back or t.car)
     s = (c.w - 2 * side) / first if alone else (c.w - side) / (first + 60)
-    s = min(room / (396 - t.top), max(s, least))
+    s = min(room / (396 - t.top), s if t.view else max(s, least))
     long = t.length(1 if t.car else 0) * s
     x = (c.w - long) / 2 if long < c.w - 2 * side else side         # a complete train is in the middle
     rail = top + (396 - t.top) * s

@@ -595,7 +595,7 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
     cap += 40 if scene.heading else 0
     if scene.sentence:
         cap = max(170, min(300 + max(0, min(90, (room - 700) * .3)), room - .34 * 396))   # little room: smaller words
-    s = max(.2, min(1.5, (room - cap) / 396))
+    s = _most_scale(scene.art, c.w - m, max(.2, min(1.5, (room - cap) / 396)))
     spare = room - cap - 396 * s
     rail = base + 20 + spare * .55 + 396 * s
     c.large(scene.art, m + 14 * s, rail, s)             # 14: a drawing can start at x = -14
@@ -605,6 +605,13 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
     else:
         c.caption(scene, m, rail, y - 4 - spare * .25, inner, 74 if big else 52, 50 if big else 37, s)
     return c.done()
+
+
+def _most_scale(key, width, s) -> float:
+    """A long front (engine and coach) is made smaller, so that the coach is in the picture too."""
+    own = art.drawing(key)
+    t = own and art.whole(own.folder)
+    return min(s, width / t.view) if t and t.view else s
 
 
 def _landscape(scene: Scene, w, h) -> str:
@@ -620,6 +627,7 @@ def _landscape(scene: Scene, w, h) -> str:
     s = max(.74, min(.93, (rail - 78 - .72 * _list_height(scene)) / 396)) if split else 1.02
     if scene.boxes:
         s = .80 if len(scene.boxes) < 4 else .74
+    s = _most_scale(scene.art, w - m, s)
     top = rail - 396 * s
     c.large(scene.art, m - 14, rail, s)
     if scene.boxes:                 # box 1 is above the train, the others are at the right

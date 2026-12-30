@@ -1,5 +1,10 @@
 # Changes
 
+## 0.31.6
+
+- The British Pullman picture now has its steam engine, Clan Line, at the front.
+- A new tool makes a sheet of 20 frame pictures, to check a new version before you install it.
+
 ## 0.31.5
 
 - Containers now have the colours of large shipping companies.
