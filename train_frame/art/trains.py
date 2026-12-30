@@ -470,6 +470,7 @@ def class373():
     p.path("M900,4 L912,-10 H1500 L1512,4Z", "STEEL", 6); _panto(p, 1700)
     p.bellows(2215, 34, 34, 292)
     if FOLLOW:
+        p.bogie(2320, 2580)                     # the coach needs wheels; the app mirrors this half to make a whole coach
         b = "M2249,20 Q2251,8 2264,8 H3300 V300 H2249Z"; p.path(b, "NAVY", 9)
         p.rect(2255, 250, 3300, 295, "ROOF"); p.rect(2255, 240, 3300, 250, "YELLOW"); p.glass(2420, 88, 2570, 172, 12, 6); p.glass(2610, 88, 2760, 172, 12, 6); p.rect(2290, 62, 2390, 280, "ROOF", 6, 6)
     return "".join(p.o)

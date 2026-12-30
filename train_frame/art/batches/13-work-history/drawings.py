@@ -354,7 +354,7 @@ def tunnel_cleaner():
             for q in (124, 168, 212, 256): p.circ(y+a, q, 13, "INK"); p.circ(y+a, q, 6, "SHINE")
         for a in (400, 580, 760): hose(p, y+a)
         for a, q, r in ((300, 372, 15), (482, 356, 18), (484, 60, 20), (672, 366, 16), (676, 64, 17), (884, 366, 18), (300, 58, 14)): puff(p, y+a, q, r, "ROOF")
-        z = y+1210; p.rect(z-50, 150, z, 296, "STEEL", 2, 6); small_bogie(p, z+190); tube_body(p, z, 830)
+        z = y+1210; p.rect(z-50, 150, z, 296, "STEEL", 2, 6); small_bogie(p, z+190); small_bogie(p, z+640); tube_body(p, z, 830)
     return "".join(p.o)
 
 # ---- Swiss fire and rescue train ----------------------------------------------------------------------------------------------

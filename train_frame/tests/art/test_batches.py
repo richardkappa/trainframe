@@ -1,10 +1,12 @@
 """Strict checks of each batch of drawings (art/batches/*). One batch only: pytest tests/art -k 1-example"""
+import io
 import json
 import re
 import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "art")]
@@ -18,7 +20,7 @@ import trainart  # noqa: E402
 from trainframe import artdata  # noqa: E402
 from trainframe.categories import CATEGORIES  # noqa: E402
 from trainframe.data import classes, geo  # noqa: E402
-from trainframe.render import art  # noqa: E402
+from trainframe.render import art, raster  # noqa: E402
 
 BATCHES = artdata.batches()
 HEX = {v[0] for v in trainart.INKS.values()}
@@ -226,3 +228,17 @@ def test_poster_with_many_more_drawings(monkeypatch, copies):
         assert len(svgs) == len(pages) and all(s.count("<g transform=") for s in svgs)
     finally:
         make_poster.size.cache_clear()
+
+
+@pytest.mark.parametrize("folder", ["class373-eurostar", "flying-scotsman", "british-pullman", "clan-line"])
+def test_a_coach_has_wheels(folder):
+    """The coaches that the app adds are cut from the drawing: the cut must have wheels in it."""
+    whole = art.whole(folder)
+    x0, x1 = whole.car
+    body = art.side_view(folder, 1, False)
+    left = whole.front[1] - whole.front[0]                  # where the first coach starts
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{x1 - x0}" height="12" '
+           f'viewBox="{left} 368 {x1 - x0} 12">{body}</svg>')      # just above the rail: only wheels are there
+    with Image.open(io.BytesIO(raster.svg_to_png(svg, x1 - x0, 12))) as im:
+        alpha = im.convert("RGBA").getchannel("A")
+    assert alpha.getbbox()

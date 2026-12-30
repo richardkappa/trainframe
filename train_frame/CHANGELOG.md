@@ -1,5 +1,10 @@
 # Changes
 
+## 0.31.3
+
+- The Eurostar carriages now have wheels.
+- The tunnel cleaner train has all its wheels.
+
 ## 0.31.2
 
 - The train fact box shows a line for each train. Work trains show no line.
