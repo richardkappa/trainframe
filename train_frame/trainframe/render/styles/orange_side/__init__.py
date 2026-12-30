@@ -49,7 +49,7 @@ class Canvas:
         self.w, self.h, self.gray, self.levels = w, h, bool(levels), levels
         self.lines = False              # draw a line around the white boxes
         bg, self.fg = BACKGROUNDS.get(scene.background, BACKGROUNDS["orange"])
-        own = art.drawings().get(scene.art)
+        own = art.drawing(scene.art)
         if scene.background == "train" and own and own.background in _INK_OF and own.ink in _INK_OF:
             bg, self.fg = _INK_OF[own.background], _INK_OF[own.ink]
         if levels:
@@ -98,7 +98,7 @@ class Canvas:
 
     def large(self, key, x, y, s):
         """The large train, with as many vehicles as go into the picture."""
-        own = art.drawings().get(key)
+        own = art.drawing(key)
         t = own and art.whole(own.folder)
         body = RAIL + self.halo(train(key), s) if self.gray else None
         if t and (t.back or t.car):

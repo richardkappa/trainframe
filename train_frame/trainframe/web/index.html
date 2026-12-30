@@ -137,7 +137,7 @@ let S={},C={},stations=[],saved="",changed=false;
 const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const opt=(s,v,t)=>s.append(el("option",{value:v,textContent:t}));
 async function api(path,body){const r=await fetch(base+"api/"+path,body===undefined?{}:{method:"POST",headers:{"Content-Type":"application/json","X-Train-Frame":"1"},body:JSON.stringify(body)});
- if(!r.ok){let m="The server had an error";try{m=(await r.json()).error||m}catch(e){}throw Error(m)}return r}
+ if(!r.ok){let m=r.status==401||r.status==403?"Your Home Assistant session ended. Close this page and open it again.":"The server had an error";try{m=(await r.json()).error||m}catch(e){}throw Error(m)}return r}
 function say(id,t,bad){$(id).textContent=t;$(id).className=bad?"bad":"soft"}
 // Hides a control that has no effect now. Its value stays; a hidden number that is not valid goes back to the saved one.
 function show(id,on){const e=$(id);e.hidden=!on;if(!on)e.querySelectorAll("input[type=number]").forEach(i=>{if(!i.checkValidity())i.value=S[i.id]})}
@@ -213,7 +213,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  for(let h=0;h<24;h++)for(const i of ["start_hour","end_hour","special_until_hour"])opt($(i),h,String(h).padStart(2,"0")+":00");
  C.backgrounds.forEach(b=>opt($("background"),b,b=="train"?"Colour of the train":b[0].toUpperCase()+b.slice(1)));
  $("kinds").replaceChildren(...Object.entries(C.categories).map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
- opt($("art"),"","As now");C.art.forEach(a=>opt($("art"),a,/^\d/.test(a)?"Class "+a:{CR4000:"Tram CR4000",VARIO:"Tram Variobahn",BUS:"Bus"}[a]||a[0].toUpperCase()+a.slice(1)));
+ opt($("art"),"","As now");C.art.forEach(([a,words])=>opt($("art"),a,words));
  while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);boxes=[];$("bottom").value=S.layout=="classic"?"classic":"boxes";BOOL.forEach(k=>$(k).checked=S[k]);
  mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);boxes=loadBoxes(S.boxes.slice(0,C.layouts[S.layout]||4));drawStations();

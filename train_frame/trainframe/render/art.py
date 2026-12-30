@@ -60,37 +60,55 @@ def drawings() -> dict[str, Drawing]:
             key = f"{key}-{operators[0]}"
         if not key or key in found:
             continue
-        try:
-            svg = (folder / "cutout.svg").read_text()
-            body = re.fullmatch(r"<svg[^>]*><g transform=[^>]*>(.*)</g></svg>\s*", svg, re.S)[1]
-        except (OSError, TypeError):
-            print(f"art/{folder.name}: cutout.svg is not usable", flush=True)
-            continue
-        bg = ink = None
-        try:
-            poster = (folder / "portrait.svg").read_text()
-            bg = re.search(r'<rect [^>]*fill="(#[0-9a-f]{6})"', poster)[1]
-            ink = re.search(r'<text [^>]*fill="(#[0-9a-f]{6})"', poster)[1]
-        except (OSError, TypeError):
-            pass
-        icon = None
-        try:
-            icon = re.fullmatch(r"<svg[^>]*><g>(.*)</g></svg>\s*", (folder / "icon.svg").read_text(), re.S)[1]
-        except (OSError, TypeError):
-            print(f"art/{folder.name}: icon.svg is not usable", flush=True)
-        found[key] = Drawing(key, name, body, bg, ink, icon, classes, operators, artdata.subject(name))
+        if d := _load(key, name):
+            found[key] = d
     return found
+
+
+def _load(key: str, name: str) -> Drawing | None:
+    line = artdata.trains()[name]
+    folder, classes, operators = ART_DIR / name, tuple(line.get("classes") or ()), tuple(line.get("operators") or ())
+    try:
+        svg = (folder / "cutout.svg").read_text()
+        body = re.fullmatch(r"<svg[^>]*><g transform=[^>]*>(.*)</g></svg>\s*", svg, re.S)[1]
+    except (OSError, TypeError):
+        print(f"art/{folder.name}: cutout.svg is not usable", flush=True)
+        return None
+    bg = ink = None
+    try:
+        poster = (folder / "portrait.svg").read_text()
+        bg = re.search(r'<rect [^>]*fill="(#[0-9a-f]{6})"', poster)[1]
+        ink = re.search(r'<text [^>]*fill="(#[0-9a-f]{6})"', poster)[1]
+    except (OSError, TypeError):
+        pass
+    icon = None
+    try:
+        icon = re.fullmatch(r"<svg[^>]*><g>(.*)</g></svg>\s*", (folder / "icon.svg").read_text(), re.S)[1]
+    except (OSError, TypeError):
+        if classes:         # freight and work trains have no toy train
+            print(f"art/{folder.name}: icon.svg is not usable", flush=True)
+    return Drawing(key, name, body, bg, ink, icon, classes, operators, artdata.subject(name))
+
+
+@lru_cache(maxsize=32)
+def drawing(key: str) -> Drawing | None:
+    """A drawing by its key, or by its folder (also a freight or work train, which has no class)."""
+    if d := drawings().get(key):
+        return d
+    if key not in artdata.trains():
+        return None
+    return next((d for d in drawings().values() if d.folder == key), None) or _load(key, key)
 
 
 def shapes(key: str) -> str | None:
     """The drawing with its own clip names, so that a picture can hold two trains."""
-    d = drawings().get(key)
+    d = drawing(key)
     return _own_names(d.body) if d else None
 
 
 def icon(key: str) -> str | None:
     """The small toy train, or None if there is no icon.svg."""
-    d = drawings().get(key)
+    d = drawing(key)
     return _own_names(d.icon) if d and d.icon else None
 
 

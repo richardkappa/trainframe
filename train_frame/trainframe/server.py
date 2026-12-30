@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from . import panels, render
-from .categories import CATEGORIES
+from .categories import CATEGORIES, examples
 from .render.styles.orange_side.inks import BACKGROUNDS
 from .service import Service
 from .schedule import cron_rules
@@ -207,7 +207,7 @@ class SettingsHandler(Handler):
                 "backgrounds": list(BACKGROUNDS), "intervals": INTERVALS,
                 "screens": [f"{w}x{h}" for w, h in render.SCREENS],
                 "panels": {k: p.label for k, p in panels.PANELS.items()},
-                "art": list(render.art.drawings()), "max_stations": MAX_STATIONS, "max_watch": MAX_WATCH, "layouts": LAYOUTS, "categories": CATEGORIES,
+                "art": examples(render.art.all_trains()), "max_stations": MAX_STATIONS, "max_watch": MAX_WATCH, "layouts": LAYOUTS, "categories": CATEGORIES,
             },
             "frame": self.service.frame_status,
             "station_names": self.service.station_names(),
@@ -252,7 +252,7 @@ class SettingsHandler(Handler):
                 s = merge(store.get(), data.get("settings") or {})
                 kind, art = data.get("kind", "frame"), data.get("art") or None
                 sizes = {f"{w}x{h}" for w, h in render.SCREENS} | set(panels.PANELS)
-                if (kind != "frame" and kind not in sizes) or (art and art not in render.art.drawings()):
+                if (kind != "frame" and kind not in sizes) or (art and not render.art.drawing(art)):
                     raise SettingsError("This preview is not available")
                 return self.reply(200, self.service.preview(s, kind, art), "image/png", {"Cache-Control": "no-store"})
             if path == "/api/check":

@@ -297,9 +297,9 @@ def test_only_background_and_the_train_end_are_in_the_margin(key):
     im = np.asarray(Image.open(io.BytesIO(render.render_frame(
         scene(settings=AppSettings(background="blue"), force_art=key), "x"))).convert("RGB"))
     empty = (im == np.array(palette.PANEL[palette.B])).all(2)
-    assert empty[:100].all() and empty[-100:].all() and empty[:, :70].all()
+    assert empty[:80].all() and empty[-100:].all() and empty[:, :70].all()     # a tall train can go a little into the top
     used = np.flatnonzero(~empty[:, -70:].all(1))       # the train goes off the right side, in one group of rows
-    assert used.min() > 200 and used.max() < 900
+    assert used.min() >= 80 and used.max() < 900          # the train is at the top, as on the frame
 
 
 def test_margin_setting():
@@ -342,3 +342,20 @@ def test_a_box_with_selected_stations_and_one_or_two_boxes():
     assert [[g.station for g in b.groups] for b in s.boxes] == [["London King's Cross", "London Euston"], ["London St Pancras"]]
     one = scene(snap, AppSettings(layout="boxes1", boxes=["stations:KGX,STP", "facts", "facts", "facts"]))
     assert len(one.boxes) == 1 and orange_side.svg(one, 1200, 1600) and orange_side.svg(one, 1600, 1200)
+
+
+def test_a_chosen_train_has_the_same_words_layout():
+    chosen = scene(force_art="378")
+    assert chosen.sentence.startswith(("Next stop:", "Going to", "Here comes"))
+    assert "378" in chosen.sentence
+
+
+def test_the_preview_offers_one_train_of_each_type():
+    from trainframe import categories
+    offered = categories.examples(render.art.all_trains())
+    kinds = [categories.category(folder) for folder, _ in offered]
+    assert len(kinds) == len(set(kinds)) and {"local", "work", "freight", "steam"} <= set(kinds)
+    for folder, _ in offered:           # each one makes a picture, also freight and work trains
+        chosen = scene(force_art=folder)
+        assert render.art.drawing(folder) and chosen.sentence
+        render.render_frame(chosen, "orange_side")

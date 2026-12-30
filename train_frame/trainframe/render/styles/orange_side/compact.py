@@ -49,7 +49,7 @@ def _line(text, size, max_w):
 
 def _train(c: Canvas, key, side, top, room, least=0) -> float:
     """The large train in the full width: complete, or its first vehicle and a part of the next one. Returns the y of its rail."""
-    own = art.drawings().get(key)
+    own = art.drawing(key)
     t = own and art.whole(own.folder)
     if not t:
         s = min(room / 396, (c.w - 2 * side) / 1000)

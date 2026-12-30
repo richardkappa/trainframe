@@ -13,6 +13,22 @@ _UNDERGROUND = {"BAKERLOO", "CENTRAL", "CIRCLE", "DISTRICT", "HAMMERSMITH-CITY",
                 "PICCADILLY", "VICTORIA", "WATERLOO-CITY"}
 
 
+# the train of each type that the preview offers: the first folder that starts like this, else the first of the type
+EXAMPLES = {"local": "class378", "highspeed": "lner-class801", "steam": "flying-scotsman", "international": "class374", "underground": "victoria",
+            "trams": "cr4000", "freight": "freight-class66", "work": "leaf-train"}
+
+
+def examples(folders) -> list[tuple[str, str]]:
+    """(drawing folder, words) with one drawing for each type."""
+    found: dict[str, str] = {}
+    for folder in folders:
+        kind = category(folder)
+        start = EXAMPLES.get(kind)
+        if kind not in found or start and folder.startswith(start) and not found[kind].startswith(start):
+            found[kind] = folder
+    return [(found[kind], words) for kind, words in CATEGORIES.items() if kind in found]
+
+
 def category(folder: str) -> str:
     """One type for each drawing. A new batch can set "category" in trains.json."""
     line = artdata.trains().get(folder, {})

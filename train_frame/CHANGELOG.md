@@ -1,5 +1,11 @@
 # Changes
 
+## 0.31.1
+
+- When you select a train for the preview, the preview now has the same format as the frame.
+- The list of trains for the preview now has one train of each type.
+- When your Home Assistant session ends, the settings page now says so.
+
 ## 0.31.0
 
 - The Realtime Trains key now also gives the train times of your stations. With no Rail Data Marketplace key, you get real times. With both keys, Realtime Trains is the backup.

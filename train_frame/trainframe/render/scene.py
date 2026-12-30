@@ -20,7 +20,7 @@ from ..specials import choose, picture, place_facts
 from .. import artdata
 from ..data import classes
 from . import art as artwork
-from .art import PLAIN, drawings, fact_kind, key_for, known_classes, name_and_fact
+from .art import drawing, PLAIN, drawings, fact_kind, key_for, known_classes, name_and_fact
 
 LONDON = ZoneInfo("Europe/London")
 
@@ -343,7 +343,7 @@ def _boxes(kinds: list[str], groups: dict[str, Group], specials, slot: str, big_
                 taken = {b.group.station for b in boxes if b.group}
                 listed = {c for k in kinds if k.startswith("stations:") for c in k[9:].split(",")}
                 box.groups = [g for c, g in groups.items() if c not in listed and g.station not in taken]
-    big = drawings().get(big_art)
+    big = drawing(big_art)
     used = {artdata.subject(f) for f in folders} | ({big.subject} if big else set())
     for box in boxes:
         if not box.special and not box.group and not box.groups:
@@ -425,7 +425,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     if force_art:
         art, line = force_art, ""
     if force_art or not (big or buses):
-        if d := drawings().get(art):
+        if d := drawing(art):
             key, operator = d.subject, next(iter(d.operators), "")
             caption = {"steam": "Steam train", "pullman": "Pullman train", PLAIN: "Train"}.get(art) or class_name(key)
     # A fact is for the real class only, not for a similar train that uses the same drawing.
@@ -437,9 +437,13 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     fact = general_fact(settings, now, avoid_fact(fact_key))
     if line == caption:             # a train with no class name: the operator is its name
         line = ""
-    if big and not force_art:
-        track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
-        sentence = _sentence(big, big is running[0], title, track, class_name(key) if key else _only_class(big))
+    if big:
+        if force_art:       # a train chosen for the preview: the same layout; the line of the real train does not apply
+            track, train = "", caption
+        else:
+            track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
+            train = class_name(key) if key else _only_class(big)
+        sentence = _sentence(big, big is running[0], title, track, train)
 
     by_station: dict[str, Group] = {}
     for crs in order:
