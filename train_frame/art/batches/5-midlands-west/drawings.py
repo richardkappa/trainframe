@@ -218,24 +218,24 @@ def class398():
 
 # ---- Class 67 and a Mark 4 coach ------------------------------------------------------------------------------------------------------------------------
 CAB67 = ("M210,14 H1770 L1826,30 L1900,178 L1918,214 V304 H62 V214 L80,178 L154,30Z")
-def class67():
-    end = 1980; p = Pen(); p.rail(); p.path(f"M90,288 H{end-90} V314 H90Z", "INK")
+def class67(body="BAND", roof="STEEL", low="RED", nose="RED", follow=None, rail=True):
+    end = 1980; p = Pen(); rail and p.rail(); p.path(f"M90,288 H{end-90} V314 H90Z", "INK")
     p.box(740, 1240, 364); p.line(752, 324, 1228, 324, 4); p.bogie(260, 540, 48); p.bogie(1440, 1720, 48)
     for s in (0, 1):
         x = (lambda v: end-v) if s else (lambda v: v); q = lambda a, b: sorted((x(a), x(b)))
         a, b = q(28, 62); p.rect(a, 272, b, 304, "INK", 2, 6); a, b = q(8, 28); p.rect(a, 280, b, 294, "STEEL", 2, 5); a, b = q(-2, 8); p.rect(a, 264, b, 308, "ROOF", 4, 5)
-    if T.FOLLOW:                                                                                                           # coach
+    if T.FOLLOW if follow is None else follow:                                                                                                           # coach
         x = end+26; p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); p.path(f"M{x},30 Q{x},12 {x+18},12 H{x+1500} V292 H{x}Z", "BAND", 9)
         p.rect(x+5, 17, x+1500, 46, "STEEL"); p.rect(x+5, 246, x+1500, 288, "RED"); _door1(p, x+40, "RED", 88)
         for i in range(5): p.glass(x+190+i*190, 98, x+330+i*190, 184, 12, 6)
-    p.path(CAB67, "BAND", 12); p.clip(CAB67); p.rect(0, 0, end, 54, "STEEL"); p.rect(0, 246, end, 306, "RED")
+    p.path(CAB67, body, 12); p.clip(CAB67); p.rect(0, 0, end, 54, roof); p.rect(0, 246, end, 306, low)
     for s in (0, 1):
         x = (lambda v: end-v) if s else (lambda v: v)
-        p.path(f"M{x(40)},0 H{x(520)} L{x(400)},310 H{x(40)}Z", "RED"); p.path(f"M{x(40)},40 H{x(196)} L{x(116)},184 H{x(40)}Z", "INK"); p.path(f"M{x(40)},196 H{x(116)} V280 H{x(40)}Z", "YELLOW")
+        p.path(f"M{x(40)},0 H{x(520)} L{x(400)},310 H{x(40)}Z", nose); p.path(f"M{x(40)},40 H{x(196)} L{x(116)},184 H{x(40)}Z", "INK"); p.path(f"M{x(40)},196 H{x(116)} V280 H{x(40)}Z", "YELLOW")
     p.unclip(); p.path(CAB67, w=9); p.path("M152,52 H180 L110,172 H90Z", "GLASS"); p.path("M166,52 h10 l-68,120 h-10Z", "SHINE"); p.circ(92, 230, 9, "WHITE", 4)
     for s in (0, 1):
         x = (lambda v: end-v) if s else (lambda v: v); q = lambda a, b: sorted((x(a), x(b)))
-        p.path(f"M{x(236)},82 H{x(296)} V166 H{x(196)}Z", "GLASS", 6); a, b = q(318, 396); p.rect(a, 72, b, 290, "RED", 4, 5); a, b = q(334, 380); p.glass(a, 90, b, 160, 4, 5)
+        p.path(f"M{x(236)},82 H{x(296)} V166 H{x(196)}Z", "GLASS", 6); a, b = q(318, 396); p.rect(a, 72, b, 290, nose, 4, 5); a, b = q(334, 380); p.glass(a, 90, b, 160, 4, 5)
         for v in (307, 408): p.line(x(v), 180, x(v), 272, 5, "ROOF")
     for a, b in ((560, 760), (790, 990), (1220, 1420)):
         p.rect(a, 72, b, 226, "STEEL", 4, 6)

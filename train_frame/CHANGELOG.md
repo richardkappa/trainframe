@@ -1,5 +1,9 @@
 # Changes
 
+## 0.31.7
+
+- The British Pullman picture now has a diesel engine (Class 67). A steam engine shows only for a steam trip.
+
 ## 0.31.6
 
 - The British Pullman picture now has its steam engine, Clan Line, at the front.

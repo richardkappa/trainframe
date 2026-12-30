@@ -6,7 +6,7 @@
  "class376-southeastern": {"front": [6, 2083], "back": true, "top": 3},
  "class700-thameslink": {"front": [6, 2110], "back": true, "top": -14},
  "clan-line": {"front": [-8, 2188], "car": [2188, 4252], "top": -34},
- "british-pullman": {"front": [-8, 4291], "car": [4291, 6355], "top": -34, "view": 3300},
+ "british-pullman": {"front": [-8, 4053], "car": [4053, 6117], "top": -34, "view": 3100},
  "class390-avanti": {"front": [45, 2535], "car": [1529, 2535], "half": true, "coach": true, "most": 6, "top": 2},
  "class805-avanti": {"front": [45, 2620], "car": [1702, 2620], "half": true, "coach": true, "most": 6, "top": -12},
  "class195-northern": {"front": [6, 2421], "back": true, "top": -12},

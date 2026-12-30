@@ -1,5 +1,5 @@
 name: Train Frame
-version: "0.31.6"
+version: "0.31.7"
 slug: train_frame
 description: Pictures of the next local trains for an e-ink frame and for computers
 url: https://github.com/richardkappa/trainframe

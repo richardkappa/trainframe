@@ -1,4 +1,5 @@
 """The trains. Each function returns SVG shapes for one train that faces left."""
+import importlib.util, pathlib
 from trainart import Pen
 
 FOLLOW = True            # False: leave out the next vehicle (for cut-outs)
@@ -225,14 +226,15 @@ def pullman_shapes(p, x):
     for a in (560, 1450): p.line(X(a-60), 222, X(a+60), 222, 4, "YELLOW"); p.line(X(a-34), 236, X(a+34), 236, 3, "YELLOW")
     p.path(body, w=9)
 
-PULLMAN_AT = 2249            # the first Pullman coach starts where the tender of its engine ends
+PULLMAN_AT = 2042            # the first Pullman coach starts where the engine ends
 
 def pullman():
-    """Clan Line (it pulls this train on its steam trips) and the coaches."""
-    global FOLLOW
-    follow, FOLLOW = FOLLOW, False
-    engine = clan_line(); FOLLOW = follow
-    p = Pen(); p.rail(-30, 7600); p.o.append(engine[engine.index("/>")+2:])       # without the rail of the engine
+    """A Class 67 diesel and the coaches. Steam trips are a special train with their own engine (Clan Line)."""
+    spec = importlib.util.spec_from_file_location("batch5", pathlib.Path(__file__).parent/"batches/5-midlands-west/drawings.py")
+    batch = importlib.util.module_from_spec(spec); spec.loader.exec_module(batch)
+    p = Pen(); p.rail(-30, 7600)
+    engine = batch.class67(body="RED", roof="STEEL", low="STEEL", nose="RED", follow=False, rail=False)
+    p.o.append(engine.replace('id="c', 'id="loco').replace("url(#c", "url(#loco"))     # its own clip names
     pullman_shapes(p, PULLMAN_AT)
     if FOLLOW: pullman_shapes(p, PULLMAN_AT+2064)
     return "".join(p.o)
@@ -493,7 +495,7 @@ TRAINS = {
     "class376-southeastern":(class376,  "Greenwich", "PASTEL", "INK",   (1.45, 64),  (1.27, 88), 0, 2117),
     "class700-thameslink":  (class700,  "Bedford",   "ROSE",   "WHITE", (1.45, 64),  (1.16, 90), 0, 2128),
     "clan-line":            (clan_line, "Clan Line",  "IVORY",  "INK",   (1.36, 84),  (0.80, 70), -14, 2184),
-    "british-pullman":      (pullman,   "Pullman",    "YELLOW", "INK",   (0.252, 66), (0.40, 92), -14, 4290),
+    "british-pullman":      (pullman,   "Pullman",    "YELLOW", "INK",   (0.266, 66), (0.42, 92), -14, 4070),
 }
 
 # More trains.
