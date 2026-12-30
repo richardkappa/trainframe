@@ -151,7 +151,9 @@ def test_a_train_card_says_where_the_train_runs():
     from trainframe.render import scene
     assert scene._where("bakerloo-1972", "1972 Tube Stock") == "Bakerloo line"
     assert scene._where("freight-class66", "Class 66").startswith("“The Shed”")
-    assert scene._where("class378-overground", "Class 378 Capitalstar") == "London Overground"
+    assert scene._where("class378-overground", "Class 378 Capitalstar") == "Windrush line"
+    assert scene._where("class222-lumo", "Class 222") == "West Coast Main Line"
+    assert scene._where("leaf-train", "Leaf train") == "Work train"
     assert scene._where("flying-scotsman", "Flying Scotsman") == "Main line tours"
 
 

@@ -1,5 +1,10 @@
 # Changes
 
+## 0.31.2
+
+- The train fact box shows a line for each train. Work trains show no line.
+- A better fact for the Northern Class 150.
+
 ## 0.31.1
 
 - When you select a train for the preview, the preview now has the same format as the frame.

@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from ..categories import category
 from .. import lines
-from ..lines import heading, line_for
+from ..lines import TRAIN_LINES, heading, line_for
 from ..model import Departure, Settings, Snapshot
 from ..schedule import slot_number, slot_start
 from ..settings import LAYOUTS
@@ -237,6 +237,7 @@ def _where(folder: str, name: str) -> str:
                                   line_for(op, "", "") or artdata.trains().get(folder, {}).get("label", ""))
     if op == "LO":
         where = "London Overground"
+    where = TRAIN_LINES.get(folder, where)
     known = NICKNAMES.get(folder, "")
     if known and known.lower() not in name.lower():
         return " · ".join(p for p in (f"“{known}”", where) if p)
