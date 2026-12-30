@@ -55,11 +55,14 @@ def flat(p, x, n=1920):
     buffers(p, x-44, y=290); p.bogie(x+170, x+350, 46); p.bogie(x+n-350, x+n-170, 46)
     p.path(f"M{x},268 H{x+n} V292 H{x+n-430} L{x+n-520},318 H{x+520} L{x+430},292 H{x}Z", "BAND", 7)
 
-def boxes(p, x, a, b, c):
-    """The next wagon, with three containers."""
+WAGON = 1300                                 # a wagon for one 40-foot (12 metre) container
+PITCH = WAGON + 66                           # from the start of one wagon to the start of the next
+
+def boxes(p, x, a, b):
+    """The next two wagons, with one container on each."""
     if not T.FOLLOW: return
-    flat(p, x); box(p, x+20, x+630, a); box(p, x+650, x+1270, b); box(p, x+1290, x+1900, c)
-    p.rect(x+1920, 262, x+2000, 280, "BAND")
+    for i, f in enumerate((a, b)):
+        w = x+i*PITCH; flat(p, w, WAGON); box(p, w+40, w+WAGON-40, f); p.rect(w+WAGON, 262, w+WAGON+80, 280, "BAND")
 
 def stones(p, x0, x1, y, top):
     """A heap of stones between x0 and x1."""
@@ -129,7 +132,7 @@ def class70():
     lamp(p, 60, 200)
     for a in range(560, 1941, 230): p.line(a, 190, a, 254, 5, "WHITE")                                                       # rail of the footway
     p.line(500, 190, 1940, 190, 5, "WHITE"); p.path("M500,190 Q486,190 486,206 V254"); p.line(486, 204, 486, 254, 5, "WHITE")
-    boxes(p, 2230, "ORANGE", "WHITE", "SKY"); return "".join(p.o)
+    boxes(p, 2230, "ORANGE", "WHITE"); return "".join(p.o)
 
 # ---- Class 68 and 88 (two axles in a bogie), Class 99 (three) ------------------------------------------
 def eurolight(end, paint, body, roof, wheels, sides, nose):
@@ -160,7 +163,7 @@ def class68():
         for a in (900, 1120, 1340): p.rect(a, 180, a+200, 256, "MIDNIGHT", 3, 3.5)
         p.rect(760, -14, 960, 6, "STEEL", 4, 6); p.rect(1150, -8, 1520, 6, "STEEL", 4, 6)
     p = eurolight(2050, paint, "MIDNIGHT", "BAND", _two, sides, "YELLOW")
-    boxes(p, 2110, "WHITE", "GREEN", "RED"); return "".join(p.o)
+    boxes(p, 2110, "WHITE", "GREEN"); return "".join(p.o)
 
 def class88():
     def paint(p):
@@ -171,7 +174,7 @@ def class88():
         for a in (940, 1000, 1060): p.rect(a, -12, a+26, 6, "PALE", 4, 4)
         p.line(940, -14, 1380, -14, 5)
     p = eurolight(2050, paint, "NAVY", "BAND", _two, sides, "YELLOW")
-    boxes(p, 2110, "SKY", "WHITE", "GREEN"); return "".join(p.o)
+    boxes(p, 2110, "SKY", "WHITE"); return "".join(p.o)
 
 def class99():
     def six(p): wheels3(p, 440, 196); wheels3(p, 1860, 196); tank(p, 800, 1500, 350)
@@ -182,7 +185,7 @@ def class99():
         for a in (1140, 1200, 1260): p.rect(a, -12, a+26, 6, "PALE", 4, 4)
         for a in (660, 890, 1240, 1440): p.rect(a, 182, a+190, 256, "BLUE", 3, 3.5)
     p = eurolight(2300, paint, "BLUE", "BAND", six, sides, "YELLOW")
-    boxes(p, 2360, "GREEN", "RED", "WHITE"); return "".join(p.o)
+    boxes(p, 2360, "GREEN", "RED"); return "".join(p.o)
 
 # ---- Class 92 -----------------------------------------------------------------------------------
 B92 = "M44,284 V214 L56,196 L112,52 Q120,30 146,28 L230,12 H1906 L1990,28 Q2016,30 2024,52 L2080,196 L2092,214 V284Z"
@@ -198,7 +201,7 @@ def class92():
     for x in (560, 1500): _panto(p, x, 8)
     for a in (900, 960, 1020, 1200, 1260): p.rect(a, -8, a+26, 12, "PALE", 4, 4)
     p.line(690, -10, 1440, -10, 5); lamp(p, 54, 224)
-    boxes(p, 2200, "SKY", "WHITE", "GREEN"); return "".join(p.o)
+    boxes(p, 2200, "SKY", "WHITE"); return "".join(p.o)
 
 # ---- the leaf train: a wagon with water tanks, and its locomotive -------------------------------------------
 def spray(p, x):

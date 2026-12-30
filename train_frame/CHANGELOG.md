@@ -1,5 +1,10 @@
 # Changes
 
+## 0.31.4
+
+- Container trains now have one container on each wagon, as most UK trains do.
+- New facts about pianos and organs in stations and trains.
+
 ## 0.31.3
 
 - The Eurostar carriages now have wheels.
