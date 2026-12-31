@@ -1,5 +1,9 @@
 # Changes
 
+## 0.31.9
+
+- A replacement bus is now called "Rail replacement bus". The picture does not name the model of the bus.
+
 ## 0.31.8
 
 - In a focus time, the trains that stay use the empty lines to show more times, up to the next 90 minutes.

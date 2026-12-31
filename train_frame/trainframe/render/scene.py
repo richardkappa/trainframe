@@ -205,14 +205,17 @@ def _pick_big(coming: list[Departure], settings: Settings, now: datetime, last: 
     return next((d for d in coming if art_for(d) != last), coming[0])
 
 
+BUS_NAME = "Rail replacement bus"    # the bus drawing is for any such bus: do not give it the name of its model
+
+
 def _subtitle(d: Departure, is_next: bool) -> str:
     kind = "bus" if d.train_class == "BUS" else "tram" if d.operator_code == "TRAM" else "train"
     clock = f"{_when(d):%H:%M}"
     if d.arrives:
         return f"{'Next tram arrives' if is_next else 'Tram arrives'} at {clock}"
     if is_next:
-        return f"Next {kind} {clock} to {d.destination}"
-    return f"{'Bus ' if kind == 'bus' else ''}{clock} to {d.destination}"
+        return f"Next {BUS_NAME.lower() if kind == 'bus' else kind} {clock} to {d.destination}"
+    return f"{BUS_NAME + ' ' if kind == 'bus' else ''}{clock} to {d.destination}"
 
 
 def _sentence(d: Departure, is_next: bool, station: str, line: str, train: str) -> str:
@@ -307,7 +310,7 @@ def general_fact(settings: Settings, now: datetime, avoid: str | None = None) ->
 
 def _train_fact(slot: str, number: int, used: set[str], avoid, fact, kinds_wanted=None) -> TrainFact | None:
     """A train selected at random for box `number`, and one fact. `used`: subjects that the picture already shows."""
-    free = [f for f in artwork.all_trains() if artdata.subject(f) not in used
+    free = [f for f in artwork.all_trains() if artdata.subject(f) not in used | {"BUS"}     # no facts about one bus model
             and (kinds_wanted is None or category(f) in kinds_wanted)]
     last = {avoid(f"facts{i}") for i in range(1, max(LAYOUTS.values()) + 1)}
     rng = random.Random(f"facts{number}|{slot}")
@@ -429,7 +432,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         caption = big.operator or "Train" if key is None else class_name(key)
     elif buses:
         title, subtitle = names.get(buses[0], buses[0]), "Buses replace trams now"
-        art, key, caption = "BUS", "BUS", "Bus"
+        art, key, caption = "BUS", "BUS", BUS_NAME
     else:
         title = snap.stations[0].name if snap.stations else "Trains"
         subtitle = "Live train times are not available now" if snap.error else "No trains are due now"
@@ -446,6 +449,8 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     find_fact = _fact_finder(settings, now, avoid_fact)
     if found := find_fact(key, 0, operator):
         caption = found[0]
+    if key == "BUS":
+        caption = BUS_NAME
     # The fact below the large train is about trains in general. The boxes have the facts about the pictures.
     fact_key = "general"
     fact = general_fact(settings, now, avoid_fact(fact_key))
@@ -456,7 +461,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
             track, train = "", caption
         else:
             track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
-            train = class_name(key) if key else _only_class(big)
+            train = BUS_NAME if big.train_class == "BUS" else class_name(key) if key else _only_class(big)
         sentence = _sentence(big, big is reach[0], title, track, train)
 
     about = None                        # a train fact in the large area, not the next train

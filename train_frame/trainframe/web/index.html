@@ -240,7 +240,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  C.intervals.forEach(m=>opt($("interval_minutes"),m,m<60?m+" minutes":m/60+(m==60?" hour":" hours")));
  for(let h=0;h<24;h++)for(const i of ["start_hour","end_hour","special_until_hour"])opt($(i),h,String(h).padStart(2,"0")+":00");
  C.backgrounds.forEach(b=>opt($("background"),b,b=="train"?"Colour of the train":b[0].toUpperCase()+b.slice(1)));
- $("kinds").replaceChildren(...Object.entries(C.categories).map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
+ $("kinds").replaceChildren(...Object.entries(C.categories).filter(([k])=>k!="bus").map(([k,t])=>el("label",{className:"check"},el("input",{type:"checkbox",value:k,checked:S.random_kinds.includes(k)}),el("span",{textContent:t}))));
  opt($("art"),"","As now");C.art.forEach(([a,words])=>opt($("art"),a,words));
  while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);boxes=[];$("bottom").value=S.layout=="classic"?"classic":"boxes";BOOL.forEach(k=>$(k).checked=S[k]);

@@ -58,10 +58,10 @@ def test_it_changes_in_the_service_and_after_a_restart(tmp_path):
 def test_replacement_bus():
     rows = [("KGX", "York", "GR", "BUS", [5]), ("KGX", "York", "GR", "801", [20])]
     s = show(rows)
-    assert (s.art, s.caption, s.subtitle) == ("BUS", "New Routemaster", "Next bus 15:05 to York") and s.fact
+    assert (s.art, s.caption, s.subtitle) == ("BUS", "Rail replacement bus", "Next rail replacement bus 15:05 to York") and s.fact
     assert [(r.destination, r.art) for r in s.groups[0].rows] == [("York", "BUS"), ("York", "801")]
-    assert show(rows[::-1], "801").subtitle == "Next bus 15:05 to York"
-    assert show([rows[1], ("KGX", "York", "GR", "BUS", [25])], "801").subtitle == "Bus 15:25 to York"
+    assert show(rows[::-1], "801").subtitle == "Next rail replacement bus 15:05 to York"
+    assert show([rows[1], ("KGX", "York", "GR", "BUS", [25])], "801").subtitle == "Rail replacement bus 15:25 to York"
 
 
 def test_buses_with_no_times():
