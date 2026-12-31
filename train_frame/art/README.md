@@ -187,6 +187,19 @@ Do not write personal information in any file: no home address, no postcode, no 
 The tests make each complete train and look for: a gap between two vehicles, a vehicle with no wheels, and (for the trains in `COUNTS`) the wrong
 number of wheels or pantographs. If a gap is correct, add the drawing to `GAPS` in `tests/art/test_whole_trains.py` and write the reason.
 
+## Check the facts
+
+A second model checks each new or changed fact. The owner looks only at the doubtful ones. Run this in `train_frame/`:
+
+1. `python3 -m tools.check_facts list` shows how many facts are not checked, and what the automatic checks find.
+2. `python3 -m tools.check_facts work /tmp/work.txt --max 100` makes a work list. Give it to a **different** model than the one that wrote the facts. It opens each source page and answers `id | ok, weak or wrong | reason`.
+3. `python3 -m tools.check_facts record /tmp/answers.txt --by MODEL` saves the answers.
+4. After steps 2 and 3, `python3 -m tools.check_facts page /tmp/page.html` makes a page for a phone with 20 doubtful facts or fewer. The owner taps Good or Bad, then "Copy my answers".
+5. Save the copied text in a file: `record /tmp/owner.txt --by owner`. These facts do not come back until they change. Then correct the facts that are "wrong" in `list`.
+
+The record is `tools/checked_facts.json`. Keep it in git. Do not change it by hand, and do not record a fact that nobody checked.
+A fact that can become old ("now", "still", a year from 2024) is checked again after one year.
+
 ## Files
 
 Each train folder has these files. The scripts make them; do not change them by hand.
