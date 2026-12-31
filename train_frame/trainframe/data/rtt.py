@@ -236,6 +236,25 @@ def fetch_board(token: str, station_crs: str, now: datetime, minutes: int) -> li
     return [BoardRow(replace(row.departure), row.destination_crs) for row in value]
 
 
+_days: dict[tuple, set] = {}
+
+
+def places_today(token: str, station_crs: str, now: datetime) -> set | None:
+    """The destinations of the trains from now to the end of the day. None if this cannot be read.
+    It asks again after one hour."""
+    key = (station_crs, now.date(), now.hour)
+    if key not in _days:
+        left = 24 * 60 - 1 - (now.hour * 60 + now.minute)
+        try:
+            found = {row.departure.destination for row in fetch_board(token, station_crs, now, max(1, left))}
+        except DataError:
+            return None
+        while len(_days) > 40:
+            _days.pop(next(iter(_days)))
+        _days[key] = found
+    return _days[key]
+
+
 # --- search ------------------------------------------------------------------
 
 def _search(token: str, stations: list[Station], watch: list[Station], now: datetime) -> tuple[list[SpecialTrain], dict]:

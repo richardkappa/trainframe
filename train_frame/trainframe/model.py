@@ -45,6 +45,8 @@ class Snapshot:
     departures: list[Departure] = field(default_factory=list)
     special: SpecialTrain | None = None     # the next one
     specials: list[SpecialTrain] = field(default_factory=list)  # all of them
+    # focus times: (station code, place, True if there is no train for the rest of today)
+    missing: list[tuple[str, str, bool]] = field(default_factory=list)
     buses: list[str] = field(default_factory=list)   # stations where buses replace trains, with no times
     error: str | None = None
     demo: bool = False

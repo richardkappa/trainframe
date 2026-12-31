@@ -296,6 +296,14 @@ def _spread(rows, size: int, lines: int) -> list:
     return out
 
 
+def _first(rows, n: int) -> list:
+    """The first n rows. A line without a train and without times ("No trains to ... today") is never cut."""
+    notes = [r for r in rows if not r.times and not r.art]
+    if len(rows) <= n or not notes:
+        return rows[:n]
+    return [r for r in rows if r not in notes][:max(0, n - len(notes))] + notes[:n]
+
+
 def _row(c: Canvas, r, left, right, base, k):
     """One destination and its times. k: size of the text and the columns."""
     z = min(1, (ROW * k - 2) / ICON_H)          # real size; smaller only if the rows are very near
@@ -399,7 +407,7 @@ def _station(c: Canvas, group, empty_text, x, y, w, h, n):
     c.text(left, yy + 32 * k, group.station, 38 * k, "INK", max_w=right - left - used)
     c.rect(left, yy + 42 * k, right - left, 4, "INK")
     yy += HEAD * k
-    lines = group.rows[:n]
+    lines = _first(group.rows, n)
     if group.lines:
         lines = _spread(lines, min(4, _slots(left, right, k)), n)
     for r in lines:
@@ -426,7 +434,7 @@ def _station_rows(c: Canvas, groups, empty_text, x, y, w, h, n):
         c.text(left, base, name, 33 * k, "INK", max_w=name_w - 10, min_size=18 * k)
         x0 = left + name_w
         dest = x0 + 92 * k
-        lines = g.rows[:n]
+        lines = _first(g.rows, n)
         if g.lines:
             lines = _spread(lines, max(1, min(3, int((right - dest - 190 * k) // col))), n)
         for r in lines:

@@ -144,6 +144,17 @@ def _resolve_stations(settings: Settings, errors: list[str]) -> list[Station]:
     return geo.make_stations(codes or EXAMPLE_STATIONS)
 
 
+def _missing(rows: list[ldbws.BoardRow], settings: Settings, now: datetime, stations: list[str]) -> list[tuple]:
+    """The places of the focus times that have no train in the data."""
+    result = []
+    for crs, names in focus.selected(settings, to_london(now)).items():
+        if crs not in stations:
+            continue
+        there = {focus.place(r.departure.destination) for r in rows if r.departure.station_crs == crs}
+        result += [(crs, name, False) for name in names if focus.place(name) not in there]
+    return result
+
+
 def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) -> None:
     snap.stations = _resolve_stations(settings, errors)
     if not snap.stations:
@@ -196,6 +207,13 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
                 snap.buses += [station.crs] if answer[1] else []
     snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows if r.departure.destination})
     snap.departures = _choose(rows, settings, now)
+    answered = {r.departure.station_crs for r in rows}          # no data is not the same as no train
+    for crs, name, _ in _missing(rows, settings, now, list(answered)):
+        today = rtt.places_today(settings.rtt_token, crs, to_london(now)) if has_rtt else None
+        if today is None or focus.place(name) not in {focus.place(p) for p in today}:
+            snap.missing.append((crs, name, today is not None))
+        else:
+            snap.missing.append((crs, name, False))
     snap.source = "rtt" if used_rtt else ""
     snap.timetable = timetable
 
@@ -224,6 +242,7 @@ def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
             rows = demo.rows(snap.stations, local_now, minutes, _places(settings))
             snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows})
             snap.departures = _choose(rows, settings, local_now)
+            snap.missing = _missing(rows, settings, local_now, [s.crs for s in snap.stations])
             if settings.show_special:
                 snap.specials = _all_specials(settings, snap.stations, errors)
                 snap.specials += _rtt_specials(settings, snap.stations, local_now, errors)

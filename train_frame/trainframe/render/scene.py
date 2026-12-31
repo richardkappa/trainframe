@@ -491,6 +491,12 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
             before = len({place for at, place in snap.places if at == crs})
             need = sum(-(-len(r.times) // 4) for r in rows.values())
             by_station[crs].lines = min(FOCUS_LINES, need if about else min(before, need))
+    for crs, group in by_station.items():       # say which places of the focus time have no train
+        for today in (True, False):
+            names_ = [n for c, n, t in snap.missing if c == crs and t == today]
+            if names_:
+                when = "today" if today else f"in the next {focus.MINUTES} minutes"
+                group.rows.append(Row(f"No trains to {' or '.join(names_)} {when}", ""))
     groups = [g for g in by_station.values() if g.rows]
 
     def special(avoid, used=()):

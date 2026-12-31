@@ -11,9 +11,19 @@ MINUTES = 90        # in a focus time the list shows all the trains of the next 
 PER_PLACE = 12      # and at most this many to each place
 
 
+def place(name: str) -> str:
+    """One form of a place name: "Blackfriars" and "London Blackfriars" are the same place."""
+    return name.casefold().strip().removeprefix("london ")
+
+
 def active(settings, now: datetime) -> dict[str, set[str]]:
-    """Station code -> the places (lower case) that it shows at `now` (London time)."""
-    result: dict[str, set[str]] = {}
+    """Station code -> the places (as `place` gives them) that it shows at `now` (London time)."""
+    return {crs: {place(p) for p in names} for crs, names in selected(settings, now).items()}
+
+
+def selected(settings, now: datetime) -> dict[str, list[str]]:
+    """The same, with the names as the user selected them."""
+    result: dict[str, list[str]] = {}
     clock, weekend = f"{now:%H:%M}", now.weekday() >= 5
     for rule in getattr(settings, "focus_times", None) or []:
         try:
@@ -27,7 +37,8 @@ def active(settings, now: datetime) -> dict[str, set[str]]:
                 continue
             for crs, places in rule["stations"].items():
                 if places:
-                    result.setdefault(crs, set()).update(p.casefold() for p in places)
+                    got = result.setdefault(crs, [])
+                    got += [p for p in places if place(p) not in {place(x) for x in got}]
         except (KeyError, TypeError, AttributeError):
             continue
     return result
@@ -37,6 +48,6 @@ def narrow(rows: list, settings, now: datetime) -> tuple[list, set[str]]:
     """The departure rows of a board, without those that a focus time hides. Also: the stations that it changed."""
     wanted = active(settings, now)
     changed = {crs for crs, places in wanted.items()
-               if any(r.departure.station_crs == crs and r.departure.destination.casefold() in places for r in rows)}
+               if any(r.departure.station_crs == crs and place(r.departure.destination) in places for r in rows)}
     return [r for r in rows if r.departure.station_crs not in changed
-            or r.departure.destination.casefold() in wanted[r.departure.station_crs]], changed
+            or place(r.departure.destination) in wanted[r.departure.station_crs]], changed

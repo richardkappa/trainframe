@@ -75,3 +75,19 @@ def test_travel_time_and_the_large_train_fact():
     assert not [b for b in fact.boxes if b.train]
     times = [t.text for b in fact.boxes if b.group for r in b.group.rows for t in r.times]
     assert max(times) > "08:10"                 # the list has the trains of the next 90 minutes
+
+
+def test_a_focus_time_says_when_a_place_has_no_train():
+    from datetime import datetime
+    from trainframe import focus
+    from trainframe.data import get_snapshot
+    from trainframe.render.scene import build_scene
+    from trainframe.settings import AppSettings
+    assert focus.place("London Blackfriars") == focus.place("blackfriars")
+    now = datetime(2027, 2, 3, 7, 30)
+    settings = AppSettings(demo=True, stations=["KGX"], layout="boxes2", boxes=["station:KGX", "facts", "facts", "facts"],
+                           focus_times=[{"days": "all", "from": "07:00", "to": "09:00",
+                                         "stations": {"KGX": ["Leeds", "Atlantis"]}}])
+    scene = build_scene(get_snapshot(settings, now), settings, now)
+    words = [r.destination for b in scene.boxes if b.group for r in b.group.rows]
+    assert words == ["Leeds", "No trains to Atlantis in the next 90 minutes"]

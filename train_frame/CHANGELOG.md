@@ -3,6 +3,9 @@
 ## 0.31.9
 
 - A replacement bus is now called "Rail replacement bus". The picture does not name the model of the bus.
+- A focus time now says when there is no train to a selected place.
+- Focus times: "Blackfriars" and "London Blackfriars" are now the same place.
+- Two new facts about replacement services.
 
 ## 0.31.8
 
