@@ -73,6 +73,13 @@ class AppSettings(Settings):
     require_token: bool = False     # the picture port answers only a request that has the access token
 
 
+def first_settings() -> AppSettings:
+    """For a new setup only: a large train and two boxes, one with the times and one with a special train.
+
+    The defaults above must not change: a saved file that does not have a setting gets them."""
+    return AppSettings(layout="boxes2", boxes=["stations", "special", "facts", "facts"])
+
+
 class SettingsError(ValueError):
     pass
 
@@ -317,7 +324,7 @@ class Store:
         try:
             text = self.path.read_text()
         except FileNotFoundError:
-            return AppSettings()
+            return first_settings()
         except ValueError:              # not text
             text = ""
         try:

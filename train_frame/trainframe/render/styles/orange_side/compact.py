@@ -11,7 +11,7 @@ from dataclasses import replace
 from ... import art
 from ...scene import Box, Scene
 from ...text import width, wrap
-from . import BOX_GAP, Canvas, _box, _box_sizes, _footer, _list, _list_height, _picture
+from . import BOX_GAP, Canvas, _box, _box_sizes, _footer, _list, _list_height, _picture, stops_height
 from .inks import C
 
 SMALL_WIDE, SMALL_TALL, LARGE_WIDE = {(1200, 720), (1280, 720)}, {(750, 1250), (720, 1280)}, {(1600, 1200)}
@@ -75,20 +75,25 @@ def _words(c: Canvas, scene: Scene, x, top, bottom, max_w, big=84):
         head, *rest = scene.sentence.split("\n")
     else:
         head, rest = scene.title, [scene.subtitle, scene.caption]
+    way = stops_height(scene.stops, max_w)
     k = 1.0
     while True:
         heads, z = _line(head, big * k, max_w)
         lines = [(t, size) for q in rest if q for parts, size in [_line(q, 42 * k, max_w)] for t in parts]
         fact = wrap(scene.fact, 36 * k, max_w, False) if scene.fact else []
-        used = big * k * .98 * len(heads) + 52 * k * len(lines) + (14 + 44 * len(fact) if fact else 0) * k
+        used = big * k * .98 * len(heads) + 52 * k * len(lines) + (14 + 44 * len(fact) if fact else 0) * k + way
         if used <= bottom - top and len(heads) < 3 and all(width(t, z) <= max_w for t in heads) or k < .5:
             break
         k *= .96
+        if way and k < .72:             # no room: the words are more important than the stops
+            way, k = 0, 1.0
     y = top + max(0, (bottom - top - used) / 2)
     # Bold lines, because the dots of a background make thin letters unclear.
     rows = [(t, z, big * .98 * k, big * .8 * k, True) for t in heads] + [(t, size, 52 * k, 38 * k, True) for t, size in lines] \
-        + [("", 0, 14 * k, 0, True)] + [(t, 36 * k, 44 * k, 33 * k, False) for t in fact]
+        + [("", way, way, 0, True)] * bool(way) + [("", 0, 14 * k, 0, True)] + [(t, 36 * k, 44 * k, 33 * k, c.dots) for t in fact]
     for t, size, high, base, bold in rows:
+        if size and not t:
+            c.stops(scene.stops, x, y + 2, max_w)
         if t and y + high <= bottom + 2:
             c.text(x, y + base, t, size, c.fg, bold=bold, max_w=max_w)
         y += high
@@ -115,12 +120,13 @@ def _trains(c: Canvas, scene: Scene, x, y, w, h, least):
 
 def _parts(scene: Scene):
     """(scene for the train list or None, the other boxes with the most important first)."""
-    groups = scene.groups if scene.show_list and not scene.boxes else [b.group for b in scene.boxes if b.group and b.group.rows]
-    boxes = [b for b in scene.boxes if not b.group]
+    groups = scene.groups if scene.show_list and not scene.boxes else \
+        [g for b in scene.boxes for g in ([b.group] if b.group else b.groups) if g.rows]
+    boxes = [b for b in scene.boxes if not b.group and not b.groups]
     if scene.special and not scene.boxes:
         boxes.append(Box(1, special=scene.special))
     boxes.sort(key=lambda b: (not (b.special and b.special.near), b.number))
-    empty = scene.show_list if not scene.boxes else any(b.group for b in scene.boxes)
+    empty = scene.show_list if not scene.boxes else any(b.group or b.groups for b in scene.boxes)
     return (replace(scene, groups=groups, boxes=[], special=None) if groups or empty else None), boxes
 
 
@@ -195,7 +201,10 @@ def _large_wide(c: Canvas, scene: Scene, top, side):
         spare = (y1 - y0 - sum(bh for bh, _ in sizes) - BOX_GAP * (len(sizes) - 1)) / len(sizes)
         y = y0
         for box, (bh, n) in zip(boxes[1:], sizes):
-            _box(c, scene, box, x, y, bw, bh + spare, n)
+            if box.special and bh + spare > 260:
+                _card(c, box.special, x, y, bw, bh + spare)
+            else:
+                _box(c, scene, box, x, y, bw, bh + spare, n)
             y += bh + spare + BOX_GAP
     elif scene.show_list and not boxes:
         _trains(c, scene, x, y0, bw, y1 - y0, .8)

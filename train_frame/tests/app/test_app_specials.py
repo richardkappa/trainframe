@@ -276,6 +276,7 @@ def test_data_error_is_tried_again(tmp_path, monkeypatch):
     from trainframe import service
     answers = [make_snapshot([], error="x"), make_snapshot()]
     app = Service(Store(tmp_path), lambda s, n: answers.pop(0), lambda: NOW)
+    app.store.update({"layout": "classic"})
     assert app.scene(app.store.get()).groups == []
     monkeypatch.setattr(service, "RETRY_SECONDS", -1)
     assert app.scene(app.store.get()).groups and answers == []
@@ -286,6 +287,7 @@ def test_rotation_in_the_service(tmp_path):
     snap = make_snapshot()
     snap.specials = [sp(t, NOW + timedelta(days=5)) for t in "ABC"]
     app = Service(Store(tmp_path), lambda s, n: snap, lambda: clock[0])
+    app.store.update({"layout": "classic"})
     got = []
     for i in range(20):
         clock[0] = NOW + timedelta(minutes=15 * i)

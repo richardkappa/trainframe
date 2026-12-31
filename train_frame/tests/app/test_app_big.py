@@ -142,9 +142,9 @@ def test_night_margins():
 
 def test_the_words_below_the_train_are_short():
     s = show(ROWS)
-    assert s.sentence == "Next stop: Leeds!\n15:05 from London King's Cross\nEast Coast Main Line - Class 801"
+    assert s.sentence == "Off to Leeds!\n15:05 from London King's Cross\nEast Coast Main Line - Class 801"
     svg = orange_side.svg(s, 1200, 1600)
-    assert "Next stop" in svg and svg.find("Next stop") > svg.find("</g>")
+    assert "Off to" in svg and svg.find("Off to") > svg.find("</g>")
 
 
 def test_a_train_card_says_where_the_train_runs():
@@ -160,5 +160,5 @@ def test_a_train_card_says_where_the_train_runs():
 def test_a_train_with_no_known_class_states_no_class():
     s = show([("ZZZ", "Sevenoaks", "SE", "", [5])])
     assert "Class" not in s.sentence and s.art in ("376", "707")      # 5 coaches
-    assert " - " not in s.sentence and s.sentence.startswith("Next stop: Sevenoaks!")
+    assert " - " not in s.sentence and s.sentence.startswith("Off to Sevenoaks!")
     assert s.shown()["general"] == s.fact and s.fact

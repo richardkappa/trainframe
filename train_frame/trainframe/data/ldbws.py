@@ -68,6 +68,7 @@ def parse_board(payload, station_crs: str, now: datetime) -> list[BoardRow]:
                 scheduled=scheduled, expected=expected, cancelled=cancelled,
                 operator_code=code, operator=str(service.get("operator") or ""),
                 coaches=coaches, train_class=sure, possible_class=possible,
+                ref=f"ldbws:{ends[0]['crs']}" if len(ends) == 1 and ends[0].get("crs") else "",
             ), str(ends[0].get("crs") or "")))
         except (AttributeError, KeyError, TypeError):
             continue  # one bad row must not lose the board
@@ -100,6 +101,30 @@ def fetch_board(key: str, station_crs: str, now: datetime, window: int) -> list[
                 if exc.status not in (404, 500):
                     raise      # no connection or too many requests: do not repeat
     raise first_error
+
+
+def parse_calls(payload, d: Departure) -> list[str]:
+    """The stops of `d` in a board with details. Empty if they are not sure, or do not go to its destination."""
+    try:
+        same = [s for s in payload["trainServices"] or [] if s.get("std") == f"{d.scheduled:%H:%M}"
+                and [e["locationName"] for e in s["destination"]] == [d.destination]
+                and str(s.get("operatorCode") or "").upper() == d.operator_code]
+        if len(same) != 1 or len(lists := same[0]["subsequentCallingPoints"]) != 1:     # 2 lists: the train divides
+            return []
+        stops = [str(p["locationName"]) for p in lists[0]["callingPoint"]
+                 if not p.get("isCancelled") and str(p.get("et") or "").lower() != "cancelled"]
+        return stops if stops and stops[-1] == d.destination else []
+    except (AttributeError, KeyError, TypeError):
+        return []
+
+
+def fetch_calls(key: str, d: Departure) -> list[str]:
+    """The stops of one train: one request for the next trains to the same place."""
+    base = (os.environ.get("TRAINFRAME_LDBWS_URL") or _good_base or BASES[0]).rstrip("/")
+    return parse_calls(http.get_json(
+        "Stops", f"{base}/GetDepBoardWithDetails/{d.station_crs}",
+        {"numRows": 9, "timeWindow": 120, "filterCrs": d.ref.removeprefix("ldbws:"), "filterType": "to"},
+        {"x-apikey": key.strip()}), d)
 
 
 def in_window(d: Departure, now: datetime, minutes: int) -> bool:

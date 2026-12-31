@@ -350,7 +350,7 @@ def test_a_box_with_selected_stations_and_one_or_two_boxes():
 
 def test_a_chosen_train_has_the_same_words_layout():
     chosen = scene(force_art="378")
-    assert chosen.sentence.startswith(("Next stop:", "Going to", "Here comes"))
+    assert chosen.sentence.startswith(("Off to", "Going to", "Here comes"))
     assert "378" in chosen.sentence
 
 
