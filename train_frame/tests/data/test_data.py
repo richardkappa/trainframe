@@ -194,7 +194,7 @@ def test_http_refuses_redirect():
             pass
 
     server = HTTPServer(("127.0.0.1", 0), Handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    threading.Thread(target=server.serve_forever, args=(0.02,), daemon=True).start()
     with pytest.raises(http.DataError):
         real_get_json("Test", f"http://127.0.0.1:{server.server_port}/first", headers={"x-apikey": "K"})
     server.shutdown()

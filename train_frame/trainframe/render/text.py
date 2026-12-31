@@ -14,8 +14,14 @@ def _font(bold: bool):
     return ImageFont.truetype(str(FONT_DIR / f"texgyreheros-{'bold' if bold else 'regular'}.otf"), 200)
 
 
+@lru_cache(maxsize=20000)
+def _units(text: str, bold: bool) -> float:
+    """The width at the size 200. The same words are measured many times, at different sizes."""
+    return _font(bold).getlength(text)
+
+
 def width(text: str, size: float, bold: bool = True, spacing: float = 0) -> float:
-    return _font(bold).getlength(text) * size / 200 + spacing * size * len(text)
+    return _units(text, bold) * size / 200 + spacing * size * len(text)
 
 
 def fit(text: str, size: float, max_width: float, min_size: float, bold: bool = True,

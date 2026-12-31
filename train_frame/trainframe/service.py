@@ -10,7 +10,7 @@ import json
 import threading
 import time
 from collections import OrderedDict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import asdict, replace
 from datetime import datetime, timedelta
@@ -56,6 +56,7 @@ class Service:
             ("frame", "png", self.panel): self.clock() - 2 * REMEMBER}         # until a frame asks
         self._ready = None
         self._pictures: OrderedDict[str, bytes] = OrderedDict()
+        self._making: dict[str, Future] = {}         # pictures that a thread makes now
         self.frame_status: dict = {}
         self.access = Access(store.path.parent)
         self._places_file = store.path.parent / "destinations.json"      # station -> destinations that were seen
@@ -207,17 +208,32 @@ class Service:
                     print(f"cannot save seen-near-home.json: {type(e).__name__}", flush=True)
 
     # ---- pictures -----------------------------------------------------------
-    def _cached(self, key: str, make) -> bytes:
+    def _cached(self, key: str, make, keep: bool = True) -> bytes:
+        """The picture `key`. If a different thread makes it now, wait for that one: do not make it two times."""
         with self._lock:
             if key in self._pictures:
                 self._pictures.move_to_end(key)
                 return self._pictures[key]
-        with self._draw:
-            body = make()
-        with self._lock:
-            self._pictures[key] = body
-            while len(self._pictures) > 12:
-                self._pictures.popitem(last=False)
+            job = self._making.get(key)
+            if mine := job is None:
+                job = self._making[key] = Future()
+        if not mine:
+            return job.result()
+        try:
+            with self._draw:
+                body = make()
+        except BaseException as e:
+            with self._lock:
+                del self._making[key]
+            job.set_exception(e)
+            raise
+        with self._lock:                # in one step: a new request finds the picture, or the thread that makes it
+            del self._making[key]
+            if keep:
+                self._pictures[key] = body
+                while len(self._pictures) > 12:
+                    self._pictures.popitem(last=False)
+        job.set_result(body)
         return body
 
     def _moment(self, press: bool) -> tuple[AppSettings, datetime]:
@@ -294,13 +310,17 @@ class Service:
         """kind: "frame" (as the last frame that asked), the name of a panel, the size of a screen, "a4" or "a4pdf"."""
         panel = panels.PANELS.get(kind) or (self.panel if kind == "frame" else None)
         scene = self.scene(settings, 80 if panel else None, art, keep=False)
-        with self._draw:
+
+        def make():
             if kind in ("a4", "a4pdf"):
                 return render.render_a4(scene, settings.style, kind == "a4pdf")
             if panel:
                 return render.render_frame(scene, settings.style, "looks", panel)
             w, h = (int(n) for n in kind.split("x"))
             return render.render_screen(scene, settings.style, w, h)
+        tag = render.etag(scene, settings.style, f"preview-{panel.name if panel else kind}")
+        # Not kept: previews must not push out the pictures that are ready for the frames.
+        return self._cached(f"{tag}|{getattr(scene, 'updated', '')}", make, keep=False)
 
     # ---- frame --------------------------------------------------------------
     def saw_frame(self, headers, panel: panels.Panel | None = None) -> int | None:

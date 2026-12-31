@@ -1,3 +1,4 @@
+import hashlib
 import http.client
 import io
 import json
@@ -7,13 +8,18 @@ import threading
 import time
 from datetime import datetime, timedelta
 
+import numpy as np
 import pytest
 from PIL import Image
-from stub import NOW, make_snapshot
+from stub import NOW, STOP, make_snapshot
 
-from trainframe import files, server
+from trainframe import files, render, server
 from trainframe.access import Access
+from trainframe.data import tfl
+from trainframe.data.http import DataError
 from trainframe.model import Station
+from trainframe.panels import DEFAULT, PANELS
+from trainframe.render import palette, raster
 from trainframe.schedule import config_payload, cron_rules, off_schedule
 from trainframe.service import Service
 from trainframe.settings import AppSettings, SettingsError, Store, merge, public
@@ -35,7 +41,7 @@ class App:
         self.pictures = server.Server(("127.0.0.1", 0), server.PictureHandler, self.service, "pictures")
         self.settings = server.Server(("127.0.0.1", 0), server.SettingsHandler, self.service, "settings", False)
         for s in (self.pictures, self.settings):
-            threading.Thread(target=s.serve_forever, daemon=True).start()
+            threading.Thread(target=s.serve_forever, args=(STOP,), daemon=True).start()
 
     def ask(self, which, method, path, body=None, headers=None):
         c = http.client.HTTPConnection("127.0.0.1", which.server_port, timeout=30)
@@ -48,11 +54,86 @@ class App:
 
 
 @pytest.fixture
-def app(tmp_path):
+def real_app(tmp_path):
     a = App(tmp_path)
     yield a
     a.pictures.shutdown()
     a.settings.shutdown()
+
+
+@pytest.fixture
+def app(real_app, monkeypatch):
+    """The app with a quick six-colour step: most tests here are about HTTP, not about the pixels."""
+    def quick(svg, width, height, inks):
+        idx = np.zeros((height, width), np.uint8)       # different for each drawing
+        idx[0, :256] = np.unpackbits(np.frombuffer(hashlib.sha256(svg.encode()).digest(), np.uint8))
+        return idx
+    monkeypatch.setattr(raster, "six_colour", quick)
+    return real_app
+
+
+def test_the_server_sends_a_real_picture(real_app):
+    status, _, body = real_app.ask(real_app.pictures, "GET", "/frame.png")
+    im = Image.open(io.BytesIO(body)).convert("RGB")
+    assert status == 200 and im.size == (1200, 1600)
+    assert {c for _, c in im.getcolors()} <= set(palette.PANEL) and len(im.getcolors()) > 3
+    looks = Image.open(io.BytesIO(real_app.post("/api/preview", {"kind": "frame"})[2])).convert("RGB")
+    assert looks.size == (1200, 1600) and {c for _, c in looks.getcolors()} <= set(palette.LOOKS)
+
+
+def at_the_same_time(*calls):
+    """Start all the calls together. Returns the results."""
+    out, start = [None] * len(calls), threading.Barrier(len(calls))
+
+    def run(i):
+        start.wait(10)
+        try:
+            out[i] = calls[i]()
+        except RuntimeError as e:
+            out[i] = e
+    threads = [threading.Thread(target=run, args=(i,)) for i in range(len(calls))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(20)
+    return out
+
+
+def test_the_same_picture_is_not_made_two_times_at_once(tmp_path, monkeypatch):
+    service = Service(Store(tmp_path), lambda *a: make_snapshot(), lambda: NOW)
+    made, now, most, lock = [], [], [], threading.Lock()
+
+    def slow(scene, style, fmt, panel):
+        with lock:
+            made.append((fmt, panel.name))
+            now.append(1)
+            most.append(len(now))
+        time.sleep(0.3)
+        with lock:
+            now.pop()
+        if fmt == "epdgz":
+            raise RuntimeError("no picture")
+        return f"{fmt} {panel.name}".encode()
+    monkeypatch.setattr(render, "render_frame", slow)
+    make = service.frame()[1]
+    assert at_the_same_time(*[make] * 4) == [f"png {DEFAULT.name}".encode()] * 4
+    assert make() and len(made) == 1                        # kept
+
+    def preview():
+        return service.preview(service.store.get(), "frame", None)
+    preview()                                               # the first one reads the drawings, and that is slow
+    made.clear()
+    assert len(set(at_the_same_time(preview, preview, preview))) == 1 and len(made) == 1
+    assert len(service._pictures) == 1                      # a preview does not take the place of a picture
+    others = [service.frame(panel=p)[1] for p in list(PANELS.values())[:5]]
+    most.clear()
+    assert len(set(at_the_same_time(*others))) == 5 and max(most) == 2      # the limit for the memory
+    made.clear()
+    bad = service.frame("epdgz")[1]
+    assert all(isinstance(r, RuntimeError) for r in at_the_same_time(bad, bad)) and len(made) == 1
+    with pytest.raises(RuntimeError):
+        bad()                                               # an error is not kept: the next request tries again
+    assert len(made) == 2 and not service._making
 
 
 def test_frame_gets_200_then_304_then_a_new_picture(app):
@@ -119,7 +200,7 @@ def test_keys_go_in_but_never_come_out(app, capsys):
     assert stat.S_IMODE(app.store.path.stat().st_mode) == 0o600
     assert Store(app.store.path.parent).get().ldbws_key == SECRET
     app.snap = make_snapshot(error=f"bad key {SECRET}")
-    app.service._snap = None
+    app.service._snaps.clear()
     status, _, body = app.post("/api/check", {})
     assert status == 200 and SECRET.encode() not in body and b"[key]" in body
     app.post("/api/settings", {"clear_keys": ["ldbws_key"]})
@@ -154,11 +235,19 @@ def test_preview(app):
     assert app.post("/api/preview", {"kind": "9x9"})[0] == 400
 
 
-def test_a_station_can_be_found_by_its_name(app):
+def test_a_station_can_be_found_by_its_name(app, monkeypatch):
+    monkeypatch.setattr(tfl, "stops", lambda: {"940GZZCRXXX": ["Example Street Tram Stop", 51.37, -0.1]})
+
     def find(q):
         return [s["crs"] for s in json.loads(app.post("/api/station-search", {"q": q})[2])["stations"]]
     assert find("king's cross")[0] == "KGX" and "STP" in find("St Pancras")
     assert find("k") == [] and find("zzzzzz") == [] and len(find("london")) == 6
+    assert find("example street tram") == ["940GZZCRXXX"]
+
+    def no_answer():
+        raise DataError("Tram stops: no connection")
+    monkeypatch.setattr(tfl, "stops", no_answer)
+    assert find("king's cross")[0] == "KGX" and find("example street tram") == []
 
 
 def test_more_than_six_stations_are_refused_by_the_server(app):

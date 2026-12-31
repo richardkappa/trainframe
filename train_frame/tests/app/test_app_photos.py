@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from stub import NOW, make_snapshot
+from stub import NOW, STOP, make_snapshot
 
 from trainframe import photos, server
 from trainframe.service import Service
@@ -60,7 +60,7 @@ class PhotoServer:
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.server.daemon_threads = True
         self.url = f"http://127.0.0.1:{self.server.server_port}/image"
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        threading.Thread(target=self.server.serve_forever, args=(STOP,), daemon=True).start()
 
 
 @pytest.fixture
@@ -167,7 +167,7 @@ def test_the_same_photo_does_not_refresh_the_panel(tmp_path, photo_server):
     body = [PNG]
     service = photo_service(tmp_path, photo_server(lambda h: send(body[0])(h)).url)
     web = server.Server(("127.0.0.1", 0), server.PictureHandler, service, "pictures")
-    threading.Thread(target=web.serve_forever, daemon=True).start()
+    threading.Thread(target=web.serve_forever, args=(STOP,), daemon=True).start()
 
     def ask(tag=""):
         c = http.client.HTTPConnection("127.0.0.1", web.server_port, timeout=30)

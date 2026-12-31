@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from trainframe.model import Departure, Snapshot, SpecialTrain, Station
 
 NOW = datetime(2027, 2, 3, 15, 0)
+STOP = 0.02         # seconds: how quickly a test server stops (usual: 0.5)
 NAMES = {"LO": "London Overground", "SN": "Southern", "SE": "Southeastern", "TL": "Thameslink"}
 
 

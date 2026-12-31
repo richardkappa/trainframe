@@ -24,7 +24,7 @@ The pictures are at `http://localhost:8765/screen/1920x1080.png`. The settings a
 | `trainframe/render/` | `scene.py` (what to show), `styles/` (how to draw it), `raster.py` (six colours, grays) |
 | `trainframe/panels.py` | The panels of the frames, and what a frame reports |
 | `trainframe/server.py` | The two web servers |
-| `tests/` | `python3 -m pytest tests` |
+| `tests/` | `python3 -m pytest tests`. With `pytest-xdist`, add `-n auto`: it is faster. The tests cannot use the network. |
 | `samples/` | `python3 -m tools.make_samples` |
 
 To add a style: copy `render/styles/orange_side`, change it, and add it to `STYLES` in `render/__init__.py`.

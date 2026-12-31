@@ -13,7 +13,7 @@ from stub import NOW, make_snapshot
 
 from trainframe import render
 from trainframe.model import SpecialTrain
-from trainframe.render import art, palette, text
+from trainframe.render import art, palette, raster, text
 from trainframe.render.styles import orange_side
 from trainframe.settings import AppSettings
 
@@ -41,8 +41,11 @@ def test_epdgz_has_the_same_pixels_as_png():
 
 @pytest.mark.parametrize("bg", list(orange_side.BACKGROUNDS))
 def test_solid_backgrounds_have_one_colour(bg):
-    im = Image.open(io.BytesIO(render.render_frame(scene(settings=AppSettings(background=bg), force_art="377"), "x")))
-    n = len(im.crop((0, 0, 1200, 30)).convert("RGB").getcolors())
+    svg = orange_side.svg(scene(settings=AppSettings(background=bg), force_art="377"), 1200, 1600)
+    whole = 'height="1600" viewBox="0 0 1200 1600"'
+    assert whole in svg
+    top = raster.six_colour(svg.replace(whole, 'height="30" viewBox="0 0 1200 30"', 1), 1200, 30, orange_side.INKS)
+    n = len(np.unique(top))
     assert n == (2 if bg == "orange" else 1)
 
 
@@ -62,7 +65,8 @@ def test_all_drawings_use_only_inks(key):
     ids = re.findall(r'id="([^"]+)"', svg)
     assert len(ids) == len(set(ids))
     assert set(re.findall(r"url\(#([^)]+)\)", svg)) <= set(ids)
-    render.render_screen(scene(force_art=key), "orange_side", 1920, 1080)
+    assert raster.svg_to_png(svg, 150, 200)[:4] == b"\x89PNG"
+    assert raster.svg_to_png(orange_side.svg(scene(force_art=key), 1920, 1080), 192, 108)[:4] == b"\x89PNG"
 
 
 def test_inks_are_the_same_as_in_the_art_folder():
@@ -358,4 +362,4 @@ def test_the_preview_offers_one_train_of_each_type():
     for folder, _ in offered:           # each one makes a picture, also freight and work trains
         chosen = scene(force_art=folder)
         assert render.art.drawing(folder) and chosen.sentence
-        render.render_frame(chosen, "orange_side")
+        assert raster.svg_to_png(orange_side.svg(chosen, 1200, 1600), 300, 400)[:4] == b"\x89PNG"

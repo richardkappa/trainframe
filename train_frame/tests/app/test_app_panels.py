@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from PIL import Image
 from stub import NOW, make_snapshot
-from test_app_server import FRAME, app  # noqa: F401  (a fixture)
+from test_app_server import FRAME, app, real_app  # noqa: F401  (a fixture)
 
 from trainframe import render, schedule
 from trainframe.model import SpecialTrain
@@ -56,14 +56,15 @@ def test_the_list_agrees_with_boards_json():
 def test_the_frame_shows_each_picture_as_it_is(p):
     night = render.build_night(NOW, 15)
     for sc in (scene(layout="boxes4"), night):
-        png = render.render_frame(sc, "x", "png", p)
+        idx = render.panel_pixels(sc, "x", p)
+        png = render.encode(idx, "png", p)
         assert firmware_takes(png, p)
-        raw = np.frombuffer(gzip.decompress(render.render_frame(sc, "x", "epdgz", p)), np.uint8).reshape(p.height, p.width // 2)
+        raw = np.frombuffer(gzip.decompress(render.encode(idx, "epdgz", p)), np.uint8).reshape(p.height, p.width // 2)
         codes = np.stack([raw >> 4, raw & 15], 2).reshape(p.height, p.width)
         rgb = np.asarray(Image.open(io.BytesIO(png)).convert("RGB"))
         assert (codes * 17 == rgb[..., 0]).all() if p.levels else set(np.unique(codes)) <= set(palette.EPD_CODES)
         # A person sees the picture upright: geometry_fill_row() of the firmware takes native (x, y) from (y, height - 1 - x).
-        looks = Image.open(io.BytesIO(render.render_frame(sc, "x", "looks", p)))
+        looks = Image.open(io.BytesIO(render.encode(idx, "looks", p)))
         assert looks.size == p.view
         upright, native = np.asarray(looks), np.asarray(Image.open(io.BytesIO(png)))
         for x, y in ((0, 0), (17, 401), (p.width - 1, 5), (333, p.height - 1)):

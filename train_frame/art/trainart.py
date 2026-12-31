@@ -164,7 +164,10 @@ def _face(bold=True):
                        capture_output=True, text=True).stdout
     return ImageFont.truetype(f, 1000)
 
-def _width(t, size): return _face().getlength(t)*size/1000
+@functools.lru_cache(maxsize=20000)
+def _units(t): return _face().getlength(t)
+
+def _width(t, size): return _units(t)*size/1000
 
 def _wrap(t, size, max_w):
     """Lines of almost the same length, with as few lines as possible."""

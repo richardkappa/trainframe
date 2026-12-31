@@ -57,13 +57,22 @@ def render_frame(scene: Scene, style: str, fmt: str = "png", panel: Panel = DEFA
     The size is that of the panel as it is made. If the frame hangs in the other direction, the picture is on its
     side: the firmware shows it as it is, without a dither of its own, only in that size.
     """
+    return encode(panel_pixels(scene, style, panel), fmt, panel)
+
+
+def panel_pixels(scene: Scene, style: str, panel: Panel = DEFAULT) -> np.ndarray:
+    """The number of the colour or gray of each pixel, upright."""
     st, view, n = get_style(style), panel.view, panel.levels
     svg = st.svg(scene, *AREAS[view], n)
+    return raster.grays(svg, *view, st.GRAY_INKS, st.GRAYS[n], n) if n else raster.six_colour(svg, *view, st.INKS)
+
+
+def encode(idx: np.ndarray, fmt: str = "png", panel: Panel = DEFAULT) -> bytes:
+    """The file for the pixels of panel_pixels(). fmt: as in render_frame()."""
+    n = panel.levels
     if n:
-        idx = raster.grays(svg, *view, st.GRAY_INKS, st.GRAYS[n], n)
         codes, colours, looks = palette.gray_codes(n), palette.gray_panel(n), palette.gray_looks(n)
     else:
-        idx = raster.six_colour(svg, *view, st.INKS)
         codes, colours, looks = palette.EPD_CODES, palette.PANEL, palette.LOOKS
     if fmt == "looks":
         return raster.to_png(idx, looks)
