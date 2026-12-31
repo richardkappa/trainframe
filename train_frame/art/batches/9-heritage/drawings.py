@@ -137,7 +137,7 @@ def double_fairlie():
     Each end has its own two pairs of wheels and its cylinder, on a frame that turns on the bends."""
     p = Pen(); p.rail(3, 5200); f, ln = "RED", "YELLOW"; r = 58
     p.o.append('<g transform="translate(35,0)">')                                                   # the place that whole.json gives
-    if T.FOLLOW: p.rect(1726, 283, 1836, 297, "STEEL", 2, 5); narrow_coach(p, 1809, "RED", "IVORY", "ROOF", 876, 30, link=False)
+    if T.FOLLOW: narrow_coach(p, 1809, "RED", "IVORY", "ROOF", 876, 30)
     def bogie(m):
         """Two wheels and one cylinder. m: gives the place at this end."""
         x0, x1 = sorted((m(108), m(500))); p.rect(x0, 268, x1, 312, "INK", 4, 6)

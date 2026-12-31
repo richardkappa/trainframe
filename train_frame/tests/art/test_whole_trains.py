@@ -16,7 +16,6 @@ from trainframe.render import art, raster  # noqa: E402
 # Empty places near the floor that are correct: the number of them, and the reason.
 GAPS = {
     "ballast-cleaner": 3,       # the chain and the open frame of the machine
-    "ffestiniog-fairlie": 2,    # its coaches have no coupling in the drawing
     "fire-train": 1,            # the water in front of the train
     "mail-rail": 1,             # two trains
     "pump-trolley": 2,          # three pairs of trolleys
