@@ -63,7 +63,8 @@ class Settings:
     per_direction: int = 2
     show_list: bool = True
     show_special: bool = True
-    big_picture: str = "next"     # "next" or "rotate"
+    big_picture: str = "next"     # "next", "rotate" or "fact" (a train and a fact about it)
+    travel_minutes: dict[str, int] = field(default_factory=dict)     # station code -> minutes from home to it
     style: str = "orange_side"
     demo: bool = True
     ldbws_key: str = ""

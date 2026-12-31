@@ -36,8 +36,11 @@ def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> li
     count_mode = settings.list_mode == "count"
     minutes = 120 if count_mode else int(settings.window_minutes)
     rows, focused = focus.narrow(rows, settings, to_london(now))
+    roomy = settings.big_picture == "fact"       # no large train: the list has room for more times
     rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, (focus.MINUTES if count_mode else max(minutes, focus.MINUTES))
-                                                      if r.departure.station_crs in focused else minutes)),
+                                                      if roomy or r.departure.station_crs in focused
+                                                      # and the first trains that you can catch
+                                                      else minutes + settings.travel_minutes.get(r.departure.station_crs, 0))),
                   key=lambda r: r.departure.expected or r.departure.scheduled)
     if not count_mode:
         return [r.departure for r in rows]
@@ -46,8 +49,12 @@ def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> li
     for row in rows:
         group = (row.departure.station_crs, row.departure.destination if tfl.is_tram(row.departure.station_crs)
                  else _towards_london(row))
+        travel = settings.travel_minutes.get(row.departure.station_crs, 0)
+        if travel and ldbws.in_window(row.departure, now, travel - 1):     # it leaves before you can get there
+            result.append(row.departure)                        # it does not use one of the places
+            continue
         used[group] = used.get(group, 0) + 1
-        if used[group] <= (focus.PER_PLACE if group[0] in focused else int(settings.per_direction)):
+        if used[group] <= (focus.PER_PLACE if roomy or group[0] in focused else int(settings.per_direction)):
             result.append(row.departure)
     return result
 
@@ -211,8 +218,9 @@ def get_snapshot(settings: Settings, now: datetime) -> Snapshot:
         if settings.demo:
             snap.stations = demo.stations(settings)
             minutes = 120 if settings.list_mode == "count" else int(settings.window_minutes)
-            if focus.active(settings, local_now):
+            if settings.big_picture == "fact" or focus.active(settings, local_now):
                 minutes = max(minutes, focus.MINUTES)
+            minutes += max(settings.travel_minutes.values(), default=0)
             rows = demo.rows(snap.stations, local_now, minutes, _places(settings))
             snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows})
             snap.departures = _choose(rows, settings, local_now)

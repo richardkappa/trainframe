@@ -71,6 +71,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p class="soft">These stations control two things:</p>
 <ol class="soft"><li>The large train. It is the next train from one of these stations.</li><li>The station cards that you can show in the bottom half of the screen.</li></ol>
 <p class="soft">We recommend a maximum of 4 stations, so that each station can have a card. You can select up to 6.</p>
+<p class="soft">For each station, give the minutes to get there. The large train is then the first train that you can catch.</p>
 <div id="stations" role="group" aria-label="My Stations"></div>
 <p class="soft" id="full">Your list is full. To add a station, remove one first.</p>
 <p class="soft" id="nostation">No station is selected. The picture shows the example stations, London King's Cross and St Pancras.</p>
@@ -82,7 +83,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <div id="addwatch"><label for="find_watch">Add a station for special trains</label><input id="find_watch" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="foundwatch" class="chips"></div><small id="watchnote" role="status"></small></div></section>
 
 <section id="picture"><h2>Picture</h2>
-<label for="big_picture">Large train</label><select id="big_picture"><option value="next">The next train that leaves</option><option value="rotate">Each type of train in turn</option></select><small id="bighelp"></small>
+<label for="big_picture">Large train</label><select id="big_picture"><option value="next">The next train that leaves</option><option value="rotate">Each type of train in turn</option><option value="fact">A train fact</option></select><small id="bighelp"></small>
 <label for="bottom">Bottom half of the screen</label><select id="bottom"><option value="boxes">Boxes</option><option value="classic">Special train and train list</option></select>
 <div id="boxarea"><small>The boxes show in this order, top to bottom.</small><div id="boxes"></div><button type="button" id="addbox">+ Add a box</button>
 <small id="boxhelp">A box with one station shows a large card. A box with more stations shows one row for each station. If a box has nothing to show, it shows any train.</small></div>
@@ -147,7 +148,7 @@ function relevant(){const n=$("bottom").value=="boxes"?boxes.length:0,special=n?
  show("w1",$("list_mode").value=="window");show("w2",$("list_mode").value!="window");
  show("listrow",!n);show("boxarea",n);show("kindsmore",n);show("kindshelp",n);show("hold",special);
  show("places",$("demo").checked||["ldbws_key","rtt_token"].every(k=>!$(k).value&&(!S[k+"_set"]||$("clear_"+k).checked)));
- $("bighelp").textContent=$("big_picture").value=="next"?"If the last picture showed the same type of train, this picture shows the next train of a different type.":"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train."}
+ $("bighelp").textContent={next:"If the last picture showed the same type of train, this picture shows the next train of a different type.",rotate:"The pictures show all the types at your stations, one after the other. Frequently, the large train is not the next train.",fact:"The large picture shows a train and a fact about it. The small Train Fact boxes do not show, so your stations get more room and show trains for the next 90 minutes. To select the types of train, open Advanced."}[$("big_picture").value]}
 // The order of the stations has no effect.
 const state=()=>{const o=read();o.stations.sort();o.special_stations.sort();return JSON.stringify([o,...Object.keys(KEYS).map(k=>[$(k).value,$("clear_"+k)?.checked])])};
 function dirty(){const now=state()!=saved;if(now!=changed)say("msg",now?"You have changes that are not saved.":"");changed=now}
@@ -166,8 +167,11 @@ let finding2;
 $("find_watch").oninput=()=>{const q=$("find_watch").value.trim();clearTimeout(finding2);$("watchnote").textContent="";found=[];drawFoundWatch();
  if(q.length>1)finding2=setTimeout(async()=>{try{const j=await(await api("station-search",{q})).json();if($("find_watch").value.trim()!=q)return;found=j.stations;$("watchnote").textContent=found.some(s=>s.crs.length==3)?"":"No rail station has this name.";drawFoundWatch()}catch(e){$("watchnote").textContent=e.message}},250)};
 $("find_watch").onkeydown=e=>{if(e.key=="Enter")e.preventDefault()};
+let travel={};
+function travelBox(c,name){const i=el("input",{type:"number",min:0,max:60,value:travel[c]||0,ariaLabel:`Minutes to get to ${name}`,style:"width:5em"});
+ i.oninput=()=>{travel[c]=Math.max(0,Math.min(60,Math.round(Number(i.value)||0)))};return el("label",{className:"soft"},"Minutes to get there ",i)}
 function drawStations(){
- $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)})),
+ $("stations").replaceChildren(...mine.map(c=>{const s=known(c);return el("div",{className:"mine"},el("div",{},el("span",{textContent:s.name}),el("small",{className:"soft",textContent:meta(s)}),travelBox(c,s.name)),
   el("button",{type:"button",textContent:"✕",ariaLabel:`Remove ${s.name}`,onclick:()=>choose(mine.filter(x=>x!=c))}))}));
  $("count").textContent=`${mine.length} of ${C.max_stations}`;show("nostation",!mine.length);show("addstation",mine.length<C.max_stations);show("full",mine.length>=C.max_stations);
  drawFound();drawBoxes();drawFocus()}
@@ -240,7 +244,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  opt($("art"),"","As now");C.art.forEach(([a,words])=>opt($("art"),a,words));
  while($("kind").length>1)$("kind").remove(1);for(const k in C.panels)opt($("kind"),k,C.panels[k][0].toUpperCase()+C.panels[k].slice(1));C.screens.forEach(s=>opt($("kind"),s,"Screen "+s));
  [...NUM,...TXT].forEach(k=>$(k).value=S[k]);boxes=[];$("bottom").value=S.layout=="classic"?"classic":"boxes";BOOL.forEach(k=>$(k).checked=S[k]);
- mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);boxes=loadBoxes(S.boxes.slice(0,C.layouts[S.layout]||4));drawStations();
+ travel={...S.travel_minutes};mine=[...S.stations];mine.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:c})});stations.forEach(s=>s.name=j.station_names[s.crs]||s.name);boxes=loadBoxes(S.boxes.slice(0,C.layouts[S.layout]||4));drawStations();
  watch=[...S.special_stations];watch.forEach(c=>{if(!stations.some(x=>x.crs==c))stations.push({crs:c,name:j.station_names[c]||c})});drawWatch();
  $("photo_times").replaceChildren();S.photo_times.forEach(photoTime);
  focus=JSON.parse(JSON.stringify(S.focus_times));placesFor="";drawFocus();
@@ -250,7 +254,7 @@ function fill(j){S=j.settings;C=j.choices;$("rules").value=j.rules.join("\n");$(
  $("problems").hidden=!j.problems.length;$("problems").textContent=j.problems[0]=="all"?"The saved settings were damaged. The app now uses the usual settings. Set your stations and your keys again, and select Save.":`These saved settings were not valid, and now have their usual values: ${j.problems.join(", ").replaceAll("_"," ")}. The other settings did not change. Check them in Settings, and select Save.`;
  relevant();saved=state();changed=false}
 function read(){const o={};NUM.forEach(k=>o[k]=Number($(k).value));TXT.forEach(k=>o[k]=$(k).value);BOOL.forEach(k=>o[k]=$(k).checked);
- o.stations=checked();o.special_stations=[...watch];o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();o.focus_times=readFocus();o.layout=$("bottom").value=="classic"?"classic":"boxes"+boxes.length; return o}
+ o.stations=checked();o.travel_minutes=Object.fromEntries(o.stations.filter(c=>travel[c]).map(c=>[c,travel[c]]));o.special_stations=[...watch];o.random_kinds=[...$("kinds").querySelectorAll("input:checked")].map(i=>i.value);o.photo_times=[...$("photo_times").children].map(d=>Object.fromEntries([...d.querySelectorAll("[data-k]")].map(i=>[i.dataset.k,i.value])));o.boxes=readBoxes();o.focus_times=readFocus();o.layout=$("bottom").value=="classic"?"classic":"boxes"+boxes.length; return o}
 $("tokinds").onclick=e=>{e.preventDefault();$("advanced").open=true;$("kindsmore").scrollIntoView()};
 $("add_photo").onclick=()=>photoTime();
 $("form").onsubmit=async e=>{e.preventDefault();$("save").disabled=true;const o=read();o.clear_keys=[];

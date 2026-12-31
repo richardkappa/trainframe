@@ -560,6 +560,8 @@ def _footer(c: Canvas, scene: Scene, x0, x1, y):
 def _words(c: Canvas, scene: Scene, x, top, bottom, max_w):
     """The words below the large train: a large first line, the other lines, and one fact."""
     head, *rest = scene.sentence.split("\n")
+    if head == "Train fact":
+        return _fact_words(c, scene, rest, x, top, bottom, max_w)
     k = 1.0
     while True:
         fact = wrap(scene.fact, 42 * k, max_w, True) if scene.fact else []
@@ -577,6 +579,25 @@ def _words(c: Canvas, scene: Scene, x, top, bottom, max_w):
     for line in fact:
         c.text(x, y + 38 * k, line, 42 * k, c.fg, max_w=max_w)
         y += 50 * k
+
+
+def _fact_words(c: Canvas, scene: Scene, details, x, top, bottom, max_w):
+    """A train fact in the large area: "Train Fact:" and the fact in one large size, then the train, smaller."""
+    k = 1.0
+    while True:
+        fact = wrap(f"Train Fact: {scene.fact}", 68 * k, max_w, True)
+        used = (80 * len(fact) + 16 + 48 * len(details)) * k
+        if used <= bottom - top or k < .5:
+            break
+        k *= .95
+    y = top + max(0, (bottom - top - used) / 2)
+    for line in fact:
+        c.text(x, y + 62 * k, line, 68 * k, c.fg, max_w=max_w)
+        y += 80 * k
+    y += 16 * k
+    for line in details:
+        c.text(x, y + 36 * k, line, 40 * k, c.fg, bold=False, max_w=max_w, min_size=28 * k)
+        y += 48 * k
 
 
 def _portrait(scene: Scene, w, h, levels=0) -> str:
@@ -601,7 +622,9 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
         head = 40 if scene.heading else 0
         words = 296 if scene.sentence else 134 + head           # room for the text below the train
         room = y - base - 20 - words - least - BOX_GAP
-        sizes = _box_sizes(scene.boxes, room, 260 if few else 222)
+        # A train fact at the top has the large picture: here the station lists get the room.
+        about = scene.sentence.startswith("Train fact\n")
+        sizes = _box_sizes(scene.boxes, room, 150 if about else 260 if few else 222)
         # A special box with a fact is higher by the fact line; the large train gets a little smaller.
         spare = y - sum(bh for bh, _ in sizes) - BOX_GAP * (len(sizes) - 1) - 14 - base - 20 - words - .72 * 396
         extra = max(0, min(46, spare / max(1, sum(1 for b in scene.boxes if b.special and b.special.line))))

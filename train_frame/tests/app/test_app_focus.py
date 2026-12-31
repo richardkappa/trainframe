@@ -54,3 +54,24 @@ def test_a_focused_station_uses_the_free_lines_for_more_times():
     assert [len(r.times) for r in lines] == [4, 4, 2] and [r.destination for r in lines] == ["Leeds", "", ""]
     assert [len(r.times) for r in _spread([row], 4, 2)] == [4, 6]       # the last line says how many more
     assert [len(r.times) for r in _spread([row], 4, 1)] == [10]
+
+
+def test_travel_time_and_the_large_train_fact():
+    from datetime import datetime
+    from trainframe.data import get_snapshot
+    from trainframe.render.scene import build_scene
+    from trainframe.settings import AppSettings
+    now = datetime(2027, 2, 3, 7, 30)
+    base = {"demo": True, "layout": "boxes4", "stations": ["KGX"], "boxes": ["station:KGX", "facts", "facts", "facts"]}
+
+    def scene(**extra):
+        settings = AppSettings(**base, **extra)
+        return build_scene(get_snapshot(settings, now), settings, now)
+    far = scene(travel_minutes={"KGX": 20})
+    clock = far.sentence.split("\n")[1][:5]
+    assert clock >= "07:50", far.sentence       # not a train that leaves before you can get there
+    fact = scene(big_picture="fact")
+    assert fact.sentence.startswith("Train fact\n") and fact.fact and fact.art
+    assert not [b for b in fact.boxes if b.train]
+    times = [t.text for b in fact.boxes if b.group for r in b.group.rows for t in r.times]
+    assert max(times) > "08:10"                 # the list has the trains of the next 90 minutes

@@ -3,6 +3,8 @@
 ## 0.31.8
 
 - In a focus time, the trains that stay use the empty lines to show more times, up to the next 90 minutes.
+- New choice for the large picture: a train fact. The small Train Fact boxes then do not show, and the stations show trains for the next 90 minutes.
+- Give the minutes to get to each station. The large train is then the first train that you can catch.
 
 ## 0.31.7
 

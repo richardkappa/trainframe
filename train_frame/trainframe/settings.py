@@ -217,7 +217,12 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
                    "require_token"):
             d[k] = _bool(v, k)
         elif k == "big_picture":
-            d[k] = _choice(v, ("next", "rotate"), "The large picture")
+            d[k] = _choice(v, ("next", "rotate", "fact"), "The large picture")
+        elif k == "travel_minutes":
+            if not isinstance(v, dict) or len(v) > 12 or any(not re.fullmatch(STATION_CODE, str(c)) for c in v):
+                raise SettingsError("The travel times are not valid")
+            times = {c: _int(m, 0, 60, "The travel time") for c, m in v.items()}
+            d[k] = {c: m for c, m in times.items() if m}
         elif k == "style":
             d[k] = _choice(v, tuple(STYLES), "The style")
         elif k == "photo_url":

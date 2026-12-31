@@ -174,6 +174,8 @@ FOCUS_LINES = 4     # not more lines than this for a station in a focus time
 def _listed(deps: list[Departure], settings: Settings, now: datetime, made: datetime) -> list[Departure]:
     """`made`: the time of the data; a focus time applies from this time, as when the data were read."""
     focused = set(focus.active(settings, made))
+    if settings.big_picture == "fact":          # no large train: the list has room for more times
+        focused = {d.station_crs for d in deps}
     coming = sorted((d for d in deps if _when(d) >= now), key=_when)
     if settings.list_mode == "count":
         seen: dict[tuple, int] = {}
@@ -399,7 +401,11 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     running = sorted((d for d in departures if not d.cancelled and _when(d) >= start), key=_when)
     in_list = [d for d in listed if not d.cancelled]
     last = avoid_fact("big") or ""
-    big = _pick_big(in_list if settings.big_picture == "rotate" and in_list else running, settings, now, last)
+    # the large train must be one that there is time to get to
+    travel = settings.travel_minutes
+    reach = [d for d in running if _when(d) >= start + timedelta(minutes=travel.get(d.station_crs, 0))] or running
+    in_reach = [d for d in in_list if d in reach]
+    big = _pick_big(in_reach if settings.big_picture == "rotate" and in_reach else reach, settings, now, last)
     buses = [c for c in snap.buses if c in order]
     if buses and last != "BUS" and (big is None or art_for(big) == last):
         big = None                      # buses with no times: also a different picture
@@ -409,7 +415,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         if big.train_class != "BUS":
             line = heading(big.operator_code, big.operator, big.station_crs, big.destination)
         title = names.get(big.station_crs, big.station_crs)
-        subtitle = _subtitle(big, big is running[0])
+        subtitle = _subtitle(big, big is reach[0])
         art, key = art_for(big), class_key(big.train_class)
         if not (big.train_class or big.possible_class) and big.operator_code != "TRAM":
             # the picture shows one of the classes that the words give
@@ -451,7 +457,17 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         else:
             track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
             train = class_name(key) if key else _only_class(big)
-        sentence = _sentence(big, big is running[0], title, track, train)
+        sentence = _sentence(big, big is reach[0], title, track, train)
+
+    about = None                        # a train fact in the large area, not the next train
+    if settings.big_picture == "fact" and not force_art:
+        shown = drawing(last)
+        about = _train_fact(refresh_slot(settings, now), 0, {shown.subject} if shown else set(), avoid_fact, find_fact,
+                            settings.random_kinds)
+    if about:
+        art, caption, fact, fact_key = about.art, about.name, about.fact, about.fact_key
+        title, subtitle, line = "Train fact", about.name, about.line
+        sentence = "\n".join(filter(None, ("Train fact", about.name, about.line)))
 
     focused = set(focus.active(settings, local(snap.generated)))
     by_station: dict[str, Group] = {}
@@ -466,9 +482,10 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         if crs in buses and not rows:
             rows[("", True)] = Row("Buses replace trams", "BUS")
         by_station[crs] = Group(names.get(crs, crs), list(rows.values()))
-        if crs in focused:      # fill the space of the places that are not shown
+        if crs in focused or about:     # there is free space: more lines of times
             before = len({place for at, place in snap.places if at == crs})
-            by_station[crs].lines = min(FOCUS_LINES, before, sum(-(-len(r.times) // 4) for r in rows.values()))
+            need = sum(-(-len(r.times) // 4) for r in rows.values())
+            by_station[crs].lines = min(FOCUS_LINES, need if about else min(before, need))
     groups = [g for g in by_station.values() if g.rows]
 
     def special(avoid, used=()):
@@ -477,7 +494,9 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     if n := LAYOUTS.get(getattr(settings, "layout", ""), 0):
         boxes = _boxes(settings.boxes[:n], by_station, special, refresh_slot(settings, now), art, avoid_fact, find_fact,
                        getattr(settings, "random_kinds", None))
-        groups = []
+        if about:       # the large area has the train fact: no small ones, so the stations get the room
+            boxes = [b for b in boxes if not b.train]
+        groups = [] if boxes else groups     # all the boxes were train facts: keep the list
 
     # Only fixed text goes on the picture: an error message could hold private data.
     example = snap.demo or snap.timetable          # not live times: the picture must say so
