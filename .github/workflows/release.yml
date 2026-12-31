@@ -1,0 +1,31 @@
+# Publishes a GitHub release when the app gets a new version number.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths: [train_frame/config.yaml, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the release, if this version does not have one
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' train_frame/config.yaml)
+          test -n "$version" || { echo "No version in config.yaml"; exit 1; }
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Release v$version is there already"
+            exit 0
+          fi
+          awk -v head="## $version" '$0 == head {on=1; next} /^## / {on=0} on' train_frame/CHANGELOG.md > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "$version" --notes-file notes.md
