@@ -104,7 +104,7 @@ class Canvas:
         t = own and art.whole(own.folder)
         body = RAIL + self.halo(train(key), s) if self.gray else None
         if t and (t.back or t.car):
-            n = next((n for n in range(t.most) if x + (t.front[0] + t.length(n)) * s >= self.w), t.most)
+            n = next((n for n in range(t.least, t.most) if x + (t.front[0] + t.length(n)) * s >= self.w), t.most)
             body = f'{RAIL}<g transform="translate({t.front[0]},0)">{self.halo(art.side_view(own.folder, n, False), s)}</g>'
         self.train(key, x, y, s, body=body)
 

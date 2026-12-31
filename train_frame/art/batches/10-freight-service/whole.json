@@ -9,6 +9,6 @@
  "measurement-train": {"front": [45, 1779], "car": [1779, 2834], "half": true, "top": -10},
  "tamper": {"front": [-4, 3038], "top": -3},
  "rail-crane": {"front": [-44, 1729], "top": 22},
- "snow-plough": {"front": [-38, 692], "car": [692, 2854], "most": 1, "back": true, "top": 53},
+ "snow-plough": {"front": [-38, 692], "car": [692, 5004], "most": 1, "least": 1, "back": true, "top": 53},
  "ballast-cleaner": {"front": [-4, 2834], "car": [2834, 4112], "most": 1, "top": -27}
 }
