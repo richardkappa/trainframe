@@ -182,6 +182,7 @@ def test_a_special_train_near_home_is_on_a_small_panel():
 def test_a_late_time_is_clear_without_red():
     snap = make_snapshot([("KGX", "A", "LO", "378", [5, 20])])
     snap.departures[1].expected += timedelta(minutes=4)
-    line = f'height="3.0" rx="0" fill="{orange_side.C["INK"]}"'
-    assert line in orange_side.svg(scene(snap), 1200, 1600, 16)
-    assert line not in orange_side.svg(scene(snap), 1200, 1600)
+    svg = orange_side.svg(scene(snap), 1200, 1600, 16)
+    assert ">late<" in svg and f'fill="{orange_side.C["RED"]}" text-anchor="start">late<' not in svg
+    snap.departures[1].expected = snap.departures[1].scheduled
+    assert ">late<" not in orange_side.svg(scene(snap), 1200, 1600, 16)

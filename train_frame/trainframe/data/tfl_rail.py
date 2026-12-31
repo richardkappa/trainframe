@@ -1,12 +1,15 @@
 """National Rail TIMETABLE times from the TfL journey planner. Free, no key. London only.
 
-Used when there is no Live Departure Board key. These are planned times: they show no delays and no
+Used when there is no key, and as the last choice when the live services fail (fetch_backup). These are planned times: they show no delays and no
 cancellations. One journey request gives a few trains towards one place; the first leg of each journey is
 a real train from the station, with its own final destination.
 """
 from __future__ import annotations
 
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from datetime import datetime
 from urllib.parse import quote
 
@@ -53,6 +56,17 @@ def station_ids(name: str) -> tuple[str, str]:
     return known[0], known[1]
 
 
+def _stops(leg: dict, end: str) -> list[str] | None:
+    """The stops of a leg, if the journey goes to the last stop of the train. If not, the other stops are not known."""
+    try:
+        names = [_short(p["name"]) for p in leg["path"]["stopPoints"]]
+    except (AttributeError, KeyError, TypeError):
+        return None
+    if names and names[0] == _short(leg["departurePoint"].get("commonName")):
+        names = names[1:]
+    return names if names and names[-1] == end and all(names) else None
+
+
 def parse_journeys(payload, code: str, stop_id: str, now: datetime, name: str = "",
                    modes: str = MODES) -> list[BoardRow]:
     rows = []
@@ -77,7 +91,8 @@ def parse_journeys(payload, code: str, stop_id: str, now: datetime, name: str = 
                 op = "XR"
             when = when.astimezone(now.tzinfo).replace(second=0, microsecond=0)
             sure, possible = classes.find(op, code, None, end, f"{when:%H:%M}")
-            rows.append(BoardRow(Departure(code, end, when, when, False, op, operator, None, sure, False, possible), ""))
+            rows.append(BoardRow(Departure(code, end, when, when, False, op, operator, None, sure, False, possible,
+                                           stops=_stops(leg, end)), ""))
         except (AttributeError, IndexError, KeyError, StopIteration, TypeError, ValueError):
             continue
     return rows
@@ -104,15 +119,44 @@ def _ask(start: str, places: list, code: str, stop_id: str, now: datetime, name:
     return list(unique.values())
 
 
-def fetch(station: Station, now: datetime, also: tuple[str, ...] = ()) -> list[BoardRow]:
-    """Trains from this station in the next hour or so. `also`: more places to ask about."""
+def fetch(station: Station, now: datetime, also: tuple[str, ...] = (), most: int = 20) -> list[BoardRow]:
+    """Trains from this station in the next hour or so. `also`: more places to ask about. `most`: the limit of places."""
     stop_id, own = station_ids(station.name)
     # TfL allows about 50 requests in a minute with no key, so ask few places.
     wanted = [*also, *MAIN_TERMINI] if also else TERMINI
-    places = [p for p in dict.fromkeys(wanted) if p.lower() != station.name.lower()]
+    places = [p for p in dict.fromkeys(wanted) if p.lower() != station.name.lower()][:most]
     # A hub (rail and other transport together) is not a stop: the planner starts from its number.
     start = own if stop_id.startswith("HUB") else stop_id
     return _ask(start, places, station.crs, stop_id, now, station.name, MODES, lambda p: station_ids(p)[1])
+
+
+BACKUP_PLACES = 3               # requests for each station, so that 6 stations stay below 50 in a minute
+BACKUP_SECONDS = 10 * 60        # keep an answer this long, also "no connection"
+BACKUP_KM = 40                  # TfL knows the trains of London
+_backup: dict[str, tuple[float, object]] = {}
+_backup_lock = threading.Lock()
+
+
+def in_london(station: Station) -> bool:
+    return geo.distance_m(51.5074, -0.1278, station.lat, station.lon) < BACKUP_KM * 1000
+
+
+def fetch_backup(station: Station, now: datetime, places: tuple[str, ...]) -> list[BoardRow]:
+    """Planned times when the live services fail. `places`: ask about the trains to these stations, the best first."""
+    with _backup_lock:
+        saved = _backup.get(station.crs)
+    if saved and saved[0] > time.monotonic():
+        value = saved[1]
+    else:
+        try:
+            value = fetch(station, now, places, BACKUP_PLACES)
+        except DataError as exc:
+            value = exc
+        with _backup_lock:
+            _backup[station.crs] = (time.monotonic() + BACKUP_SECONDS, value)
+    if isinstance(value, DataError):
+        raise value
+    return [BoardRow(replace(r.departure), r.destination_crs) for r in value]
 
 
 TRAM_ENDS = ("Wimbledon", "West Croydon", "New Addington")

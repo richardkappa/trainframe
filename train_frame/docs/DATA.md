@@ -27,7 +27,8 @@
 |---|---|---|
 | Stations | `stations_gb.csv` from [davwheat/uk-railway-stations](https://github.com/davwheat/uk-railway-stations) commit `c7e9e73`, from [trainline-eu/stations](https://github.com/trainline-eu/stations) | ODbL 1.0. See `stations_gb.LICENCE.txt`. |
 | Departures | [Rail Data Marketplace, Live Departure Board](https://raildata.org.uk/dataProduct/P-d81d6eaf-8060-4467-a339-1c833e50cbbe/overview) | Free, with a key. |
-| Special trains | [Realtime Trains API](https://github.com/realtimetrains/api-specification) | Free for personal, non-commercial use. The token must stay on the server. A public page must credit Realtime Trains with a link. |
+| Trams, and the timetable when the live services fail | [TfL Unified API](https://api.tfl.gov.uk) | Free, no key. Credit TfL Open Data. |
+| Special trains, and train times | [Realtime Trains API](https://github.com/realtimetrains/api-specification) | Free for personal, non-commercial use. The token must stay on the server. A public page must credit Realtime Trains with a link. |
 
 
 
@@ -37,6 +38,19 @@
 - The path contains the product version. `dep1_2` is from two public projects of December 2026; the older `dep` is from the Open Rail Data forum. The code tries both. If the Specification tab shows a different address, set `TRAINFRAME_LDBWS_URL`.
 - If the simple board answers 404 or 500, the code uses `GetDepBoardWithDetails` with 9 rows (public code reports a limit below 10).
 - Fields are from the official [OpenAPI file](https://realtime.nationalrail.co.uk/LDBWS/static/ldbws.json). `length` 0 means "not known", then the code counts `formation.coaches`.
+
+## Stops of the large train
+- Only for the train in the large picture: one request, and the answer stays with the data of that refresh. If it fails, the picture has no line of stops.
+- Realtime Trains: `GET /gb-nr/service?uniqueIdentity=…`. The stops are the locations after the station with `displayAs` "CALL" or "TERMINATES" and an advertised arrival.
+- Live Departure Board: `GetDepBoardWithDetails/{CRS}?filterCrs=…&filterType=to`, `subsequentCallingPoints`. Not tried with a real key.
+- TfL timetable: `path.stopPoints` of the journey, only if the journey goes to the last stop of the train. No more requests.
+- The stops must end at the destination of the train. If not, they are not used. A train with two destinations has no stops.
+- Example trains: real stations in the correct order (`demo.py`). The times are invented.
+
+## Timetable as the third source (TfL journey planner, no key)
+- Used for a station less than 40 km from the centre of London when the live services fail or do not answer in 8 seconds. A maximum of 3 requests for each station, and each answer stays for 10 minutes.
+- It asks about the trains to the 3 most usual destinations of the last live board, or to the stations in `timetable_places`, or to Victoria and London Bridge.
+- `Snapshot.backup` has the codes of these stations. The picture says that these times are not live.
 
 ## London Trams (TfL Unified API, no key)
 - `Line/tram/StopPoints`: the tram stops, kept for 30 days. The app asks for them only if a tram stop is selected.

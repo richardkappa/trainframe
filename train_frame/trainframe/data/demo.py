@@ -29,6 +29,17 @@ TRAMS = [(6, 10, "TRAM", "Wimbledon", "", None, 0), (11, 15, "TRAM", "West Croyd
 OTHER = [(5, 20, "SN", "London Victoria", "VIC", 8, 0), (12, 20, "SN", "Brighton", "BTN", 8, 0)]
 
 
+# Real stations on the real lines, in the correct order. A train that leaves from a different station has no stops here.
+STOPS = {("KGX", "Edinburgh"): ["York", "Darlington", "Newcastle", "Berwick-upon-Tweed", "Edinburgh"],
+         ("KGX", "Leeds"): ["Peterborough", "Doncaster", "Wakefield Westgate", "Leeds"],
+         ("KGX", "York"): ["Stevenage", "Peterborough", "Grantham", "Newark Northgate", "Doncaster", "York"],
+         ("KGX", "Newcastle"): ["Peterborough", "York", "Darlington", "Durham", "Newcastle"],
+         ("STP", "Brighton"): ["Farringdon", "City Thameslink", "London Blackfriars", "London Bridge", "East Croydon",
+                               "Gatwick Airport", "Three Bridges", "Haywards Heath", "Burgess Hill", "Brighton"],
+         ("STP", "Bedford"): ["St Albans", "Harpenden", "Luton Airport Parkway", "Luton", "Flitwick", "Bedford"],
+         ("STP", "Cambridge"): ["Finsbury Park", "Stevenage", "Hitchin", "Letchworth Garden City", "Royston", "Cambridge"]}
+
+
 def pattern(crs: str) -> list[tuple]:
     if crs in ("KGX", "STP"):
         return KINGS_CROSS if crs == "KGX" else ST_PANCRAS
@@ -61,7 +72,7 @@ def rows(chosen: list[Station], now: datetime, minutes: int, places: tuple[str, 
                     None if late is None else scheduled + timedelta(minutes=late),
                     late is None, code, NAMES[code], coaches,
                     ("CR4000", "VARIO")[offset % 2] if code == "TRAM"
-                    else estimate_class(code, station.crs, coaches)), crs))
+                    else estimate_class(code, station.crs, coaches), stops=STOPS.get((station.crs, name))), crs))
     return result
 
 

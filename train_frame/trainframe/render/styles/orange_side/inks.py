@@ -2,7 +2,9 @@
 
 The names and values are the same as in art/trainart.py (a test makes sure of this).
 """
-from ...palette import B, G, K, R, W, Y, solid
+from functools import lru_cache
+
+from ...palette import LOOKS, B, G, K, R, W, Y, solid
 
 
 def mix(*five):
@@ -64,3 +66,31 @@ BACKGROUNDS = {
     "yellow": ("YELLOW", "INK"),
     "white": ("WHITE", "INK"),
 }
+
+
+def _light(ink: str) -> float:
+    """How much light an ink gives back on the real panel, 0 to 1: the mean of its dots."""
+    def part(v):
+        return v / 255 / 12.92 if v / 255 <= .04045 else ((v / 255 + .055) / 1.055) ** 2.4
+    dots = [LOOKS[c] for row in INKS[ink][1] for c in row]
+    return sum(.2126 * part(r) + .7152 * part(g) + .0722 * part(b) for r, g, b in dots) / len(dots)
+
+
+@lru_cache(maxsize=None)
+def contrast(a: str, b: str) -> float:
+    """Contrast of two inks on the panel, 1 (none) to 21. Large words need 3 or more."""
+    lo, hi = sorted((_light(a), _light(b)))
+    return (hi + .05) / (lo + .05)
+
+
+def readable(back: str, words: str) -> str:
+    """The ink for words on `back`: the ink of the drawing, or black or white if that one is not clear.
+
+    Less than 3 is never used. Less than 4.5 stays only if black or white is not at least two times better."""
+    have, best = contrast(back, words), max(("INK", "WHITE"), key=lambda i: contrast(back, i))
+    return best if have < 3 or have < 4.5 and contrast(back, best) >= 2 * have else words
+
+
+def mixed(ink: str) -> bool:
+    """True if the ink is made of dots. The dots break thin letters, so words on it are bold."""
+    return len({c for row in INKS[ink][1] for c in row}) > 1

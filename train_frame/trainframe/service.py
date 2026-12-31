@@ -28,6 +28,7 @@ from .schedule import night_of, off_schedule, picture_time, to_prepare
 from .settings import LAYOUTS, AppSettings, Store
 
 RETRY_SECONDS = 60      # after an error, look again
+STOPS_TIMEOUT = 6       # for the stops of the large train; then the picture has no line of stops
 KEEP_FACTS = 4
 REMEMBER = timedelta(days=1)     # prepare the pictures that somebody asked for in this time
 MAX_ASKED = 6            # different panels to prepare for: a limit, because all devices at home can ask
@@ -39,9 +40,16 @@ def _data_provider(settings, now):
     return get_snapshot(settings, now)
 
 
+def _stops_provider(settings, departure):
+    from .data import calling_points
+    return calling_points(settings, departure)
+
+
 class Service:
-    def __init__(self, store: Store, provider=_data_provider, clock=None):
+    def __init__(self, store: Store, provider=_data_provider, clock=None, stops=_stops_provider):
         self.store = store
+        self.stops = stops
+        self._stops_lock = threading.Lock()
         self.provider = provider
         self.clock = clock or (lambda: datetime.now(LONDON))
         self._pool = ThreadPoolExecutor(4, thread_name_prefix="data")
@@ -101,7 +109,7 @@ class Service:
             except Exception as e:          # the picture must always be made
                 print(f"train data: {type(e).__name__}", flush=True)
                 new = Snapshot(at, error=f"The train data failed ({type(e).__name__})")
-            if snap and snap.departures and not new.departures and new.error:
+            if snap and snap.departures and new.error and (not new.departures or new.backup and not snap.backup):
                 new = snap                  # the second look was worse: keep the first
             else:
                 new = replace(new, generated=self.clock())      # the real time, for "Updated"
@@ -149,6 +157,7 @@ class Service:
         def avoid(key):         # what the picture before this one showed
             return next((v for t, v in reversed(self._facts.get(key, [])) if t < slot), "")
 
+        self._find_stops(snap, settings, at, avoid("big"))
         if keep and art is None:
             self._remember(snap)
             self._keep_places(snap)
@@ -164,6 +173,21 @@ class Service:
                 except OSError as e:
                     print(f"cannot save facts-shown.json: {type(e).__name__}", flush=True)
         return scene
+
+    def _find_stops(self, snap, settings, at, last) -> None:
+        """Ask one time for the stops of the large train. They stay with the data, so the picture does not change."""
+        if settings.big_picture == "fact":
+            return
+        big = render.scene.large_train(snap, settings, at, last)[0]
+        if big is None or big.stops is not None or not big.ref:
+            return
+        with self._stops_lock:
+            if big.stops is None:
+                try:
+                    big.stops = self._pool.submit(self.stops, settings, big).result(STOPS_TIMEOUT)
+                except Exception as e:      # the picture does not need them
+                    print(f"stops: {type(e).__name__}", flush=True)
+                    big.stops = []
 
     def destinations(self, codes: list[str]) -> dict[str, list[str]]:
         """For the focus times: the destinations of each station, from now and from before."""

@@ -5,7 +5,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from trainframe.data import geo, http, ldbws, rtt  # noqa: E402
+from trainframe import data  # noqa: E402
+from trainframe.data import geo, http, ldbws, rtt, tfl_rail  # noqa: E402
 
 
 class FakeNet:
@@ -33,6 +34,8 @@ def net(monkeypatch, tmp_path):
     monkeypatch.setattr(ldbws, "_good_base", None)
     rtt._tokens.clear()
     rtt._results.clear()
+    tfl_rail._backup.clear()
+    data._usual.clear()
     fake = FakeNet()
     monkeypatch.setattr(http, "get_json", fake)
     return fake

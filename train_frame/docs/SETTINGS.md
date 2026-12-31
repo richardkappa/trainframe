@@ -8,7 +8,9 @@ The settings page explains each setting. This page has only the details that are
 - **Large train.** "The next train that leaves" shows a different type than the last picture. If all the trains are the same type, it shows the next train. "Each type of train in turn" can show a later train.
 - **Facts.** A nerdy fact is, for example, the top speed of the train. A fun fact compares the train with a thing that you know. The fact changes at each refresh.
 - **Train Fact** is the box "Any train, with a fact". It shows a train of the types that you select in **Advanced**. It does not show a train that the picture already shows in another place.
-- **Red times** are late. A panel with no colours has a line below a late time. A line through a time means that the train is cancelled. A red bus replaces a train.
+- **Late and cancelled trains.** The word "late" or "cancelled" is behind the time, in red if the panel has colours. The time of a late train is the new time. A line goes through a cancelled time. A red bus replaces a train.
+- **The line of stops** shows where the large train goes: one dot for each stop, and a ring at the last stop. The names of a maximum of 5 stops show. There is no line if the stops are not known for sure, for example for a tram or for a train that divides. There is also no line if there is not sufficient room.
+- **A new setup** starts with two boxes: the times, and a special train. Saved settings do not change.
 - **The train class** ("Class 378") is an estimate from the operator and the line. It can be incorrect.
 - The page shows only the settings that have an effect in the selected layout. A hidden setting keeps its value.
 
@@ -16,6 +18,7 @@ The settings page explains each setting. This page has only the details that are
 
 - With a Rail Data Marketplace key, the train times come from there. A Realtime Trains key is then the backup.
 - With only a Realtime Trains key, the train times come from Realtime Trains.
+- If all the live services fail, a station in or near London gets the planned times from the timetable of TfL. The picture then says "TIMETABLE ONLY, not live". These times do not show late or cancelled trains, and some trains can be absent.
 - The example trains go to the stations that you write below "Show example trains". The picture says that they are examples.
 
 ## Special trains

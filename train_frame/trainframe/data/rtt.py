@@ -206,6 +206,8 @@ def parse_departures(payload, station_crs: str) -> list[BoardRow]:
                 station_crs=station_crs, destination=destination, scheduled=scheduled, expected=expected,
                 cancelled=cancelled, operator_code=code, operator=str(operator.get("name") or ""),
                 coaches=coaches, train_class=sure, possible_class=possible,
+                # A train with two destinations divides: there is no single line of stops.
+                ref=f"rtt:{meta['uniqueIdentity']}" if len(ends) == 1 and meta.get("uniqueIdentity") else "",
             ), str(codes[0])))
         except (AttributeError, KeyError, TypeError, IndexError):
             continue  # one bad row must not lose the board
@@ -234,6 +236,33 @@ def fetch_board(token: str, station_crs: str, now: datetime, minutes: int) -> li
     if isinstance(value, DataError):
         raise value
     return [BoardRow(replace(row.departure), row.destination_crs) for row in value]
+
+
+def parse_calls(payload, d: Departure) -> list[str]:
+    """The stops after this station in a /gb-nr/service answer. Empty if they do not go to the destination of `d`."""
+    try:
+        places = payload["service"]["locations"]
+        here = [i for i, p in enumerate(places) if d.station_crs in (p["location"].get("shortCodes") or [])]
+        start = next((i for i in here if _clock(((places[i].get("temporalData") or {}).get("departure") or {})
+                                                .get("scheduleAdvertised")) == to_london(d.scheduled)), None)
+        if start is None:
+            return []
+        stops = []
+        for p in places[start + 1:]:
+            t = p.get("temporalData") or {}
+            if t.get("displayAs") in ("CALL", "TERMINATES") and t.get("scheduledCallType") not in ("OPERATIONAL_ONLY", "ADVERTISED_PICK_UP") \
+                    and (t.get("arrival") or {}).get("scheduleAdvertised") and not t["arrival"].get("isCancelled"):
+                stops.append(str(p["location"]["description"]))
+        return stops if stops and stops[-1] == d.destination else []
+    except (AttributeError, KeyError, TypeError):
+        return []
+
+
+def fetch_calls(token: str, d: Departure) -> list[str]:
+    """The stops of one train: one request."""
+    bearer, _ = access(token)
+    identity = d.ref.removeprefix("rtt:").removeprefix("gb-nr:")
+    return parse_calls(_request("Stops", BASE + "/gb-nr/service", {"uniqueIdentity": identity}, bearer), d)
 
 
 _days: dict[tuple, set] = {}

@@ -22,6 +22,8 @@ class Departure:
     train_class: str | None  # "378", "801"...; an estimate. Also "BUS" (replaces a train), "CR4000", "VARIO" (trams)
     arrives: bool = False    # a tram that ends here; where it goes next is not known
     possible_class: str | None = None   # only for the picture, if train_class is None: do not show its name or facts
+    ref: str = ""            # how to ask for its stops: "rtt:<identity>" or "ldbws:<code of the last station>"; "" = not possible
+    stops: list[str] | None = None      # stations after this one, to the destination. None: not known (yet)
 
 @dataclass
 class SpecialTrain:
@@ -51,6 +53,7 @@ class Snapshot:
     error: str | None = None
     demo: bool = False
     timetable: bool = False     # planned times only (TfL): no delays, no cancellations
+    backup: list[str] = field(default_factory=list)     # stations with planned times (TfL), because the live services failed
     source: str = ""            # where the train times come from: "rtt" = Realtime Trains
     places: list[tuple[str, str]] = field(default_factory=list)   # (station code, destination) of all the rows that were read
 

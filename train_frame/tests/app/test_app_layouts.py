@@ -105,7 +105,7 @@ def test_specials_are_read_for_a_box_when_the_classic_setting_is_off(tmp_path):
     asked = []
     store = Store(tmp_path)
     app = Service(store, lambda s, n: asked.append(s.show_special) or full_snapshot(), lambda: NOW)
-    store.update({"show_special": False})
+    store.update({"show_special": False, "layout": "classic"})
     app.scene(store.get())
     store.update({"layout": "boxes3"})
     app.scene(store.get())

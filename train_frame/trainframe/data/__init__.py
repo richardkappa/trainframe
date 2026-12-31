@@ -1,8 +1,10 @@
-"""Data for the train pictures. Public: get_snapshot, DataError."""
+"""Data for the train pictures. Public: get_snapshot, calling_points, DataError."""
 from __future__ import annotations
 
 import logging
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import replace
 from datetime import datetime, timedelta
 
@@ -12,13 +14,15 @@ from . import demo, geo, heritage, ldbws, rtt, tfl, tfl_rail
 from .http import DataError
 from .timeutil import like, parse_iso, to_london
 
-__all__ = ["DataError", "get_snapshot", "rtt_report"]
+__all__ = ["DataError", "calling_points", "get_snapshot", "rtt_report"]
 
 _log = logging.getLogger(__name__)
 _CENTRE = (51.5074, -0.1278)  # Charing Cross
 MAX_STATIONS = 8
 AHEAD = 10      # minutes: the board starts at the real time, and `now` can be the coming refresh
 NEAR_FIRST = timedelta(days=7)
+LIVE_SECONDS = 8        # then a London station gets the TfL timetable, so that the picture is not too late
+_usual: dict[str, tuple[str, ...]] = {}         # station -> its usual destinations, from the last live board
 
 EXAMPLE_STATIONS = ["KGX", "STP"]
 
@@ -167,6 +171,29 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
     has_rtt = bool(str(settings.rtt_token or "").strip())
     used_rtt: list[str] = []        # stations that got their times from Realtime Trains
 
+    def live(station: Station):
+        """(rows, True if they are from Realtime Trains)"""
+        if has_key:
+            try:
+                return ldbws.fetch_board(settings.ldbws_key, station.crs, now, minutes + AHEAD), False
+            except DataError:
+                if not has_rtt:
+                    raise
+        # the only source, or the second one if the departure board fails
+        return rtt.fetch_board(settings.rtt_token, station.crs, now, minutes + AHEAD), True
+
+    def planned(station: Station, problem: DataError):
+        """The third source: the timetable, only for a London station. These times are not live."""
+        try:
+            rows = tfl_rail.fetch_backup(station, now, _usual.get(station.crs) or _places(settings) or tfl_rail.MAIN_TERMINI)
+        except DataError:
+            raise problem from None
+        if not rows:
+            raise problem
+        snap.backup.append(station.crs)
+        errors.append(str(problem))
+        return rows
+
     def board(station: Station):
         try:
             if tfl.is_tram(station.crs):
@@ -177,19 +204,23 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
                     except DataError:
                         pass
                 return trams, buses
-            if has_key:
-                try:
-                    return ldbws.fetch_board(settings.ldbws_key, station.crs, now, minutes + AHEAD), False
-                except DataError:
-                    if not has_rtt:
-                        raise
-            if has_rtt:         # the only source, or the second one if the departure board fails
-                rows = rtt.fetch_board(settings.rtt_token, station.crs, now, minutes + AHEAD)
+            if not has_key and not has_rtt:
+                return tfl_rail.fetch(station, now, _places(settings)), False
+            london = tfl_rail.in_london(station)
+            try:
+                rows, from_rtt = calls.submit(live, station).result(LIVE_SECONDS if london else None)
+            except FutureTimeout:
+                return planned(station, DataError("Departures: no answer in time")), False
+            except DataError as exc:
+                if not london:
+                    raise
+                return planned(station, exc), False
+            if from_rtt:
                 used_rtt.append(station.crs)
-                return rows, False
-            if not has_key:
-                also = _places(settings)
-                return tfl_rail.fetch(station, now, also), False
+            if rows:
+                _usual[station.crs] = tuple(p for p, _ in Counter(
+                    r.departure.destination for r in rows if r.departure.ref).most_common(tfl_rail.BACKUP_PLACES))
+            return rows, False
         except DataError as exc:
             return exc
 
@@ -198,6 +229,7 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
     if len(stations) < len(snap.stations) or not (has_key or has_rtt) and not stations:
         errors.append("No Live Departure Board key is set")
     rows: list[ldbws.BoardRow] = []
+    calls = ThreadPoolExecutor(max_workers=6)       # not in a "with": a call that hangs must not stop the picture
     with ThreadPoolExecutor(max_workers=6) as pool:
         for station, answer in zip(stations, pool.map(board, stations)):
             if isinstance(answer, DataError):
@@ -205,9 +237,11 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
             else:
                 rows += answer[0]
                 snap.buses += [station.crs] if answer[1] else []
+    calls.shutdown(wait=False)
     snap.places = sorted({(r.departure.station_crs, r.departure.destination) for r in rows if r.departure.destination})
     snap.departures = _choose(rows, settings, now)
-    answered = {r.departure.station_crs for r in rows}          # no data is not the same as no train
+    # No data is not the same as no train. The timetable has only some of the places.
+    answered = {r.departure.station_crs for r in rows} - set(snap.backup)
     for crs, name, _ in _missing(rows, settings, now, list(answered)):
         today = rtt.places_today(settings.rtt_token, crs, to_london(now)) if has_rtt else None
         if today is None or focus.place(name) not in {focus.place(p) for p in today}:
@@ -221,6 +255,24 @@ def _live(settings: Settings, now: datetime, snap: Snapshot, errors: list[str]) 
         specials = _all_specials(settings, snap.stations, errors)
         specials += _rtt_specials(settings, snap.stations, now, errors)
         snap.specials, snap.special = specials, _pick_special(specials, now)
+
+
+def calling_points(settings: Settings, departure: Departure) -> list[str]:
+    """The stops of one train after its station, to its destination. Empty if they are not sure. Never raises.
+
+    One request. The app asks only for the large train."""
+    source = departure.ref.partition(":")[0]
+    if source not in ("rtt", "ldbws"):
+        return []
+    try:
+        if source == "rtt":
+            return rtt.fetch_calls(settings.rtt_token, departure)
+        return ldbws.fetch_calls(settings.ldbws_key, departure)
+    except DataError as exc:
+        _log.warning("stops: %s", exc)
+    except Exception as exc:
+        _log.error("calling_points failed: %s", type(exc).__name__)
+    return []
 
 
 def _places(settings: Settings) -> tuple[str, ...]:

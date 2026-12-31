@@ -60,6 +60,9 @@ def art_for(d: Departure) -> str:
 
 
 EXAMPLE_NOTE = "EXAMPLE TIMES ONLY - not for travel"
+# The live services failed, and TfL gave the planned times. Never call them live.
+BACKUP_NOTE = "TIMETABLE ONLY, not live - TfL Open Data"
+PART_NOTE = "Some times are not live"        # the timetable is for some of the stations only
 
 
 @dataclass
@@ -67,6 +70,11 @@ class Time:
     text: str
     late: bool = False
     cancelled: bool = False
+
+    @property
+    def word(self) -> str:
+        """A colour alone is not clear for each person: the picture also says it in words."""
+        return "cancelled" if self.cancelled else "late" if self.late else ""
 
 
 @dataclass
@@ -141,6 +149,7 @@ class Scene:
     boxes: list[Box] = field(default_factory=list)      # if there are some, `groups` and `special` are empty
     heading: str = ""         # line and operator of the large train, above its name
     sentence: str = ""        # tall pictures: all the data of the large train in one sentence, below it
+    stops: list[str] = field(default_factory=list)      # the way of the large train: its station, each stop, the last stop
 
     def shown(self) -> dict[str, str]:
         """What the next picture must not show again: the values that `avoid_fact` gives."""
@@ -208,9 +217,18 @@ def _pick_big(coming: list[Departure], settings: Settings, now: datetime, last: 
 BUS_NAME = "Rail replacement bus"    # the bus drawing is for any such bus: do not give it the name of its model
 
 
+def _late(d: Departure) -> bool:
+    """One minute late or more, or "Delayed" with no time."""
+    return not d.cancelled and (d.expected is None or local(d.expected) - local(d.scheduled) >= timedelta(minutes=1))
+
+
+def _clock(d: Departure) -> str:
+    return f"{_when(d):%H:%M}" + (" (late)" if _late(d) else "")
+
+
 def _subtitle(d: Departure, is_next: bool) -> str:
     kind = "bus" if d.train_class == "BUS" else "tram" if d.operator_code == "TRAM" else "train"
-    clock = f"{_when(d):%H:%M}"
+    clock = _clock(d)
     if d.arrives:
         return f"{'Next tram arrives' if is_next else 'Tram arrives'} at {clock}"
     if is_next:
@@ -221,13 +239,14 @@ def _subtitle(d: Departure, is_next: bool) -> str:
 def _sentence(d: Departure, is_next: bool, station: str, line: str, train: str) -> str:
     """The words below the large train, short. The first line is the large one.
 
-    "Next stop: Y!" / "15:05 from X" / "Z line · Class 1". Parts that are not known are left out."""
-    clock = f"{_when(d):%H:%M}"
+    "Off to Y!" / "15:05 from X" / "Z line · Class 1". Parts that are not known are left out.
+    Y is where the train ends, so the words are not "Next stop"."""
+    clock = _clock(d)
     kind = "bus" if d.train_class == "BUS" else "tram" if d.operator_code == "TRAM" else "train"
     if d.arrives:
         words = [f"Here comes the {kind}!", f"{clock} at {station}"]
     else:
-        words = [f"{'Next stop:' if is_next else 'Going to'} {d.destination}!", f"{clock} from {station}"]
+        words = [f"{'Off to' if is_next else 'Going to'} {d.destination}!", f"{clock} from {station}"]
     line = line.removeprefix("the ")
     words.append(" - ".join(p for p in (line, train) if p))
     return "\n".join(w for w in words if w)
@@ -387,6 +406,30 @@ def _fact_finder(settings: Settings, now: datetime, avoid):
     return fact
 
 
+def _data(snap: Snapshot, now: datetime) -> tuple[list[str], list[Departure], datetime]:
+    """(station codes, their departures, first minute of the picture). `now` is local."""
+    order = list(dict.fromkeys([s.crs for s in snap.stations] + [d.station_crs for d in snap.departures]))[:MAX_STATIONS]
+    # The picture says "as at" the time of the data: a train that left before that minute is not shown.
+    # Data from before the refresh (a picture made early) does not change the start.
+    start = max(now, local(snap.generated).replace(second=0, microsecond=0))
+    return order, [d for d in snap.departures if d.station_crs in order], start
+
+
+def large_train(snap: Snapshot, settings: Settings, now: datetime, last: str = "") -> tuple[Departure | None, bool]:
+    """(the departure for the large picture or None, True if it is the next train). `last`: the last large drawing."""
+    now = local(now)
+    order, departures, start = _data(snap, now)
+    running = sorted((d for d in departures if not d.cancelled and _when(d) >= start), key=_when)
+    # the large train must be one that there is time to get to
+    travel = settings.travel_minutes
+    reach = [d for d in running if _when(d) >= start + timedelta(minutes=travel.get(d.station_crs, 0))] or running
+    in_reach = [d for d in _listed(departures, settings, start, local(snap.generated)) if not d.cancelled and d in reach]
+    big = _pick_big(in_reach if settings.big_picture == "rotate" and in_reach else reach, settings, now, last)
+    if last != "BUS" and any(c in order for c in snap.buses) and (big is None or art_for(big) == last):
+        return None, False              # buses with no times: also a different picture
+    return big, bool(reach) and big is reach[0]
+
+
 def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int | None = None,
                 force_art: str | None = None, avoid_fact=lambda key: None) -> Scene:
     """`avoid_fact(key)` gives the last fact of that train, so that it does not come two times.
@@ -394,31 +437,18 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
     All the keys are in Scene.shown()."""
     now = local(now)
     names = {s.crs: s.name for s in snap.stations}
-    order = list(dict.fromkeys([s.crs for s in snap.stations] + [d.station_crs for d in snap.departures]))
-    order = order[:MAX_STATIONS]
-    departures = [d for d in snap.departures if d.station_crs in order]
-    # The picture says "as at" the time of the data: a train that left before that minute is not shown.
-    # Data from before the refresh (a picture made early) does not change the start.
-    start = max(now, local(snap.generated).replace(second=0, microsecond=0))
+    order, departures, start = _data(snap, now)
     listed = _listed(departures, settings, start, local(snap.generated))
-    running = sorted((d for d in departures if not d.cancelled and _when(d) >= start), key=_when)
-    in_list = [d for d in listed if not d.cancelled]
     last = avoid_fact("big") or ""
-    # the large train must be one that there is time to get to
-    travel = settings.travel_minutes
-    reach = [d for d in running if _when(d) >= start + timedelta(minutes=travel.get(d.station_crs, 0))] or running
-    in_reach = [d for d in in_list if d in reach]
-    big = _pick_big(in_reach if settings.big_picture == "rotate" and in_reach else reach, settings, now, last)
+    big, is_next = large_train(snap, settings, now, last)
     buses = [c for c in snap.buses if c in order]
-    if buses and last != "BUS" and (big is None or art_for(big) == last):
-        big = None                      # buses with no times: also a different picture
 
     operator = line = sentence = ""
     if big:
         if big.train_class != "BUS":
             line = heading(big.operator_code, big.operator, big.station_crs, big.destination)
         title = names.get(big.station_crs, big.station_crs)
-        subtitle = _subtitle(big, big is reach[0])
+        subtitle = _subtitle(big, is_next)
         art, key = art_for(big), class_key(big.train_class)
         if not (big.train_class or big.possible_class) and big.operator_code != "TRAM":
             # the picture shows one of the classes that the words give
@@ -462,7 +492,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         else:
             track = line_for(big.operator_code, big.station_crs, big.destination) if big.train_class != "BUS" else ""
             train = BUS_NAME if big.train_class == "BUS" else class_name(key) if key else _only_class(big)
-        sentence = _sentence(big, big is reach[0], title, track, train)
+        sentence = _sentence(big, is_next, title, track, train)
 
     about = None                        # a train fact in the large area, not the next train
     if settings.big_picture == "fact" and not force_art:
@@ -481,9 +511,8 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         for d in listed:
             if d.station_crs == crs:
                 r = rows.setdefault((d.destination, d.train_class == "BUS"), Row(d.destination, art_for(d)))
-                late = bool(d.expected) and (local(d.expected) - local(d.scheduled)) >= timedelta(minutes=1)
                 shown = local(d.scheduled) if d.cancelled else _when(d)
-                r.times.append(Time(f"{shown:%H:%M}", late and not d.cancelled, d.cancelled))
+                r.times.append(Time(f"{shown:%H:%M}", _late(d), d.cancelled))
         if crs in buses and not rows:
             rows[("", True)] = Row("Buses replace trams", "BUS")
         by_station[crs] = Group(names.get(crs, crs), list(rows.values()))
@@ -511,11 +540,15 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
 
     # Only fixed text goes on the picture: an error message could hold private data.
     example = snap.demo or snap.timetable          # not live times: the picture must say so
-    note = EXAMPLE_NOTE if example else "Live times are not available" if snap.error and not departures \
+    rail = {d.station_crs for d in departures if d.operator_code != "TRAM"}
+    note = EXAMPLE_NOTE if example else BACKUP_NOTE if snap.backup and rail <= set(snap.backup) \
+        else f"{PART_NOTE} - {'Realtime Trains' if snap.source == 'rtt' else 'National Rail Enquiries'}, TfL Open Data" if snap.backup \
+        else "Live times are not available" if snap.error and not departures \
         else "Powered by Realtime Trains and TfL Open Data" if snap.source == "rtt" and (buses or any(d.operator_code == "TRAM" for d in departures)) \
         else "Powered by Realtime Trains" if snap.source == "rtt" \
         else "Powered by National Rail Enquiries and TfL Open Data" if any(d.operator_code == "TRAM" for d in departures) or buses \
         else "Powered by National Rail Enquiries"
+    stops = [title, *big.stops] if big and big.stops and not about else []
     low = battery is not None and 0 < battery < 20
     return Scene(title, subtitle, art, caption, fact, fact_key if fact else "", groups,
                  special(avoid_fact("special")) if settings.show_special and not boxes else None,
@@ -523,5 +556,5 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
                  "Live train times are not available now" if snap.error
                  else f"No trains in the next {settings.window_minutes} minutes" if settings.list_mode == "window"
                  else "No trains are due now",
-                 note, f"{'Made' if example else 'Train times as'} at {local(snap.generated):%H:%M}", battery, low,
-                 getattr(settings, "background", "orange"), getattr(settings, "frame_margin", 100), boxes, line, sentence)
+                 note, f"{'Made' if example or snap.backup else 'Train times as'} at {local(snap.generated):%H:%M}", battery, low,
+                 getattr(settings, "background", "orange"), getattr(settings, "frame_margin", 100), boxes, line, sentence, stops)

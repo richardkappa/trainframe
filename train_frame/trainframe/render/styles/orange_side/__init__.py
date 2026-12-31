@@ -17,7 +17,7 @@ from ...night import Night
 from ...scene import Scene
 from ...text import escape, fit, width, wrap
 from . import night
-from .inks import BACKGROUNDS, C, GRAY_INKS, GRAYS, INKS
+from .inks import BACKGROUNDS, C, GRAY_INKS, GRAYS, INKS, mixed, readable
 
 LABEL = "Poster, side view"
 FONT = "TeX Gyre Heros"
@@ -56,6 +56,10 @@ class Canvas:
             bg, self.fg = _INK_OF[own.background], _INK_OF[own.ink]
         if levels:
             bg, self.fg = "PAPER", "INK"
+        else:
+            self.fg = readable(bg, self.fg)
+        self.bg = bg
+        self.dots = not levels and mixed(bg)        # words on it are always bold
         self.o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
                   f'<rect width="{w}" height="{h}" fill="{C[bg]}"/>']
 
@@ -113,6 +117,29 @@ class Canvas:
         body = art.icon(key) or f'<g transform="translate({ICON_LEFT},3) scale(.8)">{toy()}</g>'
         self.o.append(f'<g transform="translate({round(x)},{round(y)}) scale({s:.4g})">{body}</g>')
 
+    def stops(self, names, x, y, max_w) -> None:
+        """The line that the large train follows, stops_height() high: a dot for each stop, and the names of a maximum of 5."""
+        chosen, size = _stop_names(names, max_w)
+        last = len(names) - 1
+        step, mid = max_w / last, y + 20
+        small = min(7, step * .3)
+
+        def dot(i, r, ink):
+            at = min(max(x + step * i, x + 17), x + max_w - 17)
+            self.o.append(f'<circle cx="{at:.1f}" cy="{mid}" r="{r:.1f}" fill="{C[ink]}"/>')
+        self.rect(x + 17, mid - 4, max_w - 34, 8, self.fg)
+        for i in range(last + 1):
+            if i not in chosen:
+                dot(i, small, self.fg)
+        for i in chosen:
+            dot(i, 17 if i == last else 13, self.fg)
+        dot(last, 8, self.bg)                       # the end is a ring
+        for i, (x0, x1, lines) in chosen.items():
+            side = "start" if i == 0 else "end" if i == last else "middle"
+            at = x + (x0 if i == 0 else x1 if i == last else (x0 + x1) / 2)
+            for n, line in enumerate(lines):
+                self.text(at, mid + 20 + size * (.85 + 1.05 * n), line, size, self.fg, anchor=side)
+
     def caption(self, scene, x, rail, bottom, max_w, name, fact, s):
         """Line and operator, name of the train and one fact, between the rail and `bottom`."""
         if scene.heading:
@@ -128,6 +155,41 @@ class Canvas:
 
     def done(self):
         return "".join(self.o) + "</svg>"
+
+
+def stops_height(names, max_w) -> int:
+    """The height of Canvas.stops: the dots, and one or two lines of words. 0 if there are no stops."""
+    return (46 + 32 * max(len(lines) for *_, lines in _stop_names(names, max_w)[0].values())) if names else 0
+
+
+def short_name(station: str) -> str:
+    """The name that people say: "St Pancras", but "London Bridge" stays."""
+    name = station.replace(" Tram Stop", "").replace(" International", "")
+    rest = name.removeprefix("London ")
+    return name if rest.split(" ")[0] in ("Bridge", "Fields", "Road", "City") else rest
+
+
+def _stop_names(names, max_w) -> tuple[dict, float]:
+    """({number of the stop: (left, right, its lines)}, size of the letters): as many names as there is room for."""
+    last = len(names) - 1
+    for many in range(min(5, last + 1), 1, -1):
+        for size in (31, 28):
+            out, end = {}, -99.0
+            for i in (round(n * last / (many - 1)) for n in range(many)):
+                lines = wrap(short_name(names[i]), size, max_w / (many - 1) - 18)
+                w, at = max(width(t, size) for t in lines), max_w * i / last
+                x0 = 0 if i == 0 else max_w - w if i == last else at - w / 2
+                if len(lines) > 2 or x0 < end + 18 or x0 < 0 or x0 + w > max_w + .5:
+                    break
+                out[i], end = (x0, x0 + w, lines), x0 + w
+            else:
+                return out, size
+    out = {}
+    for i in (0, last):
+        name = fit(short_name(names[i]), 28, max_w / 2 - 20, 28)[0]
+        w = width(name, 28)
+        out[i] = (0, w, [name]) if i == 0 else (max_w - w, max_w, [name])
+    return out, 28
 
 
 def _title(c: Canvas, scene: Scene, x, top, max_w, size) -> float:
@@ -201,6 +263,7 @@ def _special(c: Canvas, sp, x, y, w, h, least=0):
         wide = _fit_train(key, w - 16, h - 66)[1] > 1.15 * _fit_train(key, pic, h - 16)[1]
         small = 58 if wide else 0
     if wide:
+        full, h = h, min(h, 270)            # in a high box, only the picture gets higher
         top = small or max(round(h * .32), 68 if sp.line else 0)
         least = max(least, small * .33)
         need = _fit_train(key, w - 16, h - top - 8)[3]
@@ -210,7 +273,7 @@ def _special(c: Canvas, sp, x, y, w, h, least=0):
         c.text(x + 26, y + top * .83, sp.title, max(h * .135, least * 1.45) * k, "WHITE", max_w=w * .47, min_size=h * .1)
         c.text(x + w - 26, y + top * .83, sp.detail, max(h * .108, least * 1.2) * k, "WHITE", bold=False, anchor="end",
                max_w=w * .53 - 72, min_size=max(h * .08, 14))
-        _picture(c, key, x + 8, y + top, w - 16, h - top - 8, "YELLOW")
+        _picture(c, key, x + 8, y + top, w - 16, full - top - 8, "YELLOW")
     else:
         s = _fit_train(key, pic, h - 16)[1]
         t = art.whole(key)
@@ -223,6 +286,7 @@ def _special(c: Canvas, sp, x, y, w, h, least=0):
 
 
 HEAD, ROW, GAP, PAD = 54, 46, 18, 28     # natural heights of the list parts
+COL, WORD = 104, 22                      # width of a time, and the size of "late" and "cancelled" behind it
 
 
 def _list_height(scene: Scene) -> float:
@@ -272,6 +336,46 @@ def _list(c: Canvas, scene: Scene, x, y, w, h, least=.64):
         c.text(left, yy + 10 * k, f"and {dropped} more destination{'s' if dropped > 1 else ''}", 24 * k, "INK", bold=False)
 
 
+def _cost(t) -> float:
+    """The width of a time in columns: a time with "late" or "cancelled" behind it uses more than one."""
+    return 1 + ((width(t.word, WORD) + 8) / COL if t.word else 0)
+
+
+def _pack(times, size: float) -> list[list]:
+    """The times in lines of `size` columns."""
+    out, used = [[]], 0.0
+    for t in times:
+        if out[-1] and used + _cost(t) > size + .01:
+            out.append([])
+            used = 0
+        out[-1].append(t)
+        used += _cost(t)
+    return out
+
+
+def _shown(times, slots: float) -> tuple[list, int]:
+    """(the times that fit, how many more there are). The number of the others uses one column."""
+    if sum(map(_cost, times)) <= slots + .01:
+        return times, 0
+    n = len(times) - 1
+    while n > 1 and sum(map(_cost, times[:n])) + 1 > slots + .01:
+        n -= 1
+    n = max(1, n)
+    return times[:n], len(times) - n
+
+
+def _time(c: Canvas, t, x, base, size, k) -> float:
+    """One time that starts at column x, and its word. Returns the x of the next column."""
+    right, ink = x + COL * k, "RED" if t.word else "INK"
+    c.text(right, base, t.text, size, ink, anchor="end")
+    if t.cancelled:
+        tw = width(t.text, size)
+        c.rect(right - tw - 4, base - 13 * k, tw + 8, 4, "INK")
+    if t.word:
+        c.text(right + 8 * k, base, t.word, WORD * k, ink)
+    return x + _cost(t) * COL * k
+
+
 def _slots(left, right, k) -> int:
     """How many times _row can show."""
     return max(1, min(6, int((right - left - 104 * k - min(330 * k, (right - left) * .35)) // (104 * k))))
@@ -280,7 +384,8 @@ def _slots(left, right, k) -> int:
 def _spread(rows, size: int, lines: int) -> list:
     """`lines` lines at most for these rows: a row with more than `size` times goes on into the free lines.
     The last line of a row keeps all its other times, and shows how many there are."""
-    want = [-(-len(r.times) // size) for r in rows]
+    packs = [_pack(r.times, size) for r in rows]
+    want = [len(p) if r.times else 0 for p, r in zip(packs, rows)]
     got = [1] * len(rows)
     free = lines - len(rows)
     while free > 0 and any(g < w for g, w in zip(got, want)):
@@ -289,9 +394,9 @@ def _spread(rows, size: int, lines: int) -> list:
                 got[i] += 1
                 free -= 1
     out = []
-    for r, g in zip(rows, got):
+    for r, g, pack in zip(rows, got, packs):
         for n in range(g):
-            times = r.times[n * size:] if n == g - 1 else r.times[n * size:(n + 1) * size]
+            times = [t for p in pack[n:] for t in p] if n == g - 1 else pack[n]
             out.append(r if g == 1 else replace(r, times=times) if n == 0 else replace(r, destination="", art="", times=times))
     return out
 
@@ -309,25 +414,17 @@ def _row(c: Canvas, r, left, right, base, k):
     z = min(1, (ROW * k - 2) / ICON_H)          # real size; smaller only if the rows are very near
     if r.art:
         c.icon(r.art, left - ICON_LEFT * z, base - 11 * k - ICON_H * z / 2, z)
-    col = 104 * k
-    dest_w = min(330 * k, (right - left) * .35)
+    col = COL * k
     slots = _slots(left, right, k)
-    shown = r.times if len(r.times) <= slots else r.times[:slots - 1] if slots > 1 else r.times[:1]
-    more = len(r.times) - len(shown)
-    cells = len(shown) + (1 if more else 0)
+    shown, more = _shown(r.times, slots)
+    cells = sum(map(_cost, shown)) + (1 if more else 0)
     room = right - left - 104 * k - max(cells, min(slots, 4)) * col - 14
     c.text(left + 104 * k, base, r.destination, 31 * k, "INK", bold=False, max_w=room, min_size=24 * k)
-    first = right - max(cells, min(slots, 4)) * col
-    for i, t in enumerate(shown):
-        tx = first + (i + 1) * col
-        c.text(tx, base, t.text, 31 * k, "RED" if t.late or t.cancelled else "INK", anchor="end")
-        if t.late and c.gray:           # there is no red
-            c.rect(tx - width(t.text, 31 * k), base + 5 * k, width(t.text, 31 * k), 3, "INK")
-        if t.cancelled:
-            tw = width(t.text, 31 * k)
-            c.rect(tx - tw - 4, base - 13 * k, tw + 8, 4, "INK")
+    x = right - max(cells, min(slots, 4)) * col
+    for t in shown:
+        x = _time(c, t, x, base, 31 * k, k)
     if more:
-        c.text(first + cells * col, base, f"+{more}", 31 * k, "INK", bold=False, anchor="end")
+        c.text(x + col, base, f"+{more}", 31 * k, "INK", bold=False, anchor="end")
 
 
 # ---- the layouts with boxes ----------------------------------------------------------
@@ -430,7 +527,7 @@ def _station_rows(c: Canvas, groups, empty_text, x, y, w, h, n):
         if i:
             c.rect(left, top - 1.5, right - left, 3, "INK")
         base = top + (each - ROW * k * n) / 2 + 33 * k
-        name = g.station.removeprefix("London ").replace(" Tram Stop", " (tram)").replace(" International", "")
+        name = short_name(g.station.replace(" Tram Stop", " (tram)"))
         c.text(left, base, name, 33 * k, "INK", max_w=name_w - 10, min_size=18 * k)
         x0 = left + name_w
         dest = x0 + 92 * k
@@ -441,14 +538,11 @@ def _station_rows(c: Canvas, groups, empty_text, x, y, w, h, n):
             if r.art:
                 c.icon(r.art, x0 - ICON_LEFT * .75 * k, base - 11 * k - ICON_H * .75 * k / 2, .75 * k)
             slots = max(1, min(3, int((right - dest - 190 * k) // col)))
-            times = r.times[:slots]
-            c.text(dest, base, r.destination, 30 * k, "INK", bold=False,
-                   max_w=right - dest - len(times) * col - 10, min_size=21 * k)
-            for j, t in enumerate(times):
-                at = right - (len(times) - 1 - j) * col
-                c.text(at, base, t.text, 30 * k, "RED" if t.late or t.cancelled else "INK", anchor="end")
-                if t.cancelled:
-                    c.rect(at - width(t.text, 30 * k), base - 11 * k, width(t.text, 30 * k), 3, "RED")
+            times = _pack(r.times, slots)[0]
+            at = right - sum(map(_cost, times)) * col
+            c.text(dest, base, r.destination, 30 * k, "INK", bold=False, max_w=at - dest - 10, min_size=21 * k)
+            for t in times:
+                at = _time(c, t, at, base, 30 * k, k)
             base += ROW * k
         if not g.rows:
             c.text(x0, base, empty_text, 27 * k, "INK", bold=False, max_w=right - x0)
@@ -570,19 +664,25 @@ def _words(c: Canvas, scene: Scene, x, top, bottom, max_w):
     head, *rest = scene.sentence.split("\n")
     if head == "Train fact":
         return _fact_words(c, scene, rest, x, top, bottom, max_w)
+    way = stops_height(scene.stops, max_w)
     k = 1.0
     while True:
         fact = wrap(scene.fact, 42 * k, max_w, True) if scene.fact else []
-        used = (100 + 58 * len(rest) + (16 + 50 * len(fact) if fact else 0)) * k
+        used = (100 + 58 * len(rest) + (16 + 50 * len(fact) if fact else 0)) * k + way
         if used <= bottom - top or k < .5:
             break
         k *= .95
+        if way and k < .7:              # no room: the words are more important than the stops
+            way, k = 0, 1.0
     y = top + max(0, (bottom - top - used) / 2)
     c.text(x, y + 76 * k, head, 84 * k, c.fg, max_w=max_w, min_size=48 * k)
     y += 100 * k
     for line in rest:
-        c.text(x, y + 42 * k, line, 48 * k, c.fg, bold=False, max_w=max_w, min_size=30 * k)
+        c.text(x, y + 42 * k, line, 48 * k, c.fg, bold=c.dots, max_w=max_w, min_size=30 * k)
         y += 58 * k
+    if way:
+        c.stops(scene.stops, x, y + 6, max_w)
+        y += way
     y += 16 * k
     for line in fact:
         c.text(x, y + 38 * k, line, 42 * k, c.fg, max_w=max_w)
@@ -604,7 +704,7 @@ def _fact_words(c: Canvas, scene: Scene, details, x, top, bottom, max_w):
         y += 80 * k
     y += 16 * k
     for line in details:
-        c.text(x, y + 36 * k, line, 40 * k, c.fg, bold=False, max_w=max_w, min_size=28 * k)
+        c.text(x, y + 36 * k, line, 40 * k, c.fg, bold=c.dots, max_w=max_w, min_size=28 * k)
         y += 48 * k
 
 
@@ -624,11 +724,12 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
     foot = h - top - 6                  # 6: for letters that go below the line
     _footer(c, scene, m, x1, foot)
     y = foot - 28
+    way = stops_height(scene.stops, inner)
     if scene.boxes:
         few = len(scene.boxes) < 4          # fewer boxes: a larger train and larger pictures
         least = w * (.28 if few else .25) + (h - w * 4 / 3) * .25      # for the train; a tall screen has more
         head = 40 if scene.heading else 0
-        words = 296 if scene.sentence else 134 + head           # room for the text below the train
+        words = 296 + way if scene.sentence else 134 + head     # room for the text below the train
         room = y - base - 20 - words - least - BOX_GAP
         # A train fact at the top has the large picture: here the station lists get the room.
         about = scene.sentence.startswith("Train fact\n")
@@ -659,7 +760,7 @@ def _portrait(scene: Scene, w, h, levels=0) -> str:
     cap = 134 + max(0, min(94, (room - 440) * .3))      # more room: larger text
     cap += 40 if scene.heading else 0
     if scene.sentence:
-        cap = max(170, min(300 + max(0, min(90, (room - 700) * .3)), room - .34 * 396))   # little room: smaller words
+        cap = max(170, min(300 + way + max(0, min(90, (room - 700) * .3)), room - .34 * 396))   # little room: smaller words
     s = _most_scale(scene.art, c.w - m, max(.2, min(1.5, (room - cap) / 396)))
     spare = room - cap - 396 * s
     rail = base + 20 + spare * .55 + 396 * s
@@ -687,11 +788,16 @@ def _landscape(scene: Scene, w, h) -> str:
     base = _title(c, scene, m, 52, left_w, 165 if split else 190)
     base += 42
     c.text(m + 2, base, scene.subtitle, 38, c.fg, max_w=left_w, min_size=28)
-    rail = h - 190
+    way = stops_height(scene.stops, w - 2 * m) if len(scene.boxes) < 4 else 0     # it is below the name and the fact
+    if scene.special and h - 190 - way - 396 * .74 - 34 - 140 < base + 20:
+        way = 0                     # the special train needs the room
+    rail = h - 190 - way
     # A long list gets more room, and then the train is a little smaller.
     s = max(.74, min(.93, (rail - 78 - .72 * _list_height(scene)) / 396)) if split else 1.02
     if scene.boxes:
-        s = .80 if len(scene.boxes) < 4 else .74
+        s = .80 if len(scene.boxes) < 4 and not way else .74
+    if way and scene.special:
+        s = min(s, (rail - 34 - 140 - base - 20) / 396)
     s = _most_scale(scene.art, w - m, s)
     top = rail - 396 * s
     c.large(scene.art, m - 14, rail, s)
@@ -715,7 +821,9 @@ def _landscape(scene: Scene, w, h) -> str:
         if sh < WIDE:
             sh = 140
         _special(c, scene.special, m - 10, top - 34 - sh, left_w if split else 900, sh)
-    c.caption(scene, m, rail, h - 58, w - 2 * m, *((40, 28) if scene.heading else (48, 36)), s)
+    c.caption(scene, m, rail, h - 58 - way, w - 2 * m, *((40, 28) if scene.heading else (48, 36)), s)
+    if way:
+        c.stops(scene.stops, m, h - 52 - way, w - 2 * m)
     _footer(c, scene, m, w - m, h - 20)
     return c.done()
 
