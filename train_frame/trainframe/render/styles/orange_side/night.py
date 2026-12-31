@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 from ... import art
-from ...text import escape
+from ...text import escape, fit
 from .inks import C
 
 SKY, EDGE = "NAVY", "WHITE"
@@ -59,7 +59,8 @@ def svg(night, w: int, h: int, font: str) -> str:
                 else f"translate({side+14*s:.1f},{rail-384*s:.1f}) scale({s:.4f})"
             o.append(f'<g transform="{place}">{shapes}</g>')
         station = night.stations[i] if i < len(night.stations) else ""
-        text(w - side if right else side, rail + 14 * s + name * 1.05, f"{title} · {station}" if station else title, name, "WHITE", "end" if right else "start")
+        caption, z = fit(f"{title} · {station}" if station else title, name, w - 2 * side, name * .6)
+        text(w - side if right else side, rail + 14 * s + name * 1.05, caption, z, "WHITE", "end" if right else "start")
     if night.battery_low:
         text(side, h - top - 6, f"Battery {night.battery}% · charge me!", 24, "YELLOW")
     return "".join(o) + "</svg>"

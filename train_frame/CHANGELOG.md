@@ -5,6 +5,7 @@
 - Many more facts about the lines and places of the special trains.
 - The Great Orme Tramway of Llandudno, with a picture and facts.
 - The preview poster tests different settings and trains on each run.
+- A long train name on the night picture now fits on the screen.
 
 ## 0.31.9
 
