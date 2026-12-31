@@ -36,7 +36,7 @@ Not verified against photos:
 - Sizes of wheels, and lengths, are from the sources if they give them. The distance between the wheels is an estimate.
 - Narrow gauge engines are drawn about two times larger than the others, as River Irt is. `cut()` in `drawings.py` makes engines with a high chimney a little smaller, so that the chimney is in the cut-out. Steam Elephant (0.70) and Fire Fly (0.84) are therefore too small next to other engines.
 - Wyddfa: the source says that the boiler has a slope of 9 degrees; the drawing has 8. The toothed rail is simplified.
-- David Lloyd George has the same shape at the two ends. The real engine has small differences.
+- David Lloyd George is a double Fairlie. The drawing has the same shape at the two ends. The real engine has small differences.
 
 ## Facts
 

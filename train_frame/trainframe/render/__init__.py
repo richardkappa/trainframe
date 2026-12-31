@@ -15,7 +15,7 @@ from .styles import orange_side
 
 STYLES = {"orange_side": orange_side}
 DEFAULT_STYLE = "orange_side"
-VERSION = 41           # add 1 when a drawing or a layout changes, so frames get the new picture
+VERSION = 42           # add 1 when a drawing or a layout changes, so frames get the new picture
 
 # width and height of a panel as a person sees them -> size of the drawing area
 AREAS = {

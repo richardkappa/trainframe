@@ -132,49 +132,47 @@ def talyllyn():
     return "".join(p.o)
 
 def double_fairlie():
-    """David Lloyd George as Richard wants it: the engine with one chimney and, behind the cab, only a tender.
-    (The real engine is a double Fairlie, with a chimney at each end. The picture does not show this.)"""
+    """David Lloyd George, a double Fairlie: two boilers, a chimney at each end and one cab in the middle.
+    Each end has its own two pairs of wheels and its cylinder, on a frame that turns on the bends."""
     p = Pen(); p.rail(3, 5200); f, ln = "RED", "YELLOW"; r = 58
     p.o.append('<g transform="translate(35,0)">')                                                   # the place that whole.json gives
-    if T.FOLLOW: p.rect(1540, 283, 1650, 297, "STEEL", 2, 5); narrow_coach(p, 1623, "RED", "IVORY", "ROOF", 876, 30)
-    def bogie(a, b, cyl, pin):
-        """Two wheels and one cylinder. pin: place of the crank pins from the middle of the wheels."""
-        x0, x1 = min(a, cyl), max(b, cyl); p.rect(x0-20, 268, x1+20, 312, "INK", 4, 6)
-        for x in (a, b): wheel(p, x, r, "SHINE", 9); weight(p, x, r, "SHINE")
-        s = 1 if cyl < a else -1; far = b if s > 0 else a; dx, dy = pin; y = 384-r+dy; e = cyl+s*50; c = e+s*62
-        rod(p, a+dx, y, b+dx, y, 9); rod(p, e, 306, c, 306, 6); rod(p, c, 306, far+dx, y, 8)
-        p.rect(c-13, 293, c+13, 319, "STEEL", 4, 5)
-        for x in (a, b): p.circ(x+dx, y, 12, "SHINE", 5)
-        p.rect(cyl-50, 274, cyl+50, 338, f, 8, 7); _frame(p, cyl-36, 288, cyl+36, 324, ln, 3, 4)
-    bogie(270, 480, 128, (0, 18))
-    dome(p, 584, 100, 100, 136, f, "YELLOW")
-    smokebox(p, 78, 200, 70, 256)
-    chimney(p, 139, 58, -46, 70); p.rect(102, -55, 176, -41, "BAND", 5, 6)
-    _curve(p, "M196,84 H470 Q500,84 500,56 H532", "INK", 15); _curve(p, "M196,84 H470 Q500,84 500,56 H532", "YELLOW", 6)   # brass steam pipe
-    # the engine: boiler, tank and cab
-    p.path("M196,256 V104 H694 V-28 H1044 V256Z", f, 9)
-    p.rect(520, 262, 1044, 312, "INK", 4, 6)
-    for x in (700, 920): wheel(p, x, r, "SHINE", 9); weight(p, x, r, "SHINE")
-    rod(p, 480, 344, 920, 344, 9)
-    for x in (480, 700, 920): p.circ(x, 344, 12, "SHINE", 5)
+    if T.FOLLOW: p.rect(1726, 283, 1836, 297, "STEEL", 2, 5); narrow_coach(p, 1809, "RED", "IVORY", "ROOF", 876, 30)
+    def bogie(m):
+        """Two wheels and one cylinder. m: gives the place at this end."""
+        x0, x1 = sorted((m(108), m(500))); p.rect(x0, 268, x1, 312, "INK", 4, 6)
+        for x in (270, 480): wheel(p, m(x), r, "SHINE", 9); weight(p, m(x), r, "SHINE")
+        y = 344; rod(p, m(270), y, m(480), y, 9); rod(p, m(178), 306, m(240), 306, 6); rod(p, m(240), 306, m(480), y, 8)
+        p.rect(m(240)-13, 293, m(240)+13, 319, "STEEL", 4, 5)
+        for x in (270, 480): p.circ(m(x), y, 12, "SHINE", 5)
+        p.rect(m(128)-50, 274, m(128)+50, 338, f, 8, 7); _frame(p, m(128)-36, 288, m(128)+36, 324, ln, 3, 4)
+    def end(m):
+        """Smokebox, chimney, boiler and side tank of one end."""
+        flip = m(0) != 0
+        if flip: p.o.append('<g transform="translate(1738,0) scale(-1,1)">')                      # no text in this part
+        dome(p, 584, 100, 100, 136, f, "YELLOW")
+        smokebox(p, 78, 200, 70, 256)
+        chimney(p, 139, 58, -46, 70); p.rect(102, -55, 176, -41, "BAND", 5, 6)
+        _curve(p, "M196,84 H470 Q500,84 500,56 H532", "INK", 15); _curve(p, "M196,84 H470 Q500,84 500,56 H532", "YELLOW", 6)   # brass steam pipe
+        p.path("M196,256 V104 H694 V256Z", f, 9)
+        _curve(p, "M264,236 V126 H672 V236 H264", ln, 5)
+        p.rect(198, 116, 242, 248, f, 14, 7); p.line(202, 140, 238, 140, 4, ln); p.line(202, 226, 238, 226, 4, ln)      # air drum
+        if flip: p.o.append("</g>")
+    left, right = (lambda x: x), (lambda x: 1738-x)
+    bogie(left); bogie(lambda x: 1738-x)
+    end(left); end(right)
+    # the cab in the middle
+    p.path("M694,256 V-28 H1044 V256Z", f, 9)
     p.path("M672,-24 Q684,-46 724,-48 H1014 Q1054,-46 1066,-24 V-12 H672Z", "INK", 6)
-    _curve(p, "M264,236 V126 H694 V8 M1024,8 V236 H264", ln, 5)
-    p.path("M40,250 H1060 V268 H40Z", "BAND", 6)
-    p.rect(198, 116, 242, 248, f, 14, 7); p.line(202, 140, 238, 140, 4, ln); p.line(202, 226, 238, 226, 4, ln)      # air drum
-    p.glass(722, 14, 852, 100, 10, 6)
-    p.path("M890,250 V40 Q890,14 916,14 H992 Q1018,14 1018,40 V250Z", "INK", 6)
-    p.rect(890, 150, 950, 248, f, 3, 6); _frame(p, 904, 164, 936, 234, ln, 4, 5)
-    plate(p, 306, 154, 678, 212, "DAVID LLOYD GEORGE", "INK", "YELLOW", 31)
+    p.glass(712, 16, 802, 112, 10, 6); p.glass(936, 16, 1026, 112, 10, 6)
+    p.path("M818,250 V40 Q818,14 844,14 H894 Q920,14 920,40 V250Z", "INK", 6)                     # door
+    _frame(p, 712, 140, 802, 234, ln, 5, 6); _frame(p, 936, 140, 1026, 234, ln, 5, 6)
+    p.path("M40,250 H1698 V268 H40Z", "BAND", 6)
+    plate(p, 306, 154, 640, 212, "DAVID LLOYD GEORGE", "INK", "YELLOW", 29)
+    plate(p, 1180, 154, 1420, 212, "No. 12", "INK", "YELLOW", 34)
     p.circ(140, 158, 29, "BAND", 5); p.circ(140, 158, 24, "INK"); p.text(140, 168, "12", 28, "YELLOW")
-    # the tender: coal, a box and three wheels without rods
-    p.rect(1044, 262, 1090, 280, "STEEL", 2, 5)
-    p.rect(1076, 268, 1512, 312, "INK", 4, 6)
-    for x in (1146, 1294, 1442): wheel(p, x, 54, "SHINE", 9)
-    coal(p, 1100, 1488, 66, 62)
-    p.path("M1074,268 V60 H1514 V268Z", f, 9); p.rect(1064, 52, 1524, 76, "INK", 4, 6)
-    _frame(p, 1102, 102, 1486, 240, ln, 5, 14)
-    p.path("M1066,250 H1522 V268 H1066Z", "BAND", 6)
-    ng_front(p, 290); lamp(p, 220, 58); ng_rear(p, 1520)
+    p.circ(1598, 158, 29, "BAND", 5); p.circ(1598, 158, 24, "INK"); p.text(1598, 168, "12", 28, "YELLOW")
+    ng_front(p, 290); lamp(p, 220, 58)
+    p.o.append('<g transform="translate(1738,0) scale(-1,1)">'); ng_front(p, 290); p.o.append("</g>")     # the other buffer
     p.o.append("</g>"); return "".join(p.o)
 
 def garratt():
@@ -648,7 +646,7 @@ def cut(fn, top, title, bg, ink, portrait, landscape, x0, x1):
 P = (1.32, 84)
 TRAINS = {
     "talyllyn-no1":             cut(talyllyn, -58, "Talyllyn",    "YELLOW", "INK",   P, (1.10, 90), -14, 1066),
-    "ffestiniog-fairlie":       cut(double_fairlie, -58, "Ffestiniog",  "IVORY",  "INK",   (1.36, 40), (1.02, 57), 21, 1699),
+    "ffestiniog-fairlie":       cut(double_fairlie, -58, "Ffestiniog",  "IVORY",  "INK",   (0.68, 40), (0.93, 57), 21, 1845),
     "welsh-highland-garratt":   cut(garratt, -44, "Garratt",     "CREAM",  "INK",   P, (0.68, 70), 10, 2560),
     "snowdon-wyddfa":           cut(snowdon, -62, "Snowdon",     "PASTEL", "INK",   P, (1.10, 90), 30, 1064),
     "rheidol-prince-of-wales":  cut(rheidol, -56, "Rheidol",     "IVORY", "INK",   P, (1.10, 90), -14, 1200),
