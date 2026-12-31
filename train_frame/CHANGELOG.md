@@ -1,5 +1,23 @@
 # Changes
 
+## 0.32.0
+
+- Frames list: each frame has its own type, stations, picture, times, address and token. Your old address and token continue to operate.
+- "Add a frame" asks for the type, direction and name.
+- An A4 print is now a frame, with PDF and PNG, only in Home Assistant.
+- "Send the picture times" operates with more than one frame.
+- Correct sizes for 7.09-inch and 3.97-inch panels.
+- Words are clear on every background.
+- "Off to X!" replaces "Next stop: X!".
+- A line shows the stops of the large train.
+- "late" and "cancelled" are in words.
+- New setups start with two boxes. Saved settings do not change.
+- If live services fail, London stations show TfL timetable times, marked "not live".
+- Six trains now agree with the real ones: Javelin, TGV, Eurostar e300, two London trams and Class 231.
+- The vehicles of a train are now coupled.
+- Some weak facts are corrected.
+- Making a picture needs much less memory, and the same picture is not made twice at once.
+
 ## 0.31.14
 
 - David Lloyd George is now drawn as the real engine, a double Fairlie with a chimney at each end.

@@ -65,7 +65,6 @@ def test_files_are_made_by_the_scripts(batch):
         for kind, svg in {**want, "portrait": want["portrait"]()}.items():
             assert (d / f"{kind}.svg").read_text() == svg, f"{folder}/{kind}.svg is old"
             assert set(re.findall(r"#[0-9a-f]{6}\b", svg)) <= HEX, folder
-        assert all((d / f"{n}.png").exists() for n in ("portrait", "portrait-six-colour", "landscape", "cutout")), folder
 
 
 COMPARISON = re.compile(r"llama|elephant|hippo|giraffe|whale|penguins|\bbuses|London bus\b|cheetah|racehorse|T\. rex|Big Ben|baths|football pitch|lorr(?:y|ies)|Pendolino trains")

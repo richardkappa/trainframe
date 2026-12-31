@@ -178,7 +178,7 @@ A different drawing with no entry is shown one time, as it is.
     cd art && python3 make_all.py --batch 1-example          # or add folder names, to make only these
     cd .. && python3 -m pytest -q tests/art -k 1-example
 
-Look at `batches/1-example/sheet.png`, and at `portrait.png` and `portrait-six-colour.png` of each train. Compare them with the photos. Keep the PNG files in git.
+Look at `batches/1-example/sheet.png`, and at `portrait.png` and `portrait-six-colour.png` of each train. Compare them with the photos. The PNG files of one train are not in git: keep the SVG files in git.
 
 **Do not run `make_poster.py`.** One person does this after all the batches are ready, and then runs all the tests: `python3 make_poster.py`, then `python3 -m pytest -q`. Until then, the poster test fails. That person also adds 1 to `VERSION` in `trainframe/render/__init__.py` if a drawing that exists changed.
 

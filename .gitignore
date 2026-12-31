@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 local-data/
 settings.json
+# The scripts in art/ make these pictures again. The app does not use them.
+train_frame/art/*/*.png
+train_frame/art/batches/*/*.png
