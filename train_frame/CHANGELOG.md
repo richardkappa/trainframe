@@ -3,6 +3,7 @@
 ## 0.31.10
 
 - Many more facts about the lines and places of the special trains.
+- The Great Orme Tramway of Llandudno, with a picture and facts.
 - The preview poster tests different settings and trains on each run.
 
 ## 0.31.9

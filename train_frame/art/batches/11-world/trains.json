@@ -159,5 +159,12 @@
   "group": "Around the world",
   "label": "USA",
   "front": "INK"
+ },
+ "great-orme-tramway": {
+  "category": "trams",
+  "station": "Llandudno",
+  "group": "Trams and city trains",
+  "label": "Great Orme Tramway, Wales",
+  "front": "NAVY"
  }
 }

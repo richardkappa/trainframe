@@ -82,3 +82,7 @@ Drawn from the usual look of the real ones; the colours and details are simple. 
 ## Budapest funicular and Walt Disney World monorail
 
 Simple drawings, with no logos. Sources of the facts: https://www.wikiwand.com/en/articles/Budapest_Castle_Hill_Funicular, https://en.wikipedia.org/wiki/Walt_Disney_World_Monorail_System and https://en.wikipedia.org/wiki/Walt_Disney_World_Railroad
+
+## Great Orme Tramway
+
+Added on 31 December 2026. It is in Britain and its type is "trams", not "international". The shape and colours are from one photo on Wikimedia Commons. There is no company name on the car.

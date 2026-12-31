@@ -45,10 +45,11 @@ def test_trains_of_the_world_are_only_in_the_fact_box():
     from trainframe import artdata, specials
     world = {f for f, line in artdata.trains().items() if line["batch"] == "11-world"}
     assert world and world <= set(art.all_trains())
-    assert all(category(f) == "international" for f in world)
+    abroad = world - {"great-orme-tramway"}           # in Wales: it is in the type "Trams and DLR"
+    assert all(category(f) == "international" for f in abroad) and category("great-orme-tramway") == "trams"
     assert all(artdata.facts()[f]["facts"] and artdata.facts()[f]["fun"] and art.whole(f) for f in world)
     assert not world & {d.folder for d in art.drawings().values()} and not world & set(specials.names().values())
     assert not artdata.read("11-world", "rules")
     fact = lambda subject, place, operator="": ("Name", "A fact.", "key")
     shown = {scene._train_fact(str(i), 1, set(), lambda key: None, fact, ["international"]).art for i in range(400)}
-    assert world <= shown
+    assert abroad <= shown

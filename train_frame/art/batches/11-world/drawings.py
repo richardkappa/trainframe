@@ -611,6 +611,32 @@ def disney_monorail():
     p.line(1262, 84, 1262, 268, 7)
     return "".join(p.o)
 
+def great_orme():
+    """The Great Orme Tramway of Llandudno: a long blue cable car with open sides and a platform at each end."""
+    p = Pen(); p.rail(20, 1180)
+    for a, b in ((250, 360), (820, 930)):
+        p.path(f"M{a-46},322 H{b+46} L{b+26},352 H{a-26}Z", "STEEL", 6)
+        for x in (a, b): p.circ(x, 350, 33, "INK"); p.circ(x, 350, 21, "STEEL"); p.circ(x, 350, 8, "INK")
+    p.rect(52, 292, 1128, 322, "MIDNIGHT", 5, 8)
+    for x0, x1 in ((48, 150), (1030, 1132)): p.rect(x0, 342, x1, 356, "YELLOW", 4, 5)
+    for x in (58, 140, 1040, 1122): p.line(x, 292, x, 60, 9)                              # posts of the platforms
+    for x0, x1 in ((48, 230), (950, 1132)):                                             # the end panels
+        p.rect(x0, 184, x1, 300, "NAVY", 10, 9); p.rect(x0+18, 200, x1-18, 284, "IVORY", 14); p.rect(x0+30, 210, x1-30, 274, "NAVY", 10)
+    p.text(139, 264, "6", 66, "IVORY"); p.text(1041, 264, "6", 66, "IVORY")
+    p.rect(230, 70, 950, 186, "PALE", 0, 8)                                              # the open side
+    for i in range(6):
+        x = 236+i*120
+        p.glass(x+10, 84, x+102, 182, 26, 6)
+        if i != 2:                                                                       # people on the seats
+            c = x+(40 if i % 2 else 70); p.path(f"M{c-30},182 Q{c-28},140 {c},138 Q{c+28},140 {c+30},182Z", ("RED", "GREEN", "BLUE")[i % 3], 4)
+            p.circ(c, 122, 19, "ORANGE", 4)
+    p.rect(220, 182, 960, 306, "NAVY", 6, 10); p.rect(244, 200, 936, 286, "IVORY", 16); p.rect(256, 210, 924, 276, "NAVY", 12)
+    for x in (340, 840): p.path(f"M{x-34},243 L{x},224 L{x+34},243 L{x},262Z", "IVORY")
+    p.line(430, 243, 750, 243, 10, "IVORY")
+    p.path("M16,72 Q30,18 150,12 H1030 Q1150,18 1164,72Z", "IVORY", 10); p.rect(150, -4, 1030, 16, "ROOF", 8, 7)
+    p.line(470, -4, 150, -48, 11); p.circ(146, -48, 13, "STEEL", 5); p.line(470, -4, 520, -4, 14)   # the pole for the wire
+    return "".join(p.o)
+
 # folder: (function, title, background ink, title ink, portrait (scale, x), landscape (scale, x), cut-out x0, x1)
 P = (1.28, 62)
 DOME = 342                       # the Train Fact box cuts off higher parts, and the glass roof must be visible
@@ -634,6 +660,7 @@ TRAINS = {
     "rocky-mountaineer":  cut(rocky, -158, "Rockies", "PASTEL", "INK", (1.16, 62), (0.98, 88), 20, 2768, DOME),
     "darjeeling":         cut(darjeeling, -74, "Darjeeling", "IVORY", "INK", (1.20, 72), (0.96, 88), 10, 1174),
     "lynton-cliff-railway": (funicular, "Lynton", "IVORY", "INK", (1.20, 72), (0.96, 88), 0, 1210),
+    "great-orme-tramway": (great_orme, "Llandudno", "IVORY", "INK", (1.20, 68), (0.98, 88), 0, 1185),
     "budapest-funicular": (siklo, "Budapest", "CREAM", "INK", (1.20, 70), (0.98, 88), 0, 1110),
     "disney-monorail":    (disney_monorail, "Florida", "SKY", "INK", (1.20, 62), (0.98, 88), 0, 1480),
     "wuppertal-monorail": (schwebebahn, "Wuppertal", "CREAM", "INK", (1.20, 62), (0.98, 88), 0, 1480),
