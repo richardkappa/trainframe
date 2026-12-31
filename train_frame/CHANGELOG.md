@@ -1,5 +1,9 @@
 # Changes
 
+## 0.31.12
+
+- The app has an icon and a logo in Home Assistant.
+
 ## 0.31.11
 
 - The Beilhack snow plough train now has two engines between its two ploughs.
