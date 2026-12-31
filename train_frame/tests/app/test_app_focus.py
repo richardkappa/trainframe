@@ -43,3 +43,14 @@ def test_the_check_of_the_settings():
     for bad in ({**RULE, "to": "07:15"}, {**RULE, "stations": {}}, {**RULE, "stations": {"x": ["Leeds"]}}):
         with pytest.raises(SettingsError):
             merge(AppSettings(), {"focus_times": [bad]})
+
+
+def test_a_focused_station_uses_the_free_lines_for_more_times():
+    """The places that are not shown leave empty lines: the times of the others go on into them."""
+    from trainframe.render.styles.orange_side import _spread
+    from trainframe.render.scene import Row, Time
+    row = Row("Leeds", "", [Time(f"07:{n:02}", False, False) for n in range(10, 20)])
+    lines = _spread([row], 4, 3)
+    assert [len(r.times) for r in lines] == [4, 4, 2] and [r.destination for r in lines] == ["Leeds", "", ""]
+    assert [len(r.times) for r in _spread([row], 4, 2)] == [4, 6]       # the last line says how many more
+    assert [len(r.times) for r in _spread([row], 4, 1)] == [10]

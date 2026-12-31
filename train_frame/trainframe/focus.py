@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
-MINUTES = 90        # in a focus time the list looks this far ahead, or farther
-PER_PLACE = 6       # and shows this many trains to each place
+MINUTES = 90        # in a focus time the list shows all the trains of the next 90 minutes
+PER_PLACE = 12      # and at most this many to each place
 
 
 def active(settings, now: datetime) -> dict[str, set[str]]:

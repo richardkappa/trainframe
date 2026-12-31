@@ -10,6 +10,8 @@ Every colour in the SVG must be the hex colour of an ink.
 """
 from __future__ import annotations
 
+from dataclasses import replace
+
 from ... import art
 from ...night import Night
 from ...scene import Scene
@@ -262,7 +264,7 @@ def _list(c: Canvas, scene: Scene, x, y, w, h, least=.64):
         c.text(left, yy + 32 * k, g.station, 38 * k, "INK", max_w=right - left)
         c.rect(left, yy + 42 * k, right - left, 4, "INK")
         yy += HEAD * k
-        for r in g.rows[:n]:
+        for r in (_spread(g.rows[:n], min(4, _slots(left, right, k)), n) if g.lines else g.rows[:n]):
             _row(c, r, left, right, yy + 32 * k, k)
             yy += ROW * k
         yy += GAP * k
@@ -270,13 +272,38 @@ def _list(c: Canvas, scene: Scene, x, y, w, h, least=.64):
         c.text(left, yy + 10 * k, f"and {dropped} more destination{'s' if dropped > 1 else ''}", 24 * k, "INK", bold=False)
 
 
+def _slots(left, right, k) -> int:
+    """How many times _row can show."""
+    return max(1, min(6, int((right - left - 104 * k - min(330 * k, (right - left) * .35)) // (104 * k))))
+
+
+def _spread(rows, size: int, lines: int) -> list:
+    """`lines` lines at most for these rows: a row with more than `size` times goes on into the free lines.
+    The last line of a row keeps all its other times, and shows how many there are."""
+    want = [-(-len(r.times) // size) for r in rows]
+    got = [1] * len(rows)
+    free = lines - len(rows)
+    while free > 0 and any(g < w for g, w in zip(got, want)):
+        for i in range(len(rows)):
+            if free > 0 and got[i] < want[i]:
+                got[i] += 1
+                free -= 1
+    out = []
+    for r, g in zip(rows, got):
+        for n in range(g):
+            times = r.times[n * size:] if n == g - 1 else r.times[n * size:(n + 1) * size]
+            out.append(r if g == 1 else replace(r, times=times) if n == 0 else replace(r, destination="", art="", times=times))
+    return out
+
+
 def _row(c: Canvas, r, left, right, base, k):
     """One destination and its times. k: size of the text and the columns."""
     z = min(1, (ROW * k - 2) / ICON_H)          # real size; smaller only if the rows are very near
-    c.icon(r.art, left - ICON_LEFT * z, base - 11 * k - ICON_H * z / 2, z)
+    if r.art:
+        c.icon(r.art, left - ICON_LEFT * z, base - 11 * k - ICON_H * z / 2, z)
     col = 104 * k
     dest_w = min(330 * k, (right - left) * .35)
-    slots = max(1, min(6, int((right - left - 104 * k - dest_w) // col)))
+    slots = _slots(left, right, k)
     shown = r.times if len(r.times) <= slots else r.times[:slots - 1] if slots > 1 else r.times[:1]
     more = len(r.times) - len(shown)
     cells = len(shown) + (1 if more else 0)
@@ -315,8 +342,8 @@ def _box_sizes(boxes, room: float, picture: int = 222) -> list[tuple[float, int]
 
     Rows go first, then the pictures get lower, and then the text gets smaller."""
     room -= BOX_GAP * (len(boxes) - 1)
-    rows = [max(1, len(b.group.rows)) if b.group else
-            max(1, min(2, max(len(g.rows) for g in b.groups))) if b.groups else 0 for b in boxes]
+    rows = [max(1, len(b.group.rows), b.group.lines) if b.group else
+            max(1, min(2, max(max(len(g.rows), g.lines) for g in b.groups))) if b.groups else 0 for b in boxes]
     pic, k = picture, 1.0
 
     def height(i):
@@ -372,7 +399,10 @@ def _station(c: Canvas, group, empty_text, x, y, w, h, n):
     c.text(left, yy + 32 * k, group.station, 38 * k, "INK", max_w=right - left - used)
     c.rect(left, yy + 42 * k, right - left, 4, "INK")
     yy += HEAD * k
-    for r in group.rows[:n]:
+    lines = group.rows[:n]
+    if group.lines:
+        lines = _spread(lines, min(4, _slots(left, right, k)), n)
+    for r in lines:
         _row(c, r, left, right, yy + 32 * k, k)
         yy += ROW * k
     if not group.rows:
@@ -396,8 +426,12 @@ def _station_rows(c: Canvas, groups, empty_text, x, y, w, h, n):
         c.text(left, base, name, 33 * k, "INK", max_w=name_w - 10, min_size=18 * k)
         x0 = left + name_w
         dest = x0 + 92 * k
-        for r in g.rows[:n]:
-            c.icon(r.art, x0 - ICON_LEFT * .75 * k, base - 11 * k - ICON_H * .75 * k / 2, .75 * k)
+        lines = g.rows[:n]
+        if g.lines:
+            lines = _spread(lines, max(1, min(3, int((right - dest - 190 * k) // col))), n)
+        for r in lines:
+            if r.art:
+                c.icon(r.art, x0 - ICON_LEFT * .75 * k, base - 11 * k - ICON_H * .75 * k / 2, .75 * k)
             slots = max(1, min(3, int((right - dest - 190 * k) // col)))
             times = r.times[:slots]
             c.text(dest, base, r.destination, 30 * k, "INK", bold=False,

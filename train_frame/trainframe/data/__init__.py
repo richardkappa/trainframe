@@ -36,7 +36,7 @@ def _choose(rows: list[ldbws.BoardRow], settings: Settings, now: datetime) -> li
     count_mode = settings.list_mode == "count"
     minutes = 120 if count_mode else int(settings.window_minutes)
     rows, focused = focus.narrow(rows, settings, to_london(now))
-    rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, max(minutes, focus.MINUTES)
+    rows = sorted((r for r in rows if ldbws.in_window(r.departure, now, (focus.MINUTES if count_mode else max(minutes, focus.MINUTES))
                                                       if r.departure.station_crs in focused else minutes)),
                   key=lambda r: r.departure.expected or r.departure.scheduled)
     if not count_mode:

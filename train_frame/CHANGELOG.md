@@ -1,5 +1,9 @@
 # Changes
 
+## 0.31.8
+
+- In a focus time, the trains that stay use the empty lines to show more times, up to the next 90 minutes.
+
 ## 0.31.7
 
 - The British Pullman picture now has a diesel engine (Class 67). A steam engine shows only for a steam trip.

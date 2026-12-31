@@ -80,6 +80,7 @@ class Row:
 class Group:
     station: str
     rows: list[Row] = field(default_factory=list)
+    lines: int = 0      # focus time: the lines that the station has without it; the times go on into them
 
 
 @dataclass
@@ -165,6 +166,9 @@ class Scene:
 
 def _when(d: Departure) -> datetime:
     return local(d.expected) or local(d.scheduled)
+
+
+FOCUS_LINES = 4     # not more lines than this for a station in a focus time
 
 
 def _listed(deps: list[Departure], settings: Settings, now: datetime, made: datetime) -> list[Departure]:
@@ -449,6 +453,7 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
             train = class_name(key) if key else _only_class(big)
         sentence = _sentence(big, big is running[0], title, track, train)
 
+    focused = set(focus.active(settings, local(snap.generated)))
     by_station: dict[str, Group] = {}
     for crs in order:
         rows: dict[tuple, Row] = {}
@@ -461,6 +466,9 @@ def build_scene(snap: Snapshot, settings: Settings, now: datetime, battery: int 
         if crs in buses and not rows:
             rows[("", True)] = Row("Buses replace trams", "BUS")
         by_station[crs] = Group(names.get(crs, crs), list(rows.values()))
+        if crs in focused:      # fill the space of the places that are not shown
+            before = len({place for at, place in snap.places if at == crs})
+            by_station[crs].lines = min(FOCUS_LINES, before, sum(-(-len(r.times) // 4) for r in rows.values()))
     groups = [g for g in by_station.values() if g.rows]
 
     def special(avoid, used=()):
