@@ -1,5 +1,10 @@
 # Changes
 
+## 0.31.10
+
+- More facts about the line of the Cumbrian Mountain Express.
+- The preview poster tests different settings and trains on each run.
+
 ## 0.31.9
 
 - A replacement bus is now called "Rail replacement bus". The picture does not name the model of the bus.
