@@ -2,7 +2,7 @@
 
 ## 0.31.10
 
-- More facts about the line of the Cumbrian Mountain Express.
+- Many more facts about the lines and places of the special trains.
 - The preview poster tests different settings and trains on each run.
 
 ## 0.31.9
