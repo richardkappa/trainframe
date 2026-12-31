@@ -232,7 +232,7 @@ def pullman():
     """A Class 67 diesel and the coaches. Steam trips are a special train with their own engine (Clan Line)."""
     spec = importlib.util.spec_from_file_location("batch5", pathlib.Path(__file__).parent/"batches/5-midlands-west/drawings.py")
     batch = importlib.util.module_from_spec(spec); spec.loader.exec_module(batch)
-    p = Pen(); p.rail(-30, 7600)
+    p = Pen(); p.rail(-30, 7600); p.link(1960, 2010, 290)
     engine = batch.class67(body="RED", roof="STEEL", low="STEEL", nose="RED", follow=False, rail=False)
     p.o.append(engine.replace('id="c', 'id="loco').replace("url(#c", "url(#loco"))     # its own clip names
     pullman_shapes(p, PULLMAN_AT)
@@ -456,6 +456,16 @@ def class374():
     if FOLLOW: p.path("M2614,-8 H3300 V304 H2614Z", "NAVY", 9); p.rect(2620, 234, 3300, 300, "ROOF"); p.rect(2620, 226, 3300, 234, "YELLOW")
     return "".join(p.o)
 
+def articulated(p, x, join, top, low, f, paint, wheels, r=46):
+    """Two carriages of a TGV or a Eurostar. The first one has its own wheels next to the engine. The wheels at `join` carry
+    the end of this carriage and the start of the next one. paint(p, x0): colours on a carriage that starts at x0."""
+    if not FOLLOW: return
+    p.bogie(x+wheels[0], x+wheels[1], r); p.bogie(join-130, join+130, r)
+    for a, b, c in ((x, join-17, 1), (join+17, 5200, 2)):
+        d = f"M{a},{low} V{top+14} Q{a},{top} {a+14},{top} H{b-14} Q{b},{top} {b},{top+14} V{low}Z"
+        p.path(d, f, 12); p.clip(d); paint(p, a); p.unclip(); p.path(d, w=9)
+    p.rect(join-20, top+36, join+20, low-10, "STEEL", 3, 6); p.line(join, top+42, join, low-16, 4)
+
 CAB373 = ("M2215,8 L560,8 C470,10 396,30 330,70 L176,166 C110,206 62,232 54,276 L52,316 Q54,336 76,340 L110,348 H240 L270,300 H2215Z")
 def class373():
     p = Pen(); p.rail(); p.path("M266,282 H2215 V312 H266Z", "INK")
@@ -480,9 +490,11 @@ def class373():
     p.path("M900,4 L912,-10 H1500 L1512,4Z", "STEEL", 6); _panto(p, 1700)
     p.bellows(2215, 34, 34, 292)
     if FOLLOW:
-        p.bogie(2320, 2580)                     # the coach needs wheels; the app mirrors this half to make a whole coach
-        b = "M2249,20 Q2251,8 2264,8 H3300 V300 H2249Z"; p.path(b, "NAVY", 9)
-        p.rect(2255, 250, 3300, 295, "ROOF"); p.rect(2255, 240, 3300, 250, "YELLOW"); p.glass(2420, 88, 2570, 172, 12, 6); p.glass(2610, 88, 2760, 172, 12, 6); p.rect(2290, 62, 2390, 280, "ROOF", 6, 6)
+        def paint(p, x): p.rect(x, 250, 5200, 310, "ROOF"); p.rect(x, 240, 5200, 250, "YELLOW")
+        articulated(p, 2249, 4119, 8, 300, "NAVY", paint, (71, 331))      # the app mirrors the first carriage to make the second one
+        p.rect(2290, 62, 2390, 280, "ROOF", 6, 6)
+        for a in range(2420, 5000, 190):
+            if not 3930 < a < 4140: p.glass(a, 88, a+150, 172, 12, 6)
     return "".join(p.o)
 
 # The background is a colour of the operator (sources: README.md) that is different from the train body.

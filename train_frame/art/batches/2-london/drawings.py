@@ -81,7 +81,7 @@ def class68():
     p = Pen(); p.rail(); p.path("M206,290 H1856 V312 H206Z", "INK"); p.box(790, 1270, 362); p.line(800, 326, 1260, 326, 4); p.line(1030, 286, 1030, 358, 4)
     p.bogie(360, 640, 55); p.bogie(1422, 1702, 55)
     if T.FOLLOW:                                                                                   # the first coach
-        x = 2086; p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); p.path(f"M{x},12 H{x+1500} V292 H{x}Z", "MIDNIGHT", 9)
+        x = 2086; p.link(x-60, x+30, 284); p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); p.path(f"M{x},12 H{x+1500} V292 H{x}Z", "MIDNIGHT", 9)
         p.rect(x+5, 17, x+1500, 48, "STEEL"); p.rect(x+50, 68, x+142, 280, "BLUE", 6, 5); p.glass(x+74, 90, x+118, 184, 8, 5)
         for i in range(5): p.glass(x+190+i*200, 98, x+350+i*200, 186, 12, 6)
     for s, x in ((1, 24), (-1, 2038)): q = sorted((x, x+s*44)); p.rect(q[0], 276, q[1], 292, "STEEL", 2, 5); q = sorted((x-s*8, x+s*3)); p.rect(q[0], 260, q[1], 308, "ROOF", 4, 5)

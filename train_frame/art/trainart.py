@@ -128,6 +128,9 @@ class Pen:
     def roofhatch(s, f="ROOF"):
         s.path("M180,13 V34 Q180,41 187,41 H232 Q239,41 239,34 V13", f, 3.5)
         for y in (21, 30): s.line(191, y, 228, y, 3)
+    def link(s, x0, x1, y=288):
+        """The coupling between two vehicles. It goes behind all the other shapes (but after the rail), so it can be a little too long."""
+        t = Pen(); t.rect(x0, y-8, x1, y+8, "STEEL", 3, 5); s.o[1:1] = t.o
     def bellows(s, x, w=60, y0=56, y1=278):
         # The end of a gangway as seen from the side: dark rubber, set in from the roof and the floor, and the
         # coupling below it. It is the same from both ends, so that a mirrored half agrees.

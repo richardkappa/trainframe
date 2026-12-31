@@ -65,3 +65,4 @@ We looked at these pages only. No photo or drawing is in the project.
 - Colours are checked against our drawing. The source is the page or photo of the livery; we did not look at the photos again.
 - The number of wheels comes from the wheel arrangement of the class: two bogies with two axles for each car.
 - The pages were read through a web reading tool. Each fact has one source.
+- B07: Wikipedia gives 36 tonnes, but it does not say if this is for one car. We found no second source, so there is no weight fact.

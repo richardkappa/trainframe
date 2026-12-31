@@ -43,6 +43,7 @@ Checked on 27 December 2026. Ten drawings, three new shape families.
 
 ## Sources
 
+- Class 395: only the two end cars have a pantograph (Wikipedia). The places of the parts below a middle car are an estimate.
 - Classes: https://en.wikipedia.org/wiki/British_Rail_Class_395 and the same address with 171, 379, 387, 707, 710, 717
 - Lines and fleets: https://en.wikipedia.org/wiki/Southeastern_(train_operating_company), https://en.wikipedia.org/wiki/Weaver_line, https://en.wikipedia.org/wiki/Suffragette_line, https://en.wikipedia.org/wiki/Northern_City_Line
 - Class 379 at Great Northern: https://www.railadvent.co.uk/2025/02/first-of-additional-trains-arrive-with-govia-thameslink-railway.html

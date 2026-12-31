@@ -1,5 +1,5 @@
 {
- "class395-southeastern": {"front": [43, 2156], "car": [1214, 2156], "half": true, "coach": true, "most": 6, "top": -31},
+ "class395-southeastern": {"front": [43, 2156], "car": [2156, 3178], "half": true, "most": 6, "top": -31},
  "class707-southeastern": {"front": [6, 2110], "back": true, "top": -14},
  "class377-southeastern": {"front": [6, 2076], "back": true, "top": 3},
  "class171-southern": {"front": [6, 2444], "back": true, "top": -9},

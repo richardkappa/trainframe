@@ -16,6 +16,7 @@ def ng_rear(p, x, y): p.rect(x, y-9, x+26, y+9, "STEEL", 3, 5); p.rect(x+26, y-1
 def narrow_coach(p, x, low, up, roof, w, y0):
     """Small coaches behind a narrow gauge engine."""
     for a in (x, x+w+50, x+2*w+100, x+3*w+150):
+        p.link(a-64, a+30, 294)
         p.path(f"M{a+20},284 H{a+w-20} V308 H{a+20}Z", "INK")
         for c in (a+110, a+230, a+w-230, a+w-110): p.circ(c, 344, 40, "INK"); p.circ(c, 344, 26, "SHINE"); p.circ(c, 344, 12, "INK")
         p.rect(a, y0+20, a+w, 288, low, 8, 9); p.rect(a+8, y0+44, a+w-8, 180, up, 4)
@@ -175,8 +176,8 @@ def tgv():
     p.path("M800,12 L814,-6 H1300 L1314,12Z", "STEEL", 6); _panto(p, 1600, 14)
     p.bellows(E, 34, 40, 290)
     def paint(p, x): p.rect(x, 0, 5200, 36, "STEEL"); p.rect(x, 68, 5200, 192, "WHITE"); p.rect(x, 80, 5200, 180, "STEEL")
-    next_car(p, E+34, 14, 298, "ORANGE", paint, (330, 630), 48)
-    if T.FOLLOW: p.rect(2290, 60, 2380, 286, "ORANGE", 6, 6); p.glass(2314, 88, 2356, 168, 6, 5); row(p, range(2450, 5000, 190), 150, 92, 168, 12)
+    T.articulated(p, E+34, 4119, 14, 298, "ORANGE", paint, (71, 371), 48)               # the app mirrors the first carriage to make the second one
+    if T.FOLLOW: p.rect(2290, 60, 2380, 286, "ORANGE", 6, 6); p.glass(2314, 88, 2356, 168, 6, 5); row(p, [a for a in range(2430, 5000, 190) if not 3940 < a < 4140], 150, 92, 168, 12)
     return "".join(p.o)
 
 def ice3():
@@ -258,6 +259,7 @@ def glacier_express():
         p.rect(a, 76, a+130, 160, "STEEL", 4, 6)
         for y in (92, 108, 124, 140): p.line(a+12, y, a+118, y, 4)
     pod(p, 520, 18, 240, "ROOF"); _panto(p, 980, 18); p.line(100, 48, E-100, 48, 5)
+    if T.FOLLOW: p.link(E-20, E+60, 294)
     glass_car(p, E+34, 1850); glass_car(p, E+34+1886, 1850)
     return "".join(p.o)
 
@@ -464,7 +466,7 @@ def superliner(p, x, lounge):
 
 def zephyr():
     p = Pen(); p.rail(-30, 5200); superliner(p, 40, True)
-    if T.FOLLOW: superliner(p, 40+2627, False)
+    if T.FOLLOW: p.link(2600, 2690, 274); superliner(p, 40+2627, False)
     return "".join(p.o)
 
 def glass_dome(p, x):
@@ -534,6 +536,7 @@ def ghan():
     p.rect(900, -18, 1120, 0, "STEEL", 4, 6); p.rect(2150, 276, 2196, 294, "STEEL", 2, 5)
     if T.FOLLOW:
         for x in (E+10, E+10+2340):
+            p.link(x-60, x+30, 286)
             p.bogie(x+230, x+490, 46); p.path(f"M{x+20},284 H{x+2280} V310 H{x+20}Z", "INK"); b = f"M{x},294 V44 Q{x+4},10 {x+50},6 H{x+2250} Q{x+2296},10 {x+2300},44 V294Z"
             p.path(b, "ROOF", 12); p.clip(b); p.rect(x, 0, x+2300, 40, "PALE"); steel(p, x, x+2300, (54, 68, 200, 214, 228, 242, 256, 270)); p.unclip(); p.path(b, w=9)
             p.rect(x+40, 54, x+128, 284, "ROOF", 5, 6); p.glass(x+62, 86, x+106, 170, 6, 5); row(p, range(x+190, x+2100, 190), 146, 92, 180, 12)

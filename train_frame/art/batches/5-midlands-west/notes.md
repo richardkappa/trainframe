@@ -39,6 +39,7 @@ The Class 172 with a front door is the Turbostar car with a different front outl
 - The number and the position of the windows, the boxes below the floor, the roof parts, and the form of all the new fronts.
 - Class 139: two axles, and one double door in the middle. The source gives only the length, the height and the wheel size. The picture has a smaller scale than the other trains.
 - Class 230: two doors on each side of a car. The source says this for the trains of London Northwestern only.
+- Class 231: the real train has two cars, the engine car and two cars. The picture leaves out the second car at each side, as for the other long trains.
 - Class 231 has one door in the first car and Class 756 has two. This is our conclusion from the total of 6 and 7 doors on one side.
 - Class 756: the pantograph is on the second car (the source: a "PTS" or "PTSW" car). Thus only the wide picture shows it.
 - Class 398: length of the first section, position of the pantograph.

@@ -3,7 +3,7 @@
  "shinkansen-n700s": {"front": [46, 2755], "car": [1813, 2755], "half": true, "coach": true, "most": 6, "top": 6},
  "shinkansen-e5": {"front": [46, 2670], "car": [1668, 2670], "half": true, "coach": true, "most": 6, "top": 2},
  "doctor-yellow": {"front": [44, 2755], "car": [1789, 2755], "half": true, "coach": true, "most": 6, "top": -41},
- "tgv-sud-est": {"front": [47, 2249], "car": [2249, 3190], "half": true, "top": -43},
+ "tgv-sud-est": {"front": [47, 2249], "car": [2249, 4119], "half": true, "most": 1, "top": -43},
  "ice3": {"front": [46, 2601], "car": [1575, 2601], "half": true, "coach": true, "most": 6, "top": -18},
  "frecciarossa-1000": {"front": [45, 2528], "car": [1526, 2528], "half": true, "coach": true, "most": 6, "top": -22},
  "glacier-express": {"front": [9, 1505], "car": [1505, 3400], "top": -39},

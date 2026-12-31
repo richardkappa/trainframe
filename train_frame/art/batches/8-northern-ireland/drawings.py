@@ -59,7 +59,7 @@ def enterprise():
     for x in (1360, 1500): p.circ(x, 10, 28, "STEEL", 5)
     p.rect(1300, 17, 1560, 44, "ROOF")
     if T.FOLLOW:                                                  # the first coach
-        x = end+22; p.bogie(x+190, x+446); p.path(f"M{x},288 V40 Q{x},14 {x+26},14 H{x+1600} V288Z", "ROOF", 9)
+        x = end+22; p.link(x-70, x+30, 284); p.bogie(x+190, x+446); p.path(f"M{x},288 V40 Q{x},14 {x+26},14 H{x+1600} V288Z", "ROOF", 9)
         p.rect(x+5, 86, x+1600, 204, "BAND"); p.rect(x+5, 236, x+1600, 256, "PLUM"); p.rect(x+40, 62, x+126, 284, "ROOF", 4, 5); p.glass(x+58, 90, x+108, 180, 5, 5)
         for i in range(6): p.glass(x+170+i*200, 96, x+350+i*200, 194, 10, 5)
     return "".join(p.o)

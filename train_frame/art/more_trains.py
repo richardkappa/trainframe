@@ -15,57 +15,74 @@ def _panto(p, x, y=10):
     p.rect(x-60, y-14, x+110, y, "STEEL", 3, 6); p.line(x, y-14, x+88, y-32, 7); p.line(x+88, y-32, x+10, y-52, 7); p.line(x-34, y-52, x+54, y-52, 9)
 
 # ---- London ---------------------------------------------------------------------
+def _tram_wheels(p, *xs):
+    for a in xs: p.circ(a, 351, 33, "INK"); p.circ(a, 351, 20, "STEEL"); p.circ(a, 351, 8, "SHINE")
+def _fold(p, x, w):
+    """The rubber fold between two parts of a tram, from the roof to the floor."""
+    p.rect(x-3, 50, x+w+3, 330, "STEEL", 3, 6)
+    for q in (x+w/3, x+w*2/3): p.line(q, 55, q, 325, 3)
+def _mirrored(p, middle, draw):
+    """The same shapes again, turned round: the other end of a tram."""
+    p.o.append(f'<g transform="translate({2*middle},0) scale(-1,1)">'); draw(); p.o.append('</g>')
+
 TRAM = "M1390,34 H150 C120,34 104,42 98,62 L62,214 Q56,238 56,262 V316 Q56,342 82,342 H1390Z"
+TRAM_MIDDLE = 1460
 def tram():
+    """CR4000: two long parts, and between them a very short part that stands on the middle wheels. One pantograph."""
     p = Pen(); p.rail()
-    for a in (290, 470): p.circ(a, 351, 33, "INK"); p.circ(a, 351, 20, "STEEL"); p.circ(a, 351, 8, "SHINE")
-    _slab(p, TRAM, "WHITE")
-    p.rect(40, 20, 1400, 78, "LEAF"); p.rect(236, 88, 1400, 214, "BAND"); p.rect(200, 284, 1400, 350, "BLUE")
-    p.path("M30,20 H236 V350 H30Z", "LEAF")
-    p.path("M30,70 H170 L140,222 H30Z", "INK"); p.path("M106,82 H156 L130,210 H76Z", "GLASS"); p.path("M126,82 h16 l-28,128 h-16Z", "SHINE")
-    p.path("M30,232 H150 V270 H30Z", "WHITE"); p.path("M30,316 H200 V350 H30Z", "NAVY")
-    _end(p, TRAM)
-    p.circ(88, 252, 9, "YELLOW", 4); p.circ(114, 252, 9, "WHITE", 4)
-    p.line(236, 80, 236, 338, 5); p.line(236, 80, 1390, 80, 4)
-    p.glass(180, 92, 224, 206, 6, 6)
-    for a, b in ((252, 400), (600, 740), (752, 892), (1100, 1234), (1246, 1380)): p.glass(a, 98, b, 204, 6)
-    for x in (420, 920):
-        p.rect(x, 82, x+160, 334, "WHITE", 0, 6)
-        for a in (x+10, x+84): p.glass(a, 96, a+66, 270, 6, 5)
-        p.line(x+80, 84, x+80, 332, 6); p.button(x+168 if x < 500 else x+164, 226)
-    p.path("M560,34 L572,14 H820 L832,34Z", "STEEL", 6); _panto(p, 1000, 34)
-    p.bellows(1390, 70, 48, 330)
-    if T.FOLLOW:
-        p.rect(1460, 34, 2600, 342, "WHITE", 0, 9); p.rect(1466, 39, 2600, 78, "LEAF"); p.rect(1466, 88, 2600, 214, "BAND"); p.rect(1466, 284, 2600, 337, "BLUE")
-        for a in range(1480, 2500, 160): p.glass(a, 98, a+146, 204, 6)
+    def end():
+        _tram_wheels(p, 290, 470); _slab(p, TRAM, "WHITE")
+        p.rect(40, 20, 1400, 78, "LEAF"); p.rect(236, 88, 1400, 214, "BAND"); p.rect(200, 284, 1400, 350, "BLUE")
+        p.path("M30,20 H236 V350 H30Z", "LEAF")
+        p.path("M30,70 H170 L140,222 H30Z", "INK"); p.path("M106,82 H156 L130,210 H76Z", "GLASS"); p.path("M126,82 h16 l-28,128 h-16Z", "SHINE")
+        p.path("M30,232 H150 V270 H30Z", "WHITE"); p.path("M30,316 H200 V350 H30Z", "NAVY")
+        _end(p, TRAM)
+        p.circ(88, 252, 9, "YELLOW", 4); p.circ(114, 252, 9, "WHITE", 4)
+        p.line(236, 80, 236, 338, 5); p.line(236, 80, 1390, 80, 4)
+        p.glass(180, 92, 224, 206, 6, 6)
+        for a, b in ((252, 400), (600, 740), (752, 892), (1100, 1234), (1246, 1380)): p.glass(a, 98, b, 204, 6)
+        for x in (420, 920):
+            p.rect(x, 82, x+160, 334, "WHITE", 0, 6)
+            for a in (x+10, x+84): p.glass(a, 96, a+66, 270, 6, 5)
+            p.line(x+80, 84, x+80, 332, 6); p.button(x+168 if x < 500 else x+164, 226)
+        p.path("M560,34 L572,14 H820 L832,34Z", "STEEL", 6)
+    m = TRAM_MIDDLE; _tram_wheels(p, m-95, *([m+95] if T.FOLLOW else [])); end(); _panto(p, 1000, 34)
+    if T.FOLLOW: _mirrored(p, m, end); _fold(p, 1496, 34)
+    _fold(p, 1390, 34)
+    p.rect(1424, 34, 1496, 342, "WHITE", 0, 9); p.rect(1429, 39, 1491, 78, "LEAF"); p.rect(1429, 88, 1491, 214, "BAND"); p.rect(1429, 284, 1491, 337, "BLUE"); p.glass(1438, 98, 1482, 204, 6)
     return "".join(p.o)
 
-VARIO = "M1300,34 H262 C206,35 170,48 146,78 L78,214 Q56,252 54,284 V318 Q56,342 84,342 H1300Z"
+VARIO = "M640,34 H262 C206,35 170,48 146,78 L78,214 Q56,252 54,284 V318 Q56,342 84,342 H640Z"
+VARIO_MIDDLE = 1635
 def variobahn():
-    """Stadler Variobahn: a longer, rounder nose than the CR4000, and a deep window."""
+    """Stadler Variobahn: five parts. The two ends and the short part in the middle have wheels; the two long parts hang between them."""
     p = Pen(); p.rail()
-    for a in (330, 500): p.circ(a, 351, 33, "INK"); p.circ(a, 351, 20, "STEEL"); p.circ(a, 351, 8, "SHINE")
-    _slab(p, VARIO, "WHITE")
-    p.rect(300, 20, 1310, 74, "LEAF"); p.rect(300, 84, 1310, 222, "BAND"); p.rect(280, 290, 1310, 350, "BLUE")
-    p.path("M30,20 H330 C300,120 300,230 340,350 H30Z", "LEAF")
-    p.path("M30,40 H220 C176,70 150,150 112,232 H30Z", "INK"); p.path("M150,86 L188,64 C164,100 138,160 112,214 L92,214Z", "GLASS")
-    p.path("M170,82 l14,-10 c-22,40 -40,84 -62,134 h-14Z", "SHINE")
-    p.path("M30,300 H262 L280,350 H30Z", "BLUE")
-    _end(p, VARIO)
-    p.path("M72,246 L112,238 L122,250 L104,268 L66,270Z", "INK", 4); p.circ(92, 255, 7, "WHITE")
-    p.path("M218,96 H286 V208 H182Z", "GLASS", 6)
-    p.line(340, 78, 1300, 78, 4)
-    for a, b in ((350, 420), (610, 780), (792, 930)): p.glass(a, 94, b, 212, 8)
-    p.glass(1130, 94, 1288, 212, 8)
-    for x in (436, 946):
-        p.rect(x, 82, x+164, 334, "WHITE", 0, 6)
-        for a in (x+10, x+86): p.glass(a, 96, a+68, 276, 8, 5)
-        p.line(x+82, 84, x+82, 332, 6); p.button(x+(172 if x < 500 else 166), 232)
-    p.path("M420,34 L432,14 H640 L652,34Z", "STEEL", 6); _panto(p, 860, 34)
-    p.bellows(1300, 70, 48, 330)
+    def door(x, wd=150):
+        p.rect(x, 82, x+wd, 334, "WHITE", 0, 6); h = wd/2
+        for a in (x+9, x+h+4): p.glass(a, 96, a+h-13, 276, 8, 5)
+        p.line(x+h, 84, x+h, 332, 6)
+    def part(x0, x1):
+        d = f"M{x0},34 H{x1} V342 H{x0}Z"; _slab(p, d, "WHITE"); p.rect(x0-9, 20, x1+9, 74, "LEAF"); p.rect(x0-9, 84, x1+9, 222, "BAND"); p.rect(x0-9, 290, x1+9, 350, "BLUE"); _end(p, d); p.line(x0, 78, x1, 78, 4)
+    def end():
+        _tram_wheels(p, 400, 560); _slab(p, VARIO, "WHITE")
+        p.rect(300, 20, 650, 74, "LEAF"); p.rect(300, 84, 650, 222, "BAND"); p.rect(280, 290, 650, 350, "BLUE")
+        p.path("M30,20 H330 C300,120 300,230 340,350 H30Z", "LEAF")
+        p.path("M30,40 H220 C176,70 150,150 112,232 H30Z", "INK"); p.path("M150,86 L188,64 C164,100 138,160 112,214 L92,214Z", "GLASS")
+        p.path("M170,82 l14,-10 c-22,40 -40,84 -62,134 h-14Z", "SHINE")
+        p.path("M30,300 H262 L280,350 H30Z", "BLUE")
+        _end(p, VARIO)
+        p.path("M72,246 L112,238 L122,250 L104,268 L66,270Z", "INK", 4); p.circ(92, 255, 7, "WHITE")
+        p.line(340, 78, 640, 78, 4); door(206, 128); p.glass(366, 94, 490, 212, 8); p.glass(504, 94, 626, 212, 8)
+        p.path("M330,34 L342,14 H590 L602,34Z", "STEEL", 6)
+        part(700, 1420); door(900); p.button(1060, 226)                                          # a long part with no wheels
+        for a, b in ((716, 884), (1086, 1240), (1254, 1406)): p.glass(a, 94, b, 212, 8)
+        p.path("M860,34 L872,14 H1240 L1252,34Z", "STEEL", 6)
+        _fold(p, 640, 60); _fold(p, 1420, 70)
+    m = VARIO_MIDDLE; end()
     if T.FOLLOW:
-        p.rect(1370, 34, 2700, 342, "WHITE", 0, 9); p.rect(1376, 39, 2700, 74, "LEAF"); p.rect(1376, 84, 2700, 222, "BAND"); p.rect(1376, 290, 2700, 337, "BLUE")
-        for a in range(1392, 2600, 160): p.glass(a, 94, a+146, 212, 8)
+        _mirrored(p, m, end); _tram_wheels(p, m-85, m+85); part(1490, 1780)
+        for a in (1506, 1642): p.glass(a, 94, a+122, 212, 8)
+        _panto(p, m-20, 34)
     return "".join(p.o)
 
 # New Routemaster, side with the doors. 0.9 of the scale of the trains, so that the two decks fit.
@@ -280,7 +297,7 @@ def coach(p, x, low, up, roof="ROOF"):
 
 def old_coach(p, x, low, roof="ROOF"):
     """A short six-wheel coach with compartment doors, for an engine built before 1920."""
-    p.path(f"M{x+24},286 H{x+676} V312 H{x+24}Z", "INK", 6); p.rect(x-24, 276, x, 294, "STEEL", 2, 5)
+    p.path(f"M{x+24},286 H{x+676} V312 H{x+24}Z", "INK", 6); p.link(x-60, x+10, 285); p.link(x+690, x+760, 285)
     for c in (x+125, x+350, x+575):
         p.circ(c, 342, 42, "INK"); p.circ(c, 342, 28, "SHINE"); p.circ(c, 342, 12, "INK"); p.line(c-34, 308, c+34, 308, 8)
     p.rect(x, 82, x+700, 290, low, 16, 10)
@@ -423,7 +440,7 @@ def stepney():
     buffer(p, 286); p.circ(62, 224, 13, "WHITE", 6)
     p.rect(792, 267, 804, 305, "RED", 2, 5); p.rect(804, 279, 818, 293, "STEEL", 2, 5); p.rect(818, 264, 830, 308, "ROOF", 4, 6)
     if T.FOLLOW:
-        p.path("M880,276 H3000 V300 H880Z", "INK"); p.bogie(1010, 1230)
+        p.path("M880,276 H3000 V300 H880Z", "INK"); p.bogie(1010, 1230); p.link(810, 890, 286)
         p.path("M860,278 V74 Q864,44 900,40 H3000 V278Z", "UMBER", 9); p.rect(866, 45, 3000, 74, "WHITE")
         for a in range(900, 2600, 170): p.glass(a, 100, a+60, 180, 6, 6); p.glass(a+72, 100, a+132, 180, 6, 6); p.line(a+150, 80, a+150, 272, 4)
     return "".join(p.o)
@@ -456,6 +473,7 @@ def river_irt():
     p.rect(1490, 278, 1520, 294, "STEEL", 2, 5)
     if T.FOLLOW:
         for x in (1540, 2300):
+            p.link(x-50, x+40, 286)
             p.path(f"M{x+30},290 H{x+710} V312 H{x+30}Z", "INK"); p.bogie(x+110, x+240, 34); p.bogie(x+500, x+630, 34)
             p.rect(x, 60, x+740, 292, "GREEN", 10, 9); p.rect(x-6, 42, x+746, 66, "ROOF", 8, 7); p.rect(x+16, 96, x+724, 196, "IVORY", 6)
             for a in range(x+30, x+700, 174): p.glass(a, 100, a+140, 190, 8, 6)
@@ -463,8 +481,8 @@ def river_irt():
 
 # folder: (shapes, title, background ink, title ink, portrait (scale, tx), landscape (scale, tx), cut-out x0, x1)
 MORE = {
-    "tram-cr4000":        (tram,       "Wimbledon",  "BLUE",   "WHITE", (1.45, 62), (1.20, 88), 30, 1465),
-    "tram-variobahn":     (variobahn,  "Croydon",    "YELLOW", "INK",   (1.45, 62), (1.20, 88), 30, 1375),
+    "tram-cr4000":        (tram,       "Wimbledon",  "BLUE",   "WHITE", (1.45, 62), (1.20, 88), 30, 1504),
+    "tram-variobahn":     (variobahn,  "Croydon",    "YELLOW", "INK",   (1.45, 62), (1.20, 88), 30, 1494),
     "bus-routemaster":    (routemaster, "London",    "IVORY",  "RED",   (1.02, 80), (1.45, 200), 30, 1035),
     "dlr-b23":            (dlr,        "Woolwich",   "BLUE",   "WHITE", (1.45, 62), (1.18, 88), 0, 1810),
     "elizabeth-class345": (class345,   "Abbey Wood", "SKY",    "WHITE", (1.40, 62), (1.10, 88), 30, 2412),

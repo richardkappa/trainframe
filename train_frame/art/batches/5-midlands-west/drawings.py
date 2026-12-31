@@ -172,8 +172,9 @@ def class230_gwr(): return dtrain("FOREST", None, "SHINE", "YELLOW", roof="BAND"
 # ---- FLIRT: Class 231 and 756. Two cars stand on one bogie ------------------------------------------------------------------------------------
 CABF = ("M1860,10 L300,10 C234,11 192,32 164,72 L98,190 C74,228 60,254 58,284 V322 Q58,338 74,342 H196 L220,298 H1860Z")
 CUTF = (0, 2066)
-def flirt(doors, windows, panto=False):
-    """doors: left end of each door, 146 wide. panto: a pantograph on the roof of the second car."""
+def flirt(doors, windows, panto=False, power=False):
+    """doors: left end of each door, 146 wide. panto: a pantograph on the roof of the second car.
+    power: the second vehicle is the short engine car, and it stands on the wheels that it shares with the cars next to it."""
     p = Pen(); p.rail(); p.path("M216,280 H2060 V306 H216Z", "INK")
     p.box(640, 900, 350, "panels"); p.box(916, 1160, 344, "louvre"); p.box(1176, 1460, 350, "panels")
     p.bogie(310, 580, 43); p.bogie(1742, 2012, 40); p.path(CABF, "WHITE", 12); p.clip(CABF)
@@ -188,12 +189,19 @@ def flirt(doors, windows, panto=False):
     for x in (560, 1060, 1500): _pod(p, x, 260)
     p.bellows(1860, 34, 30, 290)
     if T.FOLLOW:
-        p.path("M1894,10 H3000 V298 H1894Z", "WHITE", 9); p.rect(1899, 15, 3000, 42, "STEEL"); p.rect(1899, 250, 3000, 292, "ROOF"); p.rect(1950, 84, 3000, 198, "BAND")
-        for i in range(4): p.glass(1966+i*166, 96, 2116+i*166, 188, 14)
+        x = 1894
+        if power:
+            w = 560; p.path(f"M{x+130},280 H{x+w-130} V312 H{x+130}Z", "INK"); p.path(f"M{x},10 H{x+w} V298 H{x}Z", "WHITE", 9); p.rect(x+5, 15, x+w-5, 42, "STEEL"); p.rect(x+5, 250, x+w-5, 292, "ROOF")
+            for q in (70, 300):                                                                                    # air grilles of the engines
+                p.rect(x+q, 66, x+q+190, 236, "STEEL", 6, 6)
+                for y in range(84, 232, 18): p.line(x+q+14, y, x+q+176, y, 5)
+            _pod(p, x+60, 180); _pod(p, x+320, 180); p.bellows(x+w, 34, 30, 290); x += w+34; p.bogie(x-152, x+118, 40)
+        p.path(f"M{x},10 H{x+1106} V298 H{x}Z", "WHITE", 9); p.rect(x+5, 15, x+1106, 42, "STEEL"); p.rect(x+5, 250, x+1106, 292, "ROOF"); p.rect(x+56, 84, x+1106, 198, "BAND")
+        for i in range(4): p.glass(x+72+i*166, 96, x+222+i*166, 188, 14)
         if panto: _panto(p, 2000)
     return "".join(p.o)
 
-def class231(): return flirt((1090,), ((456, 600), (616, 760), (776, 920), (936, 1076), (1286, 1424), (1440, 1590), (1606, 1756)))
+def class231(): return flirt((1090,), ((456, 600), (616, 760), (776, 920), (936, 1076), (1286, 1424), (1440, 1590), (1606, 1756)), power=True)
 def class756(): return flirt((650, 1390), ((456, 540), (552, 636), (846, 1006), (1022, 1182), (1198, 1376), (1586, 1740)), panto=True)
 
 # ---- Class 398: tram-train ------------------------------------------------------------------------------------------------------------------------
@@ -225,7 +233,7 @@ def class67(body="BAND", roof="STEEL", low="RED", nose="RED", follow=None, rail=
         x = (lambda v: end-v) if s else (lambda v: v); q = lambda a, b: sorted((x(a), x(b)))
         a, b = q(28, 62); p.rect(a, 272, b, 304, "INK", 2, 6); a, b = q(8, 28); p.rect(a, 280, b, 294, "STEEL", 2, 5); a, b = q(-2, 8); p.rect(a, 264, b, 308, "ROOF", 4, 5)
     if T.FOLLOW if follow is None else follow:                                                                                                           # coach
-        x = end+26; p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); p.path(f"M{x},30 Q{x},12 {x+18},12 H{x+1500} V292 H{x}Z", "BAND", 9)
+        x = end+26; p.link(x-50, x+30, 287); p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); p.path(f"M{x},30 Q{x},12 {x+18},12 H{x+1500} V292 H{x}Z", "BAND", 9)
         p.rect(x+5, 17, x+1500, 46, "STEEL"); p.rect(x+5, 246, x+1500, 288, "RED"); _door1(p, x+40, "RED", 88)
         for i in range(5): p.glass(x+190+i*190, 98, x+330+i*190, 184, 12, 6)
     p.path(CAB67, body, 12); p.clip(CAB67); p.rect(0, 0, end, 54, roof); p.rect(0, 246, end, 306, low)

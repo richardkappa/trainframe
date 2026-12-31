@@ -100,9 +100,10 @@ def tank_cab(p, x0, x1, top, y1, f, ln, roof="INK", door=None, arch=0, over=14, 
     d0, d1 = door or ((x0+x1)/2-28, (x0+x1)/2+28); p.path(f"M{d0},{y1} V{top+56} Q{d0},{top+28} {d0+26},{top+28} H{d1-26} Q{d1},{top+28} {d1},{top+56} V{y1}Z", "INK", 6)
     if win: p.circ((x0+d0)/2, top+62, min(23, (d0-x0)/2-9), "GLASS", 6)
 
-def narrow_coach(p, x, low="RED", up="IVORY", roof="ROOF", w=900, y0=40):
+def narrow_coach(p, x, low="RED", up="IVORY", roof="ROOF", w=900, y0=40, link=True):
     """Small coaches behind a narrow gauge engine."""
     for a in (x, x+w+50, x+2*w+100, x+3*w+150):
+        if link: p.link(a-64, a+30, 294)
         p.path(f"M{a+20},284 H{a+w-20} V308 H{a+20}Z", "INK")
         for c in (a+110, a+230, a+w-230, a+w-110): p.circ(c, 344, 40, "INK"); p.circ(c, 344, 26, "SHINE"); p.circ(c, 344, 12, "INK")
         p.rect(a, y0+20, a+w, 288, low, 8, 9); p.rect(a+8, y0+44, a+w-8, 176, up, 4)
@@ -136,7 +137,7 @@ def double_fairlie():
     Each end has its own two pairs of wheels and its cylinder, on a frame that turns on the bends."""
     p = Pen(); p.rail(3, 5200); f, ln = "RED", "YELLOW"; r = 58
     p.o.append('<g transform="translate(35,0)">')                                                   # the place that whole.json gives
-    if T.FOLLOW: p.rect(1726, 283, 1836, 297, "STEEL", 2, 5); narrow_coach(p, 1809, "RED", "IVORY", "ROOF", 876, 30)
+    if T.FOLLOW: p.rect(1726, 283, 1836, 297, "STEEL", 2, 5); narrow_coach(p, 1809, "RED", "IVORY", "ROOF", 876, 30, link=False)
     def bogie(m):
         """Two wheels and one cylinder. m: gives the place at this end."""
         x0, x1 = sorted((m(108), m(500))); p.rect(x0, 268, x1, 312, "INK", 4, 6)
@@ -315,6 +316,8 @@ def chaloner():
     drivers(p, W, r, "RED", 9, bal=False); coupling(p, W, r); p.rect(66, 296, 96, 314, "STEEL", 3, 5)
     ng_front(p, 278); ng_rear(p, 842, 280)
     if T.FOLLOW:
+        for x in range(930, 5200, 490):
+            p.link(x-95, x+30, 300)
         for x in range(930, 5200, 490):                                                                              # sand wagons
             p.path(f"M{x+20},290 H{x+400} V312 H{x+20}Z", "INK")
             for c in (x+110, x+310): p.circ(c, 344, 40, "INK"); p.circ(c, 344, 26, "SHINE"); p.circ(c, 344, 12, "INK")
@@ -542,6 +545,7 @@ def eight_f():
     tender(p, 1180, 1900, f, None, "SHINE", None)
     if T.FOLLOW:
         for x in (1970, 2500, 3030, 3560):                                                      # coal wagons
+            p.link(x-50, x+20)
             p.path(f"M{x+10},276 H{x+490} V302 H{x+10}Z", "INK")
             for c in (x+110, x+390): wheel(p, c, 48, "SHINE", 8)
             coal(p, x+20, x+480, 118, 44); p.rect(x, 114, x+500, 280, "RED" if x % 1060 else "STEEL", 4, 9)
@@ -575,11 +579,11 @@ def fire_fly():
     p.path("M36,238 H352 V254 H36Z", f, 6); p.path("M608,238 H980 V254 H608Z", f, 6); p.path("M362,238 A128,128 0 0 1 598,238", "none", 6); _curve(p, "M366,232 A126,126 0 0 1 594,232", "YELLOW", 9)
     p.line(900, 240, 900, 120, 7); p.line(972, 240, 972, 120, 7); p.line(894, 120, 978, 120, 8, "YELLOW")                       # only a rail for the driver
     buffer(p); lamp(p, 212)
-    p.path("M1010,262 H1560 V312 H1010Z", f, 6)
+    p.path("M1010,262 H1560 V312 H1010Z", f, 6); p.link(970, 1020, 284)
     for x in (1110, 1285, 1460): wheel(p, x, 61, "UMBER", 10); p.rect(x-20, 296, x+20, 336, "STEEL", 5, 5)
     coal(p, 1060, 1520, 126, 50); p.path("M1010,266 V120 H1560 V266Z", "FOREST", 9); _frame(p, 1032, 142, 1538, 246, "ORANGE", 5, 10); rear(p, 1560)
     if T.FOLLOW:                                                                                # an open coach of the same years
-        p.path("M1650,270 H2600 V300 H1650Z", "INK")
+        p.path("M1650,270 H2600 V300 H1650Z", "INK"); p.link(1590, 1660, 280); p.link(2630, 2680, 280)
         for x in (1790, 2125, 2460): wheel(p, x, 61, "GREEN", 10)
         p.rect(1640, 150, 2610, 276, "GREEN", 4, 9)
         for x in range(1700, 2600, 110): p.line(x, 158, x, 268, 5)
@@ -604,6 +608,7 @@ def steam_elephant():
     p.rect(60, 264, 92, 300, "UMBER", 3, 6); p.rect(1010, 274, 1050, 290, "STEEL", 3, 5)
     if T.FOLLOW:
         for x in range(1070, 5200, 570):                                                                # wooden coal wagons
+            p.link(x-96, x+28, 282)
             for c in (x+130, x+370): wheel(p, c, 52, "STEEL", 8)
             p.rect(x+20, 266, x+480, 296, "UMBER", 3, 6); coal(p, x+20, x+480, 96, 48); p.path(f"M{x},92 H{x+500} L{x+420},270 H{x+80}Z", "BAND", 9)
             for y in (134, 178, 222): p.line(x+20+(y-92)*.4, y, x+480-(y-92)*.4, y, 4, "INK")
