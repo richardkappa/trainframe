@@ -1,7 +1,9 @@
 # Changes
 
-## 0.32.0
+## 1.0.0
 
+- First full release.
+- More facts about the model trains of Thomas on TV.
 - Frames list: each frame has its own type, stations, picture, times, address and token. Your old address and token continue to operate.
 - "Add a frame" asks for the type, direction and name.
 - An A4 print is now a frame, with PDF and PNG, only in Home Assistant.
