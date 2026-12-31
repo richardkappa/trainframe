@@ -254,10 +254,11 @@ class SettingsHandler(Handler):
             if path == "/api/preview":
                 s = merge(store.get(), data.get("settings") or {})
                 kind, art = data.get("kind", "frame"), data.get("art") or None
-                sizes = {f"{w}x{h}" for w, h in render.SCREENS} | set(panels.PANELS)
+                sizes = {f"{w}x{h}" for w, h in render.SCREENS} | set(panels.PANELS) | {"a4", "a4pdf"}
                 if (kind != "frame" and kind not in sizes) or (art and not render.art.drawing(art)):
                     raise SettingsError("This preview is not available")
-                return self.reply(200, self.service.preview(s, kind, art), "image/png", {"Cache-Control": "no-store"})
+                return self.reply(200, self.service.preview(s, kind, art), "application/pdf" if kind == "a4pdf" else "image/png",
+                                  {"Cache-Control": "no-store"})
             if path == "/api/check":
                 from .data import rtt_report
                 s = store.get()

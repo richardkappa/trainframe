@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+from dataclasses import replace
 
 import numpy as np
 
@@ -27,7 +28,10 @@ SCREENS = {
     (2560, 1440): (1920, 1080), (1440, 2560): (1080, 1920),
 }
 
-__all__ = ["art", "STYLES", "SCREENS", "AREAS", "Scene", "build_scene", "render_screen", "render_frame", "etag"]
+# A4 paper, upright: the size of the drawing area, and of the picture at 300 dots per inch
+A4_AREA, A4_PIXELS, A4_MARGIN = (1200, 1697), (2480, 3508), 70
+
+__all__ = ["art", "STYLES", "SCREENS", "AREAS", "render_a4", "Scene", "build_scene", "render_screen", "render_frame", "etag"]
 
 
 def get_style(name: str):
@@ -38,6 +42,13 @@ def render_screen(scene: Scene, style: str, width: int, height: int) -> bytes:
     """Full-colour PNG for a computer screen."""
     lw, lh = SCREENS.get((width, height), (width, height))
     return raster.svg_to_png(get_style(style).svg(scene, lw, lh), width, height)
+
+
+def render_a4(scene: Scene, style: str, pdf: bool = False) -> bytes:
+    """Full-colour picture for A4 paper: a PNG, or a PDF with one A4 page."""
+    scene = replace(scene, frame_margin=A4_MARGIN) if hasattr(scene, "frame_margin") else scene
+    png = raster.svg_to_png(get_style(style).svg(scene, *A4_AREA), *A4_PIXELS)
+    return raster.png_to_pdf(png, 300) if pdf else png
 
 
 def render_frame(scene: Scene, style: str, fmt: str = "png", panel: Panel = DEFAULT) -> bytes:

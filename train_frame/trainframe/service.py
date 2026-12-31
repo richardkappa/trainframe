@@ -291,10 +291,12 @@ class Service:
                 stop.wait(30)
 
     def preview(self, settings, kind: str, art: str | None) -> bytes:
-        """kind: "frame" (as the last frame that asked), the name of a panel, or the size of a screen."""
+        """kind: "frame" (as the last frame that asked), the name of a panel, the size of a screen, "a4" or "a4pdf"."""
         panel = panels.PANELS.get(kind) or (self.panel if kind == "frame" else None)
         scene = self.scene(settings, 80 if panel else None, art, keep=False)
         with self._draw:
+            if kind in ("a4", "a4pdf"):
+                return render.render_a4(scene, settings.style, kind == "a4pdf")
             if panel:
                 return render.render_frame(scene, settings.style, "looks", panel)
             w, h = (int(n) for n in kind.split("x"))

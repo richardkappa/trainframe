@@ -96,7 +96,9 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <aside id="pre"><h2>Preview</h2>
 <img id="shot" alt="Preview of the train picture"><p><span id="pmsg" class="soft" role="status"></span></p>
 <details><summary>Show a different picture</summary><div class="row"><div><label for="kind">Screen</label><select id="kind"><option value="frame">My frame</option></select></div>
-<div><label for="art">Train</label><select id="art"></select></div></div><p><button type="button" id="show">Make the preview again</button></p></details></aside>
+<div><label for="art">Train</label><select id="art"></select></div></div><p><button type="button" id="show">Make the preview again</button></p></details>
+<p><button type="button" id="a4">Show as an A4 print</button> <span id="a4msg" class="soft" role="status"></span></p>
+<div id="a4box" hidden><img id="a4shot" alt="The train picture on A4 paper" style="width:100%;height:auto;border:1px solid #8888"><p><a id="a4pdf" download="train-frame-A4.pdf">Save as PDF</a> · <a id="a4png" download="train-frame-A4.png">Save as picture</a></p></div></aside>
 
 <section><h2>When</h2>
 <label for="interval_minutes">New picture every</label><select id="interval_minutes"></select>
@@ -265,6 +267,9 @@ $("test").onclick=async()=>{if(changed)return say("testout","First select Save. 
 let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:(o=>({...o,focus_times:o.focus_times.filter(r=>Object.keys(r.stations).length)}))(read()),kind:$("kind").value,art:$("art").value})).blob();
  if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
 $("show").onclick=preview;
+let a4urls=[];$("a4").onclick=async()=>{$("a4").disabled=true;say("a4msg","The app makes the A4 picture. Please wait.");try{const o=read(),body={settings:{...o,focus_times:o.focus_times.filter(r=>Object.keys(r.stations).length)},art:$("art").value};
+ const blobs=[];for(const kind of["a4","a4pdf"])blobs.push(await(await api("preview",{...body,kind})).blob());a4urls.forEach(URL.revokeObjectURL);a4urls=blobs.map(b=>URL.createObjectURL(b));
+ $("a4shot").src=$("a4png").href=a4urls[0];$("a4pdf").href=a4urls[1];$("a4box").hidden=false;say("a4msg","")}catch(e){say("a4msg",e.message,1)}$("a4").disabled=false};
 const sync=()=>{if(C.layouts){relevant();dirty()}};
 $("form").addEventListener("input",sync);
 $("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="find_name"&&e.target.id!="find_watch"&&!e.target.closest("#photos")){clearTimeout(wait);wait=setTimeout(preview,600)}});

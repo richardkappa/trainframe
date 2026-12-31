@@ -1,5 +1,9 @@
 # Changes
 
+## 0.31.13
+
+- The app page can show the picture as an A4 print, and save it as a PDF or a picture.
+
 ## 0.31.12
 
 - The app has an icon and a logo in Home Assistant.

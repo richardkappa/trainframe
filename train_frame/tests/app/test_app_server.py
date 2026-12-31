@@ -1,4 +1,5 @@
 import http.client
+import io
 import json
 import socket
 import stat
@@ -7,6 +8,7 @@ import time
 from datetime import datetime, timedelta
 
 import pytest
+from PIL import Image
 from stub import NOW, make_snapshot
 
 from trainframe import files, server
@@ -460,3 +462,10 @@ def test_the_page_says_what_is_not_correct_on_the_frame(app):
 def test_the_page_has_the_rules_for_the_frame(app):
     _, _, body = app.post("/api/settings", {"start_hour": 7, "end_hour": 20, "interval_minutes": 30})
     assert json.loads(body)["rules"] == ["*/30 7-19 *", "0 20 *"]
+
+
+def test_the_a4_print(app):
+    status, h, body = app.post("/api/preview", {"kind": "a4"})
+    assert status == 200 and h["Content-Type"] == "image/png" and Image.open(io.BytesIO(body)).size == (2480, 3508)
+    status, h, body = app.post("/api/preview", {"kind": "a4pdf"})
+    assert status == 200 and h["Content-Type"] == "application/pdf" and body.startswith(b"%PDF")

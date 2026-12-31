@@ -44,6 +44,13 @@ def svg_to_png(svg: str, width: int, height: int) -> bytes:
     return p.stdout
 
 
+def png_to_pdf(png: bytes, dpi: int) -> bytes:
+    """One page with the picture at its true size."""
+    buf = io.BytesIO()
+    Image.open(io.BytesIO(png)).convert("RGB").save(buf, "PDF", resolution=dpi, quality=95)
+    return buf.getvalue()
+
+
 def _ink_parts(svg: str, width: int, height: int, inks: dict, k: int) -> np.ndarray:
     """The ink (its number in `inks`) of each of the k x k parts of each panel pixel."""
     img = Image.open(io.BytesIO(svg_to_png(svg, width * k, height * k))).convert("RGB")
