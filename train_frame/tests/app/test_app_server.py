@@ -253,14 +253,15 @@ def test_a_frame_shows_on_the_page_with_its_picture(app):
         if frames and frames[0]["shown"]:
             break
         threading.Event().wait(0.1)
-    assert [f["name"] for f in frames] == ["Frame 1"] and frames[0]["battery"] == 80
+    assert [f["name"] for f in frames] == ["My frame"] and frames[0]["battery"] == 80
     status, _, picture = app.ask(app.settings, "GET", f"/api/frame-picture?id={frames[0]['id']}")
     assert status == 200 and picture[:4] == b"\x89PNG"
     assert app.ask(app.settings, "GET", "/api/frame-picture?id=../settings")[0] == 404
     status, _, body = app.post("/api/frames", {"id": frames[0]["id"], "name": "Hall"})
     assert json.loads(body)["frames"][0]["name"] == "Hall"
     _, _, body = app.post("/api/frames", {"id": frames[0]["id"], "remove": True})
-    assert json.loads(body)["frames"] == []
+    again, = json.loads(body)["frames"]                            # the main frame stays, without its report
+    assert again["name"] == "My frame" and again["seen"] is None
 
 
 PICTURES = ("/frame.png", "/frame.epdgz", "/screen/1920x1080.png")
@@ -301,7 +302,7 @@ def test_a_request_without_the_token_makes_no_frame_and_takes_no_schedule(app):
     app.store.update({"require_token": True, "push_schedule": True})
     fw = {"X-Firmware-Version": "v2", "X-Battery-Percentage": "50", "X-Config-Last-Updated": "1"}
     assert "X-Config-Payload" not in app.ask(app.pictures, "GET", "/frame.png", headers=fw)[1]
-    assert app.service.frames.list() == [] and app.service.frame_status == {}
+    assert app.service.frames.list()[0]["seen"] is None and app.service.frame_status == {}
     real = {**fw, "Authorization": f"Bearer {app.service.access.token}"}
     assert app.ask(app.pictures, "GET", "/frame.png", headers=real)[1]["X-Config-Payload"]
     assert app.service.frame_status["token"] is True
@@ -464,8 +465,3 @@ def test_the_page_has_the_rules_for_the_frame(app):
     assert json.loads(body)["rules"] == ["*/30 7-19 *", "0 20 *"]
 
 
-def test_the_a4_print(app):
-    status, h, body = app.post("/api/preview", {"kind": "a4"})
-    assert status == 200 and h["Content-Type"] == "image/png" and Image.open(io.BytesIO(body)).size == (2480, 3508)
-    status, h, body = app.post("/api/preview", {"kind": "a4pdf"})
-    assert status == 200 and h["Content-Type"] == "application/pdf" and body.startswith(b"%PDF")

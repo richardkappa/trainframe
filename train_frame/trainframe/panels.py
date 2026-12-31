@@ -11,7 +11,8 @@ from urllib.parse import parse_qs
 
 LEVELS = {"gc16": 16, "gc4": 4, "bw": 2}        # grays of a panel that has no colours
 COLOURS = {"spectra6": "six colours", "gc16": "16 grays", "gc4": "4 grays", "bw": "black and white"}
-INCHES = {(1200, 1600, "spectra6"): "13.3", (800, 480, "spectra6"): "7.3", (800, 480, "gc4"): "7.5",
+# Some panels of different sizes send the same report, so a person selects the model (frame_types.py).
+INCHES = {(1200, 1600, "spectra6"): "13.3 or 7.09", (800, 480, "spectra6"): "7.3", (800, 480, "gc4"): "7.5 or 3.97",
           (800, 480, "bw"): "7.5 or 4.26", (1872, 1404, "gc16"): "10.3", (960, 540, "gc16"): "4.7"}
 
 
@@ -45,8 +46,10 @@ class Panel:
     @property
     def label(self) -> str:
         """For the settings page."""
-        return (f"{INCHES[self.width, self.height, self.kind]}-inch, {COLOURS[self.kind]}, "
-                f"{'portrait' if self.tall else 'landscape'}")
+        return self.words(INCHES[self.width, self.height, self.kind])
+
+    def words(self, inches: str) -> str:
+        return f"{inches}-inch, {COLOURS[self.kind]}, {'portrait' if self.tall else 'landscape'}"
 
 
 PANELS = {p.name: p for p in (Panel(*size, tall) for size in INCHES for tall in (size[1] > size[0], size[1] <= size[0]))}

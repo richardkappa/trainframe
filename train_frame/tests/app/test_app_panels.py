@@ -120,7 +120,7 @@ def test_the_page_shows_the_picture_upright(app):
     app.ask(app.pictures, "GET", "/frame.png", headers=headers(PANELS["800x480-gc4-portrait"]))
     assert kept.wait(20)
     f, = json.loads(app.ask(app.settings, "GET", "/api/frames")[2])["frames"]
-    assert f["panel"] == "7.5-inch, 4 grays, portrait" and f["shape"] == [480, 800] and f["advice"] == []
+    assert f["panel"] == "7.5 or 3.97-inch, 4 grays, portrait" and f["shape"] == [480, 800] and f["advice"] == []
     small = Image.open(io.BytesIO(app.ask(app.settings, "GET", f"/api/frame-picture?id={f['id']}")[2]))
     assert small.size == (384, 640)
     assert np.asarray(small.convert("L"))[-6:].std() < 40 < np.asarray(small.convert("L"))[60:180].std()     # the train is at the top

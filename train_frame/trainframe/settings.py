@@ -5,7 +5,7 @@ import json
 import os
 import re
 import threading
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, field, fields, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -14,6 +14,9 @@ from .files import write_safe
 from .model import Settings
 
 SECRETS = ("ldbws_key", "rtt_token", "photo_token")
+# These are for the full app. All the other settings belong to one frame.
+SHARED = ("ldbws_key", "rtt_token", "demo", "timetable_places", "special_stations", "manual_specials",
+          "builtin_specials", "prepare_minutes", "require_token", "home_address")
 INTERVALS = (15, 20, 30, 60, 120, 180)
 
 
@@ -71,6 +74,7 @@ class AppSettings(Settings):
     random_kinds: list[str] = field(default_factory=lambda: [c for c in CATEGORIES if c != "bus"])
     push_schedule: bool = False     # let the server change the wake times of the frame
     require_token: bool = False     # the picture port answers only a request that has the access token
+    home_address: str = ""          # "192.168.1.5:8765": the picture port as the frames see it; only for the page
 
 
 class SettingsError(ValueError):
@@ -229,6 +233,11 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
             d[k] = _text(v, "The address of the photo server", 500)
             if d[k] and not re.fullmatch(r"https?://[^\s/]+(/\S*)?", d[k], re.I):
                 raise SettingsError("The address of the photo server must start with http:// or https://")
+        elif k == "home_address":
+            v = re.sub(r"^http://|/+$", "", _text(v, "The home address", 200), flags=re.I)
+            if v and not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:\d{1,5})?", v):
+                raise SettingsError("The home address is not valid. An example is 192.168.1.5")
+            d[k] = v if not v or ":" in v else v + ":8765"
         elif k == "photo_times":
             d[k] = _photo_times(v)
         elif k == "focus_times":
@@ -307,8 +316,8 @@ def _keep_good(raw: dict) -> tuple[AppSettings, list[str]]:
 class Store:
     """settings.json in the data folder. Only the owner of the process can read it."""
 
-    def __init__(self, folder: str | Path):
-        self.path = Path(folder) / "settings.json"
+    def __init__(self, folder: str | Path, name: str = "settings.json"):
+        self.path = Path(folder) / name
         self._lock = threading.Lock()
         self.problems: list[str] = []       # the names of the saved settings that were not valid; a save clears it
         self._value = self._load()
@@ -323,7 +332,7 @@ class Store:
         try:
             raw = _upgrade(json.loads(text))
         except (ValueError, TypeError, AttributeError) as e:
-            print(f"settings.json is not valid ({type(e).__name__}); the default settings are used", flush=True)
+            print(f"{self.path.name} is not valid ({type(e).__name__}); the default settings are used", flush=True)
             self.problems = ["all"]
             try:                        # keep the file, so that a save does not lose it
                 os.replace(self.path, self.path.with_suffix(".bad"))
@@ -333,7 +342,7 @@ class Store:
         known = {f.name for f in fields(AppSettings)}
         value, self.problems = _keep_good({k: v for k, v in raw.items() if k in known})
         if self.problems:
-            print(f"settings.json: these settings are not valid and have their default value: {', '.join(self.problems)}",
+            print(f"{self.path.name}: these settings are not valid and have their default value: {', '.join(self.problems)}",
                   flush=True)
             try:                        # the next save replaces the bad values
                 write_safe(self.path.with_suffix(".bad"), text)
@@ -348,6 +357,36 @@ class Store:
     def update(self, change: dict) -> AppSettings:
         with self._lock:
             new = merge(self._value, change)
-            write_safe(self.path, json.dumps(asdict(new), indent=1))
+            self._write(new)
             self._value, self.problems = new, []
             return new
+
+    def _write(self, value: AppSettings) -> None:
+        write_safe(self.path, json.dumps(asdict(value), indent=1))
+
+
+class FrameStore(Store):
+    """The settings of one more frame, in its own file. Those for the full app come from settings.json."""
+
+    def __init__(self, main: Store, key: str, first: AppSettings | None = None):
+        """`first`: the settings of a new frame. A file that is there already stays."""
+        self.main = main
+        super().__init__(main.path.parent, f"settings-{key}.json")
+        if first and not self.path.exists():
+            default = AppSettings()
+            self._value = replace(first, **{k: getattr(default, k) for k in SHARED})
+            self._write(self._value)
+
+    def get(self) -> AppSettings:
+        shared = self.main.get()
+        return replace(super().get(), **{k: getattr(shared, k) for k in SHARED})
+
+    def update(self, change: dict) -> AppSettings:
+        clear = change.get("clear_keys")
+        if any(k in SHARED for k in [*change, *(clear if isinstance(clear, list) else [])]):
+            raise SettingsError("This setting is for the full app, not for one frame")
+        super().update(change)
+        return self.get()
+
+    def _write(self, value: AppSettings) -> None:
+        write_safe(self.path, json.dumps({k: v for k, v in asdict(value).items() if k not in SHARED}, indent=1))

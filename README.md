@@ -45,21 +45,22 @@ HACS and the Marketplace of Home Assistant cannot install this app, because they
 ## 2. Select your trains
 
 1. Open **Train Frame** in the sidebar, and select **Settings**.
-2. Under **My Stations**, type the name of a station and select it. Add your stations: 4 is a good number, and 6 is the maximum.
-3. In **Data sources**, write your key. Set **Show example trains** to off.
-4. Select **Save**. Then select **Test the data sources**.
+2. In **Train times**, write your key. Set **Show example trains** to off.
+3. Select **Save**. Then select **Test the data sources**.
+4. Select **Frames**, and open **My frame**. Under **Stations**, type the name of a station and select it. Add your stations: 4 is a good number, and 6 is the maximum. Select **Save**.
 
 All the other settings are optional. For example:
 
 - Below **Picture**, add boxes and select what each box shows. A box can show one station or some stations.
-- Below **Advanced**, select the types of train for Train Fact.
+- Below **Picture > Advanced**, select the types of train for Train Fact.
+- Add more frames, computer screens or a print on A4 paper with **Frames > Add a frame**. Each one has its own settings.
 
 ## 3. Link your frame
 
-1. In Train Frame, select **Frames**, and open **Add a frame**. It shows an **Image URL**, an **Access token** and the **Rules** for your times.
+1. In Train Frame, open **My frame** in the list, and select **Frame**. **Connect this frame** shows an **Image URL**, an **Access token** and the **Times**.
 2. Push the wake button of the frame, and open its web page. In **Settings > Auto Rotate**, change the schedule to the source **URL**. Remove the schedules that you do not use.
-3. Copy the **Image URL** and the **Access token** into the fields with the same names. If the frame does not find `homeassistant.local`, use the IP address: `http://IP-OF-HOME-ASSISTANT:8765/frame.png`.
-4. In the schedule, select **Advanced (cron)**, and copy the **Rules** into it. For a picture each 15 minutes from 06:00 to 21:00, they are:
+3. Copy the **Image URL** and the **Access token** into the fields with the same names. If the page asks for the home address of Home Assistant, give its IP address, for example `192.168.1.5`.
+4. In the schedule, select **Advanced (cron)**, and copy the **Times** into it. For a picture each 15 minutes from 06:00 to 21:00, they are:
 
    ```
    */15 6-20 *
@@ -70,16 +71,16 @@ All the other settings are optional. For example:
    - **Settings > General**: the time zone **Europe/London** (a new frame has UTC), the orientation in which the frame hangs, and no rotation.
    - **Settings > Power**: deep sleep on.
    - In the schedule: **Save downloaded images** off, and **Let this server manage the frame's settings** off.
-6. Start a rotation on the frame. The frame then shows on the **Frames** page, with its panel and "Access token: correct". Red text there tells you what to correct.
-7. When all your frames show this text, set **Require the token** to on in **Add a frame**.
+6. Start a rotation on the frame. Train Frame then shows "Connected". Red text on the card of the frame tells you what to correct.
+7. When all your frames have their token, set **Settings > Require the token** to on.
 
-If you change the times in Train Frame, copy the new rules to the frame too.
+If you change the times in Train Frame, copy the new times to the frame too.
 
 To see a different train immediately, push the rotate button of the frame, if it has one.
 
 ## Panels
 
-The frame tells the app which panel it has and how it hangs. There is no setting for this.
+The frame tells the app which panel it has and how it hangs. Select the model in the list, so that the app shows the correct size.
 
 | Panel | Pixels | Colours | Picture |
 |---|---|---|---|

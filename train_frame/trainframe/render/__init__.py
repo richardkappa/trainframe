@@ -44,10 +44,11 @@ def render_screen(scene: Scene, style: str, width: int, height: int) -> bytes:
     return raster.svg_to_png(get_style(style).svg(scene, lw, lh), width, height)
 
 
-def render_a4(scene: Scene, style: str, pdf: bool = False) -> bytes:
-    """Full-colour picture for A4 paper: a PNG, or a PDF with one A4 page."""
+def render_a4(scene: Scene, style: str, pdf: bool = False, wide: bool = False, small: bool = False) -> bytes:
+    """Full-colour picture for A4 paper: a PNG, or a PDF with one A4 page. `small`: a PNG for the page of the app."""
     scene = replace(scene, frame_margin=A4_MARGIN) if hasattr(scene, "frame_margin") else scene
-    png = raster.svg_to_png(get_style(style).svg(scene, *A4_AREA), *A4_PIXELS)
+    area, (w, h) = (A4_AREA[::-1], A4_PIXELS[::-1]) if wide else (A4_AREA, A4_PIXELS)
+    png = raster.svg_to_png(get_style(style).svg(scene, *area), *((w // 3, h // 3) if small else (w, h)))
     return raster.png_to_pdf(png, 300) if pdf else png
 
 
