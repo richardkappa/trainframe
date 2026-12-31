@@ -74,7 +74,7 @@ class AppSettings(Settings):
     random_kinds: list[str] = field(default_factory=lambda: [c for c in CATEGORIES if c != "bus"])
     push_schedule: bool = False     # let the server change the wake times of the frame
     require_token: bool = False     # the picture port answers only a request that has the access token
-    home_address: str = ""          # "192.168.1.5:8765": the picture port as the frames see it; only for the page
+    home_address: str = ""          # "192.168.0.5:8765": the picture port as the frames see it; only for the page
 
 
 def first_settings() -> AppSettings:
@@ -243,7 +243,7 @@ def merge(old: AppSettings, change: dict) -> AppSettings:
         elif k == "home_address":
             v = re.sub(r"^http://|/+$", "", _text(v, "The home address", 200), flags=re.I)
             if v and not re.fullmatch(r"[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:\d{1,5})?", v):
-                raise SettingsError("The home address is not valid. An example is 192.168.1.5")
+                raise SettingsError("The home address is not valid. An example is 192.168.0.5")
             d[k] = v if not v or ":" in v else v + ":8765"
         elif k == "photo_times":
             d[k] = _photo_times(v)

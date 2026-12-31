@@ -117,7 +117,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 
 
 <section data-part="frame" id="connect"><h2 id="connecttitle">Connect this frame</h2><p id="linkstate" role="status"></p>
-<div id="needhome"><p>What is the home address of Home Assistant? Give its IP address on your home network.</p><div class="copy"><input id="ask_home" autocomplete="off" placeholder="192.168.1.5" aria-label="Home address of Home Assistant"><button type="button" id="save_home">Save</button></div><small id="homenote"></small></div>
+<div id="needhome"><p>What is the home address of Home Assistant? Give its IP address on your home network.</p><div class="copy"><input id="ask_home" autocomplete="off" placeholder="192.168.0.5" aria-label="Home address of Home Assistant"><button type="button" id="save_home">Save</button></div><small id="homenote"></small></div>
 <details id="steps"><summary>Show the steps and the values</summary>
 <ol class="steps" id="steps_eink"><li>Wake the frame, and open its web page. Go to <strong>Settings > Auto Rotate</strong>, and set the source to <strong>URL</strong>.</li>
 <li>Copy these values into it:<label for="address">Image URL</label><div class="copy"><input id="address" readonly><button type="button" id="copy_address">Copy</button></div>
@@ -158,7 +158,7 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <div id="addwatch"><label for="find_watch">Add a station for special trains</label><input id="find_watch" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="foundwatch" class="chips"></div><small id="watchnote" role="status"></small></div></section>
 <section id="security" data-part="shared"><h2>Security</h2>
 <label class="check"><input type="checkbox" id="require_token"><span>Require the token<small>First put the token in each frame. When this is on, a frame or a computer that does not send its token gets no picture. This change is saved immediately.</small></span></label><p><span id="requiremsg" role="status"></span></p>
-<h3>Home network</h3><label for="home_address">Home address of Home Assistant</label><input id="home_address" autocomplete="off" maxlength="200" placeholder="192.168.1.5"><small>Only necessary if the app cannot find it. The Image URL of each frame starts with this address.</small>
+<h3>Home network</h3><label for="home_address">Home address of Home Assistant</label><input id="home_address" autocomplete="off" maxlength="200" placeholder="192.168.0.5"><small>Only necessary if the app cannot find it. The Image URL of each frame starts with this address.</small>
 <h3>Pictures</h3><label for="prepare_minutes">Make each picture early (minutes)</label><input id="prepare_minutes" type="number" min="1" max="7"><small>The picture is then ready when the frame asks for it. The usual value is 3.</small>
 </section>
 </div>

@@ -59,7 +59,7 @@ All the other settings are optional. For example:
 
 1. In Train Frame, open **My frame** in the list, and select **Frame**. **Connect this frame** shows an **Image URL**, an **Access token** and the **Times**.
 2. Push the wake button of the frame, and open its web page. In **Settings > Auto Rotate**, change the schedule to the source **URL**. Remove the schedules that you do not use.
-3. Copy the **Image URL** and the **Access token** into the fields with the same names. If the page asks for the home address of Home Assistant, give its IP address, for example `192.168.1.5`.
+3. Copy the **Image URL** and the **Access token** into the fields with the same names. If the page asks for the home address of Home Assistant, give its IP address, for example `192.168.0.5`.
 4. In the schedule, select **Advanced (cron)**, and copy the **Times** into it. For a picture each 15 minutes from 06:00 to 21:00, they are:
 
    ```

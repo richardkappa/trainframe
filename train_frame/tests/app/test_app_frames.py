@@ -108,7 +108,7 @@ def test_each_frame_gets_its_own_picture_from_its_own_address(app):
     p = PANELS["1200x1600-spectra6-portrait"]
     _, _, body = app.ask(app.pictures, "GET", f"/frame/{key}.png", headers=headers(p))
     assert Image.open(io.BytesIO(body)).size == (1200, 1600)
-    app.service.keep_picture("192.168.1.9", headers(p), "tag", body, False, p, key)
+    app.service.keep_picture("192.168.0.9", headers(p), "tag", body, False, p, key)
     f = frames(app)[key]
     assert "7.3-inch" in f["differs"] and "13.3 or 7.09-inch" in f["differs"]
     f = {x["id"]: x for x in json.loads(app.post("/api/frames", {"id": key, "use_report": True})[2])["frames"]}[key]
@@ -118,7 +118,7 @@ def test_each_frame_gets_its_own_picture_from_its_own_address(app):
     assert app.ask(app.pictures, "GET", f"/frame/{key}.epdgz")[2][:2] == b"\x1f\x8b"
     assert app.ask(app.pictures, "GET", "/frame/abcdefgh.png")[0] == 404
     # A new address on the home network changes nothing.
-    app.service.keep_picture("192.168.1.77", headers(p), "tag", body, False, p, key)
+    app.service.keep_picture("192.168.0.77", headers(p), "tag", body, False, p, key)
     assert len(frames(app)) == 2
 
 
@@ -332,14 +332,14 @@ def test_two_frames_on_the_old_address_give_a_notice(tmp_path):
 
 
 def test_the_home_address(app):
-    for given, saved in (("http://192.168.1.5/", "192.168.1.5:8765"), ("ha.local:9000", "ha.local:9000"), ("", "")):
+    for given, saved in (("http://192.168.0.5/", "192.168.0.5:8765"), ("ha.local:9000", "ha.local:9000"), ("", "")):
         app.store.update({"home_address": given})
         assert app.store.get().home_address == saved
     for bad in ("a b", "x/y", "https://x", '"><b>'):
         with pytest.raises(SettingsError):
             app.store.update({"home_address": bad})
-    app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, "Host": "192.168.1.5:8765"})
-    assert app.service.frame_status["host"] == "192.168.1.5:8765"
+    app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, "Host": "192.168.0.5:8765"})
+    assert app.service.frame_status["host"] == "192.168.0.5:8765"
     for other in ("example.com", "8.8.8.8:80", "localhost:1"):
         app.ask(app.pictures, "GET", "/frame.png", headers={**FRAME, "Host": other})
         assert app.service.frame_status["host"] == ""
