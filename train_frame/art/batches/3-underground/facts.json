@@ -878,10 +878,10 @@
     "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_rolling_stock"
    },
    {
-    "text": "One car weighs as much as about 6 elephants.",
+    "text": "One car is longer than 2 London buses.",
     "source": "https://en.wikipedia.org/wiki/Docklands_Light_Railway_B07_Stock",
-    "sum": "36 tonnes / 6 = 6.0. A large male elephant weighs 6 tonnes.",
-    "compare": "https://en.wikipedia.org/wiki/African_bush_elephant"
+    "sum": "28 metres / 11.23 = 2.5. A New Routemaster bus is 11.23 metres long.",
+    "compare": "https://en.wikipedia.org/wiki/New_Routemaster"
    },
    {
     "text": "Three cars can carry as many people as about 9 full London buses.",

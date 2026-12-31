@@ -86,3 +86,5 @@ Simple drawings, with no logos. Sources of the facts: https://www.wikiwand.com/e
 ## Great Orme Tramway
 
 Added on 31 December 2026. It is in Britain and its type is "trams", not "international". The shape and colours are from one photo on Wikimedia Commons. There is no company name on the car.
+
+- TGV Sud-Est: the carriages share their wheels, but the first one has its own wheels next to the engine: https://en.wikipedia.org/wiki/SNCF_TGV_Sud-Est and https://trainweb.us/tgvpages/formations.html

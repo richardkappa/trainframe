@@ -120,11 +120,11 @@ def _slats(p, x0, y0, x1, y1, f):
     p.rect(x0, y0, x1, y1, f, 4, 6)
     for x in range(int(x0)+13, int(x1)-6, 13): p.line(x, y0+9, x, y1-9, 3)
 def _grey_coach(p, x):
-    if T.FOLLOW: coach(p, x, "RED", "IVORY")
+    if T.FOLLOW: p.link(x-90, x-30, 290); coach(p, x, "RED", "IVORY")
 
 def _blue_coach(p, x):
     """The coaches of the blue electric years."""
-    if T.FOLLOW: coach(p, x, "BLUE", "PALE")
+    if T.FOLLOW: p.link(x-90, x-30, 290); coach(p, x, "BLUE", "PALE")
 
 def class86():
     """A blue electric engine with a white cab top, a yellow panel on the nose and one arm on the roof."""

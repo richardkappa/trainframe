@@ -45,6 +45,8 @@ A name starts with a number: `1-example`. The number gives the order of the batc
 - Use only the ink names in `INKS` in `trainart.py`.
 - Folder name: small letters, digits and `-`, for example `class158-scotrail`.
 - `x1` is the end of the first vehicle and its bellows.
+- **Vehicles must not float.** Use `p.link(x0, x1, y)` for the coupling between two vehicles. It goes behind the other shapes, so it can be a little too long.
+- **Shared wheels.** Two carriages of a TGV or a Eurostar stand on one set of wheels: `T.articulated`.
 - **Colours are not shapes.** For a new operator, use `recolour`. It changes each place that has that ink. If that is not sufficient, copy the function into your `drawings.py` and change it there.
 - **Families.** If other batches will use your shape, put the function in `shapes/<family>.py`, with the colours as parameters. One person owns that file. Others write `from shapes import turbostar`.
 - `TOYS` is necessary for each train that has a class. The toy is 108 x 44 pixels, and `icons.py` has shapes that you can use.
@@ -181,6 +183,9 @@ Look at `batches/1-example/sheet.png`, and at `portrait.png` and `portrait-six-c
 **Do not run `make_poster.py`.** One person does this after all the batches are ready, and then runs all the tests: `python3 make_poster.py`, then `python3 -m pytest -q`. Until then, the poster test fails. That person also adds 1 to `VERSION` in `trainframe/render/__init__.py` if a drawing that exists changed.
 
 Do not write personal information in any file: no home address, no postcode, no home station, no names.
+
+The tests make each complete train and look for: a gap between two vehicles, a vehicle with no wheels, and (for the trains in `COUNTS`) the wrong
+number of wheels or pantographs. If a gap is correct, add the drawing to `GAPS` in `tests/art/test_whole_trains.py` and write the reason.
 
 ## Files
 

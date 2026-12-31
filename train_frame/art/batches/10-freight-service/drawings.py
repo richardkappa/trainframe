@@ -104,7 +104,7 @@ def loco66(p, x=0, body="NAVY", cab="ORANGE", low="ORANGE", roof="BAND", flash=T
 
 def hopper(p, x):
     """Open wagon full of stone."""
-    buffers(p, x-44); p.bogie(x+130, x+310); p.bogie(x+1010, x+1190); stones(p, x+40, x+1280, 90, 34)
+    p.link(x-100, x+30, 280); buffers(p, x-44); p.bogie(x+130, x+310); p.bogie(x+1010, x+1190); stones(p, x+40, x+1280, 90, 34)
     p.path(f"M{x},64 H{x+1320} L{x+1290},250 H{x+30}Z", "ROOF", 9); p.path(f"M{x+20},250 H{x+1300} V288 H{x+20}Z", "BAND", 7)
     for a in range(x+110, x+1300, 122): p.rect(a-9, 78, a+9, 246, "PALE", 2, 5)
     p.rect(x-8, 56, x+1328, 78, "YELLOW", 3, 7)
@@ -235,7 +235,7 @@ def leaf_train():
     """The wagon comes first, because it does the work. The real train also has a locomotive in front of it."""
     p = Pen(); p.rail(); water_wagon(p, 50)
     for x, y, f in ((410, 374, "YELLOW"), (500, 370, "ORANGE"), (580, 352, "YELLOW"), (1230, 372, "ORANGE"), (1290, 344, "YELLOW")): leaf(p, x, y, f)
-    if T.FOLLOW: loco66(p, 2090, body="RED", cab="RED", low="PALE", flash=False)
+    if T.FOLLOW: p.link(1990, 2140, 290); loco66(p, 2090, body="RED", cab="RED", low="PALE", flash=False)
     return "".join(p.o)
 
 # ---- New Measurement Train -------------------------------------------------------------------------
@@ -381,7 +381,7 @@ def ballast_cleaner():
     for x in (2420, 2660): p.line(x, 240, x, 34, 12); p.line(x, 240, x, 34, 4, "SHINE")
     if T.FOLLOW:                                                                                                                # wagons that carry the old stones away
         for x in (2880, 4180):
-            buffers(p, x-44); p.bogie(x+130, x+310); p.bogie(x+900, x+1080); stones(p, x+30, x+1180, 100, 50)
+            p.link(x-110, x+20, 274); buffers(p, x-44); p.bogie(x+130, x+310); p.bogie(x+900, x+1080); stones(p, x+30, x+1180, 100, 50)
             p.path(f"M{x},70 H{x+1210} V250 H{x}Z", "YELLOW", 10); p.rect(x+10, 250, x+1200, 288, "BAND", 0, 7)
             for a in range(x+121, x+1200, 121): p.line(a, 84, a, 240, 5)
     return "".join(p.o)

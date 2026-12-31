@@ -173,7 +173,7 @@ def mpv():
     spray(p, 800); spray(p, 1130)
     for x, h in ((500, 44), (590, 34), (680, 50), (960, 40), (1290, 46), (1400, 36), (1500, 48)): weed(p, x, h)
     if T.FOLLOW:
-        x = 2030; p.bogie(x+210, x+390); p.bogie(x+1610, x+1790); deck(p, x, x+1680); p.rect(x+60, 60, x+560, 256, "ROOF", 6, 9)
+        x = 2030; p.link(x-60, x+20, 276); p.bogie(x+210, x+390); p.bogie(x+1610, x+1790); deck(p, x, x+1680); p.rect(x+60, 60, x+560, 256, "ROOF", 6, 9)
         for a in range(x+110, x+540, 50): p.line(a, 76, a, 240, 4)
         big_tank(p, x+610, x+1310); railing(p, x+1350, x+1570); windhoff_cab(p, "BLUE", x=x+2010, back=True, long=390); buffers(p, x+2010, True)
     return "".join(p.o)

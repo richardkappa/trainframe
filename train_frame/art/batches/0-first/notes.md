@@ -195,3 +195,9 @@ Pictures used only to check shapes and colours (not copied or traced):
 - The number of doors of the 375, 376 and 377 is not in a page that we could read, so there is no door fact.
 - The two Wikipedia pages do not agree on the doors of the B23, so there is no door fact.
 - The first story with the name Winnie-the-Pooh is from 24 December 1925, and the first book is from 1926.
+
+## Shapes corrected (31 December 2026)
+
+- CR4000: the side drawing of the maker shows a very short part on the middle wheels, and one pantograph: https://foi.tfl.gov.uk/FOI-4043-2324/FLEXITY_Swift_Croydon_0965_LRV_Feb06_en.pdf
+- Variobahn: the side drawing of the maker shows five parts. The ends and the middle part have wheels: https://foi.tfl.gov.uk/FOI-4043-2324/Stadler%20Website%20Croydon%20Variobahn%20Spec%20Sheet.pdf
+- Class 373: most carriages share their wheels with the next one. The first carriage has its own wheels next to the engine: https://en.wikipedia.org/wiki/British_Rail_Class_373

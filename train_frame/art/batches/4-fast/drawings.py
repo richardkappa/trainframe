@@ -248,7 +248,7 @@ def _grille(p, x0, y0, x1, y1, f="STEEL"):
 def _coach(p, x, body, roof, door, low=None, line=None):
     """The start of a coach behind the engine."""
     if not T.FOLLOW: return
-    p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); b = f"M{x},{30} Q{x},12 {x+18},12 H{x+1500} V292 H{x}Z"
+    p.link(x-50, x+30, 286); p.bogie(x+190, x+450); p.path(f"M{x+20},278 H{x+1500} V302 H{x+20}Z", "INK"); b = f"M{x},{30} Q{x},12 {x+18},12 H{x+1500} V292 H{x}Z"
     p.path(b, body, 10); p.clip(b); p.rect(x-5, 0, x+1500, 46, roof)
     if low: p.rect(x-5, 210, x+1500, 292, low)
     if line: p.rect(x-5, 204, x+1500, 212, line)

@@ -38,9 +38,15 @@ def class395():
     p.rect(1690, 6, 2010, 18, "STEEL", 3, 5); p.line(1770, 4, 1880, -14, 7); p.line(1880, -14, 1780, -26, 7); p.line(1740, -26, 1826, -26, 9)
     p.bellows(2134, 44, 36, 288)
     if T.FOLLOW:
-        p.path("M2178,20 H2800 V294 H2178Z", "NAVY", 9); p.rect(2183, 24, 2800, 40, "BAND"); p.rect(2183, 46, 2800, 54, "ORANGE")
-        p.rect(2183, 98, 2800, 188, "BAND")
-        for a in (2214, 2372, 2530): p.glass(a, 104, a+110, 182, 12)
+        # a middle car: 20 m long, with no pantograph (only the two end cars have one). The app mirrors its first half
+        x = 2178; p.path(f"M{x+100},276 H{x+1900} V304 H{x+100}Z", "INK"); p.bogie(x+118, x+388)
+        p.path(f"M{x+462},282 H{x+1538} L{x+1508},352 H{x+492}Z", "NAVY", 8)
+        for a in range(x+600, x+1450, 100): p.line(a, 288, a, 348, 4)
+        p.path(f"M{x},20 H{x+2000} V294 H{x}Z", "NAVY", 9); p.rect(x+5, 24, x+1995, 40, "BAND"); p.rect(x+5, 46, x+1995, 54, "ORANGE"); p.rect(x+5, 98, x+1995, 188, "BAND")
+        for a in (104, 214, 594, 740, 886, 1040): p.glass(x+a, 104, x+a+100, 182, 12)
+        p.rect(x+422, 70, x+546, 268, "PASTEL", 8, 6); p.glass(x+460, 86, x+508, 184, 18, 6); p.rect(x+419, 265, x+549, 272, "YELLOW", 0, 3)
+        p.rect(x+560, 126, x+575, 160, "INK", 3); p.circ(x+567.5, 143, 5.5, "YELLOW"); p.line(x+5, 285, x+1995, 285, 6)
+        p.path(f"M{x+560},18 L{x+574},4 H{x+1426} L{x+1440},18Z", "STEEL", 6)
     return "".join(p.o)
 
 # ---- Class 707 and 717: the family of the Class 700 -----------------------------------------

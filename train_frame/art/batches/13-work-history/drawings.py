@@ -95,7 +95,7 @@ def mail_box(p, x, n=1):
     p.rect(x+100, 142, x+190, 198, "WHITE", 3, 5); p.path(f"M{x+100},144 L{x+145},176 L{x+190},144", w=5)                         # an envelope
 
 def mail_wagon(p, x, boxes=3):
-    end = x+60+boxes*310
+    end = x+60+boxes*310; p.link(x-60, x-10, 299); p.link(end+10, end+70, 299)
     p.rect(x-30, 292, end+30, 306, "BAND", 3, 6)
     for a in (x+150, end-150): wheel(p, a, 48)
     for i in range(boxes): mail_box(p, x+40+i*310)
@@ -211,6 +211,7 @@ def pump_trolley():
     """One and a half times as large as the other drawings: the real one is very small."""
     p = Pen(); p.rail(-30); pump_car(p, 0)
     if T.FOLLOW:
+        p.link(640, 720, 278); p.link(2060, 2140, 278)
         tool_car(p, 740); pump_car(p, 1420, "YELLOW", ("GREEN", "ORANGE"), True); tool_car(p, 2160); pump_car(p, 2840, "RED", ("YELLOW", "SKY"))
     return "".join(p.o)
 
@@ -263,7 +264,7 @@ def snow_plough():
     p.path(f"M{x+60},80 Q{x+150},14 {x+260},44 Q{x+350},2 {x+470},52 L{x+520},84Z", "INK", 6)
     for a, y in ((150, 56), (230, 62), (330, 44), (410, 60)): p.path(f"M{x+a},{y} l12,-12 l18,4 l4,14Z", "SHINE", 3)
     p.path(f"M{x},278 V78 H{x+740} V278Z", "BAND", 11); p.line(x+20, 100, x+720, 100, 5, "RED"); p.line(x+20, 256, x+720, 256, 5, "RED")
-    if T.FOLLOW: steam_engine(p, x+760)
+    if T.FOLLOW: p.link(x+720, x+850, 270); steam_engine(p, x+760)
     return "".join(p.o)
 
 # ---- track-laying machine ----------------------------------------------------------------------------------------------
@@ -314,7 +315,7 @@ def track_layer():
     p.path("M1290,92 V34 H1420 L1470,92Z", "YELLOW", 8); p.path("M1284,96 L1500,176 L1484,222 L1330,150Z", "YELLOW", 8)
     p.rect(1480, 60, 1880, 240, "YELLOW", 5, 10); slats(p, 1506, 86, 1660, 210, "STEEL", 15); p.rect(1690, 82, 1770, 222, "YELLOW", 3, 5); p.rect(1784, 82, 1864, 222, "YELLOW", 3, 5); p.rect(1560, 38, 1610, 60, "STEEL", 3, 6)
     p.bogie(1610, 1770); buffers(p, 1944, True)
-    if T.FOLLOW: sleeper_wagon(p, 1990); gantry(p, 2400); sleeper_wagon(p, 3560)
+    if T.FOLLOW: p.link(3450, 3570, 276); sleeper_wagon(p, 1990); gantry(p, 2400); sleeper_wagon(p, 3560)
     return "".join(p.o)
 
 # ---- tunnel cleaning train of the London Underground --------------------------------------------------------------------------
@@ -381,7 +382,7 @@ def fire_train():
     for a in (1762, 1846): p.rect(o+a, 88, o+a+70, 238, "RED", 3, 5); p.line(o+a+14, 156, o+a+14, 180, 5)
     p.path(f"M{o+1500},214 H{o+1540}", w=13)
     if T.FOLLOW:
-        x = o+2020; buffers(p, x-30); p.bogie(x+190, x+370); p.bogie(x+1610, x+1790); V.deck(p, x, x+1690)                             # rescue wagon
+        x = o+2020; p.link(x-90, x+10, 278); buffers(p, x-30); p.bogie(x+190, x+370); p.bogie(x+1610, x+1790); V.deck(p, x, x+1690)                             # rescue wagon
         p.rect(x+30, 40, x+1400, 256, "RED", 5, 11); p.rect(x+24, 30, x+1406, 58, "WHITE", 5, 8)
         for a in range(x+70, x+1390, 42):
             if not (x+400 < a < x+560 or x+900 < a < x+1060): p.line(a, 70, a, 246, 5)
