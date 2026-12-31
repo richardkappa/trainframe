@@ -5,6 +5,8 @@
 #   ... --wallpaper    also makes it the desktop background (Cinnamon)
 #   TRAIN_TOKEN=... ./get-train-picture.sh ...    if Train Frame requires its access token. The script saves the
 #                      token in ~/.config/train-frame/token, and only you can read it. You give it one time.
+#   ./get-train-picture.sh http://homeassistant.local:8765 k7m2qz4a       one computer in the list of Train Frame:
+#                      its "Name of the picture for the scripts" goes in the place of the size
 #   ./get-train-picture.sh --remove                                              stops it
 set -euo pipefail
 
@@ -20,7 +22,7 @@ if [[ "${1:-}" == --remove ]]; then
 fi
 
 server="${1:?Give the server address, for example http://homeassistant.local:8765}"
-size="${2:?Give the size: 1920x1080, 1080x1920, 2560x1440 or 1440x2560}"
+size="${2:?Give the size: 1920x1080, 1080x1920, 2560x1440 or 1440x2560, or the name of the picture}"
 shift 2
 install=0 wallpaper=0
 for a in "$@"; do
@@ -31,7 +33,11 @@ for a in "$@"; do
   esac
 done
 [[ "$server" =~ ^https?://[A-Za-z0-9.:_-]+/?$ ]] || { echo "The server address is not valid" >&2; exit 2; }
-case "$size" in 1920x1080 | 1080x1920 | 2560x1440 | 1440x2560) ;; *) echo "The size is not valid" >&2; exit 2 ;; esac
+case "$size" in
+  1920x1080 | 1080x1920 | 2560x1440 | 1440x2560) path="screen/$size.png" ;;
+  *) [[ "$size" =~ ^[a-z0-9]{8,12}$ ]] || { echo "The size is not valid" >&2; exit 2; }
+     path="frame/$size.png" ;;
+esac
 
 pictures="$(xdg-user-dir PICTURES 2>/dev/null || true)"
 folder="${TRAIN_FOLDER:-${pictures:-$HOME/Pictures}/TrainFrame}"
@@ -46,7 +52,7 @@ fi
 # The token goes to curl on its input, so that the list of processes does not show it.
 login=""
 if [[ -r "$token_file" ]]; then login="header = \"Authorization: Bearer $(<"$token_file")\""; fi
-curl --config - --fail --silent --show-error --max-time 60 --retry 2 -o "$new" "${server%/}/screen/$size.png" <<<"$login"
+curl --config - --fail --silent --show-error --max-time 60 --retry 2 -o "$new" "${server%/}/$path" <<<"$login"
 if [[ "$(head -c 8 "$new" | od -An -tx1 | tr -d ' \n')" != 89504e470d0a1a0a ]]; then
   echo "The server did not send a picture. The old picture stays." >&2
   exit 1

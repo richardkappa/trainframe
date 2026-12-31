@@ -2,6 +2,8 @@
 
 These scripts get one picture each 30 minutes and put it in `Pictures/TrainFrame/train.png`.
 
+The size (for example `1920x1080`) gives the picture with the settings of the main frame. If you added a computer screen in Train Frame, write its **Name of the picture for the scripts** in the place of the size. It has its own token.
+
 ## Linux Mint
 ```
 ./get-train-picture.sh http://homeassistant.local:8765 1920x1080 --install

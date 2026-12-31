@@ -30,12 +30,12 @@ The settings page explains each setting. This page has only the details that are
 
 ## Photo times
 
-At these times, the picture address of Train Frame gives a picture from your photo server. The frame uses one address for photos and trains. If the photo server has an access token, write it in **When > Show your photos at some times**. The frame itself sends only the token of Train Frame.
+At these times, the picture address of Train Frame gives a picture from your photo server. The frame uses one address for photos and trains. If the photo server has an access token, write it in **Times > Show your photos at some times**. The frame itself sends only the token of Train Frame. The photo settings belong to one frame, and a new frame does not copy them: a photo server can use a different address or token for each frame.
 
 ## Frame
 
 - **Same times.** "New picture every", "First picture" and "Last picture" must agree with the schedule rules of the frame.
-- **Ready before the frame asks.** The app makes each picture 3 minutes before the refresh. A frame that wakes a maximum of 3 minutes early gets the same picture. You can change this in **Advanced**.
+- **Ready before the frame asks.** The app makes each picture 3 minutes before the refresh. A frame that wakes a maximum of 3 minutes early gets the same picture. You can change this in **Settings**.
 - **No change, no refresh.** If the frame asks two times for the same picture, the server answers "304" and the frame does not refresh. This is also true for a photo.
 - **The rotate button.** This button, or "Rotate" on the web page of the frame, gets a new picture with the train times of now. At night, the picture does not change.
 - **The frame continues to show an old picture.** If the frame cannot get a picture some times, it waits longer before each new try, to a maximum of 6 hours. Push its rotate button to try immediately.
@@ -43,13 +43,13 @@ At these times, the picture address of Train Frame gives a picture from your pho
 - **The Home Assistant integration of the frame** ([ha-esp32-photoframe](https://github.com/aitjcize/ha-esp32-photoframe)) can operate together with Train Frame. Do not set its "Use HA images" to on, because this replaces the Image URL.
 - **Address.** An IP address that does not change is more reliable than `homeassistant.local`.
 - **Saved downloads.** If the frame saves its downloads, it keeps one train picture only, so the trains do not fill its storage.
-- **Send the picture times to the frame.** This setting is off. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("Let this server manage the frame's settings" in the schedule). The server can then change most settings of the frame, and the connection has no encryption. It is safer to copy the rules.
+- **Send the picture times to the frame.** This setting is off. Each frame gets each change one time; if a person then changes the frame, the app does not change it back. With new firmware, it replaces **all** the schedules on the frame. The frame must also permit it ("Let this server manage the frame's settings" in the schedule). The server can then change most settings of the frame, and the connection has no encryption. It is safer to copy the rules.
 - **Colours.** The PNG contains only the exact values that the firmware uses for that panel (six colours, 16 or 4 grays, or black and white), so the frame does not change the picture. The values are in `trainframe/render/palette.py`. The "Processing" and "Calibration" settings of the frame have an effect only on photos.
 
 ## Panels
 
-- **Which panel.** The frame sends the size, the colours and the orientation of its panel with each request. The app accepts only the panels in `trainframe/panels.py`. The **Frames** page shows the panel. If the app does not know a panel, the page shows a warning.
-- **Different frames.** Each frame gets the picture for its own panel, with the same trains.
+- **Which panel.** The frame sends the size, the colours and the orientation of its panel with each request. The app accepts only the panels in `trainframe/panels.py`. The **Frames** page shows the panel. Some panels of different sizes send the same report (13.3 and 7.09-inch, 7.5 and 3.97-inch), so the correct size shows only if you select the model. If the app does not know a panel, the page shows a warning.
+- **Different frames.** Each frame gets the picture for its own panel, with its own stations and layout. Frames that use the old address `/frame.png` together get the settings of the main frame.
 - **Orientation.** The picture agrees with the orientation in **Settings > General** of the frame. If the picture is on its side, change that setting.
 - **Small panels** (800 x 480 and 960 x 540). In landscape, the first vehicle of the train is complete, and one box is at the right: the next trains at your stations. If a special train can pass near your home, the box shows that train. In portrait, there is room for the next trains and one other box. If the layout has no station, the box shows a special train or a Train Fact. The night picture in landscape has two trains.
 - **Grays.** The background is light gray, and the train has a white edge, so dark and light trains are clear. The **Background** setting has no effect. On a black and white panel, dots replace the grays.
@@ -58,4 +58,4 @@ At these times, the picture address of Train Frame gives a picture from your pho
 
 ## Files with keys
 
-The keys are in `/data/settings.json`, and the access token is in `/data/access-token.txt`. A Home Assistant backup contains these files.
+The keys and the settings of the main frame are in `/data/settings.json`, and its access token is in `/data/access-token.txt`. The other frames have `/data/settings-<id>.json` and `/data/access-token-<id>.txt`. The list of frames is in `/data/frames.json`. A Home Assistant backup contains these files.

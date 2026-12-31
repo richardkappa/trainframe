@@ -23,6 +23,7 @@ The pictures are at `http://localhost:8765/screen/1920x1080.png`. The settings a
 | `trainframe/data/` | Stations, times, special trains |
 | `trainframe/render/` | `scene.py` (what to show), `styles/` (how to draw it), `raster.py` (six colours, grays) |
 | `trainframe/panels.py` | The panels of the frames, and what a frame reports |
+| `trainframe/frames.py`, `frame_types.py` | The list of frames, and what a person can add |
 | `trainframe/server.py` | The two web servers |
 | `tests/` | `python3 -m pytest tests`. With `pytest-xdist`, add `-n auto`: it is faster. The tests cannot use the network. |
 | `samples/` | `python3 -m tools.make_samples` |
