@@ -1,4 +1,5 @@
-"""The list of frames: their settings, addresses, tokens, and the change from version 0.31."""
+"""The list of frames: their settings, addresses, tokens, and the change from trainframe.settings import FrameStore, Store
+from version 0.31."""
 import io
 import json
 import re
@@ -347,3 +348,15 @@ def test_the_home_address(app):
 
 def test_the_shared_settings_are_real():
     assert set(SHARED) <= set(vars(AppSettings()))
+
+
+def test_each_frame_has_its_own_stations_for_special_trains(tmp_path):
+    from trainframe.settings import FrameStore, Store
+    main = Store(tmp_path)
+    main.update({"special_stations": ["VIC"]})
+    (tmp_path / "settings-abcdefgh.json").write_text('{"stations": ["KGX"]}')     # a frame of version 1.0.0
+    frame = FrameStore(main, "abcdefgh")
+    assert frame.get().special_stations == ["VIC"]
+    frame.update({"special_stations": ["PAD"]})
+    main.update({"special_stations": []})
+    assert FrameStore(main, "abcdefgh").get().special_stations == ["PAD"] and main.get().special_stations == []

@@ -76,6 +76,10 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <p class="soft" id="nostation">No station is selected. The picture shows the example stations, London King's Cross and St Pancras.</p>
 <div id="addstation"><label for="find_name">Add a station</label><input id="find_name" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="found" class="chips"></div><small id="findnote" role="status"></small></div></section>
 
+<section id="watchsec" data-part="stations"><div class="head"><h2>Stations for special trains</h2><span class="soft" id="watchcount"></span></div>
+<p class="soft">For this frame, the app also looks for special trains at these stations. It does not use them for the large train or for the station cards. A special train here in the next 24 hours goes first in the Special Trains box.</p>
+<div id="watch" role="group" aria-label="Stations for special trains"></div>
+<div id="addwatch"><label for="find_watch">Add a station for special trains</label><input id="find_watch" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="foundwatch" class="chips"></div><small id="watchnote" role="status"></small></div></section>
 <section data-part="stations"><details id="moretrains"><summary><h2>Advanced</h2></summary>
 <h3>Trains at your stations</h3>
 <div class="row wide"><div><label for="list_mode">Show</label><select id="list_mode"><option value="window">All trains in the next minutes</option><option value="count">A number of trains in each direction</option></select></div>
@@ -152,10 +156,6 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <h3>Example trains: stations that your trains go to</h3>
 <p class="soft">The example trains go to these stations. With no key and example trains off, the app can use them to show planned London times as examples.</p>
 <p class="soft">Save before you select "Test the data sources".</p></details></section>
-<section id="watchsec" data-part="shared"><div class="head"><h2>Stations for special trains</h2><span class="soft" id="watchcount"></span></div>
-<p class="soft">For all your frames, the app also looks for special trains at these stations. It does not use them for the large train or for the station cards. A special train here in the next 24 hours goes first in the Special Trains box.</p>
-<div id="watch" role="group" aria-label="Stations for special trains"></div>
-<div id="addwatch"><label for="find_watch">Add a station for special trains</label><input id="find_watch" autocomplete="off" maxlength="40" placeholder="Type a name"><div id="foundwatch" class="chips"></div><small id="watchnote" role="status"></small></div></section>
 <section id="security" data-part="shared"><h2>Security</h2>
 <label class="check"><input type="checkbox" id="require_token"><span>Require the token<small>First put the token in each frame. When this is on, a frame or a computer that does not send its token gets no picture. This change is saved immediately.</small></span></label><p><span id="requiremsg" role="status"></span></p>
 <h3>Home network</h3><label for="home_address">Home address of Home Assistant</label><input id="home_address" autocomplete="off" maxlength="200" placeholder="192.168.0.5"><small>Only necessary if the app cannot find it. The Image URL of each frame starts with this address.</small>

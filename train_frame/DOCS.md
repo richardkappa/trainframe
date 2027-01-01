@@ -44,7 +44,7 @@ Select **Frames > Add a frame**. The app asks three things: what it is, its dire
 - **Computer screen.** Use the [scripts for Linux and Windows](https://github.com/richardkappa/trainframe/blob/main/train_frame/pc/README.md).
 - **A4 print.** This is not a real frame. It shows how the picture looks on A4 paper, with the trains of now. Select **Open PDF**, **Save PDF** or **Save picture**. It is only in Home Assistant: it has no address on your home network.
 
-Each frame has its own stations, picture, times, address and token. A new frame starts with a copy of the settings of a different frame. After that, the two are separate. The maximum is 12 frames. The keys, the stations for special trains and the token rule in **Settings** are for all the frames.
+Each frame has its own stations, picture, times, address and token. A new frame starts with a copy of the settings of a different frame. After that, the two are separate. The maximum is 12 frames. The stations for special trains are on the **Stations** page of each frame. The keys and the token rule in **Settings** are for all the frames.
 
 The main frame always stays in the list. It has the addresses `/frame.png` and `/screen/1920x1080.png`.
 

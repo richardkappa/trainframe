@@ -1,5 +1,9 @@
 # Changes
 
+## 1.1.0
+
+- The stations for special trains are now a setting of each frame. They are on the Stations page of the frame. Your frames keep the list that you have.
+
 ## 1.0.0
 
 - First full release.

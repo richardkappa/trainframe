@@ -15,7 +15,7 @@ from .model import Settings
 
 SECRETS = ("ldbws_key", "rtt_token", "photo_token")
 # These are for the full app. All the other settings belong to one frame.
-SHARED = ("ldbws_key", "rtt_token", "demo", "timetable_places", "special_stations", "manual_specials",
+SHARED = ("ldbws_key", "rtt_token", "demo", "timetable_places", "manual_specials",
           "builtin_specials", "prepare_minutes", "require_token", "home_address")
 INTERVALS = (15, 20, 30, 60, 120, 180)
 
@@ -379,9 +379,20 @@ class FrameStore(Store):
         """`first`: the settings of a new frame. A file that is there already stays."""
         self.main = main
         super().__init__(main.path.parent, f"settings-{key}.json")
+        self._keep_special_stations()
         if first and not self.path.exists():
             default = AppSettings()
             self._value = replace(first, **{k: getattr(default, k) for k in SHARED})
+            self._write(self._value)
+
+    def _keep_special_stations(self) -> None:
+        """Up to version 1.0.0 one list of stations for special trains was for all frames. The frame keeps that list."""
+        try:
+            raw = json.loads(self.path.read_text())
+        except (OSError, ValueError):
+            return
+        if isinstance(raw, dict) and "special_stations" not in raw:
+            self._value = replace(self._value, special_stations=list(self.main.get().special_stations))
             self._write(self._value)
 
     def get(self) -> AppSettings:

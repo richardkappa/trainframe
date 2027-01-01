@@ -186,8 +186,8 @@ class Service:
 
     def station_names(self) -> dict[str, str]:
         """{code: name} for the selected stations and for those of the last pictures."""
-        mine = [c for s in [self.store, *list(self.stores.values())] for c in s.get().stations]
-        codes = list(dict.fromkeys(mine + self.store.get().special_stations))
+        every = [s.get() for s in [self.store, *list(self.stores.values())]]
+        codes = list(dict.fromkeys(c for s in every for c in [*s.stations, *s.special_stations]))
         try:
             index = geo.places(codes)
         except DataError:       # TfL does not answer: the rail stations still have names
