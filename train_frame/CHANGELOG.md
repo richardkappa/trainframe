@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.0
+
+- You can see the preview picture on the full screen. Select "Make full screen" or touch the picture. Touch it again to close.
+
 ## 1.1.0
 
 - The stations for special trains are now a setting of each frame. They are on the Stations page of the frame. Your frames keep the list that you have.

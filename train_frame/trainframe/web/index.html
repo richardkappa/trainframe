@@ -43,6 +43,10 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.box{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.box .head{align-items:center;margin-bottom:8px}.box .head div{display:flex;gap:6px}.box .head button{min-width:44px;min-height:44px}
 .chips button[aria-pressed=true]{background:var(--go);color:var(--gotext);border-color:var(--go);font-weight:700}#addbox{width:100%;border-style:dashed;font-weight:700}
 .link{background:none;border:0;padding:0;min-height:0;text-decoration:underline;color:inherit;font:inherit}
+#bigview{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px}
+#bigview[hidden]{display:none}
+#bigview img{flex:1;min-height:0;width:100%;object-fit:contain;border:0;border-radius:0;max-width:none;max-height:none;margin:0}
+#shot{cursor:zoom-in}
 </style></head><body><main>
 <h1>Train Frame</h1>
 <p id="version">Version __VERSION__</p>
@@ -62,6 +66,8 @@ summary{cursor:pointer;padding:4px 0}summary h2{display:inline;margin:0}h3{font-
 <form id="form" class="view" hidden><div id="framehead" class="view"><div class="head"><button type="button" id="back">&lsaquo; Frames</button><h2 id="title"></h2></div></div><div id="parts">
 <aside id="pre"><h2>Preview</h2>
 <img id="shot" alt="Preview of the train picture"><p><span id="pmsg" class="soft" role="status"></span></p>
+<p><button type="button" id="big">Make full screen</button></p>
+<div id="bigview" hidden role="dialog" aria-modal="true" aria-label="Full screen picture"><img id="fullshot" alt="The train picture, full screen"><button type="button" id="small">Close</button></div>
 <details><summary>Show a different train</summary><label for="art">Train</label><select id="art"></select><p><button type="button" id="show">Make the preview again</button></p></details>
 <div class="actions" id="print"><a id="pdf_open" target="_blank" rel="noopener">Open PDF</a><a id="pdf_save" download="train-frame-A4.pdf">Save PDF</a><a id="png_save" download="train-frame-A4.png">Save picture</a></div>
 </aside>
@@ -308,6 +314,10 @@ $("test").onclick=async()=>{if(changed)return say("testout","First select Save. 
 let url,turn=0,wait;async function preview(){const mine=++turn;say("pmsg","The app makes the preview. Please wait.");try{const b=await(await api("preview",{settings:(o=>({...o,focus_times:o.focus_times.filter(r=>Object.keys(r.stations).length)}))(read()),frame:who,art:$("art").value})).blob();
  if(mine!=turn)return;if(url)URL.revokeObjectURL(url);$("shot").src=url=URL.createObjectURL(b);say("pmsg",changed?"This preview has your changes. They are not saved.":"")}catch(e){if(mine==turn)say("pmsg",e.message,1)}}
 $("show").onclick=preview;
+function fullScreen(){if(!$("shot").getAttribute("src"))return;$("fullshot").src=$("shot").src;$("bigview").hidden=false;$("small").focus();$("bigview").requestFullscreen?.().catch(()=>{})}
+function endFull(){if($("bigview").hidden)return;$("bigview").hidden=true;if(document.fullscreenElement)document.exitFullscreen();$("big").focus()}
+$("big").onclick=$("shot").onclick=fullScreen;$("bigview").onclick=endFull;
+addEventListener("keydown",e=>{if(e.key=="Escape")endFull()});document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)endFull()});
 const sync=()=>{if(C.layouts&&(view=="frame"||view=="shared")){relevant();dirty()}};
 $("form").addEventListener("input",sync);
 $("form").addEventListener("change",e=>{sync();if(e.target.type!="password"&&e.target.id!="find_name"&&e.target.id!="find_watch"&&view=="frame"&&!e.target.closest("#photos,[data-part=frame]")){clearTimeout(wait);wait=setTimeout(preview,600)}});
