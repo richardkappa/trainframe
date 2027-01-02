@@ -190,14 +190,17 @@ class Frames:
             return True
 
     def remove(self, key: str) -> bool:
-        """The main frame stays, without its report: the old addresses need it."""
+        """The main frame stays, without its report: the old addresses need it. With a different frame in the list,
+        it does not show. It comes back if something asks for its picture, or if it is the only frame."""
         with self._lock:
             if key not in self._items:
                 return False
             if key == self.main:
-                self._items[key] = dict(FIRST)
+                self._items[key] = {**FIRST, "hidden": True} if len(self._items) > 1 else dict(FIRST)
             else:
                 del self._items[key]
+                if len(self._items) == 1:
+                    self._items[self.main].pop("hidden", None)
             self._save()
         try:
             self._picture(key).unlink(missing_ok=True)
@@ -211,6 +214,7 @@ class Frames:
         with self._lock:
             item = self._items.get(who)
             if item and item.get("seen") != seen:
+                item.pop("hidden", None)
                 item["seen"] = seen
                 self._save()
 
@@ -232,6 +236,7 @@ class Frames:
                 if address in before:
                     item["several"] = True
                 item["before"] = [*[a for a in before if a != last], last][-4:]
+            item.pop("hidden", None)
             item.update(report, address=address, old=old and key != self.main)
             self._save()
         if not changed:
@@ -280,7 +285,7 @@ class Frames:
         return {"id": key, "name": v["name"], "main": main, "kind": kind, "model": v.get("model") or "",
                 "model_name": model.label if kind == "eink" and model else None, "tall": tall, "panel": label, "shape": shape,
                 "path": None if kind == "a4" else "/frame.png" if main else f"/frame/{key}.png",
-                "old": bool(v.get("old") and v.get("seen")), "differs": differs, **{f: v.get(f) for f in REPORT}}
+                "old": bool(v.get("old") and v.get("seen")), "hidden": bool(v.get("hidden")), "differs": differs, **{f: v.get(f) for f in REPORT}}
 
     def list(self) -> list[dict]:
         with self._lock:

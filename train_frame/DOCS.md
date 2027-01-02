@@ -46,7 +46,7 @@ Select **Frames > Add a frame**. The app asks three things: what it is, its dire
 
 Each frame has its own stations, picture, times, address and token. A new frame starts with a copy of the settings of a different frame. After that, the two are separate. The maximum is 12 frames. The stations for special trains are on the **Stations** page of each frame. The keys and the token rule in **Settings** are for all the frames.
 
-The main frame always stays in the list. It has the addresses `/frame.png` and `/screen/1920x1080.png`.
+The main frame has the addresses `/frame.png` and `/screen/1920x1080.png`. To delete a frame, select **Delete** on its card. If you delete the main frame, it does not show in the list, but its addresses continue to operate. It comes back if a frame asks for its picture. You cannot delete your only frame.
 
 **After an update from version 0.31:** you must change nothing. The old address and the old token continue to operate. The frame that asked last is the main frame. If you had more frames, each one has its own settings now. A note on its card asks you to give it its own address.
 

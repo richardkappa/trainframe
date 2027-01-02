@@ -1,5 +1,9 @@
 # Changes
 
+## 1.3.0
+
+- Each frame in the list has a "Delete" button. You can also delete "My frame" if you have a different frame.
+
 ## 1.2.0
 
 - You can see the preview picture on the full screen. Select "Make full screen" or touch the picture. Touch it again to close.

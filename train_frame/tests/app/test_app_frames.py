@@ -209,6 +209,24 @@ def test_remove(app):
     assert app.post("/api/frames", {"id": key, "remove": True})[0] == 400
 
 
+def test_a_deleted_main_frame_hides_and_comes_back(app):
+    main = app.service.frames.main
+    entry = lambda: next(f for f in app.service.frames.list() if f["id"] == main)
+    app.post("/api/frames", {"id": main, "remove": True})
+    assert not entry()["hidden"]                    # the only frame always shows
+    key = add(app)
+    app.post("/api/frames", {"id": main, "remove": True})
+    assert entry()["hidden"]
+    assert app.ask(app.pictures, "GET", "/frame.png")[0] == 200
+    assert entry()["hidden"]                        # a browser is not a frame
+    headers = {"X-Display-Width": "1200", "X-Display-Height": "1600", "X-Battery-Percentage": "80"}
+    assert app.ask(app.pictures, "GET", "/frame.png", headers=headers)[0] == 200
+    assert not entry()["hidden"]
+    app.post("/api/frames", {"id": main, "remove": True})
+    app.post("/api/frames", {"id": key, "remove": True})
+    assert not entry()["hidden"]
+
+
 def test_the_times_go_one_time_to_each_frame(app):
     app.store.update({"push_schedule": True})
     key = add(app)

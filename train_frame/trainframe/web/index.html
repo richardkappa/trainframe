@@ -339,14 +339,16 @@ function notices(f){const out=(f.advice||[]).map(t=>[t,1]);
 async function changeFrame(f,body){try{F=await(await api("frames",{id:f.id,...body})).json();drawFrames();if(view=="frame"){const same=!changed;fillAbout();relevant();if(same){saved=state();preview()}dirty()}}catch(e){say(view=="list"?"listmsg":"msg",e.message,1)}}
 const printLink=(f,type,save)=>`${base}api/print.${type}?id=${f.id}`+(save?"&save=1":"");
 function drawFrames(){const old=shots;shots=[];
- $("frames").replaceChildren(...F.frames.map(f=>{const waits=f.kind=="eink"&&!f.seen,look="mount"+(f.shape[0]>f.shape[1]?" wide":"")+(f.kind=="a4"?" paper":"");
+ const shown=F.frames.filter(f=>!f.hidden);
+ $("frames").replaceChildren(...shown.map(f=>{const waits=f.kind=="eink"&&!f.seen,look="mount"+(f.shape[0]>f.shape[1]?" wide":"")+(f.kind=="a4"?" paper":"");
   const inside=waits?el("span",{className:"wait",textContent:"Waits for its first picture"}):el("img",{alt:"Picture on "+f.name});inside.style.aspectRatio=f.shape.join("/");
   if(!waits)api("frame-picture?id="+f.id).then(r=>r.blob()).then(b=>shots.push(inside.src=URL.createObjectURL(b))).catch(()=>inside.alt="No picture yet");
   return el("article",{className:"framecard"},el("button",{type:"button",className:look,ariaLabel:"Open "+f.name,onclick:()=>openFrame(f.id)},inside),el("h2",{textContent:f.name}),
    ...(f.panel?[el("p",{className:"soft",textContent:f.panel})]:[]),...(facts(f)?[el("p",{className:"soft",textContent:facts(f)})]:[]),...notices(f),
    el("div",{className:"actions"},el("button",{type:"button",textContent:"Settings",ariaLabel:"Settings of "+f.name,onclick:()=>openFrame(f.id)}),
     ...(waits?[el("button",{type:"button",className:"go",textContent:"Show the steps",onclick:()=>openFrame(f.id,"frame")})]:[]),
-    ...(f.kind=="a4"?[el("a",{href:printLink(f,"pdf"),target:"_blank",rel:"noopener",textContent:"Open PDF"})]:[])))}));
+    ...(f.kind=="a4"?[el("a",{href:printLink(f,"pdf"),target:"_blank",rel:"noopener",textContent:"Open PDF"})]:[]),
+    ...(shown.length>1?[el("button",{type:"button",textContent:"Delete",ariaLabel:"Delete "+f.name,onclick:()=>removeFrame(f)})]:[])))}));
  old.forEach(URL.revokeObjectURL)}
 // ---- Which part of the page shows
 function drawView(){$("list").hidden=view!="list";$("addview").hidden=view!="add";$("form").hidden=view!="frame"&&view!="shared";$("form").className="view "+view;
@@ -375,7 +377,7 @@ function fillAbout(){const f=now(),eink=f.kind=="eink",screen=f.kind=="screen";$
  $("abouttitle").textContent={eink:"About this frame",a4:"About this print",screen:"About this computer"}[f.kind];$("connecttitle").textContent=screen?"Connect this computer":"Connect this frame";
  $("f_note").textContent=eink?"The report of the frame is always used for its picture. If the picture is on its side, change the orientation on the frame.":"";
  $("f_more").hidden=!eink;$("f_details").textContent=`Panel: ${f.panel||"not known"}. Panel size: ${f.size||"not known"}. Firmware: ${f.firmware||"not known"}. Address of the frame: ${f.address||"not known"}. Access token: ${f.seen?f.token?"correct":"not sent, or not correct":"not known"}.`;
- $("remove").textContent=f.main?"Clear this frame":"Remove";$("removenote").textContent=f.main?"This is the main frame. It also has the pictures for the addresses /frame.png and /screen, so it always stays in the list.":"";
+ const only=F.frames.filter(x=>!x.hidden).length<2;$("remove").textContent=only?"Clear this frame":"Delete";$("removenote").textContent=only?"This is your only frame, so you cannot delete it.":"";
  $("pdf_open").href=printLink(f,"pdf");$("pdf_save").href=printLink(f,"pdf",1);$("png_save").href=printLink(f,"png",1);
  $("steps_eink").hidden=!eink;$("steps_screen").hidden=!screen;$("short").value=f.id;$("steps").open=!f.seen;drawLink()}
 for(const id of ["pdf_open","pdf_save","png_save"])$(id).onclick=e=>{if(changed){e.preventDefault();say("pmsg","First select Save. The print uses the saved settings.",1)}};
@@ -387,8 +389,10 @@ function drawLink(){const f=now(),host=F.home||(HOME?HOST+":8765":""),url=host&&
 function drawState(){const f=now(),s=$("linkstate");s.className=f.seen?"":"soft";
  s.replaceChildren(f.seen?`\u2713 Connected. Last picture ${when(f.seen)}.`:f.kind=="screen"?"This computer did not get a picture yet.":"Waiting for the frame. It is not connected yet.",...(f.seen?notices(f):[]))}
 $("save_home").onclick=async()=>{try{await api("settings",{home_address:$("ask_home").value});await loadFrames();drawLink();say("copied","")}catch(e){say("copied",e.message,1)}};
-$("remove").onclick=async()=>{const f=now();if(!confirm(f.main?`Clear the name, the model and the last report of “${f.name}”? Its settings stay.`:`Remove “${f.name}” and its settings? You cannot undo this.`+(f.kind=="a4"?"":" Its picture address then stops.")))return;
- try{F=await(await api("frames",{id:f.id,remove:true})).json();changed=false;goList()}catch(e){say("msg",e.message,1)}};
+async function removeFrame(f){const only=F.frames.filter(x=>!x.hidden).length<2;
+ const ask=only?`Clear the name, the model and the last report of “${f.name}”? Its settings stay.`:f.main?`Delete “${f.name}” from the list? It comes back if a frame asks for its picture.`:`Delete “${f.name}” and its settings? You cannot undo this.`+(f.kind=="a4"?"":" Its picture address then stops.");
+ if(!confirm(ask))return;try{F=await(await api("frames",{id:f.id,remove:true})).json();changed=false;goList()}catch(e){say(view=="list"?"listmsg":"msg",e.message,1)}}
+$("remove").onclick=()=>removeFrame(now());
 async function copy(id){const i=$(id);i.select();let ok=false;try{if(navigator.clipboard){await navigator.clipboard.writeText(i.value);ok=true}}catch(e){}
  if(!ok)try{ok=document.execCommand("copy")}catch(e){}
  say("copied",ok?"Copied":"The browser did not copy it. Select the text and copy it.",!ok)}
@@ -401,7 +405,7 @@ function drawAdd(){$("add_kind").replaceChildren(...[["eink","E-ink frame"],["a4
  models($("add_model"),kind,1);$("add_modelrow").hidden=kind=="a4";$("add_modellabel").textContent=kind=="screen"?"Size":"Model";$("add_modelnote").textContent=kind=="eink"?"If you do not know the model, the frame tells the app its size later.":"";
  $("add_talllabel").textContent=kind=="eink"?"Which way does it hang?":"Direction";$("add_tall").value=kind=="screen"?"":"1";
  $("add_name").placeholder={eink:"For example: Hall frame",a4:"For example: Kitchen print",screen:"For example: Study computer"}[kind]}
-$("add").onclick=()=>{if(F.frames.length>=12)return say("listmsg","The maximum is 12 frames. Remove one first.",1);kind="eink";$("add_name").value="";$("add_copy").replaceChildren();F.frames.forEach(f=>opt($("add_copy"),f.id,f.name));$("add_copyrow").hidden=F.frames.length<2;drawAdd();say("addmsg","");view="add";drawView();scrollTo(0,0)};
+$("add").onclick=()=>{if(F.frames.length>=12)return say("listmsg","The maximum is 12 frames. Remove one first.",1);kind="eink";$("add_name").value="";$("add_copy").replaceChildren();const have=F.frames.filter(f=>!f.hidden);have.forEach(f=>opt($("add_copy"),f.id,f.name));$("add_copyrow").hidden=have.length<2;drawAdd();say("addmsg","");view="add";drawView();scrollTo(0,0)};
 $("add_cancel").onclick=goList;
 $("add_model").onchange=()=>{if(kind=="eink")$("add_tall").value=modelTall($("add_model").value)?"1":""};
 $("addview").onsubmit=async e=>{e.preventDefault();const model=kind=="a4"?"":$("add_model").value;if(model=="?")return say("addmsg","Select the model. If you do not know it, select “I do not know”.",1);$("add_go").disabled=true;

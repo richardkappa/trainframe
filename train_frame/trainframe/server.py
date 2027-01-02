@@ -235,7 +235,8 @@ class SettingsHandler(Handler):
         service, main = self.service, self.service.store.get()
         if not main.rtt_token or main.demo:
             return 0
-        return len({c for s in [service.store, *list(service.stores.values())] for c in [*s.get().stations[:4], *s.get().special_stations]})
+        shown = [] if service.frames.get().get("hidden") else [service.store]
+        return len({c for s in [*shown, *list(service.stores.values())] for c in [*s.get().stations[:4], *s.get().special_stations]})
 
     def state(self, who: str = ""):
         s = self.service.store_of(who).get()
